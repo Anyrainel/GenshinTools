@@ -284,7 +284,7 @@ describe("four-star artifacts in triage", () => {
         await waitFor(() => expect(apply).toBeEnabled());
         for (const rarity of [4, 5]) {
           const checkbox = dialog.getByRole("checkbox", {
-            name: `${rarity}-star`,
+            name: `${rarity}-star instructions`,
           });
           expect(checkbox).toBeChecked();
           if (!rarities.includes(rarity)) fireEvent.click(checkbox);
