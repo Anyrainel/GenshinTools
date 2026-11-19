@@ -229,7 +229,7 @@
     implementation. The current marker supplies the ordinary field effect but
     cannot represent this additional enhancement.
   detail: >
-    Rechecked 7.2.52 CHS on 2026-11-16. P2 still says 极星辉域每次给予增益效果时，
+    Re-fetched 7.2.52 CHS and EN on 2026-11-19. P2 still says 极星辉域每次给予增益效果时，
     使其进一步提升, but provides no amount, progression or cap. Its raw params
     are 1.0 (Vortex level-up cooldown), 0.10 (the now-reduced Stellar Swirl base
     coefficient bonus), then zeros. The changed 10% value belongs specifically
@@ -238,7 +238,12 @@
     defining which field stat increases, its amount per application and cap.
     Faster ramp alone remains subsumed by the existing peak-field model; do not
     invent a numeric magnitude for the additional enhancement.
+    Live CHS payload SHA256 a388543039780431e51bf91ab2f3da6b51ad3a3f35286c2742b9a3805919332e;
+    EN payload SHA256 3269aa4a45e3a86dcb67a0f52e9baf7f5d8b6a275ced2d6ef3241a21f1b06959.
+    EN likewise omits the field amount; its stale 15% Stellar Swirl text does
+    not override CHS 10% and the identical 0.10 parameter in both locales.
     https://api.lunaris.moe/data/7.2.52/chs/char/10000149.json
+    https://api.lunaris.moe/data/7.2.52/en/char/10000149.json
 
 - id: vesna-c6-final-transpose-c1-bonus
   entity: vesna
