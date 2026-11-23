@@ -130,7 +130,7 @@ class Danica extends CharacterBase {
       }
     }
     if (this.constellation >= 2) {
-      // 7.2.52 ZH grants ten stacks per character. Cleaner's two-stack
+      // 7.2.53 ZH grants ten stacks per character. Cleaner's two-stack
       // consumption is budgeted across its Purge and Burst entries below.
       for (const charId of this.teamMeta.characters) {
         const cleaner = !this.defense && charId === this.charId;
@@ -146,7 +146,7 @@ class Danica extends CharacterBase {
             [],
             "atk",
             "baseDmg",
-            cleaner ? 3.5 : 0.8
+            cleaner ? 5 : 0.8
           )
         );
       }
@@ -374,7 +374,8 @@ class Danica extends CharacterBase {
           },
         ],
       },
-      // Optional once-per-combat opener. These are separate actions from the
+      // Optional combat-entry packet, unavailable during an active Anchor.
+      // These are separate actions from the
       // ordinary Purge; existing authored rotations keep their action units.
       "danica-c2-entry": {
         label: { zh: "C2开场·护持之志", en: "C2 Combat Entry: Protect" },
@@ -411,14 +412,14 @@ class Danica extends CharacterBase {
             formula: new StellarDirectFormula(this.param("E", 3), stellarSkill),
             bespokeBuffs: [
               ...purgeCrit,
-              // This once-per-combat long-press Purge explicitly resets Toast.
+              // This combat-entry long-press Purge explicitly resets Toast.
               new ScalingBuff(
                 cbs(this, "C2", ["E"]),
                 { receiver: "self", filter: { reactions: ["stellarConduct"] } },
                 [],
                 "atk",
                 "baseDmg",
-                3.5
+                5
               ),
               new StatBuff(cbs(this, "C2", ["E"]), { receiver: "self" }, [
                 { key: "baseDmg%", value: 0.5 },
@@ -526,7 +527,7 @@ class Anastasya extends CharacterBase {
         )
       );
     // P2 raises newly created Vortices to level 2, which the reaction engine
-    // already uses for peak damage. 7.2.52 still gives no Polestar enhancement value.
+    // already uses for peak damage. 7.2.53 still gives no Polestar enhancement value.
     const count = this.teamMeta.characters.length;
     for (const charId of this.teamMeta.characters) {
       const isSelf = charId === this.charId;

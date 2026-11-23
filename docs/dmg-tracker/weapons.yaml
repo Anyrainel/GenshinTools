@@ -530,3 +530,43 @@
     coverage. Retain the implemented 20%/25%/30%/35%/40% ATK buff, and do not infer
     a rotation entry count from the cooldown alone.
     https://api.lunaris.moe/data/7.2.50/chs/weapon/12438.json
+- id: torrents-of-spring-7253-activation-identity
+  entity: torrents_of_spring
+  rule: U8
+  status: completed
+  category: bug
+  summary: >
+    The new reaction-trigger enhancement changes existing Decree buff keys,
+    so saved zero/partial activation overrides no longer apply.
+  detail: >
+    On an R1 Beidou/Mitya/Qiqi team Beidou can trigger Stellar-Conduct but has
+    no native Stellar-Conduct damage formula. Before 7.2.53 her Decree source
+    had triggers electro-hit and static reactionDmg%:0.2; it now has triggers
+    electro-hit,stellarConduct and reactionDmg%:0.4. Both are weapon source
+    torrents_of_spring/R1, noStackId torrents-of-spring-decree, provider beidou,
+    target teamOnField with stellarConduct filter, kind StatBuff. Both changed
+    fields participate in getBuffInstanceKey. Reproduced buildUserOverrideInfos
+    with old-key {0: 0}: it matches the old buff and returns an empty map against
+    the new buff, silently restoring full activation. No existing migration
+    transforms these weapon keys. Preserve authored activation through a
+    versioned migration across local team hydration, serialized team imports
+    and cloud snapshots for all five refinements and eligible weapon holders.
+    Retain valid base-branch keys for setups that cannot trigger the reaction;
+    seed the enhanced identity only at the old-version boundary rather than
+    continuously recreating deliberately deleted current overrides. Keep
+    current-key overrides on collisions and invalidate derived caches. Test
+    old persisted fixtures through the public hydration/import/cloud paths.
+    TRIAGE (2026-11-23): Actionable. The expanded reaction condition is correct,
+    but the reported old-key override loss violates U8 and persisted-data
+    semantics. Preserve both legitimate setup branches at the old-version
+    boundary for all refinements, without reseeding removed current overrides.
+    Every persistence boundary and derived cache must adopt the same change;
+    authored current identities win collisions.
+    IMPLEMENTED (2026-11-23): Local team v28/cloud v10 retain the legitimate
+    R1-R5 base Decree keys and seed enhanced identities once at old-version
+    boundaries. Current-source buffIdentityVersion prevents recreating deleted
+    overrides across source import/cloud export/restore; current-key values
+    win collisions. Result cache v12 invalidates old rankings. Public v27
+    hydration, serialized source import, cloud v9 restore, all refinements,
+    multiple holders, collision/deletion and current round trips tested.
+    Type-check passed; migration/backup/weapon focused suite: 219 tests passed.

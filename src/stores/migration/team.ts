@@ -21,6 +21,7 @@ import { PersistedTeamStoreSchema } from "@/stores/schemas";
 import { migrateCharacterBuffTriggerConfigs } from "./characterBuffTriggers";
 import { migrateLegacyMityaBeaconConfigs } from "./mityaBeacons";
 import { migrateBundledPresetId } from "./presetIds";
+import { migratePreview7253Configs } from "./preview7253";
 import { migrateRadianceSetupConfigs } from "./radianceOptions";
 import { migrateReleasedTeamWeapons } from "./releasedWeaponIds";
 import {
@@ -629,6 +630,12 @@ export function migrateTeamStore(
   if (version < 27) {
     state.configsByTeamId = migrateRadianceSetupConfigs(
       state.configsByTeamId ?? {}
+    );
+  }
+  if (version < 28) {
+    state.configsByTeamId = migratePreview7253Configs(
+      state.configsByTeamId ?? {},
+      true
     );
   }
   state.configsByTeamId = compactTeamSetupConfigs(state.configsByTeamId ?? {});

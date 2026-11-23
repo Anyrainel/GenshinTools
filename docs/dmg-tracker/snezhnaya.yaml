@@ -229,7 +229,7 @@
     implementation. The current marker supplies the ordinary field effect but
     cannot represent this additional enhancement.
   detail: >
-    Re-fetched 7.2.52 CHS and EN on 2026-11-19. P2 still says 极星辉域每次给予增益效果时，
+    Re-fetched 7.2.53 CHS and EN on 2026-11-23. P2 still says 极星辉域每次给予增益效果时，
     使其进一步提升, but provides no amount, progression or cap. Its raw params
     are 1.0 (Vortex level-up cooldown), 0.10 (the now-reduced Stellar Swirl base
     coefficient bonus), then zeros. The changed 10% value belongs specifically
@@ -238,12 +238,12 @@
     defining which field stat increases, its amount per application and cap.
     Faster ramp alone remains subsumed by the existing peak-field model; do not
     invent a numeric magnitude for the additional enhancement.
-    Live CHS payload SHA256 a388543039780431e51bf91ab2f3da6b51ad3a3f35286c2742b9a3805919332e;
-    EN payload SHA256 3269aa4a45e3a86dcb67a0f52e9baf7f5d8b6a275ced2d6ef3241a21f1b06959.
-    EN likewise omits the field amount; its stale 15% Stellar Swirl text does
-    not override CHS 10% and the identical 0.10 parameter in both locales.
-    https://api.lunaris.moe/data/7.2.52/chs/char/10000149.json
-    https://api.lunaris.moe/data/7.2.52/en/char/10000149.json
+    Live CHS payload SHA256 3fa31ddbdb252b1190b025648dba211642f2a31a1a7ff36ec7ff1366a0bb7570;
+    EN payload SHA256 f3ead807bd1c442bd0a5d798eef0240da1cbb658c07ec9464db95fa854103469.
+    EN likewise omits the field amount and now agrees with CHS on the 10%
+    Stellar Swirl coefficient bonus and the identical 0.10 parameter.
+    https://api.lunaris.moe/data/7.2.53/chs/char/10000149.json
+    https://api.lunaris.moe/data/7.2.53/en/char/10000149.json
 
 - id: vesna-c6-final-transpose-c1-bonus
   entity: vesna
@@ -326,3 +326,40 @@
     changed default lines, counts or formula action units require the full
     persisted combo/investment migration and cache invalidation described in
     S3, including existing saved teams, imports and cloud snapshots.
+
+- id: danica-7253-toast-activation-identity
+  entity: danica
+  rule: U8
+  status: completed
+  category: bug
+  summary: >
+    Updating Cleaner's C2 Toast scaling from 350% to 500% changes the persisted
+    buff identity, dropping authored zero/partial activation overrides.
+  detail: >
+    ScalingBuff.identityExtra includes inputKey, outputKey, scale, cap and
+    threshold. Both the regular own Toast pool and the combat-entry Purge
+    bespoke buff change atk/baseDmg/3.5 to atk/baseDmg/5. The latter has source
+    character/danica/C2, triggers E, target self with stellarConduct filter,
+    no maxStacks. Reproduced buildUserOverrideInfos with the actual old/new
+    StatBuff shapes: an old-key {0: 0} override matches the 3.5 buff but returns
+    an empty activation map against the new 5 buff. This silently restores the
+    damage buff. Existing characterBuffTriggers migration only transforms
+    trigger labels and does not change ScalingBuff identityExtra. Preserve the
+    old per-part activation values through a versioned transform at local team
+    hydration, serialized team/import boundaries and cloud snapshots; cover
+    the regular per-character maxStacks=5 pool as well as the opener's self
+    bespoke identity, retain already-authored current keys on collisions, and
+    invalidate derived result caches. Test realistic pre-change persisted
+    configs through public hydration/import/cloud paths.
+    TRIAGE (2026-11-23): Actionable. The source multiplier update is correct,
+    but it must preserve saved per-part activation choices rather than restore
+    full activation. This is a persisted-identity change under U8 and the store
+    migration rules, with no unresolved game-value dependency. Both Toast
+    identities and every existing persistence boundary require the same
+    versioned transform; authored current identities win collisions.
+    IMPLEMENTED (2026-11-23): Local team v28/cloud v10 migrate both exact
+    atk/baseDmg/3.5 ScalingBuff identities to scale 5, preserving zero/partial
+    per-part factors and current-key collisions. Serialized source replacement
+    uses the same transform. Result cache v12 invalidates old damage/rankings.
+    Realistic v27 hydration, serialized source import and cloud v9 restore plus
+    current round trips are covered by preview7253.test.ts. Type-check passed.

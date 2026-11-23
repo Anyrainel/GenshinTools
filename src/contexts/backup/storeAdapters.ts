@@ -308,6 +308,7 @@ function getBuildsSnapshot(): BuildsCloudSnapshot {
 function getTeamSnapshot(): TeamCloudSnapshot {
   const state = useTeamStore.getState();
   return {
+    buffIdentityVersion: 1,
     activePresetId: state.activePresetId,
     compDeltas: state.compDeltas,
     configsByTeamId: state.configsByTeamId,

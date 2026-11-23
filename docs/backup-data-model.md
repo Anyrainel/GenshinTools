@@ -41,6 +41,15 @@ Do not collapse these fields.
 
 `contentHash` verifies payload identity and skips unchanged uploads. It is not a concurrency token.
 
+Team store v28 and cloud schema v10 migrate the 7.2.53 Danica Toast and Torrents
+of Spring Decree activation identities. Old Decree overrides retain their base
+branch and seed the enhanced branch once. Current source snapshots carry
+`buffIdentityVersion: 1` at the in-process/serialized source-import boundary so
+restoring them cannot recreate an enhanced override the player removed. Cloud
+restore derives that marker from its schema version. Composition-only team
+exports do not contain combos or buff overrides. Result cache v12 invalidates
+damage and rankings calculated with the prior talent values and buff behavior.
+
 ## Browser Storage Scope
 
 Backup scope is defined by `src/services/backup/registry.ts` plus the snapshots assembled in `src/contexts/backup/storeAdapters.ts`.

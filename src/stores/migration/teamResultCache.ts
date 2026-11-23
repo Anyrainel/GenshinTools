@@ -89,5 +89,9 @@ export function migrateTeamResultCacheStore(
     // double-count Cryo Swirl and apply impossible reaction/field bonuses.
     state.resultsByTeamId = {};
   }
+  if (version < 12) {
+    // v11 rankings use pre-7.2.53 talent values, Toast and Decree activation.
+    state.resultsByTeamId = {};
+  }
   return state;
 }

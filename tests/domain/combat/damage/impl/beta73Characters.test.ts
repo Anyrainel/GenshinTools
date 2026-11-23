@@ -219,7 +219,7 @@ describe("Danica 7.2 beta", () => {
     ).toEqual({ key: "atk", value: 800 });
   });
 
-  it("exposes the once-per-combat C2 opener without changing ordinary Purge units", () => {
+  it("exposes the C2 combat-entry packet without changing ordinary Purge units", () => {
     expect(danica(0).formulaIds).not.toHaveProperty("danica-c2-purge");
     const character = danica(2, "opener");
     const opener = character.getFormulaEntry("danica-c2-purge")!.parts[0];
@@ -264,7 +264,7 @@ describe("Danica 7.2 beta", () => {
     const next =
       character.getFormulaEntry("danica-e2-battle")!.parts[0].bespokeBuffs!;
     expect(ownToast.dynamicBuffs(atk2000, [atk2000])).toEqual([
-      { key: "baseDmg", value: 7000 },
+      { key: "baseDmg", value: 10000 },
     ]);
     const persistentCrit = first.filter(
       (buff) => buff instanceof ScalingBuff && buff.source.origin === "C6"
@@ -355,7 +355,7 @@ describe("Danica 7.2 beta", () => {
         purge.formula.calc(
           stats.merge(
             new StatSheet([
-              { key: "baseDmg", value: attack * 3.5 },
+              { key: "baseDmg", value: attack * 5 },
               { key: "baseDmg%", value: 0.5 },
               {
                 key: "reactionCr",
@@ -457,8 +457,8 @@ describe("Danica 7.2 beta", () => {
     const tag = entry.parts[0].formula.tag;
     expect(base.get("atk", tag)).toBeCloseTo(2000);
     expect(base.get("cr", tag)).toBeCloseTo(0.2);
-    // 7.2.52 ZH: ten Toast pay for five double-stack hits, each receiving a
-    // single 350% ATK bonus. C6 CRIT persists after that budget is exhausted.
+    // 7.2.53 ZH: ten Toast pay for five double-stack hits, each receiving a
+    // single 500% ATK bonus. C6 CRIT persists after that budget is exhausted.
     const crit = base.merge(
       new StatSheet([
         { key: "cr", value: 0.1 },
@@ -469,7 +469,7 @@ describe("Danica 7.2 beta", () => {
       ])
     );
     const refunded = crit.merge(
-      new StatSheet([{ key: "baseDmg", value: 7000 }])
+      new StatSheet([{ key: "baseDmg", value: 2000 * 5 }])
     );
     const expected =
       entry.parts[0].formula.calc(refunded, 90, context) * 5 +
@@ -529,7 +529,7 @@ describe("Danica 7.2 beta", () => {
         unbuffed += hits * without;
         if (part.formula.tag.reaction === "stellarConduct") {
           const withToast = part.formula.calc(
-            stats.merge(new StatSheet([{ key: "baseDmg", value: 7000 }])),
+            stats.merge(new StatSheet([{ key: "baseDmg", value: 2000 * 5 }])),
             90,
             context
           );
@@ -658,7 +658,7 @@ describe("Anastasya 7.2 beta", () => {
     expect(
       character.getFormulaEntry("anastasya-honor-n1")!.parts[0].formula
         .talentMultiplier
-    ).toBeCloseTo(0.9286, 4);
+    ).toBeCloseTo(0.7801, 4);
     expect(
       character.getFormulaEntry("anastasya-q-honor")!.parts[0].formula
         .talentMultiplier
@@ -666,11 +666,41 @@ describe("Anastasya 7.2 beta", () => {
     const doom = character.getFormulaEntry("anastasya-doom-1")!.parts;
     expect(doom[0].hits).toBe(5);
     expect(doom[0].formula.talentMultiplier).toBeCloseTo(0.481, 3);
-    expect(doom[1].formula.talentMultiplier).toBeCloseTo(2.004, 3);
+    expect(doom[1].formula.talentMultiplier).toBeCloseTo(1.2024, 4);
     expect(doom.every((part) => part.formula.tag.ability === "skill")).toBe(
       true
     );
   });
+
+  it.each([
+    ["stellarConduct", [0.7801, 0.8174, 0.9922, 1.134, 1.3837, 1.2024, 2.004]],
+    ["stellarSwirl", [1.1701, 1.2261, 1.4883, 1.7011, 2.0755, 1.8036, 3.006]],
+  ] as const)(
+    "uses the 7.2.53 Honor and Doom multipliers under %s",
+    (reaction, multipliers) => {
+      const character = anastasya(
+        0,
+        "honor-sealed",
+        reaction === "stellarSwirl"
+          ? ["anastasya", "kaeya", "sucrose"]
+          : ["anastasya", "kaeya", "fischl", "sucrose"]
+      );
+      const formulaIds = [
+        ...[1, 2, 3, 4, 5].map((stage) => `anastasya-honor-n${stage}`),
+        "anastasya-doom-1",
+        "anastasya-doom-2",
+      ];
+      for (const [index, id] of formulaIds.entries()) {
+        const stellarPart = character
+          .getFormulaEntry(id)!
+          .parts.find((part) => part.formula.tag.reaction === reaction)!;
+        expect(stellarPart.formula.talentMultiplier).toBeCloseTo(
+          multipliers[index],
+          4
+        );
+      }
+    }
+  );
 
   it("distributes Accolades through Sealing, preserves donors at C1 and multiplies at C4", () => {
     const love0 = anastasya();

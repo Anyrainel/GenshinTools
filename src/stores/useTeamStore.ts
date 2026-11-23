@@ -33,6 +33,7 @@ import type {
   TeamSetupConfig,
 } from "@/domain/team/types";
 import { migrateCharacterBuffTriggerConfigs } from "./migration/characterBuffTriggers";
+import { migratePreview7253Configs } from "./migration/preview7253";
 import { migrateRadianceSetupConfigs } from "./migration/radianceOptions";
 import { migrateReleasedTeamWeapons } from "./migration/releasedWeaponIds";
 import { mergeTeamStore, migrateTeamStore } from "./migration/team";
@@ -45,6 +46,8 @@ function nextTeamId(): string {
 }
 
 export type TeamSourceState = {
+  /** Absent on serialized sources authored before the 7.2.53 buff changes. */
+  buffIdentityVersion?: 1;
   activePresetId: string | null;
   compDeltas: TeamCompDelta[];
   configsByTeamId: Record<string, TeamSetupConfig>;
@@ -395,7 +398,10 @@ export const useTeamStore = create<TeamState>()(
           state.compDeltas = source.compDeltas;
           state.configsByTeamId = compactTeamSetupConfigs(
             migrateRadianceSetupConfigs(
-              migrateCharacterBuffTriggerConfigs(source.configsByTeamId)
+              migratePreview7253Configs(
+                migrateCharacterBuffTriggerConfigs(source.configsByTeamId),
+                source.buffIdentityVersion !== 1
+              )
             )
           );
           state.author = source.author;
@@ -473,7 +479,7 @@ export const useTeamStore = create<TeamState>()(
     })),
     {
       name: "team-builder-storage",
-      version: 27,
+      version: 28,
       migrate: migrateTeamStore,
       partialize: (state) =>
         ({

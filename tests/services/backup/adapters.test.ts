@@ -361,10 +361,11 @@ describe("cloud source adapters", () => {
     expect(partitions[0]).toMatchObject({
       namespace: "teams",
       partitionKey: "all",
-      schemaVersion: 9,
+      schemaVersion: 10,
     });
     expect(partitions[0].payload).not.toHaveProperty("resultsByTeamId");
     expect(teamFromCloud(partitions)).toEqual({
+      buffIdentityVersion: 1,
       activePresetId: null,
       compDeltas: snapshot.compDeltas,
       configsByTeamId: snapshot.configsByTeamId,

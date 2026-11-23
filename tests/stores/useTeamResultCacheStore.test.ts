@@ -62,7 +62,7 @@ describe("migrateTeamResultCacheStore", () => {
     expect(useTeamResultCacheStore.getState().resultsByTeamId).toEqual({});
     expect(
       JSON.parse(window.localStorage.getItem("team-result-cache")!).version
-    ).toBe(11);
+    ).toBe(12);
     window.localStorage.removeItem("team-result-cache");
   });
 
@@ -96,7 +96,7 @@ describe("migrateTeamResultCacheStore", () => {
     await useTeamResultCacheStore.persist.rehydrate();
     expect(useTeamResultCacheStore.getState().resultsByTeamId).toEqual({});
     expect(JSON.parse(localStorage.getItem("team-result-cache")!).version).toBe(
-      11
+      12
     );
     localStorage.removeItem("team-result-cache");
   });
@@ -139,12 +139,12 @@ describe("migrateTeamResultCacheStore", () => {
     await useTeamResultCacheStore.persist.rehydrate();
     expect(useTeamResultCacheStore.getState().resultsByTeamId).toEqual({});
     expect(JSON.parse(localStorage.getItem("team-result-cache")!).version).toBe(
-      11
+      12
     );
     localStorage.removeItem("team-result-cache");
   });
 
-  it("preserves current v10 results", () => {
+  it("preserves current v12 results", () => {
     const resultsByTeamId = {
       "team-1": {
         weaponChoiceResult: { mode: "weapon", timestamp: 1, perCharacter: {} },
@@ -152,7 +152,7 @@ describe("migrateTeamResultCacheStore", () => {
       },
     };
     expect(
-      migrateTeamResultCacheStore({ resultsByTeamId }, 11).resultsByTeamId
+      migrateTeamResultCacheStore({ resultsByTeamId }, 12).resultsByTeamId
     ).toBe(resultsByTeamId);
   });
 
@@ -178,7 +178,7 @@ describe("migrateTeamResultCacheStore", () => {
     await useTeamResultCacheStore.persist.rehydrate();
     expect(useTeamResultCacheStore.getState().resultsByTeamId).toEqual({});
     expect(JSON.parse(localStorage.getItem("team-result-cache")!).version).toBe(
-      11
+      12
     );
     localStorage.removeItem("team-result-cache");
   });
@@ -187,7 +187,7 @@ describe("migrateTeamResultCacheStore", () => {
     localStorage.setItem(
       "team-result-cache",
       JSON.stringify({
-        version: 11,
+        version: 12,
         state: {
           resultsByTeamId: {
             team: {
@@ -288,7 +288,7 @@ describe("migrateTeamResultCacheStore", () => {
     await useTeamResultCacheStore.persist.rehydrate();
     expect(useTeamResultCacheStore.getState().resultsByTeamId).toEqual({});
     expect(JSON.parse(localStorage.getItem("team-result-cache")!).version).toBe(
-      11
+      12
     );
     localStorage.removeItem("team-result-cache");
   });

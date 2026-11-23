@@ -125,24 +125,26 @@ describe("Torrents of Spring", () => {
     { party: ["beidou"], canTrigger: false },
     { party: ["beidou", "mitya", "qiqi"], canTrigger: true },
   ])(
-    "keeps Beidou's base Decree without her own Stellar-Conduct attack (reaction trigger: $canTrigger)",
+    "strengthens Beidou's Decree when she can trigger Stellar-Conduct ($canTrigger)",
     ({ party, canTrigger }) => {
       const meta = new TeamMeta(party);
       expect(meta.hasReaction("stellarConduct", "beidou")).toBe(canTrigger);
       const weapon = createWeapon("torrents_of_spring", 1, "beidou", meta);
       const sheet = weaponSheet(weapon);
-      expect(sheet.getRaw("atk%")).toBeCloseTo(0.16);
+      expect(sheet.getRaw("atk%")).toBeCloseTo(canTrigger ? 0.32 : 0.16);
       expect(
         sheet.get("reactionDmg%", {
           element: "Electro",
           ability: "burst",
           reaction: "stellarConduct",
         })
-      ).toBeCloseTo(0.2);
+      ).toBeCloseTo(canTrigger ? 0.4 : 0.2);
       expect(
         weapon.buffs.find((buff) => buff.target.receiver === "teamOnField")
           ?.source.triggers
-      ).toEqual(["electro-hit"]);
+      ).toEqual(
+        canTrigger ? ["electro-hit", "stellarConduct"] : ["electro-hit"]
+      );
     }
   );
 

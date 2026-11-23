@@ -42,10 +42,11 @@ class TorrentsOfSpring extends WeaponBase {
       .filter((part) => !part.statsCharId || part.statsCharId === charId)
       .map((part) => part.formula.tag);
     if (tags.some((tag) => tag.element === "Electro")) {
-      // 7.2.51 ZH: the 15s Decree strengthens when an attack counted as
-      // Stellar-Conduct damage hits. Character formulas include native hits
-      // even without a Cryo teammate and exclude the generic reaction trigger.
-      const enhanced = tags.some((tag) => tag.reaction === "stellarConduct");
+      // 7.2.53 ZH also permits triggering the reaction. Native Stellar hits
+      // qualify even without the aura needed to trigger an ordinary reaction.
+      const enhanced =
+        teamMeta.hasReaction("stellarConduct", charId) ||
+        tags.some((tag) => tag.reaction === "stellarConduct");
       buffs.push(
         new StatBuff(
           wbs(
