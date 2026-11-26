@@ -672,7 +672,7 @@ class Anastasya extends CharacterBase {
       !this.love && this.constellation >= 2
         ? [
             new StatBuff(cbs(this, "C2", ["E"]), { receiver: "self" }, [
-              { key: "baseDmg%", value: 0.25 },
+              { key: "baseDmg%", value: 0.3 },
             ]),
           ]
         : [];

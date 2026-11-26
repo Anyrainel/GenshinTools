@@ -719,7 +719,7 @@ describe("Anastasya 7.2 beta", () => {
     expect(accolade(unsealed, "fischl", "cd")).toBeCloseTo(0.12);
   });
 
-  it("keeps C2's original-DMG bonus off E cast and removes C6 Honor Elevation before Doom", () => {
+  it("uses the 7.2.54 CHS C2 original-DMG bonus off E cast and removes C6 Honor Elevation before Doom", () => {
     const character = anastasya(6, "honor-sealed");
     expect(
       character.getFormulaEntry("anastasya-e-hold")!.parts[0].bespokeBuffs
@@ -728,7 +728,7 @@ describe("Anastasya 7.2 beta", () => {
       character.getFormulaEntry("anastasya-honor-n1")!.parts[0].bespokeBuffs!;
     expect(normal.flatMap((buff) => buff.staticBuffs)).toContainEqual({
       key: "baseDmg%",
-      value: 0.25,
+      value: 0.3,
     });
     expect(normal.flatMap((buff) => buff.staticBuffs)).toContainEqual({
       key: "elevated%",
