@@ -118,8 +118,18 @@ def download_image(
         return True
 
     try:
-        response = requests.get(url, timeout=30)
-        response.raise_for_status()
+        attempt = 0
+        while True:
+            try:
+                response = requests.get(url, timeout=30)
+                response.raise_for_status()
+                break
+            except (requests.ConnectionError, requests.Timeout):
+                attempt += 1
+                if attempt == 3:
+                    raise
+                print(f"Retrying artwork download after transport failure: {url}")
+                time.sleep(attempt)
 
         from io import BytesIO
 

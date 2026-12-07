@@ -229,7 +229,7 @@
     implementation. The current marker supplies the ordinary field effect but
     cannot represent this additional enhancement.
   detail: >
-    Re-fetched 7.2.54 CHS and EN on 2026-11-26. P2 still says 极星辉域每次给予增益效果时，
+    Re-fetched live 7.2.54 CHS and EN on 2026-12-07. P2 still says 极星辉域每次给予增益效果时，
     使其进一步提升, but provides no amount, progression or cap. Its raw params
     are 1.0 (Vortex level-up cooldown), 0.10 (the now-reduced Stellar Swirl base
     coefficient bonus), then zeros. The changed 10% value belongs specifically
@@ -238,9 +238,10 @@
     defining which field stat increases, its amount per application and cap.
     Faster ramp alone remains subsumed by the existing peak-field model; do not
     invent a numeric magnitude for the additional enhancement.
-    Both locales still omit the field amount; their only quantified P2 value is
-    the same 10% Stellar Swirl coefficient bonus. The current parameter rows
-    likewise provide no field value, progression, or cap.
+    Both locales' 30 P2 parameters still contain only 1.0, 0.10 and 28 zeros.
+    Polestar Field hyperlink 11330003 describes the ordinary Radiance state
+    only and has five empty parameters; it supplies no enhancement amount,
+    progression or cap either. The current live version manifest remains 7.2.54.
     https://api.lunaris.moe/data/7.2.54/chs/char/10000149.json
     https://api.lunaris.moe/data/7.2.54/en/char/10000149.json
 
