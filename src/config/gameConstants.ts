@@ -14,6 +14,7 @@ import artifactStatData from "../generated/catalog/artifact_stat.json";
  * set without a deliberate DPS, support, or other assignment.
  */
 export const DPS_ARTIFACT_SET_IDS = [
+  "artifact_15049",
   "scarlet_proof",
   "disenchantment_in_deep_shadow",
   "a_day_carved_from_rising_winds",
@@ -49,6 +50,8 @@ export const DPS_ARTIFACT_SET_IDS = [
 
 /** Five-star support sets eligible for triage's universal ER hoarding rule. */
 export const TRIAGE_SUPPORT_ARTIFACT_SET_IDS = [
+  // Empyrean Sojourn's explicit preview enhancement buffs Enlightened allies.
+  "artifact_15050",
   "heart_of_the_furnace",
   "celestial_gift",
   "silken_moons_serenade",

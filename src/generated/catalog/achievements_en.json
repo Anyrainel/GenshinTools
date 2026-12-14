@@ -5062,6 +5062,10 @@
       "desc": "Help the crystal tree grow in a place where sunlight never reaches.",
       "name": "When the Iron Tree Blooms"
     },
+    "81757": {
+      "desc": "Complete \"Secret Tsarist Assignment: Part III.\"",
+      "name": "The Tsaritsa's Chess Game"
+    },
     "82001": {
       "desc": "Hit a falcon mid-flight with your bow.",
       "name": "Nothing Special, Just Practice"
@@ -6263,6 +6267,18 @@
       "desc": "Defeat the Wavebinder while it is in its Valiant state...",
       "name": "While the Drink Is Still Warm..."
     },
+    "82314": {
+      "desc": "Defeat a Chimeric Shellspinner before it enters the Enraged State.",
+      "name": "Let's Not Get Heated..."
+    },
+    "82315": {
+      "desc": "Destroy all Luminocubes before the Matrix of Eternally Transcendent Algorithms can activate its protocol.",
+      "name": "404 Not Found"
+    },
+    "82316": {
+      "desc": "During the course of completing a single challenge, do not let the Matrix of Eternally Transcendent Algorithms successfully unleash its punishment.",
+      "name": "My Name Is Nobody..."
+    },
     "84000": {
       "desc": "Complete the Mondstadt Archon Quests.",
       "name": "The End of the Beginning"
@@ -7347,6 +7363,46 @@
       "desc": "Complete \"A Yesterday Sent From Beyond.\"",
       "name": "A Yesterday Sent From Beyond"
     },
+    "84416": {
+      "desc": "See the truth through the eyes of the Third Descender.",
+      "name": "The Road He Walked"
+    },
+    "84417": {
+      "desc": "Witness a different path that fate might have taken...",
+      "name": "\"An Alternate Fate\""
+    },
+    "84418": {
+      "desc": "The power of \"Love\" transcends all curses.",
+      "name": "No Longer Forsaken by the Gods"
+    },
+    "84419": {
+      "desc": "Strike down a god with a god-slaying arrow.",
+      "name": "Even Gods Can Bleed"
+    },
+    "84420": {
+      "desc": "Until we meet again on a new journey.",
+      "name": "From the New World"
+    },
+    "84421": {
+      "desc": "Complete \"The World She Loves.\"",
+      "name": "The World She Loves"
+    },
+    "84422": {
+      "desc": "Drive back the monster onslaught sweeping across Snezhnaya.",
+      "name": "The Armored Train Rolls On"
+    },
+    "84423": {
+      "desc": "We're running out of time...",
+      "name": "Operation Glib-Glub"
+    },
+    "84424": {
+      "desc": "That wish will be for all of Snezhnaya.",
+      "name": "A Sacred Sacrifice"
+    },
+    "84425": {
+      "desc": "Complete \"To a Dawn Unstained.\"",
+      "name": "To a Dawn Unstained"
+    },
     "84501": {
       "desc": "Successfully conduct cultural exchange with the hilichurls in \"Language Exchange.\"",
       "name": "...Odomu?"
@@ -8220,12 +8276,12 @@
     "66": "Nod-Krai: An Elysium of Moonlight and Wanderings (II)",
     "67": "Demon Mountain's Breath",
     "68": "Unfettered Crescent",
-    "69": "Snezhnaya: Sacred city of ice and pale star (I)",
+    "69": "Snezhnaya: Pale Star's Sacred City of Ice (I)",
     "7": "Marksmanship",
     "70": "Land of Surging Shadows (I)",
     "71": "Mortal Travails: Series VII",
     "72": "Meetings in Outrealm: Series VII",
-    "73": "Snezhnaya: Sacred City of Ice and Pale Star (II)",
+    "73": "Snezhnaya: Pale Star's Sacred City of Ice (II)",
     "74": "Land of Surging Shadows (II)",
     "8": "Challenger: Series I",
     "9": "Domains and Spiral Abyss: Series I"

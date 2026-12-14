@@ -104,28 +104,45 @@ export function makeLangResource<T>(
  * Wrap a released-data loader and an optional beta-data loader into a single
  * loader. The result merges beta-only entries underneath the released data
  * (``{ ...beta, ...released }``), so released values always win on key
- * collision and beta-only entries become available alongside them.
+ * collision and beta-only entries become available alongside them. Explicitly
+ * declared preview enhancements may override selected released IDs when opted in.
  *
  * The beta loader is only invoked when ``betaEnabledNow()`` returns ``true``
  * at call time — this keeps the beta files' presence undetectable from
  * network traffic when the user has not opted into beta. Beta fetch errors
- * are swallowed (treated as an empty bundle) so a missing or broken beta
- * asset never blocks the released data.
+ * are treated as an empty bundle when only optional new entities are involved.
+ * Declared enhancement overrides must load completely, so combat cannot enable
+ * a future kit while silently reading released parameters.
  */
 export function withBetaOverlay<T extends Record<string, unknown>>(
   loadReleased: () => Promise<T>,
   loadBeta: (() => Promise<T>) | undefined,
-  betaEnabledNow: () => boolean
+  betaEnabledNow: () => boolean,
+  previewOverrideIds: readonly string[] = [],
+  previewOverridesEnabledNow: () => boolean = () => true
 ): () => Promise<T> {
   return async () => {
     if (!loadBeta || !betaEnabledNow()) return loadReleased();
+    const overrideIds = previewOverridesEnabledNow() ? previewOverrideIds : [];
     let beta: T;
     try {
       beta = await loadBeta();
-    } catch {
+    } catch (error) {
+      if (overrideIds.length > 0) {
+        throw new Error("Preview enhancements could not be loaded", {
+          cause: error,
+        });
+      }
       beta = {} as T;
     }
     const released = await loadReleased();
-    return { ...beta, ...released };
+    const merged = { ...beta, ...released };
+    for (const id of overrideIds) {
+      if (!Object.hasOwn(beta, id)) {
+        throw new Error(`Missing declared preview enhancement: ${id}`);
+      }
+      merged[id as keyof T] = beta[id as keyof T];
+    }
+    return merged;
   };
 }

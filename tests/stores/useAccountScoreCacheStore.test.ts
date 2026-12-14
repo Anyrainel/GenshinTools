@@ -44,7 +44,7 @@ describe("useAccountScoreCacheStore persistence", () => {
     ).toEqual({});
   });
 
-  it.each([3, 4, 5])(
+  it.each([3, 4, 5, 6])(
     "discards v%s scores with old scoring semantics for every profile",
     async (version) => {
       const oldScore = createArtifactScoreResult({
@@ -73,7 +73,32 @@ describe("useAccountScoreCacheStore persistence", () => {
       );
       expect(
         JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).version
-      ).toBe(6);
+      ).toBe(7);
+    }
+  );
+
+  it.each([true, false])(
+    "hydrates v7 scores only for the matching preview mode (%s)",
+    async (mode) => {
+      const score = createArtifactScoreResult({
+        normalized: { normalizedScore: 195 },
+      });
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          version: 7,
+          state: {
+            previewEnhancements: mode,
+            scoresByProfileId: { "0": { hu_tao: score } },
+            staleScoreCharIdsByProfileId: { "0": [] },
+          },
+        })
+      );
+      await useAccountScoreCacheStore.persist.rehydrate();
+      // The normal suite deliberately uses formal kits; preview-specific tests opt in.
+      expect(useAccountScoreCacheStore.getState().getScores(0)).toEqual(
+        mode ? {} : { hu_tao: score }
+      );
     }
   );
 });

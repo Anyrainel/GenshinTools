@@ -24,8 +24,10 @@ Output files (under src/generated/catalog/):
 
 import argparse
 import difflib
+import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -236,6 +238,91 @@ def get_latest_version() -> str:
     return data["version"]
 
 
+def find_enlightened_previews(
+    catalog: dict, released_ids: dict[str, str], version: str, kind: str
+) -> list[tuple[str, str, dict]]:
+    """Discover explicit preview enhancements without replacing released kits by accident."""
+    candidates = [
+        (str(n), released_ids[str(n)], meta)
+        for n, meta in catalog.items()
+        if str(n) in released_ids
+    ]
+
+    def enhanced(candidate: tuple[str, str, dict]) -> bool:
+        numeric_id, _identifier, _meta = candidate
+        raw = fetch_json(f"{API_BASE}/{version}/chs/{kind}/{numeric_id}.json")
+        if kind == "char":
+            return any(
+                passive.get("name", "").startswith("启玄")
+                for passive in raw.get("passives", {}).values()
+                if isinstance(passive, dict)
+            )
+        return "启玄" in json.dumps(raw.get("info", {}).get("setBonuses", {}), ensure_ascii=False)
+
+    # Every eligible endpoint must succeed; a partial scan cannot silently drop
+    # previously published enhancements from the explicit override list.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        flags = list(pool.map(enhanced, candidates))
+    return [candidate for candidate, include in zip(candidates, flags, strict=True) if include]
+
+
+def preserve_released_talent_layout(
+    released_zh: dict, released_stats: dict, preview_en: dict, preview_zh: dict, preview_stats: dict
+) -> None:
+    """Keep published parameter slots while adapting compact preview talent rows.
+
+    Existing implementations address AGD slots directly. Lunaris omits constant
+    rows, so replacing those arrays would silently repurpose every later slot.
+    Match labeled source rows; append new parameters without shifting old ones.
+    """
+    param_pattern = re.compile(r"\{param(\d+):")
+    for index, talent in enumerate(("A", "E", "Q")):
+        old_rows = released_stats.get("talent", {}).get(talent)
+        new_rows = preview_stats.get("talent", {}).get(talent)
+        if not old_rows or not new_rows:
+            continue
+        old_details = {
+            detail["label"]: detail["template"]
+            for detail in released_zh["skills"][index]["details"]
+        }
+        remap: dict[int, int] = {}
+        for detail in preview_zh["skills"][index]["details"]:
+            new_slots = [int(n) for n in param_pattern.findall(detail["template"])]
+            old_slots = [
+                int(n) for n in param_pattern.findall(old_details.get(detail["label"], ""))
+            ]
+            if len(new_slots) != len(old_slots):
+                continue
+            for new, old in zip(new_slots, old_slots, strict=True):
+                if new in remap and remap[new] != old:
+                    raise ValueError(
+                        f"Ambiguous {talent} preview parameter mapping: {detail['label']}"
+                    )
+                remap[new] = old
+        width = max(map(len, old_rows))
+        for slot in range(1, max(map(len, new_rows)) + 1):
+            if slot not in remap:
+                width += 1
+                remap[slot] = width
+        aligned = []
+        for level, values in enumerate(new_rows):
+            if level >= len(old_rows):
+                raise ValueError(f"Preview {talent} level {level + 1} has no released slot layout")
+            row = list(old_rows[level]) + [0.0] * (width - len(old_rows[level]))
+            for slot, value in enumerate(values, 1):
+                row[remap[slot] - 1] = value
+            aligned.append(row)
+        preview_stats["talent"][talent] = aligned
+        for kit in (preview_en, preview_zh):
+            for detail in kit["skills"][index]["details"]:
+                detail["template"] = param_pattern.sub(
+                    lambda match, mapping=remap: "{param" + str(mapping[int(match.group(1))]) + ":",
+                    detail["template"],
+                )
+    for field in ("region", "releaseDate"):
+        preview_stats[field] = released_stats[field]
+
+
 # Auto-detection
 
 
@@ -298,7 +385,7 @@ def find_unreleased_weapons(
 
 
 def find_unreleased_artifacts(
-    artifactlist: dict, existing_ids: set[str]
+    artifactlist: dict, existing_ids: set[str], numeric_ids: dict[str, str] | None = None
 ) -> list[tuple[str, str, dict]]:
     """Returns list of (set_id_num, derived_id, meta) for unreleased artifact sets."""
     unreleased = []
@@ -311,7 +398,7 @@ def find_unreleased_artifacts(
         # Only 4★+ artifact sets (skip low-rarity test sets / domain rewards)
         if _rarity_from_quality(meta.get("qualityType", "")) < 4:
             continue
-        derived = derive_id(en_name)
+        derived = (numeric_ids or {}).get(str(num_id), derive_id(en_name))
         if not derived or derived in seen_ids:
             continue
         # Respect the shared skip list (e.g. tiny_miracle, prayer sets): these
@@ -1115,19 +1202,6 @@ def main() -> None:
         f"{len(obtainable_weapons)} weapons, {len(obtainable_artifacts)} artifacts"
     )
 
-    # Cleanup phase: drop entries that have been promoted to released. Beta
-    # JSON entries are only removed if the corresponding official JSON has
-    # the data, so an entity that's in resources.ts but not yet in the
-    # offline-pipeline JSON keeps its beta data as fallback.
-    print()
-    cleanup_beta_files(
-        obtainable_chars,
-        obtainable_weapons,
-        obtainable_artifacts,
-        skip_artifacts=set(ARTIFACT_SKIP_LIST),
-    )
-    print()
-
     # Load existing artifact data (offline-pipeline JSON) so that unreleased
     # entries which already have entries there (e.g. Glacier and Snowfield)
     # can source their names from the canonical JSON instead of being
@@ -1176,7 +1250,29 @@ def main() -> None:
     # Find unreleased entries (anything in lunaris but not in resources.ts).
     unreleased_chars = find_unreleased_characters(charlist, obtainable_chars)
     unreleased_weapons = find_unreleased_weapons(weaponlist, obtainable_weapons)
-    unreleased_artifacts = find_unreleased_artifacts(artifactlist, obtainable_artifacts)
+    unreleased_artifacts = find_unreleased_artifacts(
+        artifactlist, obtainable_artifacts, existing_artifact_ids
+    )
+    released_character_ids = {
+        str(n): derive_id(meta.get("enName", ""))
+        for n, meta in charlist.items()
+        if derive_id(meta.get("enName", "")) in obtainable_chars
+    }
+    enhanced_characters = find_enlightened_previews(
+        charlist, released_character_ids, version, "char"
+    )
+    enhanced_artifacts = find_enlightened_previews(
+        artifactlist,
+        {n: aid for n, aid in existing_artifact_ids.items() if aid in obtainable_artifacts},
+        version,
+        "artifact",
+    )
+    print(f"Found {len(enhanced_characters)} released character preview enhancements")
+    print(f"Found {len(enhanced_artifacts)} released artifact preview enhancements")
+    released_character_zh = load_json(RESOURCES_PATH.with_name("character_4_zh.json")) | load_json(
+        RESOURCES_PATH.with_name("character_5_zh.json")
+    )
+    released_character_stats = load_json(RESOURCES_PATH.with_name("character_stats.json"))
 
     print(f"\nFound {len(unreleased_chars)} unreleased characters:")
     for num_id, derived_id, meta in unreleased_chars:
@@ -1201,23 +1297,32 @@ def main() -> None:
     char_names_en: dict[str, str] = {}
     char_names_zh: dict[str, str] = {}
 
-    if unreleased_chars:
+    if unreleased_chars or enhanced_characters:
         print("\n--- Scraping unreleased characters ---")
-        for num_id, _derived_id, meta in unreleased_chars:
+        for num_id, _derived_id, meta in unreleased_chars + enhanced_characters:
             region = REGION_OVERRIDES.get(_derived_id, detect_region(meta))
             try:
                 char_id, en_out, zh_out, stats_out, icon_name = scrape_character(
                     num_id, version, region
                 )
+                if char_id in obtainable_chars:
+                    preserve_released_talent_layout(
+                        released_character_zh[char_id],
+                        released_character_stats[char_id],
+                        en_out,
+                        zh_out,
+                        stats_out,
+                    )
                 char_en_data[char_id] = en_out
                 char_zh_data[char_id] = zh_out
                 char_stats_data[char_id] = stats_out
-                char_resources.append((char_id, stats_out["rarity"]))
-                char_names_en[char_id] = en_out["name"]
-                char_names_zh[char_id] = zh_out["name"]
+                if char_id not in obtainable_chars:
+                    char_resources.append((char_id, stats_out["rarity"]))
+                    char_names_en[char_id] = en_out["name"]
+                    char_names_zh[char_id] = zh_out["name"]
 
                 # Download icon
-                if icon_name:
+                if icon_name and char_id not in obtainable_chars:
                     icon_url = f"{ASSETS_BASE}/avataricon/{icon_name}.webp"
                     icon_dest = ICON_DIR_CHAR / f"{char_id}.webp"
                     download_icon(icon_url, icon_dest)
@@ -1287,9 +1392,9 @@ def main() -> None:
     artifact_names_en: dict[str, str] = {}
     artifact_names_zh: dict[str, str] = {}
 
-    if unreleased_artifacts:
+    if unreleased_artifacts or enhanced_artifacts:
         print("\n--- Scraping unreleased artifact sets ---")
-        for num_id, _derived_id, _meta in unreleased_artifacts:
+        for num_id, _derived_id, _meta in unreleased_artifacts + enhanced_artifacts:
             try:
                 aid, en_out, zh_out, rarity, slot_to_icon = scrape_artifact(
                     num_id, version, existing_artifact_ids.get(str(num_id))
@@ -1301,7 +1406,7 @@ def main() -> None:
                     continue
 
                 has_existing_data = aid in artifacts_with_existing_data
-                if has_existing_data:
+                if has_existing_data and aid not in obtainable_artifacts:
                     # Pull display names from old JSON (canonical source) and
                     # skip writing effect text into beta JSON files.
                     old_en = released_artifact_en_data.get(aid, {})
@@ -1315,7 +1420,8 @@ def main() -> None:
                     artifact_names_en[aid] = en_out["name"]
                     artifact_names_zh[aid] = zh_out["name"]
 
-                artifact_resources.append((aid, rarity))
+                if aid not in obtainable_artifacts:
+                    artifact_resources.append((aid, rarity))
 
                 # Download all 5 slot icons. Slot → API icon → local file naming:
                 #   _4=flower→<slug>.webp, _2=plume→<slug>2.webp, _5=sands→<slug>3.webp,
@@ -1356,6 +1462,12 @@ def main() -> None:
 
     # Write output files
     print("\n--- Writing output files ---")
+    cleanup_beta_files(
+        obtainable_chars,
+        obtainable_weapons,
+        obtainable_artifacts,
+        skip_artifacts=set(ARTIFACT_SKIP_LIST),
+    )
 
     save_json_minified(BETA_CHARACTER_STATS_PATH, char_stats_data)
     p = BETA_CHARACTER_STATS_PATH.relative_to(PROJECT_ROOT)
@@ -1409,6 +1521,16 @@ def main() -> None:
     p = I18N_BETA_PATH.relative_to(PROJECT_ROOT)
     n = len(char_names_en) + len(weapon_names_en) + len(artifact_names_en)
     print(f"  {p}: {n} entries")
+    enhancement_path = RESOURCES_BETA_PATH.with_name("previewEnhancements.ts")
+    enhancement_path.write_text(
+        "// Generated by scripts/lunaris.py; explicit opt-in overrides for released data.\n"
+        + "export const previewCharacterEnhancements: readonly string[] = "
+        + json.dumps([identifier for _n, identifier, _m in enhanced_characters])
+        + ";\nexport const previewArtifactEnhancements: readonly string[] = "
+        + json.dumps([identifier for _n, identifier, _m in enhanced_artifacts])
+        + ";\n",
+        encoding="utf-8",
+    )
 
     print("\nDone!")
 

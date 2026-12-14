@@ -84,6 +84,8 @@ export type CharacterInfo = {
   c3Talent: "A" | "E" | "Q";
   c5Talent: "A" | "E" | "Q";
   faction?: Faction;
+  /** Quest-unlocked Enlightened traits; a character may possess both. */
+  enlightenedAspects?: ("RadiantYang" | "ProfoundYin")[];
 };
 
 // Character kit types (lazy-loaded per-language data from character_*.json)

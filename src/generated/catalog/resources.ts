@@ -11,6 +11,8 @@ import type {
 } from '../../domain/models';
 
 export const characters: CharacterResource[] = [
+  {"id": "anastasya", "rarity": 5, "imagePath": "/character/anastasya.webp"},
+  {"id": "danica", "rarity": 5, "imagePath": "/character/danica.webp"},
   {"id": "valeriy", "rarity": 4, "imagePath": "/character/valeriy.webp"},
   {"id": "mitya", "rarity": 5, "imagePath": "/character/mitya.webp"},
   {"id": "vodyanitsa", "rarity": 5, "imagePath": "/character/vodyanitsa.webp"},
@@ -175,6 +177,8 @@ export const weaponTypeResources: WeaponTypeResource[] = [
 ];
 
 export const artifacts: ArtifactSetResource[] = [
+  {"id": "artifact_15050", "rarity": 5, "imagePaths": {"flower": "/artifact/artifact_15050.webp", "plume": "/artifact/artifact_150502.webp", "sands": "/artifact/artifact_150503.webp", "goblet": "/artifact/artifact_150504.webp", "circlet": "/artifact/artifact_150505.webp"}},
+  {"id": "artifact_15049", "rarity": 5, "imagePaths": {"flower": "/artifact/artifact_15049.webp", "plume": "/artifact/artifact_150492.webp", "sands": "/artifact/artifact_150493.webp", "goblet": "/artifact/artifact_150494.webp", "circlet": "/artifact/artifact_150495.webp"}},
   {"id": "heart_of_the_furnace", "rarity": 5, "imagePaths": {"flower": "/artifact/heart_of_the_furnace.webp", "plume": "/artifact/heart_of_the_furnace2.webp", "sands": "/artifact/heart_of_the_furnace3.webp", "goblet": "/artifact/heart_of_the_furnace4.webp", "circlet": "/artifact/heart_of_the_furnace5.webp"}},
   {"id": "scarlet_proof", "rarity": 5, "imagePaths": {"flower": "/artifact/scarlet_proof.webp", "plume": "/artifact/scarlet_proof2.webp", "sands": "/artifact/scarlet_proof3.webp", "goblet": "/artifact/scarlet_proof4.webp", "circlet": "/artifact/scarlet_proof5.webp"}},
   {"id": "disenchantment_in_deep_shadow", "rarity": 5, "imagePaths": {"flower": "/artifact/disenchantment_in_deep_shadow.webp", "plume": "/artifact/disenchantment_in_deep_shadow2.webp", "sands": "/artifact/disenchantment_in_deep_shadow3.webp", "goblet": "/artifact/disenchantment_in_deep_shadow4.webp", "circlet": "/artifact/disenchantment_in_deep_shadow5.webp"}},
@@ -233,9 +237,9 @@ export const artifacts: ArtifactSetResource[] = [
 ];
 
 export const artifactHalfSets: ArtifactHalfSet[] = [
-  {"id": "atk%-18", "setIds": ["brave_heart", "echoes_of_an_offering", "resolution_of_sojourner", "gladiators_finale", "vermillion_hereafter", "shimenawas_reminiscence", "nighttime_whispers_in_the_echoing_woods", "fragment_of_harmonic_whimsy", "unfinished_reverie", "a_day_carved_from_rising_winds", "disenchantment_in_deep_shadow", "scarlet_proof", "heart_of_the_furnace"]},
+  {"id": "atk%-18", "setIds": ["brave_heart", "echoes_of_an_offering", "resolution_of_sojourner", "gladiators_finale", "vermillion_hereafter", "shimenawas_reminiscence", "nighttime_whispers_in_the_echoing_woods", "fragment_of_harmonic_whimsy", "unfinished_reverie", "a_day_carved_from_rising_winds", "disenchantment_in_deep_shadow", "scarlet_proof", "heart_of_the_furnace", "artifact_15049"]},
   {"id": "em-80", "setIds": ["instructor", "wanderers_troupe", "gilded_dreams", "flower_of_paradise_lost", "night_of_the_skys_unveiling", "aubade_of_morningstar_and_moon"]},
-  {"id": "er-20", "setIds": ["scholar", "the_exile", "emblem_of_severed_fate", "silken_moons_serenade", "celestial_gift"]},
+  {"id": "er-20", "setIds": ["scholar", "the_exile", "emblem_of_severed_fate", "silken_moons_serenade", "celestial_gift", "artifact_15050"]},
   {"id": "heal%-15", "setIds": ["oceanhued_clam", "maiden_beloved", "song_of_days_past"]},
   {"id": "anemo%-15", "setIds": ["viridescent_venerer", "desert_pavilion_chronicle"]},
   {"id": "cryo%-15", "setIds": ["blizzard_strayer", "finale_of_the_deep_galleries"]},
@@ -260,6 +264,9 @@ export const artifactHalfSets: ArtifactHalfSet[] = [
 ];
 
 export const weapons: WeaponResource[] = [
+  {"id": "silverdawn", "rarity": 5, "imagePath": "/weapon/silverdawn.webp"},
+  {"id": "torrents_of_spring", "rarity": 5, "imagePath": "/weapon/torrents_of_spring.webp"},
+  {"id": "blazing_lionfang", "rarity": 4, "imagePath": "/weapon/blazing_lionfang.webp"},
   {"id": "starsealed_edict", "rarity": 5, "imagePath": "/weapon/starsealed_edict.webp"},
   {"id": "breezeborne_refrain", "rarity": 4, "imagePath": "/weapon/breezeborne_refrain.webp"},
   {"id": "winters_heavy_heart", "rarity": 4, "imagePath": "/weapon/winters_heavy_heart.webp"},

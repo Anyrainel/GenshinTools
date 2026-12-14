@@ -70,6 +70,9 @@ export type BuffSource = {
   /** Max activation count per rotation. Greedy allocation distributes stacks
    *  across formula parts to maximize total damage. */
   maxStacks?: number;
+  /** Split field/ability scopes consuming one shared activation pool.
+   * Include the recipient ID when charges are counted per character. */
+  stackGroup?: string;
   /** Display-only element hint (e.g. for gleam resonance icon). */
   element?: Element;
 };

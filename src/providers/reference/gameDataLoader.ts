@@ -15,13 +15,18 @@
  *   - ``leylineBossResource``   (consumed by Archive)
  *
  * Beta merge semantics (``withBetaOverlay``): "released wins" — entries
- * present in both released and beta keep their released value; beta-only
+ * present in both released and beta keep their released value, except explicit
+ * preview enhancement IDs when opted in; beta-only
  * entries are added. The beta gzip fetch fires only when ``betaEnabled()``
  * is true at call time, so the beta files' presence is undetectable from
  * network traffic when beta is off.
  */
 
-import { betaEnabled } from "@/config/beta";
+import { betaEnabled, previewEnhancementsEnabled } from "@/config/beta";
+import {
+  previewArtifactEnhancements,
+  previewCharacterEnhancements,
+} from "@/generated/catalog/previewEnhancements";
 import { fetchGzipJson } from "@/providers/reference/fetchGzipJson";
 import { LEYLINE_BOSS_IMAGE_ENEMY_ID } from "../../config/game/resourceOverrides";
 import { expandAchievementReferenceData } from "../../domain/achievement/reference";
@@ -116,7 +121,9 @@ export const characterKitsResource: LangResource<CharacterKitBundle> =
           betaCharacterModules,
           `../../generated/catalog/character_beta_${lang}.json.gz`
         ),
-      betaEnabled
+      betaEnabled,
+      previewCharacterEnhancements,
+      previewEnhancementsEnabled
     )()
   );
 
@@ -227,7 +234,9 @@ export const artifactTextResource: LangResource<ArtifactGameData> =
           betaArtifactModules,
           `../../generated/catalog/artifact_beta_${lang}.json.gz`
         ),
-      betaEnabled
+      betaEnabled,
+      previewArtifactEnhancements,
+      previewEnhancementsEnabled
     )()
   );
 

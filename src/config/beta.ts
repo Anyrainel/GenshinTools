@@ -1,4 +1,14 @@
 let override: boolean | undefined;
+
+/** Allows tests to exercise formal kits while retaining unreleased registries. */
+export function previewEnhancementsEnabled(): boolean {
+  if (
+    typeof process !== "undefined" &&
+    process.env?.__PREVIEW_ENHANCEMENTS_ENABLED_OVERRIDE__ === "false"
+  )
+    return false;
+  return betaEnabled();
+}
 export function setBetaOverride(value: boolean): void {
   override = value;
 }

@@ -157,6 +157,101 @@ function makePartEvalsWithStats(
 }
 
 describe("computeDefaultActivation", () => {
+  it("shares one recipient's charges across split on/off-field scopes", () => {
+    const on = {
+      ...makeBuffInfo(3, "on"),
+      stackGroup: "provider:dust:recipient",
+    };
+    const off = { ...makeBuffInfo(3, "off"), stackGroup: on.stackGroup };
+    const evals = makePartEvals(
+      makeParts([
+        { multi: 2, hits: 2 },
+        { multi: 1, hits: 3 },
+      ]),
+      new StatSheet([{ key: "baseAtk", value: 800 }])
+    );
+    evals[0].canReceiveBuff = (key) => key === on.buffKey;
+    evals[1].canReceiveBuff = (key) => key === off.buffKey;
+    const result = computeDefaultActivation(evals, [on, off], ctx);
+    expect(result[on.buffKey]).toEqual({ 0: 2, 1: 0 });
+    expect(result[off.buffKey]).toEqual({ 0: 0, 1: 1 });
+
+    const combo = computeComboDefaultActivation(
+      [
+        { partEvals: [evals[0]], lineCount: 1 },
+        { partEvals: [evals[1]], lineCount: 2 },
+      ],
+      [on, off],
+      ctx
+    );
+    expect(combo[0][on.buffKey]).toEqual({ 0: 2 });
+    expect(combo[0][off.buffKey]).toEqual({ 0: 0 });
+    expect(combo[1][on.buffKey]).toEqual({ 0: 0 });
+    expect(combo[1][off.buffKey]).toEqual({ 0: 0.5 });
+  });
+
+  it("keeps distinct recipients' pools independent and rejects inconsistent budgets", () => {
+    const first = {
+      ...makeBuffInfo(1, "first"),
+      stackGroup: "provider:dust:first",
+    };
+    const second = {
+      ...makeBuffInfo(1, "second"),
+      stackGroup: "provider:dust:second",
+    };
+    const evals = makePartEvals(
+      makeParts([
+        { multi: 2, hits: 2 },
+        { multi: 1, hits: 2 },
+      ]),
+      new StatSheet([{ key: "baseAtk", value: 800 }])
+    );
+    evals[0].canReceiveBuff = (key) => key === first.buffKey;
+    evals[1].canReceiveBuff = (key) => key === second.buffKey;
+    const result = computeDefaultActivation(evals, [first, second], ctx);
+    expect(result[first.buffKey]).toEqual({ 0: 1, 1: 0 });
+    expect(result[second.buffKey]).toEqual({ 0: 0, 1: 1 });
+    const invalid = { ...second, maxStacks: 2, stackGroup: first.stackGroup };
+    expect(() =>
+      computeDefaultActivation(evals, [first, invalid], ctx)
+    ).toThrow("Inconsistent activation budgets");
+    expect(() =>
+      computeComboDefaultActivation(
+        [{ partEvals: evals, lineCount: 1 }],
+        [first, invalid],
+        ctx
+      )
+    ).toThrow("Inconsistent activation budgets");
+  });
+
+  it("ranks unequal split-scope amounts by resolved damage gain", () => {
+    const on = {
+      ...makeBuffInfo(1, "on"),
+      stackGroup: "provider:dust:recipient",
+    };
+    const off = { ...makeBuffInfo(1, "off"), stackGroup: on.stackGroup };
+    const evals = makePartEvals(
+      makeParts([
+        { multi: 2, hits: 1 },
+        { multi: 1, hits: 1 },
+      ]),
+      new StatSheet([{ key: "baseAtk", value: 800 }])
+    );
+    evals[0].canReceiveBuff = (key) => key === on.buffKey;
+    evals[1].canReceiveBuff = (key) => key === off.buffKey;
+    evals[0].marginalGain = () => 10;
+    evals[1].marginalGain = () => 20;
+    const result = computeDefaultActivation(evals, [on, off], ctx);
+    expect(result[on.buffKey]).toEqual({ 0: 0, 1: 0 });
+    expect(result[off.buffKey]).toEqual({ 0: 0, 1: 1 });
+    const combo = computeComboDefaultActivation(
+      [{ partEvals: evals, lineCount: 1 }],
+      [on, off],
+      ctx
+    );
+    expect(combo[0]).toEqual(result);
+  });
+
   it("does not spend a buff budget on ineligible higher-multiplier parts", () => {
     const parts = makeParts([
       { multi: 5, hits: 1 },

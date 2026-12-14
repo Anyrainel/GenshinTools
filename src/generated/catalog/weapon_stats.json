@@ -215,6 +215,14 @@
       "90": {"baseAtk": 565, "secondaryStatValue": "27.6%"}
     }
   },
+  "blazing_lionfang": {
+    "rarity": 4,
+    "type": "Claymore",
+    "secondaryStat": "er",
+    "levels": {
+      "90": {"baseAtk": 510, "secondaryStatValue": "45.9%"}
+    }
+  },
   "bloodsoaked_ruins": {
     "rarity": 5,
     "type": "Polearm",
@@ -1407,6 +1415,14 @@
       "90": {"baseAtk": 510, "secondaryStatValue": "41.3%"}
     }
   },
+  "silverdawn": {
+    "rarity": 5,
+    "type": "Bow",
+    "secondaryStat": "cd",
+    "levels": {
+      "90": {"baseAtk": 674, "secondaryStatValue": "44.1%"}
+    }
+  },
   "silvershower_heartstrings": {
     "rarity": 5,
     "type": "Bow",
@@ -1765,6 +1781,14 @@
     "secondaryStat": "cd",
     "levels": {
       "90": {"baseAtk": 542, "secondaryStatValue": "88.2%"}
+    }
+  },
+  "torrents_of_spring": {
+    "rarity": 5,
+    "type": "Claymore",
+    "secondaryStat": "atk%",
+    "levels": {
+      "90": {"baseAtk": 741, "secondaryStatValue": "16.5%"}
     }
   },
   "toukabou_shigure": {

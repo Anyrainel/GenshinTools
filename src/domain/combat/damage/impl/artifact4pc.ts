@@ -15,7 +15,7 @@ import {
 import { ScalingBuff, StatBuff } from "../core/statBuff";
 import type { TeamMeta } from "../core/teamMeta";
 import type { OptionDef, OptionMap } from "../types";
-import { getReactionAuraElements } from "./helpers";
+import { ALL_ELEMENTAL_FILTER, getReactionAuraElements } from "./helpers";
 
 // Artifact 4-Piece Set Bonuses
 
@@ -1670,16 +1670,34 @@ class Artifact15049FourPiece extends ArtifactSetBase {
 @RegisterArtifactSet("artifact_15050")
 class Artifact15050FourPiece extends ArtifactSetBase {
   // 2pc: ER +20% (via halfSetId).
-  // 7.2.50 reveals only Skill/Burst DMG +25%; further effects are unrevealed.
   readonly halfSetId = "er-20";
   readonly stats: StatEntry[] = [];
-  readonly buffs = [
-    new StatBuff(
-      { type: "artifactSet", id: this.artifactSetId },
-      { receiver: "self", filter: { abilities: ["skill", "burst"] } },
-      [{ key: "dmg%", value: 0.25 }]
-    ),
-  ];
+  get buffs() {
+    return [
+      new StatBuff(
+        { type: "artifactSet", id: this.artifactSetId },
+        { receiver: "self", filter: { abilities: ["skill", "burst"] } },
+        [{ key: "dmg%", value: 0.25 }]
+      ),
+      // 7.3.50 reveals the second effect. The trigger also works off-field;
+      // Enlightened status limits recipients, not the set's wearer.
+      ...this.teamMeta.characters
+        .filter((charId) => this.teamMeta.isEnlightened(charId))
+        .map(
+          (charId) =>
+            new StatBuff(
+              {
+                type: "artifactSet",
+                id: this.artifactSetId,
+                triggers: ["E", "Q"],
+                noStackId: "artifact-15050-elemental-dmg",
+              },
+              { receiver: "team", charId, filter: ALL_ELEMENTAL_FILTER },
+              [{ key: "dmg%", value: 0.3 }]
+            )
+        ),
+    ];
+  }
 }
 
 @RegisterArtifactSet("scarlet_proof")

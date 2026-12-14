@@ -35,6 +35,9 @@ import {
 import "@/domain/combat/damage/index";
 
 beforeAll(async () => {
+  // Sweep every opt-in kit/option branch against its actual preview parameters.
+  // Separate released-kit tests retain the setup's formal-data default.
+  process.env.__PREVIEW_ENHANCEMENTS_ENABLED_OVERRIDE__ = "true";
   await Promise.all([
     characterStatsResource.preload(),
     weaponStatsResource.preload(),
@@ -298,6 +301,9 @@ describe("Entity Instantiation", () => {
     // Q "All Shall Wither" cancels after 10 NA-hit triggers per cast — the cap
     // spans skirk-e-normal, skirk-e-normal-2, and skirk-c6-normal-coord.
     skirk: "Q All Shall Wither 10-trigger cap across NA formulas",
+    // Cleansing is one recipient-specific pool shared by on-field A and
+    // off-field E/Q; beta74Characters verifies one budget across both scopes.
+    pingmo: "Cleansing shared on/off-field activation pool across A/E/Q",
   };
 
   describe("Self buffs should not have maxStacks (unless cross-skill cap)", () => {

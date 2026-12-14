@@ -159,6 +159,7 @@ export const PersistedAchievementStoreSchema = z.object({
 });
 
 export const PersistedAccountScoreCacheStoreSchema = z.object({
+  previewEnhancements: z.boolean().optional(),
   scoresByProfileId: z
     .record(z.string(), z.record(z.string(), z.unknown().nullable()))
     .catch({}),

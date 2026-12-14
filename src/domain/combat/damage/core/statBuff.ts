@@ -431,6 +431,7 @@ export class StatBuff {
       this.source.maxStacks != null ? String(this.source.maxStacks) : "",
       this.source.element ?? "",
       (this.source.triggers ?? []).join(","),
+      ...(this.source.stackGroup ? [this.source.stackGroup] : []),
     ].join("\u0000");
 
     const filter = this.target.filter;

@@ -1,5 +1,5 @@
 import "@/providers/reference/statLoaders";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_CALC_CONTEXT } from "@/domain/combat/damage/constants";
 import { StatSheet } from "@/domain/combat/damage/core/statSheet";
 import { TeamBuild } from "@/domain/combat/damage/core/teamBuild";
@@ -331,6 +331,20 @@ describe("getCrBudget", () => {
       ).toBe(expected);
     }
   );
+
+  it.each([
+    [0, 0.24],
+    [5, 0.24],
+    [6, 0.36],
+  ])("includes Qingping's C%i Accord CR ceiling", (constellation, expected) => {
+    expect(
+      getCrBudget({
+        characterId: "qingping",
+        characterLevel: 90,
+        constellation,
+      }).characterBuffCr
+    ).toBe(expected);
+  });
 
   it.each([
     [5, 0],
@@ -685,4 +699,25 @@ describe("getCrBudget", () => {
       6
     );
   });
+
+  it.each([
+    ["hu_tao", 6, 0.12],
+    ["yanfei", 5, 0.2],
+    ["yanfei", 6, 0.4],
+    ["shenhe", 3, 0],
+    ["shenhe", 4, 1],
+  ] as const)(
+    "uses the preview CR ceiling for %s C%i only when opted in",
+    (characterId, constellation, expected) => {
+      vi.stubEnv("__PREVIEW_ENHANCEMENTS_ENABLED_OVERRIDE__", "true");
+      try {
+        expect(
+          getCrBudget({ characterId, characterLevel: 90, constellation })
+            .characterBuffCr
+        ).toBeCloseTo(expected);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    }
+  );
 });

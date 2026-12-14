@@ -326,16 +326,25 @@ export abstract class DamageFormula {
       if (effectiveRes <= 0.75) return E.const(1 - effectiveRes);
       return E.const(1 / (1 + 4 * effectiveRes));
     }
-    // Variable case (rare): build piecewise with min/max
-    // effectiveRes = enemyRes - resReduction
+    // HP-scaled resistance reduction can cross every resistance branch as
+    // artifacts change. Keep the same three-way curve as numeric evaluation.
     const effRes = E.add(
       E.const(ctx.enemyRes),
       E.mul(E.const(-1), resReduction)
     );
-    // Use the middle branch (1 - effectiveRes) as the most common case
-    // This is a simplification; for full piecewise we'd need conditional nodes.
-    // In practice, resReduction is always constant.
-    return simplify(E.add(E.const(1), E.mul(E.const(-1), effRes)));
+    const lowOrMiddle = E.add(
+      E.const(1),
+      E.mul(E.const(-1), effRes),
+      E.mul(E.const(0.5), E.min(effRes, E.const(0)))
+    );
+    // Below 75%, this reciprocal is pinned to 0.25 and cannot win the max.
+    // Above 75%, it exceeds the linear branch. Clamping the denominator also
+    // prevents singularities while evaluating negative resistance.
+    const high = E.div(
+      E.const(1),
+      E.add(E.const(1), E.mul(E.const(4), E.max(effRes, E.const(0.75))))
+    );
+    return simplify(E.max(lowOrMiddle, high));
   }
 
   protected computeCritMultExpr(stats: ExprStatSheet, _ctx: CalcContext): Expr {

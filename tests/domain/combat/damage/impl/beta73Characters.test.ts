@@ -26,6 +26,7 @@ import {
   weaponStatsResource,
 } from "@/domain/reference/stats";
 import "@/domain/combat/damage/index";
+import formalCharacterKits from "@/generated/catalog/character_5_zh.json";
 
 beforeAll(() =>
   Promise.all([characterStatsResource.preload(), weaponStatsResource.preload()])
@@ -88,6 +89,58 @@ describe("new beta constellation talent metadata", () => {
 });
 
 describe("Danica 7.2 beta", () => {
+  it("reads the formal high-impact row after the inserted stamina and duration slots", () => {
+    const row = formalCharacterKits.danica.skills[0].details.find(
+      (detail) => detail.label === "低空/高空坠地冲击伤害"
+    )!;
+    expect(row.template).toBe("{param10:P}/{param11:P}");
+    const entry = danica().getFormulaEntry("danica-plunge-high")!;
+    expect(entry.parts).toHaveLength(1);
+    expect(entry.parts[0].hits ?? 1).toBe(1);
+    // Formal 7.3 A10 high-impact coefficient; A9 is only 147.441% during fall.
+    expect(entry.parts[0].formula.talentMultiplier).toBe(3.682455);
+    const build = new TeamBuild([
+      {
+        charId: "danica",
+        weaponId: "favonius_greatsword",
+        charLevel: 90,
+        constellation: 0,
+        refinement: 1,
+        artifactSet: null,
+      },
+    ]);
+    const combo = singleFormulaCombo("danica", "danica-plunge-high");
+    const sheets = { danica: new StatSheet([{ key: "atk", value: 500 }]) };
+    const ctx: CalcContext = {
+      enemyLevel: 100,
+      enemyRes: 0.1,
+      rollMultiplier: 1,
+      substatBudget: "8_6",
+    };
+    const stats = build.getTeamStats(sheets, "danica", ctx).danica;
+    const expected = new DirectFormula(
+      3.682455,
+      entry.parts[0].formula.tag
+    ).calc(stats, 90, ctx);
+    expect(
+      build.getComboDamageResult(combo, sheets, ctx).totalDamage
+    ).toBeCloseTo(expected, 8);
+    const compiled = compileComboTeamDamage(
+      build,
+      combo,
+      "danica",
+      sheets,
+      ctx
+    );
+    const vars = new Float64Array(compiled.numVars);
+    fillVarsFromSheet(
+      sheets.danica,
+      compiled.varMapping,
+      compiled.charIdxMap!.get("danica")!,
+      vars
+    );
+    expect(compiled.evaluate(vars)).toBeCloseTo(expected, 8);
+  });
   it("derives mutually exclusive modes and Radiance from the source activation paths", () => {
     const battle = danica();
     expect(battle.formulaIds).toHaveProperty("danica-e2-first");

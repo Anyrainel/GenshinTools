@@ -233,21 +233,6 @@
     Assuming the ally CRIT buff is always active would overstate teammate damage,
     so omitting it is the better default.
 
-- id: shenhe-c6-quill-quota
-  entity: shenhe
-  rule: U10
-  status: completed
-  category: bug
-  summary: >
-    At C6, Icy Quill quota is removed for all Cryo damage abilities, but the constellation
-    only says Normal and Charged Attack triggers stop consuming quota.
-  detail: >
-    Split the C6 Icy Quill into two ability-scoped pools: an unlimited Normal/Charged
-    pool (no maxStacks) and a quota-limited Plunge/Skill/Burst pool (still press 5 /
-    hold 7 maxStacks). Refactored the per-character quill generation into a buildQuill
-    helper with distinct internalKeys per pool/mode. Pre-C6 behavior (single shared
-    quota over all 5 abilities) is unchanged. type-check passes.
-
 - id: zibai-c1-steed-count
   entity: zibai
   rule: S3
@@ -381,3 +366,183 @@
     Reopen if on-field Physical Beidou is ever a modelling target; the params are
     NA chain param1–param5, CA cyclic param6, CA final param7 (param8 is the stamina
     row — S5b). Plunge entries stay out regardless.
+
+- id: pingmo-c1-cleansing-cap-semantics
+  entity: pingmo
+  rule: S6
+  status: open
+  category: needs-data
+  summary: >
+    C1 is implemented as raising Cleansing's usable-ATK cap to 3000, although
+    both current locales call 3000 the maximum damage increase. The source
+    does not reconcile that clause with E's separately labeled usable-ATK cap.
+  detail: >
+    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-14. E's detail row
+    says 涤尘利用攻击力上限 / ATK Used in Cleansing = 2500. C1 instead says
+    涤尘的伤害提升效果上限提高至3000点 / The max DMG increase granted by
+    Cleansing is increased to 3,000. character5Liyue.ts multiplies 3000 by
+    the talent coefficient, so E10/C1 can grant 3939.9 flat Normal/Charged/
+    Plunging damage, and C2 can grant 5909.85. A literal output cap and the
+    current input-cap interpretation therefore differ materially. Neither
+    locale nor the fixed C1 parameter 3000 establishes which E/C1 relation
+    is intended; retain this uncertainty until an ability configuration or
+    controlled measurement resolves it. Do not treat the implementation's
+    cap regression test as independent evidence for the interpretation.
+    https://api.lunaris.moe/data/7.3.50/chs/char/10000142.json
+    https://api.lunaris.moe/data/7.3.50/en/char/10000142.json
+    Unified triage on 2026-12-14 keeps this open: CHS, EN and the fixed 3000
+    C1 parameter do not resolve the internal inconsistency. At E10, C0's
+    explicitly labeled 2500 usable-ATK ceiling already gives 3283.25 Normal
+    flat damage (2500 times 1.3133), so treating C1 as a literal 3000 output
+    ceiling would lower that bonus despite saying it is increased. Conversely,
+    treating 3000 as an input ceiling changes the stat named by C1. Neither
+    interpretation is independently established; retain the current estimate
+    without claiming the cap is verified, pending ability evidence or a
+    controlled high-ATK C0/C1 comparison at more than one talent level.
+
+- id: qingping-p2-black-piece-composition
+  entity: qingping
+  rule: U4
+  status: open
+  category: needs-data
+  summary: >
+    P2 replaces the next Capture's base coefficient with 444% ATK while
+    retaining its Black Piece increase, but the source describes the damage
+    of the attack as increasing to 444% without specifying that composition.
+  detail: >
+    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-14. P2 says
+    提升本次攻击造成的伤害，提升至相当于青枰攻击力的444%; its only nonzero
+    parameter is 4.44. E10 separately supplies 216% Capture and 403.2% Black
+    Piece damage increase, and the glossary states that Black Piece is removed
+    by a Capture and is available once per enemy per field. character4Liyue.ts
+    adds the first-only difference 4.44 - E2 and separately adds E3 on that same
+    attack, yielding 847.2% ATK for a P2 Capture against a Black Piece at E10.
+    That may represent a base-coefficient replacement, but neither locale
+    explicitly says whether P2 replaces the base component or the entire
+    attack including Black Piece. Resolve from source ability configuration
+    or controlled measurements before claiming that the combined first hit
+    is independently verified. Keep the one-use counts separate from this
+    composition question; the current numeric/compiled agreement alone
+    cannot establish the intended game mechanic.
+    https://api.lunaris.moe/data/7.3.50/chs/char/10000144.json
+    https://api.lunaris.moe/data/7.3.50/en/char/10000144.json
+    Unified triage on 2026-12-14 keeps this open. CHS is authoritative, but
+    its increase-to wording does not identify the component that is replaced.
+    At E10 the ordinary Black Piece Capture already totals 619.2% ATK
+    (216% plus 403.2%); replacing that entire hit with 444% would lower it.
+    Base-only replacement gives 847.2%, while the source never explicitly
+    states that Black Piece is excluded from the replacement. The lone
+    4.44 passive parameter and empty Black Piece glossary params cannot
+    establish the order of those effects. A non-Black-Piece Capture and a
+    Black-Piece Capture after Q must be compared before resolving this.
+
+- id: pingmo-cleansing-temporal-allocation
+  entity: pingmo
+  rule: S7
+  status: wont-do
+  category: approximation
+  summary: >
+    Cleansing uses a cumulative window-wide activation budget without
+    enforcing its five-stack stock cap or generation/consumption order.
+    Later generated stacks can therefore be allocated to earlier attacks.
+  detail: >
+    Unified triage on 2026-12-14 accepts this as the existing U9 static
+    peak-combat convention, with the limitation kept explicit here. A
+    chronological stock simulation is outside the current combo allocator;
+    the window option, editable event counts and per-part activation overrides
+    already expose the meaningful rotation sensitivity. This is not a claim
+    of time-accurate loop damage, and the simultaneous stock cap must not be
+    substituted for a lifetime activation budget.
+    The 7.3.50 glossary gives each character an independent Cleansing stock
+    capped at five, with 20-second duration; Q grants three immediately and
+    each subsequent manifestation grants one. The implementation correctly
+    keeps recipient pools independent and shares the on/off-field scopes,
+    but computes 3 plus all estimated manifestations in the selected 10/20s
+    window and gives that cumulative budget to the damage-maximizing combo
+    allocator. The allocator has no timestamps, so it cannot enforce a
+    five-stack stock or reject using a later grant on a C6 Normal hit during
+    the first eight seconds. Scenery defaults also assume alternating Lotus/
+    Pavilion triggers and full source intervals rather than measured first
+    creation timings. The window option and editable event counts preserve
+    useful sensitivity control; document this as a rotation approximation,
+    not a chronological resource simulation. A future correction needs
+    measured spawn timing and an explicit ordering/resource model rather
+    than reducing the lifetime budget to the simultaneous stock limit.
+    https://api.lunaris.moe/data/7.3.50/chs/char/10000142.json
+
+- id: ganyu-giant-icicle-frequency
+  entity: ganyu
+  rule: S7
+  status: open
+  category: needs-data
+  summary: >
+    Single-Cryo preview Burst has a verified giant-icicle multiplier but no
+    firing interval or total hit count, so its default is zero.
+  detail: >
+    Current Q replaces icicles with larger, slower ones in a single-Cryo party.
+    The 15s duration and Q5 coefficient are supplied (758.88% ATK at Q10 in
+    the preserved official layout), but neither locale, glossary nor raw Q
+    parameter list supplies the new interval or total instances. Keep the
+    real one-hit ganyu-q-shard formula available with default count zero and
+    this explicit incompleteness, pending ability configuration or measured
+    timing. Do not infer three hits from the multiplier or old normal frequency.
+    Double-Cryo continues to use the ordinary icicle path.
+    https://api.lunaris.moe/data/7.3.50/chs/char/10000037.json
+    https://api.lunaris.moe/data/7.3.50/en/char/10000037.json
+    Unified triage re-fetched both locales on 2026-12-14 and keeps this open.
+    Raw Q has thirty params: the only nonzero values at level one are
+    0.70272 (ordinary icicle), 15 duration, 15 cooldown, 60 Energy, 4.216
+    (giant icicle) and 0.01 (double-Cryo damage increment). The available
+    attack records identify ICD, gauge and damage-parameter references but
+    contain no giant-icicle spawn interval; glossary entries only define
+    Accord and Grand Accord. Neither the old icicle rate nor the 3-second
+    double-Cryo buff period is evidence of the single-Cryo firing period.
+
+- id: xianyun-preview-assistance-shared-resource
+  entity: xianyun
+  rule: U10
+  status: wont-do
+  category: engine-gap
+  summary: >
+    Preview double-hit Starwicker procs have an editable damage formula but
+    do not consume the Assistance pool shared with ordinary plunge procs.
+  detail: >
+    Unified triage on 2026-12-14 confirms a real engine gap and declines a
+    kit-local fix under the current engine boundary. This conclusion is not
+    based merely on the lack of timestamps: the existing maxStacks allocator
+    limits buff applications, whereas this condition also constrains intrinsic
+    damage from a separate Q formula and links it to two qualifying P2/C2
+    applications on another character's plunge. A shared buff key or manual
+    event count cannot enforce that cross-formula resource relation without
+    either leaving Q damage unbounded or charging the ordinary Q/P2 views of
+    one event twice. Manual activation overrides remain approximations, not
+    implemented resource validation; extra-proc counts must not be described
+    as automatically Assistance-legal.
+    Freshly fetched CHS/EN agree that the necessary static constraint is
+    ordinary Starwicker procs plus extra Starwicker procs <= 8 plus actual
+    C4 restorations. Each ordinary plunge consumes one Assistance; a plunge
+    with two qualifying P2/C2 applications consumes only one additional
+    Assistance for its extra Q hit, never a third. C4 restores one per
+    qualifying Driftcloud Wave, at most two per Starwicker. The existing
+    default's one qualifying E wave supports at most one restoration under
+    the peak-availability assumption; the constellation's two-stack cap
+    alone does not justify a default of two restorations. Custom rotation
+    counts are not currently coupled to this restoration budget either.
+    Independently rechecked the preview dossier and live CHS/EN source on
+    2026-12-14. Q starts with eight Assistance stacks and consumes one when
+    the active character finishes a plunge. P2 and C2 explicitly consume
+    an additional stack for the extra Anemo hit after two qualifying P2
+    applications; C4 can restore at most two stacks per Starwicker.
+    xianyun-q-double-proc correctly exposes a separate real one-hit formula
+    with no assumed default proc. However, selecting its count neither
+    reduces ordinary Starwicker availability nor the independently capped
+    P2/C2 bonus pool (currently eight, or nine for the default C4 E action).
+    Users can therefore request extra procs and retain the entire original
+    budget. The per-hit buff allocator has no action/resource link between
+    that off-field Burst formula and another character's plunge, and a
+    manual event count alone does not enforce the total resource constraint.
+    Keep this resource limitation explicit; do not claim a full
+    chronological Assistance simulation or assume a third consumption per
+    plunge (Q and P2 specify one ordinary plus one extra consumption).
+    https://api.lunaris.moe/data/7.3.50/chs/char/10000093.json
+    https://api.lunaris.moe/data/7.3.50/en/char/10000093.json

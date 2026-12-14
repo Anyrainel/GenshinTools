@@ -21,6 +21,11 @@ REGION_OVERRIDES: dict[str, str] = {
     "lohen": "Mondstadt",
     "odette": "Snezhnaya",
     "prune": "Mondstadt",
+    # Lunaris affiliation is still ???. Region corroboration (2026-12-14):
+    # https://gamesandchill.com/en/leaks/genshin-impact-7-4-leak-clarifies-liyue-buff-requirements-and-qingpings-kit/
+    # https://www.wotpack.ru/en/insaydery-pokazali-geympley-dvuh-novyh-geroin-iz-li-yue-v-genshin-impact-7-4/
+    "pingmo": "Liyue",
+    "qingping": "Liyue",
     "sandrone": "Snezhnaya",
     "vesna": "Snezhnaya",
     "vodyanitsa": "Snezhnaya",

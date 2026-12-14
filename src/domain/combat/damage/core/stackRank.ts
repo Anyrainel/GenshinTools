@@ -2,7 +2,7 @@
  * Greedy stack allocation for buffs with maxStacks.
  *
  * Distributes a buff's limited activation count across formula parts
- * to maximize total damage. Each stack-limited buff is allocated independently.
+ * to maximize total damage. Split scopes may share an explicit activation pool.
  *
  * The resulting BuffActivationMap is the *default* — users can override any
  * value via the UI (sliders/toggles), even exceeding maxStacks.
@@ -24,13 +24,37 @@ export type FormulaPartEval = {
   charLevel: number;
   hits: number;
   canReceiveBuff: (buffKey: string) => boolean;
+  /** Resolved damage gain for a shared pool whose split scopes have different values. */
+  marginalGain?: (buffKeys: string[]) => number;
 };
 
 export type StackLimitedBuffInfo = {
   source: BuffSource;
   buffKey: string;
   maxStacks: number;
+  stackGroup?: string;
 };
+
+function groupStackLimitedBuffs(
+  buffs: StackLimitedBuffInfo[]
+): StackLimitedBuffInfo[][] {
+  const groups = new Map<string, StackLimitedBuffInfo[]>();
+  for (const buff of buffs) {
+    const key = buff.stackGroup
+      ? `group:${buff.stackGroup}`
+      : `buff:${buff.buffKey}`;
+    const group = groups.get(key);
+    if (!group) {
+      groups.set(key, [buff]);
+    } else {
+      if (group[0].maxStacks !== buff.maxStacks) {
+        throw new Error(`Inconsistent activation budgets for ${key}`);
+      }
+      group.push(buff);
+    }
+  }
+  return [...groups.values()];
+}
 
 /** A single candidate for greedy stack allocation. */
 type GainEntry = {
@@ -83,38 +107,40 @@ export function computeDefaultActivation(
 
   const activation: BuffActivationMap = {};
 
-  for (const buffInfo of stackLimitedBuffs) {
-    const bKey = buffInfo.buffKey;
-
+  for (const group of groupStackLimitedBuffs(stackLimitedBuffs)) {
+    const maxStacks = group[0].maxStacks;
     const gains: GainEntry[] = [];
     for (let idx = 0; idx < partEvals.length; idx++) {
-      if (mults[idx] > 0 && partEvals[idx].canReceiveBuff(bKey)) {
+      const marginalGain = partEvals[idx].marginalGain;
+      const marginalPerHit =
+        group[0].stackGroup && marginalGain
+          ? marginalGain(group.map((buff) => buff.buffKey))
+          : mults[idx];
+      if (
+        marginalPerHit > 0 &&
+        group.some((buff) => partEvals[idx].canReceiveBuff(buff.buffKey))
+      ) {
         gains.push({
           idx,
-          marginalPerHit: mults[idx],
+          marginalPerHit,
           availableHits: partEvals[idx].hits,
         });
       }
     }
 
-    const alloc = greedyAllocate(gains, buffInfo.maxStacks);
-    const partAlloc: Record<number, number> = {};
-    for (const [idx, assign] of alloc) {
-      partAlloc[idx] = assign;
-    }
-
-    // Fill 0 for unallocated parts so downstream consumers
-    // (e.g. PartBuffDialog) don't default to "fully active"
-    for (let idx = 0; idx < partEvals.length; idx++) {
-      if (!(idx in partAlloc)) {
-        partAlloc[idx] = 0;
-      }
-    }
-
+    const alloc = greedyAllocate(gains, maxStacks);
     // Only add to activation if this buff doesn't cover all hits on all parts
     const totalHits = partEvals.reduce((s, e) => s + e.hits, 0);
-    if (buffInfo.maxStacks < totalHits) {
-      activation[bKey] = partAlloc;
+    if (maxStacks < totalHits) {
+      for (const buff of group) {
+        const partAlloc: Record<number, number> = {};
+        for (let idx = 0; idx < partEvals.length; idx++) {
+          partAlloc[idx] = partEvals[idx].canReceiveBuff(buff.buffKey)
+            ? (alloc.get(idx) ?? 0)
+            : 0;
+        }
+        activation[buff.buffKey] = partAlloc;
+      }
     }
   }
 
@@ -152,6 +178,9 @@ export function collectStackLimitedBuffs(
       source: buff.source,
       buffKey,
       maxStacks: buff.source.maxStacks!,
+      stackGroup: buff.source.stackGroup
+        ? `${providerCharId}:${buff.source.stackGroup}`
+        : undefined,
     });
   }
 
@@ -194,9 +223,8 @@ export function computeComboDefaultActivation(
     )
   );
 
-  for (const buffInfo of stackLimitedBuffs) {
-    const bKey = buffInfo.buffKey;
-
+  for (const group of groupStackLimitedBuffs(stackLimitedBuffs)) {
+    const maxStacks = group[0].maxStacks;
     const maxParts = Math.max(...lines.map((l) => l.partEvals.length), 1);
     const gains: GainEntry[] = [];
     let totalHitsAllLines = 0;
@@ -209,18 +237,26 @@ export function computeComboDefaultActivation(
         const h = partEvals[partIdx].hits;
         const totalAvailable = h * lineCount;
         totalHitsAllLines += totalAvailable;
+        const marginalGain = partEvals[partIdx].marginalGain;
+        const marginalPerHit =
+          group[0].stackGroup && marginalGain
+            ? marginalGain(group.map((buff) => buff.buffKey))
+            : mults[partIdx];
 
-        if (mults[partIdx] > 0 && partEvals[partIdx].canReceiveBuff(bKey)) {
+        if (
+          marginalPerHit > 0 &&
+          group.some((buff) => partEvals[partIdx].canReceiveBuff(buff.buffKey))
+        ) {
           gains.push({
             idx: lineIdx * maxParts + partIdx,
-            marginalPerHit: mults[partIdx],
+            marginalPerHit,
             availableHits: totalAvailable,
           });
         }
       }
     }
 
-    const alloc = greedyAllocate(gains, buffInfo.maxStacks);
+    const alloc = greedyAllocate(gains, maxStacks);
     const linePartAlloc: Record<number, number>[] = lines.map(() => ({}));
 
     for (const [flatIdx, assign] of alloc) {
@@ -241,9 +277,18 @@ export function computeComboDefaultActivation(
       }
     }
 
-    if (buffInfo.maxStacks < totalHitsAllLines) {
-      for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
-        result[lineIdx][bKey] = linePartAlloc[lineIdx];
+    if (maxStacks < totalHitsAllLines) {
+      for (const buff of group) {
+        for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+          result[lineIdx][buff.buffKey] = Object.fromEntries(
+            Object.entries(linePartAlloc[lineIdx]).map(([idx, value]) => [
+              idx,
+              lines[lineIdx].partEvals[Number(idx)].canReceiveBuff(buff.buffKey)
+                ? value
+                : 0,
+            ])
+          );
+        }
       }
     }
   }

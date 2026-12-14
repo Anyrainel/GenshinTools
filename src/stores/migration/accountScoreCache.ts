@@ -2,7 +2,7 @@ export function migrateAccountScoreCacheStore(
   persistedState: unknown,
   version: number
 ): unknown {
-  if (version < 6) {
+  if (version < 7) {
     // v1 cached scores were computed before the complete CR-budget model.
     // They are derived data, so discard them and let the public scoring path
     // rebuild every character after the lazy game-stat resources are ready.
@@ -13,6 +13,8 @@ export function migrateAccountScoreCacheStore(
     // v4 scores could invent main stats for empty preferences, credit healing
     // circlets implicitly, and bypass global conversion for explicit flat weights.
     // v5 cached weapon identities and CR budgets predate the 7.2 beta refresh.
+    // v6 scores have no preview-mode identity and predate Enlightened CR
+    // ceilings. Recompute rather than carrying scores between kit versions.
     return {
       scoresByProfileId: {},
       staleScoreCharIdsByProfileId: {},

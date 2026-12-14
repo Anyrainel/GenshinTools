@@ -91,6 +91,10 @@ export function migrateTeamResultCacheStore(
   }
   if (version < 12) {
     // v11 rankings use pre-7.2.53 talent values, Toast and Decree activation.
+    // The 7.3 release and opt-in 7.4 Enlightened kits also change damage and
+    // rankings. Reuse this unpublished bump from origin's v11; recompute rather
+    // than trying to reconcile derived results. Authored combo action units and
+    // counts remain unchanged; new preview defaults apply on creation/reset.
     state.resultsByTeamId = {};
   }
   return state;

@@ -25,13 +25,14 @@ describe("artifact support set constants", () => {
   });
 
   it("classifies the latest released sets from their effects", () => {
-    for (const setId of ["celestial_gift", "heart_of_the_furnace"]) {
+    for (const setId of ["celestial_gift", "heart_of_the_furnace", "artifact_15050"]) {
       expect(TRIAGE_SUPPORT_ARTIFACT_SETS.has(setId)).toBe(true);
     }
     for (const setId of [
       "a_day_carved_from_rising_winds",
       "disenchantment_in_deep_shadow",
       "scarlet_proof",
+      "artifact_15049",
     ]) {
       expect(DPS_ARTIFACT_SET_IDS).toContain(setId);
     }

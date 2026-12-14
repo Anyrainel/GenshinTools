@@ -102,7 +102,12 @@ ELEMENTLESS_CHARACTERS: set[str] = {"Manekin", "Manekina"}
 
 def generate_id(name: str) -> str:
     """Generate a consistent ID from character name"""
-    return re.sub(r"[^a-z0-9_]", "", name.lower().replace(" ", "_"))
+    slug = re.sub(r"[^a-z0-9_]", "", name.lower().replace(" ", "_"))
+    # Preserve IDs already used in saved builds before their English release names.
+    return {
+        "epochal_advent": "artifact_15049",
+        "empyrean_sojourn": "artifact_15050",
+    }.get(slug, slug)
 
 
 def download_image(

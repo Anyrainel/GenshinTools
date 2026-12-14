@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Literal, TypedDict, cast
 
 from beta_files import read_beta_json
-from ts_reader import load_ts_data
+from ts_reader import extract_json_from_ts, load_ts_data
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -45,6 +45,33 @@ def _load_game_json(path: Path) -> dict:
     if path.suffix == ".gz":
         return read_beta_json(path)
     return json.loads(path.read_text("utf-8"))
+
+
+def _preview_ids(mode: "Mode") -> set[str]:
+    variable = {
+        "C": "previewCharacterEnhancements",
+        "A": "previewArtifactEnhancements",
+    }.get(mode)
+    if variable is None:
+        return set()
+    path = GAME_DIR / "previewEnhancements.ts"
+    ids = extract_json_from_ts(path.read_text("utf-8"), variable)
+    if not isinstance(ids, list) or any(not isinstance(entity_id, str) for entity_id in ids):
+        raise ValueError(f"Invalid preview enhancement IDs in {path}: {variable}")
+    return set(ids)
+
+
+def _preview_entry(mode: "Mode", entity_id: str, suffix: str) -> dict[str, Any] | None:
+    if entity_id not in _preview_ids(mode):
+        return None
+    kind = {"C": "character", "W": "weapon", "A": "artifact"}[mode]
+    path = GAME_DIR / f"{kind}_beta_{suffix}.json.gz"
+    if not path.is_file():
+        raise ValueError(f"Missing declared preview data for {entity_id}: {path}")
+    entry = _load_game_json(path).get(entity_id)
+    if not isinstance(entry, dict) or not entry:
+        raise ValueError(f"Missing declared preview data for {entity_id}: {path}")
+    return entry
 
 
 Mode = Literal["C", "W", "A"]
@@ -146,7 +173,7 @@ def get_extracted_data() -> dict[str, Any]:
     return _EXTRACTED_DATACache
 
 
-def get_char_stats() -> dict[str, Any]:
+def get_char_stats(*, preview_id: str | None = None) -> dict[str, Any]:
     global _CHAR_STATS_CACHE
     if _CHAR_STATS_CACHE is None:
         cache: dict[str, Any] = {}
@@ -156,6 +183,10 @@ def get_char_stats() -> dict[str, Any]:
             for k, v in _load_game_json(CHAR_BETA_STATS_PATH).items():
                 cache.setdefault(k, v)
         _CHAR_STATS_CACHE = cache
+    if preview_id is not None:
+        entry = _preview_entry("C", preview_id, "stats")
+        if entry is not None:
+            return {**_CHAR_STATS_CACHE, preview_id: entry}
     return _CHAR_STATS_CACHE
 
 
@@ -172,12 +203,12 @@ def get_weapon_stats() -> dict[str, Any]:
     return _WEAPON_STATS_CACHE
 
 
-def load_resources(mode: Mode) -> dict[str, EntityMeta]:
+def load_resources(mode: Mode, *, preview_id: str | None = None) -> dict[str, EntityMeta]:
     data = get_extracted_data()
     result: dict[str, EntityMeta] = {}
 
     if mode == "C":
-        char_stats = get_char_stats()
+        char_stats = get_char_stats(preview_id=preview_id)
         for c in data.get("characters", []):
             meta: EntityMeta = cast(EntityMeta, dict(c))
             cid = c["id"]
@@ -245,8 +276,13 @@ def _load_merged_char_kits() -> tuple[dict[str, Any], dict[str, Any]]:
     return en_all, zh_all
 
 
-def load_char_kits(char_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+def load_char_kits(char_id: str, *, preview: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     en_all, zh_all = _load_merged_char_kits()
+    if preview:
+        en_preview = _preview_entry("C", char_id, "en")
+        zh_preview = _preview_entry("C", char_id, "zh")
+        if en_preview is not None and zh_preview is not None:
+            return en_preview, zh_preview
     return en_all.get(char_id, {}), zh_all.get(char_id, {})
 
 
@@ -304,7 +340,7 @@ def get_weapon_texts(lang: str) -> dict[str, Any]:
     return merged
 
 
-def char_talent_warnings(char_id: str) -> list[str]:
+def char_talent_warnings(char_id: str, *, preview: bool = False) -> list[str]:
     """Report talent tables that carry levels but no parameters.
 
     A talent whose every level row is empty means the scrape landed the level
@@ -312,7 +348,9 @@ def char_talent_warnings(char_id: str) -> list[str]:
     nothing and silently resolves to 0 damage, so the entity is not
     implementable yet no matter how complete its skill text looks.
     """
-    talent = get_char_stats().get(char_id, {}).get("talent") or {}
+    talent = (
+        get_char_stats(preview_id=char_id if preview else None).get(char_id, {}).get("talent") or {}
+    )
     if not talent:
         return []
     empty = [
@@ -430,7 +468,7 @@ def _detail_params(skill: dict[str, Any]) -> set[int]:
     return indices
 
 
-def char_detail_warnings(char_id: str) -> list[str]:
+def char_detail_warnings(char_id: str, *, preview: bool = False) -> list[str]:
     """Report skills whose EN and ZH detail rows address different params.
 
     Talent numbers are scraped from ZH, which is the source of truth during
@@ -443,7 +481,7 @@ def char_detail_warnings(char_id: str) -> list[str]:
     rather than let them address the wrong slots. That row then stops tracking
     talent level, so read the value from the ZH row.
     """
-    en_kit, zh_kit = load_char_kits(char_id)
+    en_kit, zh_kit = load_char_kits(char_id, preview=preview)
     en_skills = en_kit.get("skills") or []
     zh_skills = zh_kit.get("skills") or []
     if not en_skills or not zh_skills:
@@ -679,7 +717,9 @@ _SKIP_PASSIVE_KEYWORDS = [
 SKILL_SLOT = {"A": 0, "E": 1, "Q": 2}
 
 
-def cmd_detail(char_id: str, detail_spec: str) -> None:
+def cmd_detail(
+    char_id: str, detail_spec: str, *, preview: bool = False, zh_only: bool = False
+) -> None:
     """Print a single skill's detail table at a specific level to stdout."""
     m = re.fullmatch(r"([AEQ])(\d+)", detail_spec.upper())
     if not m:
@@ -695,7 +735,7 @@ def cmd_detail(char_id: str, detail_spec: str) -> None:
         sys.exit(1)
 
     skill_idx = SKILL_SLOT[skill_code]
-    en_kit, zh_kit = load_char_kits(char_id)
+    en_kit, zh_kit = load_char_kits(char_id, preview=preview)
     en_skills = en_kit.get("skills", [])
     zh_skills = zh_kit.get("skills", [])
 
@@ -709,13 +749,13 @@ def cmd_detail(char_id: str, detail_spec: str) -> None:
 
     name_en = en_s.get("name", "") if en_s else ""
     name_zh = zh_s["name"] if zh_s else ""
-    print(f"[{skill_code}] {name_en}  |  {name_zh}  —  Lv{level}")
+    print(f"[{skill_code}] {name_zh if zh_only else f'{name_en}  |  {name_zh}'}  —  Lv{level}")
 
     en_details = (en_s.get("details") or []) if en_s else []
     zh_details = (zh_s.get("details") or []) if zh_s else []
 
     # Load talent params for rendering
-    char_stats = get_char_stats()
+    char_stats = get_char_stats(preview_id=char_id if preview else None)
     talent_data = char_stats.get(char_id, {}).get("talent", {}).get(skill_code, [])
     level_params = talent_data[level - 1] if level - 1 < len(talent_data) else []
 
@@ -724,8 +764,14 @@ def cmd_detail(char_id: str, detail_spec: str) -> None:
             continue
         en_name = detail_row_label(row) if row else ""
         zh_name = detail_row_label(zh_row) if zh_row else ""
-        rendered = render_template(aligned_detail_template(row, zh_row), level_params)
-        print(f"  {en_name} ({zh_name}): {rendered}")
+        template = detail_row_template(zh_row) if zh_only else aligned_detail_template(row, zh_row)
+        if preview and char_id in _preview_ids("C"):
+            references = [int(index) for index in _PARAM_REF_RE.findall(template)]
+            if any(index < 1 or index > len(level_params) for index in references):
+                raise ValueError(f"Missing preview parameters for {char_id} {skill_code}{level}")
+        rendered = render_template(template, level_params)
+        label = zh_name if zh_only else f"{en_name} ({zh_name})"
+        print(f"  {label}: {rendered}")
 
 
 # Stands in for the name of a row the other language never shipped, so an
@@ -857,8 +903,8 @@ def print_char_kit(
                 print(f"  {strip_html(key)}")
 
 
-def cmd_show(mode: Mode, entity_id: str, *, zh_only: bool = False) -> None:
-    resources = load_resources(mode)
+def cmd_show(mode: Mode, entity_id: str, *, zh_only: bool = False, preview: bool = False) -> None:
+    resources = load_resources(mode, preview_id=entity_id if preview else None)
     i18n = load_i18n_names(mode)
     impls = scan_impls(mode)
 
@@ -881,12 +927,12 @@ def cmd_show(mode: Mode, entity_id: str, *, zh_only: bool = False) -> None:
             print(f"  [CHAR] {entity_id}  |  {name_en}  |  {name_zh}")
         print(f"  {meta.get('rarity')}★ {meta.get('element')} - {meta.get('region')}")
 
-        for warning in char_talent_warnings(entity_id):
+        for warning in char_talent_warnings(entity_id, preview=preview):
             print(f"  [!] NOT READY — {warning}")
             print("      Talent levels exist but carry no parameters, so any formula")
             print("      wired to them resolves to 0. Wait for the data before implementing.")
 
-        for warning in char_detail_warnings(entity_id):
+        for warning in char_detail_warnings(entity_id, preview=preview):
             print(f"  [!] SUSPECT DATA — {warning}")
 
         req_formulas = load_required_formulas()
@@ -896,7 +942,7 @@ def cmd_show(mode: Mode, entity_id: str, *, zh_only: bool = False) -> None:
 
         print("═" * 80)
 
-        en_kit, zh_kit = load_char_kits(entity_id)
+        en_kit, zh_kit = load_char_kits(entity_id, preview=preview)
         print_char_kit(en_kit, zh_kit, zh_only=zh_only)
 
     elif mode == "W":
@@ -976,7 +1022,12 @@ def cmd_show(mode: Mode, entity_id: str, *, zh_only: bool = False) -> None:
                 if bp.exists():
                     for k, v in _load_game_json(bp).items():
                         game_artifacts.setdefault(k, v)
-                entry = game_artifacts.get(entity_id, {})
+                preview_entry = _preview_entry("A", entity_id, lang) if preview else None
+                entry = (
+                    preview_entry
+                    if preview_entry is not None
+                    else game_artifacts.get(entity_id, {})
+                )
                 art_effects[lang] = {
                     "effect2": entry.get("effect2", ""),
                     "effect4": entry.get("effect4", ""),
@@ -1461,10 +1512,12 @@ Usage:
 Commands:
   show <C|W|A> <id>   Show full i18n description + TS implementation code.
                         Dumps output to scripts/data/<id>.txt
+    --preview           Prefer explicitly declared preview enhancements only.
+                        Missing declared preview text/stats fail explicitly.
     --detail=<XN>       Instead of dumping, print skill X at level N to stdout.
-                        X = A/E/Q, N = 6–15. Example: --detail=E14, --detail=A11
+                        X = A/E/Q, N = 1–15. Example: --detail=E14, --detail=A11
   showzh <C|W|A> <id>  Like show, but Chinese-only (no English text). Saves tokens.
-                        Dumps output to scripts/data/<id>.txt
+                        Supports --preview and --detail, like show.
   list <C|W|A>        List all registered IDs grouped by categories.
   check [C|W|A]       Find missing and misplaced implementations, plus any
                         data-quality findings (see markers below).
@@ -1515,18 +1568,23 @@ def main() -> None:
     args = parsed.args
 
     try:
-        if cmd == "show":
+        if cmd in ("show", "showzh"):
             detail_spec: str | None = None
+            preview = False
             filtered: list[str] = []
             for a in args:
                 if a.startswith("--detail="):
                     detail_spec = a[len("--detail=") :]
+                elif a == "--preview":
+                    preview = True
                 else:
                     filtered.append(a)
             args = filtered
 
-            if len(args) < 2:
-                print("Usage: impl_audit.py show <C|W|A> <id> [--detail=<skill><level>]")
+            if len(args) != 2:
+                print(
+                    f"Usage: impl_audit.py {cmd} <C|W|A> <id> [--preview] [--detail=<skill><level>]"
+                )
                 sys.exit(1)
             mode_str = args[0].upper()
             eid = args[1]
@@ -1539,29 +1597,13 @@ def main() -> None:
                 if mode != "C":
                     print("--detail is only supported for mode C.", file=sys.stderr)
                     sys.exit(1)
-                cmd_detail(eid, detail_spec)
+                cmd_detail(eid, detail_spec, preview=preview, zh_only=cmd == "showzh")
             else:
                 DATA_DIR.mkdir(parents=True, exist_ok=True)
                 output_file = DATA_DIR / f"{eid}.txt"
                 with FileWriter(output_file):
-                    cmd_show(mode, eid)
+                    cmd_show(mode, eid, preview=preview, zh_only=cmd == "showzh")
                 print(f"Output saved to {output_file}")
-
-        elif cmd == "showzh":
-            if len(args) < 2:
-                print("Usage: impl_audit.py showzh <C|W|A> <id>")
-                sys.exit(1)
-            mode_str = args[0].upper()
-            eid = args[1]
-            if mode_str not in ("C", "W", "A"):
-                print("Invalid mode. Use C, W, or A.")
-                sys.exit(1)
-            mode = cast(Mode, mode_str)
-            DATA_DIR.mkdir(parents=True, exist_ok=True)
-            output_file = DATA_DIR / f"{eid}.txt"
-            with FileWriter(output_file):
-                cmd_show(mode, eid, zh_only=True)
-            print(f"Output saved to {output_file}")
 
         elif cmd == "list":
             if not args:

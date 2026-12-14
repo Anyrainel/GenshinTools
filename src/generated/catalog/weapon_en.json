@@ -335,6 +335,18 @@
       ["128", "32%"]
     ]
   },
+  "blazing_lionfang": {
+    "id": "12438",
+    "name": "Blazing Lionfang",
+    "descHtmlTpl": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by <span style=\"color: #99FFFFFF;\">{0}</span>. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to <span style=\"color: #99FFFFFF;\">{1}</span> of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s.",
+    "refinements": [
+      ["20%", "280%"],
+      ["25%", "350%"],
+      ["30%", "420%"],
+      ["35%", "490%"],
+      ["40%", "560%"]
+    ]
+  },
   "bloodsoaked_ruins": {
     "id": "13516",
     "name": "Bloodsoaked Ruins",
@@ -2163,6 +2175,18 @@
       ["104"]
     ]
   },
+  "silverdawn": {
+    "id": "15517",
+    "name": "Silverdawn",
+    "descHtmlTpl": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by <span style=\"color: #99FFFFFF;\">{0}</span> and Stellar Glimmer reaction CRIT DMG by <span style=\"color: #99FFFFFF;\">{1}</span>. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates <span style=\"color: #99FFFFFF;\">{2}</span> Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+    "refinements": [
+      ["40%", "40%", "10"],
+      ["52%", "52%", "10.5"],
+      ["64%", "64%", "11"],
+      ["76%", "76%", "11.5"],
+      ["88%", "88%", "12"]
+    ]
+  },
   "silvershower_heartstrings": {
     "id": "15513",
     "name": "Silvershower Heartstrings",
@@ -2717,6 +2741,18 @@
       ["24%", "22%", "10"],
       ["28%", "26%", "11"],
       ["32%", "30%", "12"]
+    ]
+  },
+  "torrents_of_spring": {
+    "id": "12517",
+    "name": "Torrents of Spring",
+    "descHtmlTpl": "The equipping character's ATK is increased by <span style=\"color: #99FFFFFF;\">{0}</span>, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by <span style=\"color: #99FFFFFF;\">{1}</span>. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional <span style=\"color: #99FFFFFF;\">{2}</span> ATK and the active party member an additional <span style=\"color: #99FFFFFF;\">{3}</span> Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+    "refinements": [
+      ["16%", "20%", "16%", "20%"],
+      ["20%", "25%", "20%", "25%"],
+      ["24%", "30%", "24%", "30%"],
+      ["28%", "35%", "28%", "35%"],
+      ["32%", "40%", "32%", "40%"]
     ]
   },
   "toukabou_shigure": {

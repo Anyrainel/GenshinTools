@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "anime_game_data",
-    "total_unique_enemies": 2939,
+    "total_unique_enemies": 2982,
     "sources_included": [
       "world_monster",
       "dungeon_preview",
@@ -27765,7 +27765,15 @@
           8200
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010102": {
       "id": 21010102,
@@ -27880,6 +27888,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -27971,7 +27985,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010104": {
       "id": 21010104,
@@ -28061,7 +28083,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010105": {
       "id": 21010105,
@@ -28151,7 +28181,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010106": {
       "id": 21010106,
@@ -28266,6 +28304,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -28357,7 +28401,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010108": {
       "id": 21010108,
@@ -28447,7 +28499,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010109": {
       "id": 21010109,
@@ -28537,7 +28597,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010110": {
       "id": 21010110,
@@ -28634,6 +28702,12 @@
           "ability_names": [
             "GeneralSkill_Monster_FullHPLimbo"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -28725,7 +28799,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010121": {
       "id": 21010121,
@@ -28815,7 +28897,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010181": {
       "id": 21010181,
@@ -29075,7 +29165,15 @@
           8201
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010202": {
       "id": 21010202,
@@ -29165,7 +29263,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010203": {
       "id": 21010203,
@@ -29255,7 +29361,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010204": {
       "id": 21010204,
@@ -29345,7 +29459,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010281": {
       "id": 21010281,
@@ -29539,6 +29661,12 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -29636,6 +29764,12 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -29735,6 +29869,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -29826,7 +29966,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010294": {
       "id": 21010294,
@@ -29916,7 +30064,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010295": {
       "id": 21010295,
@@ -30006,7 +30162,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010296": {
       "id": 21010296,
@@ -30103,6 +30267,12 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -30194,7 +30364,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010301": {
       "id": 21010301,
@@ -30320,7 +30498,15 @@
           7708
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010302": {
       "id": 21010302,
@@ -30440,6 +30626,12 @@
           "id": 5118,
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -30563,6 +30755,12 @@
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -30654,7 +30852,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010381": {
       "id": 21010381,
@@ -30858,7 +31064,15 @@
           7100
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010402": {
       "id": 21010402,
@@ -30961,6 +31175,12 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -31052,7 +31272,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010404": {
       "id": 21010404,
@@ -31142,7 +31370,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010405": {
       "id": 21010405,
@@ -31232,7 +31468,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010481": {
       "id": 21010481,
@@ -31434,6 +31678,110 @@
         }
       ]
     },
+    "21010490": {
+      "id": 21010490,
+      "monster_name": "Hili_None_01_Range_Multi",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Hili_None_01",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 373,
+          "atk": 747,
+          "def": 505
+        },
+        "10": {
+          "hp": 510,
+          "atk": 1020,
+          "def": 550
+        },
+        "20": {
+          "hp": 721,
+          "atk": 1442,
+          "def": 600
+        },
+        "30": {
+          "hp": 1020,
+          "atk": 2040,
+          "def": 650
+        },
+        "40": {
+          "hp": 1443,
+          "atk": 2884,
+          "def": 700
+        },
+        "50": {
+          "hp": 2040,
+          "atk": 4079,
+          "def": 750
+        },
+        "60": {
+          "hp": 2885,
+          "atk": 5769,
+          "def": 800
+        },
+        "70": {
+          "hp": 4081,
+          "atk": 8158,
+          "def": 850
+        },
+        "80": {
+          "hp": 5764,
+          "atk": 11524,
+          "def": 900
+        },
+        "90": {
+          "hp": 7663,
+          "atk": 15320,
+          "def": 950
+        },
+        "95": {
+          "hp": 8612,
+          "atk": 17218,
+          "def": 975
+        },
+        "98": {
+          "hp": 9182,
+          "atk": 18357,
+          "def": 990
+        },
+        "100": {
+          "hp": 9562,
+          "atk": 19116,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 5001,
+          "ability_names": [
+            "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
+    },
     "21010501": {
       "id": 21010501,
       "monster_name": "Hili_Fire_Range",
@@ -31564,6 +31912,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -31692,6 +32046,12 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -31789,6 +32149,12 @@
           "id": 2001,
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -32106,6 +32472,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -32210,6 +32582,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -32313,6 +32691,12 @@
           "id": 5685,
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -32431,6 +32815,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -32544,6 +32934,12 @@
           "id": 5001,
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -32792,6 +33188,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -32914,6 +33316,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -33012,6 +33420,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -33109,6 +33523,12 @@
           "id": 2001,
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -33334,7 +33754,15 @@
           7203
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010902": {
       "id": 21010902,
@@ -33453,6 +33881,12 @@
           "id": 5001,
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -33752,6 +34186,12 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -33850,6 +34290,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -33947,6 +34393,12 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -34075,7 +34527,15 @@
           8204
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011002": {
       "id": 21011002,
@@ -34188,6 +34648,12 @@
           "id": 5001,
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -34487,6 +34953,12 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -34584,6 +35056,12 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -34683,6 +35161,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -34780,6 +35264,12 @@
           "id": 5685,
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -34902,7 +35392,15 @@
           7708
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011202": {
       "id": 21011202,
@@ -35023,6 +35521,12 @@
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -35119,6 +35623,104 @@
           "id": 9009,
           "ability_names": [
             "MonsterAffix_DieOptimize_LevelPlay"
+          ]
+        }
+      ]
+    },
+    "21011290": {
+      "id": 21011290,
+      "monster_name": "Hili_None_01_RockShield",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Hili_None_01",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 753,
+          "atk": 243,
+          "def": 505
+        },
+        "10": {
+          "hp": 1029,
+          "atk": 331,
+          "def": 550
+        },
+        "20": {
+          "hp": 1455,
+          "atk": 469,
+          "def": 600
+        },
+        "30": {
+          "hp": 2057,
+          "atk": 663,
+          "def": 650
+        },
+        "40": {
+          "hp": 2909,
+          "atk": 937,
+          "def": 700
+        },
+        "50": {
+          "hp": 4115,
+          "atk": 1325,
+          "def": 750
+        },
+        "60": {
+          "hp": 5819,
+          "atk": 1874,
+          "def": 800
+        },
+        "70": {
+          "hp": 8229,
+          "atk": 2650,
+          "def": 850
+        },
+        "80": {
+          "hp": 11624,
+          "atk": 3744,
+          "def": 900
+        },
+        "90": {
+          "hp": 15454,
+          "atk": 4977,
+          "def": 950
+        },
+        "95": {
+          "hp": 17368,
+          "atk": 5594,
+          "def": 975
+        },
+        "98": {
+          "hp": 18517,
+          "atk": 5964,
+          "def": 990
+        },
+        "100": {
+          "hp": 19283,
+          "atk": 6210,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -35224,7 +35826,15 @@
           7203
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011302": {
       "id": 21011302,
@@ -35320,6 +35930,12 @@
           "id": 5001,
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -35523,7 +36139,15 @@
           7203
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011402": {
       "id": 21011402,
@@ -35644,6 +36268,12 @@
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -35735,7 +36365,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011481": {
       "id": 21011481,
@@ -36023,7 +36661,15 @@
           5201
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011602": {
       "id": 21011602,
@@ -36120,6 +36766,12 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -36211,7 +36863,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011681": {
       "id": 21011681,
@@ -36426,7 +37086,15 @@
           7708
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020102": {
       "id": 21020102,
@@ -36540,6 +37208,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -36657,6 +37331,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -36748,7 +37428,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020181": {
       "id": 21020181,
@@ -37011,6 +37699,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -37125,6 +37819,12 @@
           "id": 5001,
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -37248,6 +37948,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -37345,6 +38051,12 @@
           "id": 2001,
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -37468,6 +38180,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -37566,6 +38284,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -37663,6 +38387,12 @@
           "id": 2001,
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -37974,6 +38704,12 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -38071,6 +38807,12 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -38170,6 +38912,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -38267,6 +39015,12 @@
           "id": 2001,
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -38366,6 +39120,12 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -38463,6 +39223,12 @@
           "id": 2001,
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -38578,7 +39344,15 @@
           7104
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020302": {
       "id": 21020302,
@@ -38693,6 +39467,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -38784,7 +39564,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020381": {
       "id": 21020381,
@@ -39084,7 +39872,15 @@
           8204
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020402": {
       "id": 21020402,
@@ -39204,6 +40000,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -39326,6 +40128,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -39625,6 +40433,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -39716,7 +40530,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020493": {
       "id": 21020493,
@@ -39806,7 +40628,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020494": {
       "id": 21020494,
@@ -39903,6 +40733,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -39994,7 +40830,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020496": {
       "id": 21020496,
@@ -40090,6 +40934,12 @@
           "id": 5685,
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -40203,7 +41053,15 @@
           7702
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020502": {
       "id": 21020502,
@@ -40324,6 +41182,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -40415,7 +41279,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020581": {
       "id": 21020581,
@@ -40602,7 +41474,113 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
+    },
+    "21020591": {
+      "id": 21020591,
+      "monster_name": "Brute_Rock_None",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Brute_Rock_None",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 1232,
+          "atk": 558,
+          "def": 505
+        },
+        "10": {
+          "hp": 1683,
+          "atk": 762,
+          "def": 550
+        },
+        "20": {
+          "hp": 2380,
+          "atk": 1078,
+          "def": 600
+        },
+        "30": {
+          "hp": 3367,
+          "atk": 1525,
+          "def": 650
+        },
+        "40": {
+          "hp": 4761,
+          "atk": 2156,
+          "def": 700
+        },
+        "50": {
+          "hp": 6733,
+          "atk": 3050,
+          "def": 750
+        },
+        "60": {
+          "hp": 9522,
+          "atk": 4313,
+          "def": 800
+        },
+        "70": {
+          "hp": 13466,
+          "atk": 6099,
+          "def": 850
+        },
+        "80": {
+          "hp": 19022,
+          "atk": 8616,
+          "def": 900
+        },
+        "90": {
+          "hp": 25288,
+          "atk": 11454,
+          "def": 950
+        },
+        "95": {
+          "hp": 28421,
+          "atk": 12873,
+          "def": 975
+        },
+        "98": {
+          "hp": 30301,
+          "atk": 13725,
+          "def": 990
+        },
+        "100": {
+          "hp": 31554,
+          "atk": 14292,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020601": {
       "id": 21020601,
@@ -40709,7 +41687,15 @@
           8204
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020602": {
       "id": 21020602,
@@ -40823,6 +41809,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -41031,7 +42023,15 @@
           8204
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020702": {
       "id": 21020702,
@@ -41146,6 +42146,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -41244,6 +42250,12 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -41335,7 +42347,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020705": {
       "id": 21020705,
@@ -41450,6 +42470,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -41541,7 +42567,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020781": {
       "id": 21020781,
@@ -41838,6 +42872,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -41937,7 +42977,15 @@
           8204
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020802": {
       "id": 21020802,
@@ -42057,6 +43105,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -42179,6 +43233,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -42471,7 +43531,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030101": {
       "id": 21030101,
@@ -42587,7 +43655,15 @@
           8204
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030102": {
       "id": 21030102,
@@ -42702,6 +43778,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -42812,6 +43894,12 @@
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -42903,7 +43991,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030181": {
       "id": 21030181,
@@ -43097,6 +44193,12 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -43194,6 +44296,12 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -43293,6 +44401,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -43391,6 +44505,12 @@
           "ability_names": [
             "Monster_TowerDefenceV4_HealOther"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -43482,7 +44602,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030195": {
       "id": 21030195,
@@ -43578,6 +44706,12 @@
           "id": 5685,
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -43680,7 +44814,15 @@
           7708
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030202": {
       "id": 21030202,
@@ -43795,6 +44937,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -43896,6 +45044,12 @@
           "id": 5004,
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -44206,7 +45360,15 @@
           8203
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030302": {
       "id": 21030302,
@@ -44321,6 +45483,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -44425,6 +45593,12 @@
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -44522,6 +45696,12 @@
           "id": 5001,
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -44924,6 +46104,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -45022,6 +46208,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -45119,6 +46311,12 @@
           "id": 5685,
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -45227,7 +46425,15 @@
           7708
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030402": {
       "id": 21030402,
@@ -45323,6 +46529,12 @@
           "id": 5004,
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -45440,6 +46652,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -45531,7 +46749,15 @@
           "world_monster"
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030481": {
       "id": 21030481,
@@ -45823,7 +47049,15 @@
           7203
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030502": {
       "id": 21030502,
@@ -45937,6 +47171,12 @@
           "id": 4135,
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -46236,7 +47476,15 @@
           7708
         ]
       },
-      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER",
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030602": {
       "id": 21030602,
@@ -46351,6 +47599,12 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -46454,6 +47708,12 @@
           "id": 5004,
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -46932,6 +48192,12 @@
           "ability_names": [
             "MonsterAffix_LocalLegendTag"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -47029,6 +48295,12 @@
           "ability_names": [
             "Monster_Shaman_None_Abyss_Mark"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -47125,7 +48397,15 @@
           5065,
           5067
         ]
-      }
+      },
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21040181": {
       "id": 21040181,
@@ -47421,7 +48701,15 @@
           5066,
           5067
         ]
-      }
+      },
+      "affixes": [
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21040281": {
       "id": 21040281,
@@ -47717,6 +49005,12 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -47813,6 +49107,12 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -52545,6 +53845,96 @@
       },
       "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
     },
+    "22040207": {
+      "id": 22040207,
+      "monster_name": "Hound_Kanis_Electric_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Hound_Kanis_Electric",
+      "resistance": {
+        "pyro": 20,
+        "electro": 20,
+        "cryo": 20,
+        "dendro": 20,
+        "hydro": 20,
+        "anemo": 20,
+        "geo": 20,
+        "physical": 20
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 176,
+          "atk": 30,
+          "def": 505
+        },
+        "10": {
+          "hp": 694,
+          "atk": 81,
+          "def": 550
+        },
+        "20": {
+          "hp": 2043,
+          "atk": 201,
+          "def": 600
+        },
+        "30": {
+          "hp": 3804,
+          "atk": 328,
+          "def": 650
+        },
+        "40": {
+          "hp": 6830,
+          "atk": 490,
+          "def": 700
+        },
+        "50": {
+          "hp": 12584,
+          "atk": 756,
+          "def": 750
+        },
+        "60": {
+          "hp": 21261,
+          "atk": 1064,
+          "def": 800
+        },
+        "70": {
+          "hp": 35165,
+          "atk": 1469,
+          "def": 850
+        },
+        "80": {
+          "hp": 56728,
+          "atk": 1890,
+          "def": 900
+        },
+        "90": {
+          "hp": 89041,
+          "atk": 2284,
+          "def": 950
+        },
+        "95": {
+          "hp": 109029,
+          "atk": 2620,
+          "def": 975
+        },
+        "98": {
+          "hp": 123601,
+          "atk": 2860,
+          "def": 990
+        },
+        "100": {
+          "hp": 133104,
+          "atk": 2955,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010014,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+    },
     "22050101": {
       "id": 22050101,
       "monster_name": "Hound_Riftstalker_Rock_01",
@@ -53296,6 +54686,96 @@
         }
       },
       "kill_drop_id": 22010014,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER"
+    },
+    "22050207": {
+      "id": 22050207,
+      "monster_name": "Hound_Riftstalker_Electric_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Hound_Riftstalker_Electric",
+      "resistance": {
+        "pyro": 25,
+        "electro": 25,
+        "cryo": 25,
+        "dendro": 25,
+        "hydro": 25,
+        "anemo": 25,
+        "geo": 25,
+        "physical": 25
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 514,
+          "atk": 81,
+          "def": 505
+        },
+        "10": {
+          "hp": 2024,
+          "atk": 217,
+          "def": 550
+        },
+        "20": {
+          "hp": 5958,
+          "atk": 535,
+          "def": 600
+        },
+        "30": {
+          "hp": 11095,
+          "atk": 874,
+          "def": 650
+        },
+        "40": {
+          "hp": 19921,
+          "atk": 1307,
+          "def": 700
+        },
+        "50": {
+          "hp": 36705,
+          "atk": 2015,
+          "def": 750
+        },
+        "60": {
+          "hp": 62013,
+          "atk": 2838,
+          "def": 800
+        },
+        "70": {
+          "hp": 102565,
+          "atk": 3918,
+          "def": 850
+        },
+        "80": {
+          "hp": 165456,
+          "atk": 5041,
+          "def": 900
+        },
+        "90": {
+          "hp": 259702,
+          "atk": 6090,
+          "def": 950
+        },
+        "95": {
+          "hp": 318001,
+          "atk": 6986,
+          "def": 975
+        },
+        "98": {
+          "hp": 360504,
+          "atk": 7627,
+          "def": 990
+        },
+        "100": {
+          "hp": 388220,
+          "atk": 7879,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010024,
       "sources": {
         "source_types": [
           "world_monster"
@@ -63500,11 +64980,7 @@
       "kill_drop_id": 22010050,
       "sources": {
         "source_types": [
-          "world_monster",
-          "dungeon_preview"
-        ],
-        "dungeon_ids": [
-          74
+          "world_monster"
         ]
       }
     },
@@ -66379,6 +67855,96 @@
         }
       ]
     },
+    "23010690": {
+      "id": 23010690,
+      "monster_name": "Skirmisher_Male_Standard_Rifle_Fire_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Skirmisher_Male_Standard_Rifle_Fire_01",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": -20
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 587,
+          "atk": 1024,
+          "def": 505
+        },
+        "10": {
+          "hp": 802,
+          "atk": 1399,
+          "def": 550
+        },
+        "20": {
+          "hp": 1134,
+          "atk": 1978,
+          "def": 600
+        },
+        "30": {
+          "hp": 1603,
+          "atk": 2797,
+          "def": 650
+        },
+        "40": {
+          "hp": 2267,
+          "atk": 3956,
+          "def": 700
+        },
+        "50": {
+          "hp": 3206,
+          "atk": 5594,
+          "def": 750
+        },
+        "60": {
+          "hp": 4534,
+          "atk": 7912,
+          "def": 800
+        },
+        "70": {
+          "hp": 6412,
+          "atk": 11189,
+          "def": 850
+        },
+        "80": {
+          "hp": 9058,
+          "atk": 15805,
+          "def": 900
+        },
+        "90": {
+          "hp": 12042,
+          "atk": 21011,
+          "def": 950
+        },
+        "95": {
+          "hp": 13534,
+          "atk": 23614,
+          "def": 975
+        },
+        "98": {
+          "hp": 14429,
+          "atk": 25176,
+          "def": 990
+        },
+        "100": {
+          "hp": 15026,
+          "atk": 26218,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+    },
     "23011101": {
       "id": 23011101,
       "monster_name": "Skirmisher_Male_Fat_SprayGun_Ice_02",
@@ -68059,6 +69625,95 @@
         "source_types": [
           "world_monster",
           "leyline"
+        ]
+      }
+    },
+    "23060190": {
+      "id": 23060190,
+      "monster_name": "Fatuus_Escadron_Ice_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Fatuus_Escadron_Ice",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": -20
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 924,
+          "atk": 551,
+          "def": 505
+        },
+        "10": {
+          "hp": 1262,
+          "atk": 752,
+          "def": 550
+        },
+        "20": {
+          "hp": 1785,
+          "atk": 1064,
+          "def": 600
+        },
+        "30": {
+          "hp": 2525,
+          "atk": 1504,
+          "def": 650
+        },
+        "40": {
+          "hp": 3571,
+          "atk": 2127,
+          "def": 700
+        },
+        "50": {
+          "hp": 5050,
+          "atk": 3009,
+          "def": 750
+        },
+        "60": {
+          "hp": 7141,
+          "atk": 4255,
+          "def": 800
+        },
+        "70": {
+          "hp": 10100,
+          "atk": 6017,
+          "def": 850
+        },
+        "80": {
+          "hp": 14266,
+          "atk": 8500,
+          "def": 900
+        },
+        "90": {
+          "hp": 18966,
+          "atk": 11300,
+          "def": 950
+        },
+        "95": {
+          "hp": 21316,
+          "atk": 12700,
+          "def": 975
+        },
+        "98": {
+          "hp": 22725,
+          "atk": 13540,
+          "def": 990
+        },
+        "100": {
+          "hp": 23665,
+          "atk": 14100,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
         ]
       }
     },
@@ -87884,7 +89539,11 @@
       "kill_drop_id": null,
       "sources": {
         "source_types": [
-          "world_monster"
+          "world_monster",
+          "dungeon_preview"
+        ],
+        "dungeon_ids": [
+          74
         ]
       },
       "monster_rarity": "MONSTER_RARITY_ELITE_MONSTER",
@@ -101623,6 +103282,109 @@
           "id": 5501,
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        }
+      ]
+    },
+    "24065793": {
+      "id": 24065793,
+      "monster_name": "MachinaIustitia_Assimilator_90",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_MachinaIustitia_Assimilator",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 582,
+          "atk": 468,
+          "def": 505
+        },
+        "10": {
+          "hp": 795,
+          "atk": 639,
+          "def": 550
+        },
+        "20": {
+          "hp": 1124,
+          "atk": 904,
+          "def": 600
+        },
+        "30": {
+          "hp": 1590,
+          "atk": 1279,
+          "def": 650
+        },
+        "40": {
+          "hp": 2248,
+          "atk": 1808,
+          "def": 700
+        },
+        "50": {
+          "hp": 3179,
+          "atk": 2557,
+          "def": 750
+        },
+        "60": {
+          "hp": 4496,
+          "atk": 3617,
+          "def": 800
+        },
+        "70": {
+          "hp": 6359,
+          "atk": 5115,
+          "def": 850
+        },
+        "80": {
+          "hp": 8982,
+          "atk": 7225,
+          "def": 900
+        },
+        "90": {
+          "hp": 11941,
+          "atk": 9605,
+          "def": 950
+        },
+        "95": {
+          "hp": 13421,
+          "atk": 10795,
+          "def": 975
+        },
+        "98": {
+          "hp": 14309,
+          "atk": 11509,
+          "def": 990
+        },
+        "100": {
+          "hp": 14900,
+          "atk": 11985,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 40602,
+          "ability_names": [
+            "Monster_MachinaIustitia_Ousia"
+          ]
+        },
+        {
+          "id": 40604,
+          "ability_names": [
+            "Monster_MachinaIustitia_Coil_02"
           ]
         }
       ]
@@ -134261,6 +136023,96 @@
         }
       ]
     },
+    "25110293": {
+      "id": 25110293,
+      "monster_name": "Vulture_Eremite_Wind_01_MvM",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Eremite_Female_Standard_Longbow",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 513,
+          "atk": 351,
+          "def": 505
+        },
+        "10": {
+          "hp": 701,
+          "atk": 480,
+          "def": 550
+        },
+        "20": {
+          "hp": 992,
+          "atk": 678,
+          "def": 600
+        },
+        "30": {
+          "hp": 1403,
+          "atk": 959,
+          "def": 650
+        },
+        "40": {
+          "hp": 1984,
+          "atk": 1356,
+          "def": 700
+        },
+        "50": {
+          "hp": 2805,
+          "atk": 1918,
+          "def": 750
+        },
+        "60": {
+          "hp": 3967,
+          "atk": 2713,
+          "def": 800
+        },
+        "70": {
+          "hp": 5611,
+          "atk": 3836,
+          "def": 850
+        },
+        "80": {
+          "hp": 7926,
+          "atk": 5419,
+          "def": 900
+        },
+        "90": {
+          "hp": 10537,
+          "atk": 7204,
+          "def": 950
+        },
+        "95": {
+          "hp": 11842,
+          "atk": 8096,
+          "def": 975
+        },
+        "98": {
+          "hp": 12625,
+          "atk": 8632,
+          "def": 990
+        },
+        "100": {
+          "hp": 13147,
+          "atk": 8989,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+    },
     "25110301": {
       "id": 25110301,
       "monster_name": "Scorpion_Eremite_Fire_01",
@@ -135541,6 +137393,109 @@
           "id": 30110,
           "ability_names": [
             "MonsterAffix_TPS_Register_TheGrey"
+          ]
+        }
+      ]
+    },
+    "25130192": {
+      "id": 25130192,
+      "monster_name": "Human_Girl_Vila_Glaive_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Human_Girl_Vila_Glaive",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 731,
+          "atk": 611,
+          "def": 505
+        },
+        "10": {
+          "hp": 998,
+          "atk": 834,
+          "def": 550
+        },
+        "20": {
+          "hp": 1411,
+          "atk": 1179,
+          "def": 600
+        },
+        "30": {
+          "hp": 1996,
+          "atk": 1668,
+          "def": 650
+        },
+        "40": {
+          "hp": 2823,
+          "atk": 2359,
+          "def": 700
+        },
+        "50": {
+          "hp": 3992,
+          "atk": 3336,
+          "def": 750
+        },
+        "60": {
+          "hp": 5646,
+          "atk": 4718,
+          "def": 800
+        },
+        "70": {
+          "hp": 7984,
+          "atk": 6672,
+          "def": 850
+        },
+        "80": {
+          "hp": 11278,
+          "atk": 9425,
+          "def": 900
+        },
+        "90": {
+          "hp": 14994,
+          "atk": 12529,
+          "def": 950
+        },
+        "95": {
+          "hp": 16851,
+          "atk": 14082,
+          "def": 975
+        },
+        "98": {
+          "hp": 17966,
+          "atk": 15013,
+          "def": 990
+        },
+        "100": {
+          "hp": 18709,
+          "atk": 15634,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
           ]
         }
       ]
@@ -145452,6 +147407,103 @@
         }
       ]
     },
+    "25134603": {
+      "id": 25134603,
+      "monster_name": "Volkodlak_Whale_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Volkodlak_Whale",
+      "resistance": {
+        "pyro": 10,
+        "electro": -10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 70,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 37410,
+          "atk": 203,
+          "def": 505
+        },
+        "10": {
+          "hp": 147340,
+          "atk": 542,
+          "def": 550
+        },
+        "20": {
+          "hp": 433674,
+          "atk": 1338,
+          "def": 600
+        },
+        "30": {
+          "hp": 807590,
+          "atk": 2185,
+          "def": 650
+        },
+        "40": {
+          "hp": 1450044,
+          "atk": 3267,
+          "def": 700
+        },
+        "50": {
+          "hp": 2671737,
+          "atk": 4596,
+          "def": 750
+        },
+        "60": {
+          "hp": 4513897,
+          "atk": 6138,
+          "def": 800
+        },
+        "70": {
+          "hp": 7465683,
+          "atk": 8163,
+          "def": 850
+        },
+        "80": {
+          "hp": 12043566,
+          "atk": 11858,
+          "def": 900
+        },
+        "90": {
+          "hp": 18903710,
+          "atk": 15225,
+          "def": 950
+        },
+        "95": {
+          "hp": 23147265,
+          "atk": 17465,
+          "def": 975
+        },
+        "98": {
+          "hp": 26241097,
+          "atk": 19068,
+          "def": 990
+        },
+        "100": {
+          "hp": 28258544,
+          "atk": 19698,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010022,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
     "25134604": {
       "id": 25134604,
       "monster_name": "Volkodlak_Whale_01",
@@ -148787,6 +150839,103 @@
         }
       ]
     },
+    "25137092": {
+      "id": 25137092,
+      "monster_name": "Leshy_Mature_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Leshy_Mature_01",
+      "resistance": {
+        "pyro": -20,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 1369,
+          "atk": 646,
+          "def": 505
+        },
+        "10": {
+          "hp": 1870,
+          "atk": 883,
+          "def": 550
+        },
+        "20": {
+          "hp": 2645,
+          "atk": 1248,
+          "def": 600
+        },
+        "30": {
+          "hp": 3741,
+          "atk": 1765,
+          "def": 650
+        },
+        "40": {
+          "hp": 5290,
+          "atk": 2496,
+          "def": 700
+        },
+        "50": {
+          "hp": 7481,
+          "atk": 3530,
+          "def": 750
+        },
+        "60": {
+          "hp": 10580,
+          "atk": 4992,
+          "def": 800
+        },
+        "70": {
+          "hp": 14962,
+          "atk": 7060,
+          "def": 850
+        },
+        "80": {
+          "hp": 21135,
+          "atk": 9973,
+          "def": 900
+        },
+        "90": {
+          "hp": 28098,
+          "atk": 13258,
+          "def": 950
+        },
+        "95": {
+          "hp": 31579,
+          "atk": 14901,
+          "def": 975
+        },
+        "98": {
+          "hp": 33667,
+          "atk": 15886,
+          "def": 990
+        },
+        "100": {
+          "hp": 35060,
+          "atk": 16544,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
     "25137101": {
       "id": 25137101,
       "monster_name": "Leshy_Mature_Disaster_01",
@@ -150636,6 +152785,109 @@
           "id": 5599,
           "ability_names": [
             "MonsterAffix_LeyLineChallenge_GeneralAchievementCheck"
+          ]
+        }
+      ]
+    },
+    "25139006": {
+      "id": 25139006,
+      "monster_name": "Monster_Karzelek_Tsereteli_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Karzelek_Tsereteli_01",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 30,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 30,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 44527,
+          "atk": 183,
+          "def": 505
+        },
+        "10": {
+          "hp": 175374,
+          "atk": 488,
+          "def": 550
+        },
+        "20": {
+          "hp": 516187,
+          "atk": 1204,
+          "def": 600
+        },
+        "30": {
+          "hp": 961246,
+          "atk": 1967,
+          "def": 650
+        },
+        "40": {
+          "hp": 1725938,
+          "atk": 2941,
+          "def": 700
+        },
+        "50": {
+          "hp": 3180076,
+          "atk": 4136,
+          "def": 750
+        },
+        "60": {
+          "hp": 5372736,
+          "atk": 5525,
+          "def": 800
+        },
+        "70": {
+          "hp": 8886145,
+          "atk": 7347,
+          "def": 850
+        },
+        "80": {
+          "hp": 14335041,
+          "atk": 10672,
+          "def": 900
+        },
+        "90": {
+          "hp": 22500434,
+          "atk": 13703,
+          "def": 950
+        },
+        "95": {
+          "hp": 27551391,
+          "atk": 15718,
+          "def": 975
+        },
+        "98": {
+          "hp": 31233873,
+          "atk": 17161,
+          "def": 990
+        },
+        "100": {
+          "hp": 33635171,
+          "atk": 17728,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010050,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 51391,
+          "ability_names": [
+            "Monster_Karzelek_Tsereteli_Abyss"
           ]
         }
       ]
@@ -160074,6 +162326,96 @@
           ]
         }
       ]
+    },
+    "25410293": {
+      "id": 25410293,
+      "monster_name": "Eremite_Female_Standard_Longbow_01_MvM",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Eremite_Female_Standard_Longbow",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": -20
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 548,
+          "atk": 983,
+          "def": 505
+        },
+        "10": {
+          "hp": 748,
+          "atk": 1343,
+          "def": 550
+        },
+        "20": {
+          "hp": 1058,
+          "atk": 1900,
+          "def": 600
+        },
+        "30": {
+          "hp": 1496,
+          "atk": 2687,
+          "def": 650
+        },
+        "40": {
+          "hp": 2116,
+          "atk": 3799,
+          "def": 700
+        },
+        "50": {
+          "hp": 2992,
+          "atk": 5373,
+          "def": 750
+        },
+        "60": {
+          "hp": 4232,
+          "atk": 7599,
+          "def": 800
+        },
+        "70": {
+          "hp": 5985,
+          "atk": 10746,
+          "def": 850
+        },
+        "80": {
+          "hp": 8454,
+          "atk": 15180,
+          "def": 900
+        },
+        "90": {
+          "hp": 11239,
+          "atk": 20180,
+          "def": 950
+        },
+        "95": {
+          "hp": 12631,
+          "atk": 22681,
+          "def": 975
+        },
+        "98": {
+          "hp": 13467,
+          "atk": 24181,
+          "def": 990
+        },
+        "100": {
+          "hp": 14024,
+          "atk": 25181,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
     },
     "25410301": {
       "id": 25410301,
@@ -175165,6 +177507,96 @@
         "100": {
           "hp": 49914,
           "atk": 30601,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
+    },
+    "26010191": {
+      "id": 26010191,
+      "monster_name": "Mimik_Ice_MvM",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Mimik_Ice",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 747,
+          "atk": 524,
+          "def": 505
+        },
+        "10": {
+          "hp": 1020,
+          "atk": 716,
+          "def": 550
+        },
+        "20": {
+          "hp": 1443,
+          "atk": 1012,
+          "def": 600
+        },
+        "30": {
+          "hp": 2040,
+          "atk": 1432,
+          "def": 650
+        },
+        "40": {
+          "hp": 2885,
+          "atk": 2025,
+          "def": 700
+        },
+        "50": {
+          "hp": 4081,
+          "atk": 2863,
+          "def": 750
+        },
+        "60": {
+          "hp": 5771,
+          "atk": 4049,
+          "def": 800
+        },
+        "70": {
+          "hp": 8161,
+          "atk": 5727,
+          "def": 850
+        },
+        "80": {
+          "hp": 11528,
+          "atk": 8089,
+          "def": 900
+        },
+        "90": {
+          "hp": 15326,
+          "atk": 10754,
+          "def": 950
+        },
+        "95": {
+          "hp": 17225,
+          "atk": 12086,
+          "def": 975
+        },
+        "98": {
+          "hp": 18364,
+          "atk": 12886,
+          "def": 990
+        },
+        "100": {
+          "hp": 19124,
+          "atk": 13419,
           "def": 1000
         }
       },
@@ -201509,6 +203941,95 @@
         }
       ]
     },
+    "26220304": {
+      "id": 26220304,
+      "monster_name": "Monster_Natsaurus_Hookwalker_Primo_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Natsaurus_Hookwalker_Primo",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 70,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 45798,
+          "atk": 213,
+          "def": 505
+        },
+        "10": {
+          "hp": 180378,
+          "atk": 570,
+          "def": 550
+        },
+        "20": {
+          "hp": 530916,
+          "atk": 1405,
+          "def": 600
+        },
+        "30": {
+          "hp": 988674,
+          "atk": 2295,
+          "def": 650
+        },
+        "40": {
+          "hp": 1775185,
+          "atk": 3431,
+          "def": 700
+        },
+        "50": {
+          "hp": 3270816,
+          "atk": 4826,
+          "def": 750
+        },
+        "60": {
+          "hp": 5526040,
+          "atk": 6445,
+          "def": 800
+        },
+        "70": {
+          "hp": 9139699,
+          "atk": 8571,
+          "def": 850
+        },
+        "80": {
+          "hp": 14744073,
+          "atk": 12451,
+          "def": 900
+        },
+        "90": {
+          "hp": 23142454,
+          "atk": 15986,
+          "def": 950
+        },
+        "95": {
+          "hp": 28337534,
+          "atk": 18338,
+          "def": 975
+        },
+        "98": {
+          "hp": 32125091,
+          "atk": 20021,
+          "def": 990
+        },
+        "100": {
+          "hp": 34594906,
+          "atk": 20683,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010033,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
     "26230101": {
       "id": 26230101,
       "monster_name": "Monster_Natsaurus_Flamingo_Small_01",
@@ -202895,6 +205416,95 @@
           "hp": 18702,
           "atk": 11985,
           "def": 1794
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "26240291": {
+      "id": 26240291,
+      "monster_name": "Monster_Natsaurus_Shamansaurus_Normal_04",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Shamansaurus_Normal",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 928,
+          "atk": 906,
+          "def": 505
+        },
+        "10": {
+          "hp": 1268,
+          "atk": 1238,
+          "def": 550
+        },
+        "20": {
+          "hp": 1793,
+          "atk": 1751,
+          "def": 600
+        },
+        "30": {
+          "hp": 2535,
+          "atk": 2476,
+          "def": 650
+        },
+        "40": {
+          "hp": 3585,
+          "atk": 3502,
+          "def": 700
+        },
+        "50": {
+          "hp": 5070,
+          "atk": 4952,
+          "def": 750
+        },
+        "60": {
+          "hp": 7171,
+          "atk": 7004,
+          "def": 800
+        },
+        "70": {
+          "hp": 10141,
+          "atk": 9905,
+          "def": 850
+        },
+        "80": {
+          "hp": 14325,
+          "atk": 13991,
+          "def": 900
+        },
+        "90": {
+          "hp": 19044,
+          "atk": 18600,
+          "def": 950
+        },
+        "95": {
+          "hp": 21403,
+          "atk": 20905,
+          "def": 975
+        },
+        "98": {
+          "hp": 22819,
+          "atk": 22287,
+          "def": 990
+        },
+        "100": {
+          "hp": 23763,
+          "atk": 23209,
+          "def": 1000
         }
       },
       "kill_drop_id": null,
@@ -209434,6 +212044,103 @@
         }
       ]
     },
+    "26302107": {
+      "id": 26302107,
+      "monster_name": "Monster_Magbeast_Gecko_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Magbeast_Gecko",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 70,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 40075,
+          "atk": 178,
+          "def": 505
+        },
+        "10": {
+          "hp": 157838,
+          "atk": 475,
+          "def": 550
+        },
+        "20": {
+          "hp": 464571,
+          "atk": 1171,
+          "def": 600
+        },
+        "30": {
+          "hp": 865127,
+          "atk": 1912,
+          "def": 650
+        },
+        "40": {
+          "hp": 1553354,
+          "atk": 2859,
+          "def": 700
+        },
+        "50": {
+          "hp": 2862088,
+          "atk": 4021,
+          "def": 750
+        },
+        "60": {
+          "hp": 4835495,
+          "atk": 5371,
+          "def": 800
+        },
+        "70": {
+          "hp": 7997583,
+          "atk": 7143,
+          "def": 850
+        },
+        "80": {
+          "hp": 12901623,
+          "atk": 10376,
+          "def": 900
+        },
+        "90": {
+          "hp": 20250525,
+          "atk": 13322,
+          "def": 950
+        },
+        "95": {
+          "hp": 24796416,
+          "atk": 15282,
+          "def": 975
+        },
+        "98": {
+          "hp": 28110672,
+          "atk": 16685,
+          "def": 990
+        },
+        "100": {
+          "hp": 30271854,
+          "atk": 17235,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010027,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 5638,
+          "ability_names": [
+            "Monster_Commom_MultiElementShield_Mark"
+          ]
+        }
+      ]
+    },
     "26310101": {
       "id": 26310101,
       "monster_name": "Monster_Chimera_BeetleLion",
@@ -209870,6 +212577,109 @@
         }
       ]
     },
+    "26310203": {
+      "id": 26310203,
+      "monster_name": "Monster_Chimera_OwlPangolin",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Chimera_OwlPangolin",
+      "resistance": {
+        "pyro": 10,
+        "electro": 20,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 147,
+          "atk": 61,
+          "def": 505
+        },
+        "10": {
+          "hp": 578,
+          "atk": 163,
+          "def": 550
+        },
+        "20": {
+          "hp": 1702,
+          "atk": 401,
+          "def": 600
+        },
+        "30": {
+          "hp": 3170,
+          "atk": 656,
+          "def": 650
+        },
+        "40": {
+          "hp": 5692,
+          "atk": 980,
+          "def": 700
+        },
+        "50": {
+          "hp": 10487,
+          "atk": 1379,
+          "def": 750
+        },
+        "60": {
+          "hp": 17718,
+          "atk": 1842,
+          "def": 800
+        },
+        "70": {
+          "hp": 29304,
+          "atk": 2449,
+          "def": 850
+        },
+        "80": {
+          "hp": 47273,
+          "atk": 3557,
+          "def": 900
+        },
+        "90": {
+          "hp": 74201,
+          "atk": 4568,
+          "def": 950
+        },
+        "95": {
+          "hp": 90857,
+          "atk": 5239,
+          "def": 975
+        },
+        "98": {
+          "hp": 103001,
+          "atk": 5720,
+          "def": 990
+        },
+        "100": {
+          "hp": 110920,
+          "atk": 5909,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010014,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
+          ]
+        }
+      ]
+    },
     "26310301": {
       "id": 26310301,
       "monster_name": "Monster_Chimera_ElephantBird",
@@ -210090,6 +212900,109 @@
           "id": 30110,
           "ability_names": [
             "MonsterAffix_TPS_Register_TheGrey"
+          ]
+        }
+      ]
+    },
+    "26310303": {
+      "id": 26310303,
+      "monster_name": "Monster_Chimera_ElephantBird",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Chimera_ElephantBird",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 459,
+          "atk": 471,
+          "def": 505
+        },
+        "10": {
+          "hp": 627,
+          "atk": 643,
+          "def": 550
+        },
+        "20": {
+          "hp": 887,
+          "atk": 910,
+          "def": 600
+        },
+        "30": {
+          "hp": 1255,
+          "atk": 1287,
+          "def": 650
+        },
+        "40": {
+          "hp": 1774,
+          "atk": 1820,
+          "def": 700
+        },
+        "50": {
+          "hp": 2509,
+          "atk": 2573,
+          "def": 750
+        },
+        "60": {
+          "hp": 3549,
+          "atk": 3639,
+          "def": 800
+        },
+        "70": {
+          "hp": 5018,
+          "atk": 5147,
+          "def": 850
+        },
+        "80": {
+          "hp": 7089,
+          "atk": 7270,
+          "def": 900
+        },
+        "90": {
+          "hp": 9424,
+          "atk": 9665,
+          "def": 950
+        },
+        "95": {
+          "hp": 10592,
+          "atk": 10862,
+          "def": 975
+        },
+        "98": {
+          "hp": 11292,
+          "atk": 11581,
+          "def": 990
+        },
+        "100": {
+          "hp": 11759,
+          "atk": 12060,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
           ]
         }
       ]
@@ -210423,6 +213336,109 @@
           "id": 5724,
           "ability_names": [
             "MonsterAffix_SLT_DiePatternSwitch"
+          ]
+        }
+      ]
+    },
+    "26310404": {
+      "id": 26310404,
+      "monster_name": "Monster_Chimera_BearDeer_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Chimera_BearDeer",
+      "resistance": {
+        "pyro": 30,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 587,
+          "atk": 122,
+          "def": 505
+        },
+        "10": {
+          "hp": 2313,
+          "atk": 325,
+          "def": 550
+        },
+        "20": {
+          "hp": 6809,
+          "atk": 803,
+          "def": 600
+        },
+        "30": {
+          "hp": 12680,
+          "atk": 1311,
+          "def": 650
+        },
+        "40": {
+          "hp": 22767,
+          "atk": 1960,
+          "def": 700
+        },
+        "50": {
+          "hp": 41948,
+          "atk": 2757,
+          "def": 750
+        },
+        "60": {
+          "hp": 70872,
+          "atk": 3683,
+          "def": 800
+        },
+        "70": {
+          "hp": 117217,
+          "atk": 4898,
+          "def": 850
+        },
+        "80": {
+          "hp": 189093,
+          "atk": 7115,
+          "def": 900
+        },
+        "90": {
+          "hp": 296802,
+          "atk": 9135,
+          "def": 950
+        },
+        "95": {
+          "hp": 363429,
+          "atk": 10479,
+          "def": 975
+        },
+        "98": {
+          "hp": 412005,
+          "atk": 11441,
+          "def": 990
+        },
+        "100": {
+          "hp": 443680,
+          "atk": 11819,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010011,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
           ]
         }
       ]
@@ -211450,11 +214466,7 @@
       "kill_drop_id": 22010044,
       "sources": {
         "source_types": [
-          "world_monster",
-          "dungeon_preview"
-        ],
-        "dungeon_ids": [
-          77
+          "world_monster"
         ]
       },
       "affixes": [
@@ -211672,6 +214684,103 @@
         }
       ]
     },
+    "26310703": {
+      "id": 26310703,
+      "monster_name": "Monster_Chimera_CrocodileBoar_SLT",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Chimera_CrocodileBoar",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 20,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 147,
+          "atk": 61,
+          "def": 505
+        },
+        "10": {
+          "hp": 578,
+          "atk": 163,
+          "def": 550
+        },
+        "20": {
+          "hp": 1702,
+          "atk": 401,
+          "def": 600
+        },
+        "30": {
+          "hp": 3170,
+          "atk": 656,
+          "def": 650
+        },
+        "40": {
+          "hp": 5692,
+          "atk": 980,
+          "def": 700
+        },
+        "50": {
+          "hp": 10487,
+          "atk": 1379,
+          "def": 750
+        },
+        "60": {
+          "hp": 17718,
+          "atk": 1842,
+          "def": 800
+        },
+        "70": {
+          "hp": 29304,
+          "atk": 2449,
+          "def": 850
+        },
+        "80": {
+          "hp": 47273,
+          "atk": 3557,
+          "def": 900
+        },
+        "90": {
+          "hp": 74201,
+          "atk": 4568,
+          "def": 950
+        },
+        "95": {
+          "hp": 90857,
+          "atk": 5239,
+          "def": 975
+        },
+        "98": {
+          "hp": 103001,
+          "atk": 5720,
+          "def": 990
+        },
+        "100": {
+          "hp": 110920,
+          "atk": 5909,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010012,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
     "26310801": {
       "id": 26310801,
       "monster_name": "Monster_Chimera_ScorpionChicken_01",
@@ -211868,6 +214977,103 @@
           "id": 5724,
           "ability_names": [
             "MonsterAffix_SLT_DiePatternSwitch"
+          ]
+        }
+      ]
+    },
+    "26310803": {
+      "id": 26310803,
+      "monster_name": "Monster_Chimera_ScorpionChicken_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Chimera_ScorpionChicken",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 30,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 617,
+          "atk": 112,
+          "def": 505
+        },
+        "10": {
+          "hp": 2429,
+          "atk": 298,
+          "def": 550
+        },
+        "20": {
+          "hp": 7149,
+          "atk": 736,
+          "def": 600
+        },
+        "30": {
+          "hp": 13314,
+          "atk": 1202,
+          "def": 650
+        },
+        "40": {
+          "hp": 23905,
+          "atk": 1797,
+          "def": 700
+        },
+        "50": {
+          "hp": 44046,
+          "atk": 2528,
+          "def": 750
+        },
+        "60": {
+          "hp": 74415,
+          "atk": 3376,
+          "def": 800
+        },
+        "70": {
+          "hp": 123078,
+          "atk": 4490,
+          "def": 850
+        },
+        "80": {
+          "hp": 198548,
+          "atk": 6522,
+          "def": 900
+        },
+        "90": {
+          "hp": 311642,
+          "atk": 8374,
+          "def": 950
+        },
+        "95": {
+          "hp": 381601,
+          "atk": 9606,
+          "def": 975
+        },
+        "98": {
+          "hp": 432605,
+          "atk": 10487,
+          "def": 990
+        },
+        "100": {
+          "hp": 465864,
+          "atk": 10834,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010013,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
           ]
         }
       ]
@@ -212086,6 +215292,538 @@
           "id": 30110,
           "ability_names": [
             "MonsterAffix_TPS_Register_TheGrey"
+          ]
+        }
+      ]
+    },
+    "26311001": {
+      "id": 26311001,
+      "monster_name": "Monster_Chimera_Starlutra_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Chimera_Starlutra",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 1689,
+          "atk": 152,
+          "def": 505
+        },
+        "10": {
+          "hp": 6651,
+          "atk": 407,
+          "def": 550
+        },
+        "20": {
+          "hp": 19576,
+          "atk": 1004,
+          "def": 600
+        },
+        "30": {
+          "hp": 36454,
+          "atk": 1639,
+          "def": 650
+        },
+        "40": {
+          "hp": 65454,
+          "atk": 2450,
+          "def": 700
+        },
+        "50": {
+          "hp": 120601,
+          "atk": 3447,
+          "def": 750
+        },
+        "60": {
+          "hp": 203756,
+          "atk": 4604,
+          "def": 800
+        },
+        "70": {
+          "hp": 336998,
+          "atk": 6122,
+          "def": 850
+        },
+        "80": {
+          "hp": 543642,
+          "atk": 8894,
+          "def": 900
+        },
+        "90": {
+          "hp": 853307,
+          "atk": 11419,
+          "def": 950
+        },
+        "95": {
+          "hp": 1044859,
+          "atk": 13099,
+          "def": 975
+        },
+        "98": {
+          "hp": 1184514,
+          "atk": 14301,
+          "def": 990
+        },
+        "100": {
+          "hp": 1275580,
+          "atk": 14773,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010030,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "leyline"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
+    "26311002": {
+      "id": 26311002,
+      "monster_name": "Monster_Chimera_Starlutra_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Chimera_Starlutra",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 1689,
+          "atk": 152,
+          "def": 505
+        },
+        "10": {
+          "hp": 6651,
+          "atk": 407,
+          "def": 550
+        },
+        "20": {
+          "hp": 19576,
+          "atk": 1004,
+          "def": 600
+        },
+        "30": {
+          "hp": 36454,
+          "atk": 1639,
+          "def": 650
+        },
+        "40": {
+          "hp": 65454,
+          "atk": 2450,
+          "def": 700
+        },
+        "50": {
+          "hp": 120601,
+          "atk": 3447,
+          "def": 750
+        },
+        "60": {
+          "hp": 203756,
+          "atk": 4604,
+          "def": 800
+        },
+        "70": {
+          "hp": 336998,
+          "atk": 6122,
+          "def": 850
+        },
+        "80": {
+          "hp": 543642,
+          "atk": 8894,
+          "def": 900
+        },
+        "90": {
+          "hp": 853307,
+          "atk": 11419,
+          "def": 950
+        },
+        "95": {
+          "hp": 1044859,
+          "atk": 13099,
+          "def": 975
+        },
+        "98": {
+          "hp": 1184514,
+          "atk": 14301,
+          "def": 990
+        },
+        "100": {
+          "hp": 1275580,
+          "atk": 14773,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010030,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "dungeon_preview"
+        ],
+        "dungeon_ids": [
+          77
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        }
+      ]
+    },
+    "26311003": {
+      "id": 26311003,
+      "monster_name": "Monster_Chimera_Starlutra_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Chimera_Starlutra",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 3403,
+          "atk": 114,
+          "def": 505
+        },
+        "10": {
+          "hp": 13402,
+          "atk": 305,
+          "def": 550
+        },
+        "20": {
+          "hp": 39447,
+          "atk": 753,
+          "def": 600
+        },
+        "30": {
+          "hp": 73458,
+          "atk": 1229,
+          "def": 650
+        },
+        "40": {
+          "hp": 131896,
+          "atk": 1838,
+          "def": 700
+        },
+        "50": {
+          "hp": 243021,
+          "atk": 2585,
+          "def": 750
+        },
+        "60": {
+          "hp": 410585,
+          "atk": 3453,
+          "def": 800
+        },
+        "70": {
+          "hp": 679079,
+          "atk": 4592,
+          "def": 850
+        },
+        "80": {
+          "hp": 1095484,
+          "atk": 6670,
+          "def": 900
+        },
+        "90": {
+          "hp": 1719483,
+          "atk": 8564,
+          "def": 950
+        },
+        "95": {
+          "hp": 2105478,
+          "atk": 9824,
+          "def": 975
+        },
+        "98": {
+          "hp": 2386893,
+          "atk": 10726,
+          "def": 990
+        },
+        "100": {
+          "hp": 2570400,
+          "atk": 11080,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010030,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        },
+        {
+          "id": 5566,
+          "ability_names": [
+            "MonsterAffix_LeyLineChallenge_LevelLow"
+          ]
+        }
+      ]
+    },
+    "26311004": {
+      "id": 26311004,
+      "monster_name": "Monster_Chimera_Starlutra_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Chimera_Starlutra",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 3403,
+          "atk": 114,
+          "def": 505
+        },
+        "10": {
+          "hp": 13402,
+          "atk": 305,
+          "def": 550
+        },
+        "20": {
+          "hp": 39447,
+          "atk": 753,
+          "def": 600
+        },
+        "30": {
+          "hp": 73458,
+          "atk": 1229,
+          "def": 650
+        },
+        "40": {
+          "hp": 131896,
+          "atk": 1838,
+          "def": 700
+        },
+        "50": {
+          "hp": 243021,
+          "atk": 2585,
+          "def": 750
+        },
+        "60": {
+          "hp": 410585,
+          "atk": 3453,
+          "def": 800
+        },
+        "70": {
+          "hp": 679079,
+          "atk": 4592,
+          "def": 850
+        },
+        "80": {
+          "hp": 1095484,
+          "atk": 6670,
+          "def": 900
+        },
+        "90": {
+          "hp": 1719483,
+          "atk": 8564,
+          "def": 950
+        },
+        "95": {
+          "hp": 2105478,
+          "atk": 9824,
+          "def": 975
+        },
+        "98": {
+          "hp": 2386893,
+          "atk": 10726,
+          "def": 990
+        },
+        "100": {
+          "hp": 2570400,
+          "atk": 11080,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010030,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        },
+        {
+          "id": 5566,
+          "ability_names": [
+            "MonsterAffix_LeyLineChallenge_LevelLow"
+          ]
+        }
+      ]
+    },
+    "26311005": {
+      "id": 26311005,
+      "monster_name": "Monster_Chimera_Starlutra_01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Chimera_Starlutra",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 3403,
+          "atk": 114,
+          "def": 505
+        },
+        "10": {
+          "hp": 13402,
+          "atk": 305,
+          "def": 550
+        },
+        "20": {
+          "hp": 39447,
+          "atk": 753,
+          "def": 600
+        },
+        "30": {
+          "hp": 73458,
+          "atk": 1229,
+          "def": 650
+        },
+        "40": {
+          "hp": 131896,
+          "atk": 1838,
+          "def": 700
+        },
+        "50": {
+          "hp": 243021,
+          "atk": 2585,
+          "def": 750
+        },
+        "60": {
+          "hp": 410585,
+          "atk": 3453,
+          "def": 800
+        },
+        "70": {
+          "hp": 679079,
+          "atk": 4592,
+          "def": 850
+        },
+        "80": {
+          "hp": 1095484,
+          "atk": 6670,
+          "def": 900
+        },
+        "90": {
+          "hp": 1719483,
+          "atk": 8564,
+          "def": 950
+        },
+        "95": {
+          "hp": 2105478,
+          "atk": 9824,
+          "def": 975
+        },
+        "98": {
+          "hp": 2386893,
+          "atk": 10726,
+          "def": 990
+        },
+        "100": {
+          "hp": 2570400,
+          "atk": 11080,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010030,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      },
+      "affixes": [
+        {
+          "id": 55316,
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        },
+        {
+          "id": 5731,
+          "ability_names": [
+            "MonsterAffix_LeyLineChallenge_HighLevelMark"
           ]
         }
       ]
@@ -265844,6 +269582,822 @@
         ]
       }
     },
+    "29170101": {
+      "id": 29170101,
+      "monster_name": "Monster_Metatron_S01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Metatron",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 15418,
+          "atk": 69,
+          "def": 505
+        },
+        "10": {
+          "hp": 60725,
+          "atk": 183,
+          "def": 550
+        },
+        "20": {
+          "hp": 178736,
+          "atk": 452,
+          "def": 600
+        },
+        "30": {
+          "hp": 332844,
+          "atk": 738,
+          "def": 650
+        },
+        "40": {
+          "hp": 597628,
+          "atk": 1103,
+          "def": 700
+        },
+        "50": {
+          "hp": 1101142,
+          "atk": 1551,
+          "def": 750
+        },
+        "60": {
+          "hp": 1860378,
+          "atk": 2072,
+          "def": 800
+        },
+        "70": {
+          "hp": 3076940,
+          "atk": 2755,
+          "def": 850
+        },
+        "80": {
+          "hp": 4963690,
+          "atk": 4002,
+          "def": 900
+        },
+        "90": {
+          "hp": 7791060,
+          "atk": 5138,
+          "def": 950
+        },
+        "95": {
+          "hp": 9540018,
+          "atk": 5894,
+          "def": 975
+        },
+        "98": {
+          "hp": 10815124,
+          "atk": 6435,
+          "def": 990
+        },
+        "100": {
+          "hp": 11646604,
+          "atk": 6648,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170102": {
+      "id": 29170102,
+      "monster_name": "Monster_Metatron_S03",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Metatron",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 15418,
+          "atk": 115,
+          "def": 505
+        },
+        "10": {
+          "hp": 60725,
+          "atk": 309,
+          "def": 550
+        },
+        "20": {
+          "hp": 178736,
+          "atk": 761,
+          "def": 600
+        },
+        "30": {
+          "hp": 332844,
+          "atk": 1243,
+          "def": 650
+        },
+        "40": {
+          "hp": 597628,
+          "atk": 1858,
+          "def": 700
+        },
+        "50": {
+          "hp": 1101142,
+          "atk": 2614,
+          "def": 750
+        },
+        "60": {
+          "hp": 1860378,
+          "atk": 3491,
+          "def": 800
+        },
+        "70": {
+          "hp": 3076940,
+          "atk": 4643,
+          "def": 850
+        },
+        "80": {
+          "hp": 4963690,
+          "atk": 6744,
+          "def": 900
+        },
+        "90": {
+          "hp": 7791060,
+          "atk": 8659,
+          "def": 950
+        },
+        "95": {
+          "hp": 9540018,
+          "atk": 9933,
+          "def": 975
+        },
+        "98": {
+          "hp": 10815124,
+          "atk": 10845,
+          "def": 990
+        },
+        "100": {
+          "hp": 11646604,
+          "atk": 11203,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170103": {
+      "id": 29170103,
+      "monster_name": "Monster_Metatron_S01",
+      "type": "MONSTER_BOSS",
+      "icon": "UI_MonsterIcon_Metatron",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 9691,
+          "atk": 305,
+          "def": 505
+        },
+        "10": {
+          "hp": 38170,
+          "atk": 814,
+          "def": 550
+        },
+        "20": {
+          "hp": 112348,
+          "atk": 2007,
+          "def": 600
+        },
+        "30": {
+          "hp": 209216,
+          "atk": 3278,
+          "def": 650
+        },
+        "40": {
+          "hp": 375652,
+          "atk": 4901,
+          "def": 700
+        },
+        "50": {
+          "hp": 692146,
+          "atk": 6894,
+          "def": 750
+        },
+        "60": {
+          "hp": 1169380,
+          "atk": 9208,
+          "def": 800
+        },
+        "70": {
+          "hp": 1934077,
+          "atk": 12244,
+          "def": 850
+        },
+        "80": {
+          "hp": 3120034,
+          "atk": 17787,
+          "def": 900
+        },
+        "90": {
+          "hp": 4897238,
+          "atk": 22838,
+          "def": 950
+        },
+        "95": {
+          "hp": 5996583,
+          "atk": 26197,
+          "def": 975
+        },
+        "98": {
+          "hp": 6798078,
+          "atk": 28602,
+          "def": 990
+        },
+        "100": {
+          "hp": 7320723,
+          "atk": 29547,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "dungeon_preview"
+        ],
+        "dungeon_ids": [
+          178,
+          179,
+          180,
+          181
+        ]
+      },
+      "affixes": [
+        {
+          "id": 91701,
+          "ability_names": [
+            "Monster_Metatron_S01_Affix_Weekly"
+          ]
+        }
+      ]
+    },
+    "29170201": {
+      "id": 29170201,
+      "monster_name": "Monster_Metatron_S01_Underling01",
+      "type": "MONSTER_BOSS",
+      "icon": "",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 367,
+          "atk": 102,
+          "def": 505
+        },
+        "10": {
+          "hp": 1446,
+          "atk": 271,
+          "def": 550
+        },
+        "20": {
+          "hp": 4256,
+          "atk": 669,
+          "def": 600
+        },
+        "30": {
+          "hp": 7925,
+          "atk": 1093,
+          "def": 650
+        },
+        "40": {
+          "hp": 14229,
+          "atk": 1634,
+          "def": 700
+        },
+        "50": {
+          "hp": 26218,
+          "atk": 2298,
+          "def": 750
+        },
+        "60": {
+          "hp": 44295,
+          "atk": 3069,
+          "def": 800
+        },
+        "70": {
+          "hp": 73260,
+          "atk": 4081,
+          "def": 850
+        },
+        "80": {
+          "hp": 118183,
+          "atk": 5929,
+          "def": 900
+        },
+        "90": {
+          "hp": 185501,
+          "atk": 7613,
+          "def": 950
+        },
+        "95": {
+          "hp": 227143,
+          "atk": 8732,
+          "def": 975
+        },
+        "98": {
+          "hp": 257503,
+          "atk": 9534,
+          "def": 990
+        },
+        "100": {
+          "hp": 277300,
+          "atk": 9849,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170301": {
+      "id": 29170301,
+      "monster_name": "Monster_Metatron_S01_Underling02",
+      "type": "MONSTER_BOSS",
+      "icon": "",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 367,
+          "atk": 102,
+          "def": 505
+        },
+        "10": {
+          "hp": 1446,
+          "atk": 271,
+          "def": 550
+        },
+        "20": {
+          "hp": 4256,
+          "atk": 669,
+          "def": 600
+        },
+        "30": {
+          "hp": 7925,
+          "atk": 1093,
+          "def": 650
+        },
+        "40": {
+          "hp": 14229,
+          "atk": 1634,
+          "def": 700
+        },
+        "50": {
+          "hp": 26218,
+          "atk": 2298,
+          "def": 750
+        },
+        "60": {
+          "hp": 44295,
+          "atk": 3069,
+          "def": 800
+        },
+        "70": {
+          "hp": 73260,
+          "atk": 4081,
+          "def": 850
+        },
+        "80": {
+          "hp": 118183,
+          "atk": 5929,
+          "def": 900
+        },
+        "90": {
+          "hp": 185501,
+          "atk": 7613,
+          "def": 950
+        },
+        "95": {
+          "hp": 227143,
+          "atk": 8732,
+          "def": 975
+        },
+        "98": {
+          "hp": 257503,
+          "atk": 9534,
+          "def": 990
+        },
+        "100": {
+          "hp": 277300,
+          "atk": 9849,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170401": {
+      "id": 29170401,
+      "monster_name": "Monster_Metatron_S01_Underling03",
+      "type": "MONSTER_BOSS",
+      "icon": "",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 367,
+          "atk": 381,
+          "def": 505
+        },
+        "10": {
+          "hp": 1446,
+          "atk": 1017,
+          "def": 550
+        },
+        "20": {
+          "hp": 4256,
+          "atk": 2509,
+          "def": 600
+        },
+        "30": {
+          "hp": 7925,
+          "atk": 4098,
+          "def": 650
+        },
+        "40": {
+          "hp": 14229,
+          "atk": 6126,
+          "def": 700
+        },
+        "50": {
+          "hp": 26218,
+          "atk": 8617,
+          "def": 750
+        },
+        "60": {
+          "hp": 44295,
+          "atk": 11509,
+          "def": 800
+        },
+        "70": {
+          "hp": 73260,
+          "atk": 15306,
+          "def": 850
+        },
+        "80": {
+          "hp": 118183,
+          "atk": 22234,
+          "def": 900
+        },
+        "90": {
+          "hp": 185501,
+          "atk": 28547,
+          "def": 950
+        },
+        "95": {
+          "hp": 227143,
+          "atk": 32746,
+          "def": 975
+        },
+        "98": {
+          "hp": 257503,
+          "atk": 35753,
+          "def": 990
+        },
+        "100": {
+          "hp": 277300,
+          "atk": 36933,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170501": {
+      "id": 29170501,
+      "monster_name": "Monster_Metatron_S03_Underling_01",
+      "type": "MONSTER_BOSS",
+      "icon": "",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 81,
+          "atk": 25,
+          "def": 505
+        },
+        "10": {
+          "hp": 318,
+          "atk": 68,
+          "def": 550
+        },
+        "20": {
+          "hp": 936,
+          "atk": 167,
+          "def": 600
+        },
+        "30": {
+          "hp": 1743,
+          "atk": 273,
+          "def": 650
+        },
+        "40": {
+          "hp": 3130,
+          "atk": 408,
+          "def": 700
+        },
+        "50": {
+          "hp": 5768,
+          "atk": 574,
+          "def": 750
+        },
+        "60": {
+          "hp": 9745,
+          "atk": 767,
+          "def": 800
+        },
+        "70": {
+          "hp": 16117,
+          "atk": 1020,
+          "def": 850
+        },
+        "80": {
+          "hp": 26000,
+          "atk": 1482,
+          "def": 900
+        },
+        "90": {
+          "hp": 40810,
+          "atk": 1903,
+          "def": 950
+        },
+        "95": {
+          "hp": 49972,
+          "atk": 2183,
+          "def": 975
+        },
+        "98": {
+          "hp": 56651,
+          "atk": 2384,
+          "def": 990
+        },
+        "100": {
+          "hp": 61006,
+          "atk": 2462,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170601": {
+      "id": 29170601,
+      "monster_name": "Monster_Metatron_S03_Underling_02",
+      "type": "MONSTER_BOSS",
+      "icon": "",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 81,
+          "atk": 30,
+          "def": 505
+        },
+        "10": {
+          "hp": 318,
+          "atk": 81,
+          "def": 550
+        },
+        "20": {
+          "hp": 936,
+          "atk": 201,
+          "def": 600
+        },
+        "30": {
+          "hp": 1743,
+          "atk": 328,
+          "def": 650
+        },
+        "40": {
+          "hp": 3130,
+          "atk": 490,
+          "def": 700
+        },
+        "50": {
+          "hp": 5768,
+          "atk": 689,
+          "def": 750
+        },
+        "60": {
+          "hp": 9745,
+          "atk": 921,
+          "def": 800
+        },
+        "70": {
+          "hp": 16117,
+          "atk": 1224,
+          "def": 850
+        },
+        "80": {
+          "hp": 26000,
+          "atk": 1779,
+          "def": 900
+        },
+        "90": {
+          "hp": 40810,
+          "atk": 2284,
+          "def": 950
+        },
+        "95": {
+          "hp": 49972,
+          "atk": 2620,
+          "def": 975
+        },
+        "98": {
+          "hp": 56651,
+          "atk": 2860,
+          "def": 990
+        },
+        "100": {
+          "hp": 61006,
+          "atk": 2955,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
+    "29170701": {
+      "id": 29170701,
+      "monster_name": "Monster_Metatron_S03_Underling_03",
+      "type": "MONSTER_BOSS",
+      "icon": "",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 81,
+          "atk": 25,
+          "def": 505
+        },
+        "10": {
+          "hp": 318,
+          "atk": 68,
+          "def": 550
+        },
+        "20": {
+          "hp": 936,
+          "atk": 167,
+          "def": 600
+        },
+        "30": {
+          "hp": 1743,
+          "atk": 273,
+          "def": 650
+        },
+        "40": {
+          "hp": 3130,
+          "atk": 408,
+          "def": 700
+        },
+        "50": {
+          "hp": 5768,
+          "atk": 574,
+          "def": 750
+        },
+        "60": {
+          "hp": 9745,
+          "atk": 767,
+          "def": 800
+        },
+        "70": {
+          "hp": 16117,
+          "atk": 1020,
+          "def": 850
+        },
+        "80": {
+          "hp": 26000,
+          "atk": 1482,
+          "def": 900
+        },
+        "90": {
+          "hp": 40810,
+          "atk": 1903,
+          "def": 950
+        },
+        "95": {
+          "hp": 49972,
+          "atk": 2183,
+          "def": 975
+        },
+        "98": {
+          "hp": 56651,
+          "atk": 2384,
+          "def": 990
+        },
+        "100": {
+          "hp": 61006,
+          "atk": 2462,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": null,
+      "sources": {
+        "source_types": [
+          "world_monster"
+        ]
+      }
+    },
     "84001011": {
       "id": 84001011,
       "monster_name": "Slime_Grass_02",
@@ -275218,6 +279772,276 @@
       },
       "monster_rarity": "MONSTER_RARITY_SMALL_MONSTER"
     },
+    "84620012": {
+      "id": 84620012,
+      "monster_name": "Monster_Natsaurus_Drillhead_Small_Custom_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Drillhead_Small",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 30,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 81,
+          "atk": 46,
+          "def": 505
+        },
+        "10": {
+          "hp": 318,
+          "atk": 122,
+          "def": 550
+        },
+        "20": {
+          "hp": 936,
+          "atk": 301,
+          "def": 600
+        },
+        "30": {
+          "hp": 1743,
+          "atk": 492,
+          "def": 650
+        },
+        "40": {
+          "hp": 3130,
+          "atk": 735,
+          "def": 700
+        },
+        "50": {
+          "hp": 5768,
+          "atk": 1034,
+          "def": 750
+        },
+        "60": {
+          "hp": 9745,
+          "atk": 1381,
+          "def": 800
+        },
+        "70": {
+          "hp": 16117,
+          "atk": 1837,
+          "def": 850
+        },
+        "80": {
+          "hp": 26000,
+          "atk": 2668,
+          "def": 900
+        },
+        "90": {
+          "hp": 40810,
+          "atk": 3426,
+          "def": 950
+        },
+        "95": {
+          "hp": 49972,
+          "atk": 3930,
+          "def": 975
+        },
+        "98": {
+          "hp": 56651,
+          "atk": 4290,
+          "def": 990
+        },
+        "100": {
+          "hp": 61006,
+          "atk": 4432,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010017,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "beyond"
+        ]
+      }
+    },
+    "84621012": {
+      "id": 84621012,
+      "monster_name": "Monster_Natsaurus_Mosasaurus_Small_Custom_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Mosasaurus_Small",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 30,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 73,
+          "atk": 41,
+          "def": 505
+        },
+        "10": {
+          "hp": 289,
+          "atk": 108,
+          "def": 550
+        },
+        "20": {
+          "hp": 851,
+          "atk": 268,
+          "def": 600
+        },
+        "30": {
+          "hp": 1585,
+          "atk": 437,
+          "def": 650
+        },
+        "40": {
+          "hp": 2846,
+          "atk": 653,
+          "def": 700
+        },
+        "50": {
+          "hp": 5244,
+          "atk": 919,
+          "def": 750
+        },
+        "60": {
+          "hp": 8859,
+          "atk": 1228,
+          "def": 800
+        },
+        "70": {
+          "hp": 14652,
+          "atk": 1633,
+          "def": 850
+        },
+        "80": {
+          "hp": 23637,
+          "atk": 2372,
+          "def": 900
+        },
+        "90": {
+          "hp": 37100,
+          "atk": 3045,
+          "def": 950
+        },
+        "95": {
+          "hp": 45429,
+          "atk": 3493,
+          "def": 975
+        },
+        "98": {
+          "hp": 51501,
+          "atk": 3814,
+          "def": 990
+        },
+        "100": {
+          "hp": 55460,
+          "atk": 3940,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010012,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "beyond"
+        ]
+      }
+    },
+    "84622012": {
+      "id": 84622012,
+      "monster_name": "Monster_Natsaurus_Hookwalker_Small_Custom_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Hookwalker_Small",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 30,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 73,
+          "atk": 41,
+          "def": 505
+        },
+        "10": {
+          "hp": 289,
+          "atk": 108,
+          "def": 550
+        },
+        "20": {
+          "hp": 851,
+          "atk": 268,
+          "def": 600
+        },
+        "30": {
+          "hp": 1585,
+          "atk": 437,
+          "def": 650
+        },
+        "40": {
+          "hp": 2846,
+          "atk": 653,
+          "def": 700
+        },
+        "50": {
+          "hp": 5244,
+          "atk": 919,
+          "def": 750
+        },
+        "60": {
+          "hp": 8859,
+          "atk": 1228,
+          "def": 800
+        },
+        "70": {
+          "hp": 14652,
+          "atk": 1633,
+          "def": 850
+        },
+        "80": {
+          "hp": 23637,
+          "atk": 2372,
+          "def": 900
+        },
+        "90": {
+          "hp": 37100,
+          "atk": 3045,
+          "def": 950
+        },
+        "95": {
+          "hp": 45429,
+          "atk": 3493,
+          "def": 975
+        },
+        "98": {
+          "hp": 51501,
+          "atk": 3814,
+          "def": 990
+        },
+        "100": {
+          "hp": 55460,
+          "atk": 3940,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010013,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "beyond"
+        ]
+      }
+    },
     "84622032": {
       "id": 84622032,
       "monster_name": "Monster_Natsaurus_Hookwalker_Primo_02",
@@ -275301,6 +280125,96 @@
         }
       },
       "kill_drop_id": 22010033,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "beyond"
+        ]
+      }
+    },
+    "84623012": {
+      "id": 84623012,
+      "monster_name": "Monster_Natsaurus_Flamingo_Small_Custom_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Flamingo_Small",
+      "resistance": {
+        "pyro": 30,
+        "electro": 10,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 81,
+          "atk": 46,
+          "def": 505
+        },
+        "10": {
+          "hp": 318,
+          "atk": 122,
+          "def": 550
+        },
+        "20": {
+          "hp": 936,
+          "atk": 301,
+          "def": 600
+        },
+        "30": {
+          "hp": 1743,
+          "atk": 492,
+          "def": 650
+        },
+        "40": {
+          "hp": 3130,
+          "atk": 735,
+          "def": 700
+        },
+        "50": {
+          "hp": 5768,
+          "atk": 1034,
+          "def": 750
+        },
+        "60": {
+          "hp": 9745,
+          "atk": 1381,
+          "def": 800
+        },
+        "70": {
+          "hp": 16117,
+          "atk": 1837,
+          "def": 850
+        },
+        "80": {
+          "hp": 26000,
+          "atk": 2668,
+          "def": 900
+        },
+        "90": {
+          "hp": 40810,
+          "atk": 3426,
+          "def": 950
+        },
+        "95": {
+          "hp": 49972,
+          "atk": 3930,
+          "def": 975
+        },
+        "98": {
+          "hp": 56651,
+          "atk": 4290,
+          "def": 990
+        },
+        "100": {
+          "hp": 61006,
+          "atk": 4432,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010011,
       "sources": {
         "source_types": [
           "world_monster",
@@ -275481,6 +280395,186 @@
         }
       },
       "kill_drop_id": 22010031,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "beyond"
+        ]
+      }
+    },
+    "84624012": {
+      "id": 84624012,
+      "monster_name": "Monster_Natsaurus_Shamansaurus_Small_Custom_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Shamansaurus_Small",
+      "resistance": {
+        "pyro": 10,
+        "electro": 10,
+        "cryo": 30,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 73,
+          "atk": 41,
+          "def": 505
+        },
+        "10": {
+          "hp": 289,
+          "atk": 108,
+          "def": 550
+        },
+        "20": {
+          "hp": 851,
+          "atk": 268,
+          "def": 600
+        },
+        "30": {
+          "hp": 1585,
+          "atk": 437,
+          "def": 650
+        },
+        "40": {
+          "hp": 2846,
+          "atk": 653,
+          "def": 700
+        },
+        "50": {
+          "hp": 5244,
+          "atk": 919,
+          "def": 750
+        },
+        "60": {
+          "hp": 8859,
+          "atk": 1228,
+          "def": 800
+        },
+        "70": {
+          "hp": 14652,
+          "atk": 1633,
+          "def": 850
+        },
+        "80": {
+          "hp": 23637,
+          "atk": 2372,
+          "def": 900
+        },
+        "90": {
+          "hp": 37100,
+          "atk": 3045,
+          "def": 950
+        },
+        "95": {
+          "hp": 45429,
+          "atk": 3493,
+          "def": 975
+        },
+        "98": {
+          "hp": 51501,
+          "atk": 3814,
+          "def": 990
+        },
+        "100": {
+          "hp": 55460,
+          "atk": 3940,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010016,
+      "sources": {
+        "source_types": [
+          "world_monster",
+          "beyond"
+        ]
+      }
+    },
+    "84625012": {
+      "id": 84625012,
+      "monster_name": "Monster_Natsaurus_Bisonsaurus_Small_Custom_01",
+      "type": "MONSTER_ORDINARY",
+      "icon": "UI_MonsterIcon_Natsaurus_Bisonsaurus_Small",
+      "resistance": {
+        "pyro": 10,
+        "electro": 30,
+        "cryo": 10,
+        "dendro": 10,
+        "hydro": 10,
+        "anemo": 10,
+        "geo": 10,
+        "physical": 10
+      },
+      "stats_by_level": {
+        "1": {
+          "hp": 88,
+          "atk": 51,
+          "def": 505
+        },
+        "10": {
+          "hp": 347,
+          "atk": 136,
+          "def": 550
+        },
+        "20": {
+          "hp": 1021,
+          "atk": 335,
+          "def": 600
+        },
+        "30": {
+          "hp": 1902,
+          "atk": 546,
+          "def": 650
+        },
+        "40": {
+          "hp": 3415,
+          "atk": 817,
+          "def": 700
+        },
+        "50": {
+          "hp": 6292,
+          "atk": 1149,
+          "def": 750
+        },
+        "60": {
+          "hp": 10631,
+          "atk": 1535,
+          "def": 800
+        },
+        "70": {
+          "hp": 17583,
+          "atk": 2041,
+          "def": 850
+        },
+        "80": {
+          "hp": 28364,
+          "atk": 2965,
+          "def": 900
+        },
+        "90": {
+          "hp": 44520,
+          "atk": 3806,
+          "def": 950
+        },
+        "95": {
+          "hp": 54514,
+          "atk": 4366,
+          "def": 975
+        },
+        "98": {
+          "hp": 61801,
+          "atk": 4767,
+          "def": 990
+        },
+        "100": {
+          "hp": 66552,
+          "atk": 4924,
+          "def": 1000
+        }
+      },
+      "kill_drop_id": 22010014,
       "sources": {
         "source_types": [
           "world_monster",
@@ -277320,6 +282414,7 @@
         21010405,
         21010481,
         21010482,
+        21010490,
         21010501,
         21010502,
         21010503,
@@ -277354,6 +282449,7 @@
         21011201,
         21011202,
         21011281,
+        21011290,
         21011301,
         21011302,
         21011381,
@@ -277407,6 +282503,7 @@
         21020503,
         21020581,
         21020590,
+        21020591,
         21020601,
         21020602,
         21020681,
@@ -277522,6 +282619,7 @@
         22040202,
         22040203,
         22040205,
+        22040207,
         22050101,
         22050102,
         22050103,
@@ -277530,6 +282628,7 @@
         22050203,
         22050204,
         22050205,
+        22050207,
         22060101,
         22060102,
         22070101,
@@ -277663,6 +282762,7 @@
         23010602,
         23010603,
         23010604,
+        23010690,
         23011101,
         23011102,
         23011301,
@@ -277679,6 +282779,7 @@
         23040102,
         23050101,
         23060101,
+        23060190,
         23060201,
         23060301,
         23060302,
@@ -277999,6 +283100,7 @@
         24065790,
         24065791,
         24065792,
+        24065793,
         24065801,
         24065802,
         24065803,
@@ -278340,6 +283442,7 @@
         25110203,
         25110291,
         25110292,
+        25110293,
         25110301,
         25110302,
         25110391,
@@ -278352,6 +283455,7 @@
         25130103,
         25130104,
         25130191,
+        25130192,
         25130201,
         25130202,
         25130203,
@@ -278440,6 +283544,7 @@
         25133803,
         25134601,
         25134602,
+        25134603,
         25134604,
         25134605,
         25134606,
@@ -278472,6 +283577,7 @@
         25137005,
         25137006,
         25137091,
+        25137092,
         25137101,
         25137102,
         25137103,
@@ -278489,6 +283595,7 @@
         25139003,
         25139004,
         25139005,
+        25139006,
         25139101,
         25139102,
         25139103,
@@ -278591,6 +283698,7 @@
         25410282,
         25410291,
         25410292,
+        25410293,
         25410301,
         25410302,
         25410303,
@@ -278740,6 +283848,7 @@
         26010106,
         26010111,
         26010190,
+        26010191,
         26010201,
         26010211,
         26010221,
@@ -279019,6 +284128,7 @@
         26220301,
         26220302,
         26220303,
+        26220304,
         26230101,
         26230201,
         26230202,
@@ -279034,6 +284144,7 @@
         26240201,
         26240202,
         26240290,
+        26240291,
         26240301,
         26240302,
         26240303,
@@ -279103,15 +284214,19 @@
         26302104,
         26302105,
         26302106,
+        26302107,
         26310101,
         26310102,
         26310201,
         26310202,
+        26310203,
         26310301,
         26310302,
+        26310303,
         26310401,
         26310402,
         26310403,
+        26310404,
         26310501,
         26310502,
         26310503,
@@ -279124,10 +284239,17 @@
         26310603,
         26310701,
         26310702,
+        26310703,
         26310801,
         26310802,
+        26310803,
         26310901,
         26310902,
+        26311001,
+        26311002,
+        26311003,
+        26311004,
+        26311005,
         28010209,
         28010210,
         28010211,
@@ -279821,6 +284943,15 @@
         29150103,
         29150104,
         29160101,
+        29170101,
+        29170102,
+        29170103,
+        29170201,
+        29170301,
+        29170401,
+        29170501,
+        29170601,
+        29170701,
         84001011,
         84001012,
         84001021,
@@ -279923,9 +285054,15 @@
         84609011,
         84609012,
         84612021,
+        84620012,
+        84621012,
+        84622012,
         84622032,
+        84623012,
         84623031,
         84623032,
+        84624012,
+        84625012,
         84626012,
         84626022,
         84626082,
@@ -279948,7 +285085,7 @@
         84803091,
         84803092
       ],
-      "count": 2939
+      "count": 2982
     },
     "dungeon_preview": {
       "monster_ids": [
@@ -280057,7 +285194,6 @@
         22110202,
         22110302,
         22110403,
-        22132002,
         23010101,
         23010201,
         23010301,
@@ -280071,6 +285207,7 @@
         23040101,
         23050101,
         24010101,
+        24010110,
         24010201,
         24010301,
         24020101,
@@ -280195,7 +285332,7 @@
         26160302,
         26270101,
         26310503,
-        26310603,
+        26311002,
         28021802,
         29010101,
         29010102,
@@ -280220,9 +285357,10 @@
         29121101,
         29121201,
         29130202,
-        29150102
+        29150102,
+        29170103
       ],
-      "count": 269,
+      "count": 270,
       "by_dungeon": {
         "1": [
           20011001,
@@ -280274,7 +285412,7 @@
           22070301
         ],
         "74": [
-          22132002
+          24010110
         ],
         "75": [
           25135203
@@ -280283,7 +285421,7 @@
           25134602
         ],
         "77": [
-          26310603
+          26311002
         ],
         "78": [
           25133802
@@ -280522,6 +285660,18 @@
         ],
         "176": [
           29150102
+        ],
+        "178": [
+          29170103
+        ],
+        "179": [
+          29170103
+        ],
+        "180": [
+          29170103
+        ],
+        "181": [
+          29170103
         ],
         "1001": [
           21010301,
@@ -283728,9 +288878,15 @@
         84609011,
         84609012,
         84612021,
+        84620012,
+        84621012,
+        84622012,
         84622032,
+        84623012,
         84623031,
         84623032,
+        84624012,
+        84625012,
         84626012,
         84626022,
         84626082,
@@ -283753,7 +288909,7 @@
         84803091,
         84803092
       ],
-      "count": 124
+      "count": 130
     },
     "hunting": {
       "monster_ids": [
@@ -283840,9 +288996,10 @@
         26270301,
         26300501,
         26302101,
-        26310501
+        26310501,
+        26311001
       ],
-      "count": 32
+      "count": 33
     }
   }
 }

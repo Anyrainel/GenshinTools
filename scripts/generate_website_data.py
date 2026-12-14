@@ -132,16 +132,19 @@ def generate(
                 root,
             )
         )
-    else:
-        commands.append(
+    commands.extend(
+        [
+            (
+                "Complete formal-source catalog promotions",
+                [sys.executable, str(root / "scripts" / "released_catalog.py")]
+                + (["--cached-sources"] if cached_sources else []),
+                root,
+            ),
             (
                 "Rebuild artifact half sets from existing game JSON",
                 [sys.executable, str(root / "scripts" / "codedump.py"), "--half-set"],
                 root,
-            )
-        )
-    commands.extend(
-        [
+            ),
             (
                 "Regenerate character metadata",
                 [sys.executable, str(root / "scripts" / "gen_char_info.py")],

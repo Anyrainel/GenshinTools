@@ -1,3 +1,4 @@
+import { isPreviewEnhancedCharacter } from "@/domain/reference/catalog";
 import {
   DirectFormula,
   LunarDirectFormula,
@@ -6,8 +7,240 @@ import {
 import { CharacterBase } from "../core/implModel";
 import { RegisterCharacter, resolveOption } from "../core/registry";
 import { DynamicCapScalingBuff, ScalingBuff, StatBuff } from "../core/statBuff";
+import type { TeamMeta } from "../core/teamMeta";
 import type { ComboTemplate, FormulaEntry, OptionDef } from "../types";
-import { cbs } from "./helpers";
+import { ALL_ELEMENTAL_FILTER, cbs } from "./helpers";
+
+const pingmoOption = {
+  label: { zh: "造景与涤尘生成窗口", en: "Scenery and Cleansing Window" },
+  choices: [
+    { value: "20", label: { zh: "完整20秒", en: "Full 20s" } },
+    { value: "10", label: { zh: "前10秒", en: "First 10s" } },
+    {
+      value: "0",
+      label: { zh: "仅爆发初始3层", en: "Burst's Initial 3 Stacks" },
+    },
+  ] as const,
+} satisfies OptionDef;
+
+@RegisterCharacter("pingmo", pingmoOption)
+class Pingmo extends CharacterBase {
+  private readonly window = Number(resolveOption(pingmoOption, this.option));
+  private readonly liyueReduction =
+    Math.min(
+      Object.entries(this.teamMeta.regions).filter(
+        ([id, region]) => id !== this.charId && region === "Liyue"
+      ).length,
+      2
+    ) * 0.4;
+  // Count complete source intervals. Alternate the shared E-generated motes
+  // between Lotus and Pavilion; Q's additional Qin has its own interval.
+  // This is a sustained-trigger rotation estimate, not an animation timetable.
+  private readonly motes = Math.floor(
+    this.window / (3.2 - this.liyueReduction)
+  );
+  private readonly qin = Math.floor(this.window / (3.4 - this.liyueReduction));
+  private readonly cleansingBudget = 3 + this.motes + this.qin;
+
+  get buffs() {
+    const buffs: StatBuff[] = [
+      new ScalingBuff(
+        cbs(this, "P2", ["Q"]),
+        { receiver: "team", filter: ALL_ELEMENTAL_FILTER },
+        [],
+        "atk",
+        "dmg%",
+        0.00016,
+        0.4
+      ),
+    ];
+    const recipients = this.teamMeta.characters.filter(
+      (charId) =>
+        charId === this.charId ||
+        (this.teamMeta.hasAccord() &&
+          (this.constellation >= 2 || this.teamMeta.isEnlightened(charId)))
+    );
+    for (const charId of recipients) {
+      for (const onField of [true, false]) {
+        const scale =
+          this.param("E", onField ? 2 : 3) *
+          (this.constellation >= 2 ? 1.5 : 1);
+        buffs.push(
+          new ScalingBuff(
+            {
+              ...cbs(this, "E", ["E", "Q"]),
+              maxStacks: this.cleansingBudget,
+              stackGroup: `pingmo-cleansing:${charId}`,
+            },
+            {
+              receiver: onField ? "teamOnField" : "teamOffField",
+              charId,
+              filter: {
+                abilities: onField
+                  ? ["normal", "charge", "plunge"]
+                  : ["skill", "burst"],
+              },
+            },
+            [],
+            "atk",
+            "baseDmg",
+            scale,
+            // E identifies the cap as usable ATK. C1 raises that input cap;
+            // an output cap of 3000 would lower E10's ordinary 3283.25 cap.
+            (this.constellation >= 1 ? 3000 : 2500) * scale
+          )
+        );
+      }
+      if (this.constellation >= 6) {
+        buffs.push(
+          new StatBuff(
+            cbs(this, "C6", ["E", "Q"]),
+            { receiver: "team", charId },
+            [{ key: "cd", value: 1 }]
+          )
+        );
+      }
+    }
+    if (this.teamMeta.hasGrandAccord()) {
+      for (const charId of this.teamMeta.characters.filter((id) =>
+        this.teamMeta.isEnlightened(id)
+      )) {
+        buffs.push(
+          new StatBuff(
+            cbs(this, "P4", ["E", "Q"]),
+            { receiver: "team", charId },
+            [{ key: "atk%", value: 0.3 }]
+          )
+        );
+      }
+    }
+    if (this.constellation >= 1) {
+      buffs.push(
+        new StatBuff(cbs(this, "C1", ["Q"]), { receiver: "self" }, [
+          { key: "atk%", value: 0.2 + (this.window > 0 ? 0.3 : 0) },
+        ])
+      );
+    }
+    if (this.constellation >= 4 && this.window > 0) {
+      buffs.push(
+        new StatBuff(cbs(this, "C4", ["Q"]), { receiver: "team" }, [
+          { key: "defReduction%", value: 0.3 },
+        ])
+      );
+    }
+    if (this.constellation >= 6) {
+      buffs.push(
+        new ScalingBuff(
+          { ...cbs(this, "C6", ["Q"]), maxStacks: 7 },
+          { receiver: "selfOnField", filter: { abilities: ["normal"] } },
+          [],
+          "atk",
+          "baseDmg",
+          3.6
+        )
+      );
+    }
+    return buffs;
+  }
+
+  protected readonly formulaMap = (() => {
+    const normalElement = this.constellation >= 6 ? "Hydro" : "Physical";
+    return {
+      "pingmo-normal": {
+        label: { zh: "普攻五段", en: "Normal N5" },
+        parts: [1, 2, 3, 4, 5].map((stage) => ({
+          formula: new DirectFormula(this.param("A", stage), {
+            element: normalElement,
+            ability: "normal",
+            reaction: "none",
+          }),
+          hits: stage === 3 ? 3 : 1,
+        })),
+      },
+      "pingmo-charge": {
+        label: { zh: "重击", en: "Charged Attack" },
+        parts: [
+          {
+            formula: new DirectFormula(this.param("A", 6), {
+              element: normalElement,
+              ability: "charge",
+              reaction: "none",
+            }),
+          },
+        ],
+      },
+      "pingmo-plunge-high": {
+        label: { zh: "高空下落", en: "High Plunge" },
+        parts: [
+          {
+            formula: new DirectFormula(this.param("A", 9), {
+              element: normalElement,
+              ability: "plunge",
+              reaction: "none",
+            }),
+          },
+        ],
+      },
+      "pingmo-skill": {
+        label: { zh: "E伤害", en: "E Skill" },
+        parts: [
+          {
+            formula: new DirectFormula(this.param("E", 1), {
+              element: "Hydro",
+              ability: "skill",
+              reaction: "none",
+            }),
+          },
+        ],
+      },
+      "pingmo-burst": {
+        label: { zh: "Q伤害", en: "Q Burst" },
+        parts: [
+          {
+            formula: new DirectFormula(this.param("Q", 1), {
+              element: "Hydro",
+              ability: "burst",
+              reaction: "none",
+            }),
+          },
+        ],
+      },
+      ...Object.fromEntries(
+        [
+          ["lotus", 2, "池中荷", "Lake Lotus"],
+          ["pavilion", 3, "山中亭", "Mountain Pavilion"],
+          ["qin", 4, "树下琴", "Arbored Zithersong"],
+        ].map(([id, param, zh, en]) => [
+          `pingmo-${id}`,
+          {
+            label: { zh: `Q${zh}`, en: `Q ${en}` },
+            parts: [
+              {
+                formula: new DirectFormula(this.param("Q", Number(param)), {
+                  element: "Hydro",
+                  ability: "burst",
+                  reaction: "none",
+                }),
+                offField: true,
+              },
+            ],
+          },
+        ])
+      ),
+    } satisfies Record<string, FormulaEntry>;
+  })();
+
+  protected override get comboDescriptor(): ComboTemplate {
+    return [
+      { id: "pingmo-skill", count: 1 },
+      { id: "pingmo-burst", count: 1 },
+      { id: "pingmo-normal", count: 0, bonus: [{ minC: 6, delta: 1 }] },
+      { id: "pingmo-lotus", count: Math.ceil(this.motes / 2) },
+      { id: "pingmo-pavilion", count: Math.floor(this.motes / 2) },
+      { id: "pingmo-qin", count: this.qin },
+    ];
+  }
+}
 
 const zibaiOption = {
   label: { zh: "时隙浮光消耗", en: "Float-Light Points" },
@@ -280,6 +513,8 @@ const xianyunOption = {
 
 @RegisterCharacter("xianyun", xianyunOption)
 class Xianyun extends CharacterBase {
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
   private readonly stormPinionStacks = resolveOption(
     xianyunOption,
     this.option
@@ -292,13 +527,30 @@ class Xianyun extends CharacterBase {
       new StatBuff(
         cbs(this, "P1", ["E"]),
         { receiver: "team", filter: { abilities: ["plunge"] } },
-        [{ key: "cr", value: crByStacks[this.stormPinionStacks] }]
+        [
+          { key: "cr", value: crByStacks[this.stormPinionStacks] },
+          ...(this.enlightened
+            ? [
+                {
+                  key: "cd" as const,
+                  value: { "1": 0.28, "2": 0.32, "3": 0.36, "4": 0.4 }[
+                    this.stormPinionStacks
+                  ],
+                },
+              ]
+            : []),
+        ]
       ),
       // P2: Q Starwicker → Plunge Base DMG +200% ATK (max 9000)
       // C2: Enhances to 400% ATK (max 18000)
       // Q starts with 8 Adeptal Assistance stacks, consumed 1 per plunge
       new ScalingBuff(
-        { ...cbs(this, "P2/C2", ["Q"]), maxStacks: 8 },
+        // The default E action supplies one C4 stack refill (up to two
+        // across repeated Driftcloud Waves in a longer rotation).
+        {
+          ...cbs(this, "P2/C2", ["Q"]),
+          maxStacks: 8 + (this.enlightened && this.constellation >= 4 ? 1 : 0),
+        },
         { receiver: "teamOnField", filter: { abilities: ["plunge"] } },
         [],
         "atk",
@@ -315,6 +567,19 @@ class Xianyun extends CharacterBase {
           { key: "atk%", value: 0.2 },
         ])
       );
+      if (this.accord) {
+        for (const charId of this.teamMeta.characters.filter(
+          (id) => id !== this.charId && this.teamMeta.isEnlightened(id)
+        )) {
+          buffs.push(
+            new StatBuff(
+              cbs(this, "C2", ["E"]),
+              { receiver: "other", charId },
+              [{ key: "atk%", value: 0.5 }]
+            )
+          );
+        }
+      }
     }
 
     // C6: Driftcloud Wave (Plunge) CD +70%
@@ -324,6 +589,28 @@ class Xianyun extends CharacterBase {
           cbs(this, "C6", ["E"]),
           { receiver: "selfOnField", filter: { abilities: ["plunge"] } },
           [{ key: "cd", value: 0.7 }]
+        )
+      );
+      if (this.accord) {
+        buffs.push(
+          new StatBuff(cbs(this, "C6", ["E"]), { receiver: "team" }, [
+            { key: "defReduction%", value: 0.3 },
+          ])
+        );
+      }
+    }
+
+    if (this.enlightened && this.teamMeta.hasGrandAccord()) {
+      // Each party element can be active for a Starwicker hit. The debuffs
+      // last 4.5s and are separate by element, so retain their peak windows.
+      const elements = [
+        ...new Set(Object.values(this.teamMeta.elements)),
+      ].filter((element) => element !== undefined);
+      buffs.push(
+        new StatBuff(
+          cbs(this, "P4", ["Q"]),
+          { receiver: "team", filter: { elements } },
+          [{ key: "resReduction%", value: 0.4 }]
         )
       );
     }
@@ -387,6 +674,18 @@ class Xianyun extends CharacterBase {
       },
       "xianyun-q-starwicker": {
         label: { zh: "Q竹星伤害", en: "Q Starwicker DMG" },
+        parts: [
+          {
+            formula: new DirectFormula(this.param("Q", 2), burstTag),
+            offField: true,
+          },
+        ],
+      },
+      "xianyun-q-double-proc": {
+        label: { zh: "双命中额外竹星", en: "Double-Hit Starwicker" },
+        when: this.enlightened,
+        // P2/C2 consumes an additional Assistance stack after two qualifying
+        // plunge hits within 0.4s. The caller selects the actual proc count.
         parts: [
           {
             formula: new DirectFormula(this.param("Q", 2), burstTag),
@@ -550,13 +849,18 @@ const yelanOption = {
 @RegisterCharacter("yelan", yelanOption)
 class Yelan extends CharacterBase {
   private readonly o = resolveOption(yelanOption, this.option, this.teamMeta);
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
   readonly buffs = (() => {
     const elements = new Set(Object.values(this.teamMeta.elements));
     const count = elements.size;
     const p1Bonus = count === 4 ? 0.3 : count * 0.06;
 
     // P2: on-field DMG +1%, ramping +3.5%/s, max 50%. Option is the actual DMG% value.
-    const dmgBonus = Number(this.o) / 100;
+    // Four timed Breakthrough arrows plus C2's eight arrows supply at least
+    // ten qualifying hits in the modeled 15s window, reaching the 40% cap.
+    const dmgBonus =
+      Number(this.o) / 100 + (this.accord && this.constellation >= 2 ? 0.4 : 0);
 
     const buffs: StatBuff[] = [
       // P1: +6%/12%/18%/30% Max HP based on unique element count
@@ -569,11 +873,26 @@ class Yelan extends CharacterBase {
       ]),
     ];
 
+    if (this.accord) {
+      buffs.push(
+        new StatBuff(cbs(this, "P2", ["Q"]), { receiver: "teamOffField" }, [
+          { key: "dmg%", value: dmgBonus * 0.6 },
+        ])
+      );
+    }
+    if (this.enlightened && this.constellation >= 1) {
+      buffs.push(
+        new StatBuff(cbs(this, "C1", ["E"]), { receiver: "team" }, [
+          { key: "em", value: 80 },
+        ])
+      );
+    }
+
     if (this.constellation >= 4) {
       // C4: 10% team Max HP per marked enemy, max 40%. Assume 40% for optimization.
       buffs.push(
         new StatBuff(cbs(this, "C4", ["E"]), { receiver: "team" }, [
-          { key: "hp%", value: 0.4 },
+          { key: "hp%", value: this.enlightened ? 0.6 : 0.4 },
         ])
       );
     }
@@ -589,8 +908,65 @@ class Yelan extends CharacterBase {
     const c6BarbMult = barbMult * 1.56;
 
     const qThrowMult = this.param("Q", 2);
+    const barbBuffs: StatBuff[] = [];
+    if (this.enlightened && this.teamMeta.hasGrandAccord()) {
+      barbBuffs.push(
+        new StatBuff(cbs(this, "P4", ["E", "Q"]), { receiver: "self" }, [
+          { key: "dmg%", value: 0.6 },
+        ])
+      );
+    }
+    if (this.accord && this.constellation >= 6) {
+      barbBuffs.push(
+        new StatBuff(cbs(this, "C6", ["Q"]), { receiver: "self" }, [
+          { key: "cd", value: 1 },
+        ])
+      );
+    }
 
     const formulas: Record<string, FormulaEntry> = {
+      "yelan-q-initial": {
+        label: { zh: "Q施放伤害", en: "Q Initial DMG" },
+        when: this.enlightened,
+        parts: [
+          {
+            formula: new DirectFormula(
+              this.param("Q", 1),
+              { element: "Hydro", ability: "burst", reaction: "none" },
+              "hp"
+            ),
+          },
+        ],
+      },
+      "yelan-enlightened-barb": {
+        label: { zh: "玲珑破局矢", en: "Exquisite Breakthrough Barb" },
+        when: this.accord,
+        parts: [
+          {
+            formula: new DirectFormula(
+              0.08,
+              { element: "Hydro", ability: "burst", reaction: "none" },
+              "hp"
+            ),
+            offField: true,
+            bespokeBuffs: barbBuffs,
+          },
+        ],
+      },
+      "yelan-breakthrough-barb": {
+        label: { zh: "破局矢", en: "Breakthrough Barb" },
+        when: this.enlightened,
+        parts: [
+          {
+            formula: new DirectFormula(
+              barbMult,
+              { element: "Hydro", ability: "charge", reaction: "none" },
+              "hp"
+            ),
+            bespokeBuffs: barbBuffs,
+          },
+        ],
+      },
       "yelan-skill": {
         label: { zh: "E伤害", en: "E" },
         parts: [
@@ -654,6 +1030,7 @@ class Yelan extends CharacterBase {
           ),
           hits: 8,
           offField: true,
+          ...(this.accord && { bespokeBuffs: barbBuffs }),
         },
       ],
     };
@@ -671,6 +1048,7 @@ class Yelan extends CharacterBase {
             "hp"
           ),
           hits: 8,
+          ...(this.accord && { bespokeBuffs: barbBuffs }),
         },
       ],
     };
@@ -689,6 +1067,7 @@ class Yelan extends CharacterBase {
             "hp"
           ),
           hits: 5,
+          ...(this.enlightened && { bespokeBuffs: barbBuffs }),
         },
       ],
     };
@@ -700,28 +1079,59 @@ class Yelan extends CharacterBase {
   protected override get comboDescriptor(): ComboTemplate {
     return [
       { id: "yelan-skill", count: 1 },
+      ...(this.enlightened ? [{ id: "yelan-q-initial", count: 1 }] : []),
       { id: "yelan-burst-throw", count: 15 },
+      ...(this.accord
+        ? [
+            // Start with Breakthrough, then recover it four seconds after each
+            // consumption: timed procs at approximately 1/5/9/13s.
+            { id: "yelan-enlightened-barb", count: 4 },
+            { id: "yelan-c2-arrow", count: 0, bonus: [{ minC: 2, delta: 1 }] },
+            { id: "yelan-c6-barb", count: 0, bonus: [{ minC: 6, delta: 1 }] },
+          ]
+        : []),
     ];
   }
 }
 
 const xiaoOption = {
-  label: { zh: "E层数", en: "E Stacks" },
+  label: { zh: "E层数与受击层数", en: "E and Damage-Taken Stacks" },
   choices: [
     { value: "3", label: { zh: "3层", en: "3 stacks" } },
     { value: "2", label: { zh: "2层", en: "2 stacks" } },
+    ...[2, 3].flatMap((eStacks) =>
+      [1, 2, 3].map((hits) => ({
+        value: `${eStacks}-hit${hits}`,
+        label: {
+          zh: `E ${eStacks}层，受击${hits}层`,
+          en: `E ${eStacks}, Damage Taken ${hits}`,
+        },
+        when: (tm: TeamMeta) =>
+          tm.isPreviewEnhanced("xiao") && (tm.constellations.xiao ?? 0) >= 2,
+      }))
+    ),
   ] as const,
 } satisfies OptionDef;
 
 @RegisterCharacter("xiao", xiaoOption)
 class Xiao extends CharacterBase {
-  private readonly p2Stacks = Number(resolveOption(xiaoOption, this.option));
+  private readonly selectedStacks = resolveOption(
+    xiaoOption,
+    this.option,
+    this.teamMeta
+  );
+  private readonly p2Stacks = Number(this.selectedStacks.split("-")[0]);
+  private readonly damageTakenStacks = Number(
+    this.selectedStacks.match(/hit(\d)/)?.[1] ?? 0
+  );
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
 
   readonly buffs = [
     // P1: During Q, all DMG +5%, +5% per 3s, max 25%
     // Average over 15s duration ≈ 15%
     new StatBuff(cbs(this, "P1", ["Q"]), { receiver: "selfOnField" }, [
-      { key: "dmg%", value: 0.15 },
+      { key: "dmg%", value: this.enlightened ? 0.25 : 0.15 },
     ]),
     // P2: Using E increases E DMG by 15% per stack (max 3 stacks)
     new StatBuff(
@@ -739,6 +1149,26 @@ class Xiao extends CharacterBase {
       },
       [{ key: "dmg%", value: this.param("Q", 1) }]
     ),
+    ...(this.enlightened
+      ? [
+          new StatBuff(
+            cbs(this, "P2", ["E"]),
+            { receiver: "self", filter: { abilities: ["skill"] } },
+            [{ key: "baseDmg%", value: 0.5 }]
+          ),
+        ]
+      : []),
+    ...(this.enlightened &&
+    this.constellation >= 2 &&
+    this.damageTakenStacks > 0
+      ? [
+          new StatBuff(
+            cbs(this, "C2", ["taking-dmg"]),
+            { receiver: "selfOnField" },
+            [{ key: "cd", value: 0.25 * this.damageTakenStacks }]
+          ),
+        ]
+      : []),
   ];
 
   // High Plunge DMG (Lv10): 404.0%
@@ -753,6 +1183,15 @@ class Xiao extends CharacterBase {
               element: "Anemo", // Q converts PHY to Anemo
               ability: "plunge",
               reaction: "none",
+            }),
+            ...(this.accord && {
+              bespokeBuffs: [
+                new StatBuff(
+                  cbs(this, "P4", ["E", "Q"]),
+                  { receiver: "self" },
+                  [{ key: "baseDmg%", value: 0.2 }]
+                ),
+              ],
             }),
           },
         ],
@@ -769,6 +1208,19 @@ class Xiao extends CharacterBase {
           },
         ],
       },
+      "xiao-enlightened-feather": {
+        label: { zh: "奋羽额外下落伤害", en: "Soaring Feather DMG" },
+        when: this.accord,
+        parts: [
+          {
+            formula: new DirectFormula(this.constellation >= 6 ? 1.8 : 4.5, {
+              element: "Anemo",
+              ability: "plunge",
+              reaction: "none",
+            }),
+          },
+        ],
+      },
     };
   })();
 
@@ -777,6 +1229,9 @@ class Xiao extends CharacterBase {
     return [
       { id: "xiao-skill", count: 2 },
       { id: "xiao-plunge-high", count: 11 },
+      // EE + Q grants three Feathers. At C6 they are released together;
+      // extra E resets can be modeled by editing the E/Feather action counts.
+      ...(this.accord ? [{ id: "xiao-enlightened-feather", count: 3 }] : []),
     ];
   }
 }
@@ -797,6 +1252,8 @@ const zhongliOption = {
 
 @RegisterCharacter("zhongli", zhongliOption)
 class Zhongli extends CharacterBase {
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
   // At C1+, two steles can coexist and resonate with each other (always active)
   private readonly hasResonance =
     this.constellation >= 1 ||
@@ -820,6 +1277,38 @@ class Zhongli extends CharacterBase {
       "baseDmg",
       0.0139
     ),
+    ...(this.accord
+      ? [
+          new ScalingBuff(
+            cbs(this, "P4", ["E"]),
+            { receiver: "team" },
+            [],
+            "hp",
+            "resReduction%",
+            0.0025 / 1000,
+            0.1
+          ),
+        ]
+      : []),
+    ...(this.enlightened && this.constellation >= 4
+      ? [
+          new StatBuff(cbs(this, "C4", ["Q"]), { receiver: "self" }, [
+            { key: "hp%", value: 0.5 },
+          ]),
+          new StatBuff(
+            cbs(this, "C4", ["Q"]),
+            { receiver: "self", filter: { abilities: ["burst"] } },
+            [{ key: "dmg%", value: 2 }]
+          ),
+        ]
+      : []),
+    ...(this.accord && this.constellation >= 2
+      ? [
+          new StatBuff(cbs(this, "C2", ["E"]), { receiver: "teamOnField" }, [
+            { key: "dmg%", value: 0.5 },
+          ]),
+        ]
+      : []),
   ];
 
   protected readonly formulaMap = (() => {
@@ -875,7 +1364,7 @@ class Zhongli extends CharacterBase {
           zh: "E共鸣",
           en: "E Resonance",
         },
-        when: this.hasResonance,
+        when: this.hasResonance || this.accord,
         parts: [
           {
             formula: new DirectFormula(
@@ -886,6 +1375,34 @@ class Zhongli extends CharacterBase {
             ),
             offField: true,
           },
+          ...(this.accord
+            ? [
+                {
+                  formula: new DirectFormula(0.259, geoSkillTag, "hp"),
+                  offField: true,
+                  ...(this.constellation >= 1 && {
+                    bespokeBuffs: [
+                      new StatBuff(
+                        cbs(this, "C1", ["E"]),
+                        { receiver: "self" },
+                        [{ key: "baseDmg%", value: 0.3 }]
+                      ),
+                    ],
+                  }),
+                },
+                // Existing resonance actions represent two-second ticks. The
+                // C6 grant's 3.8s cooldown admits one lance every other tick.
+                ...(this.constellation >= 6
+                  ? [
+                      {
+                        formula: new DirectFormula(0.59, geoSkillTag, "hp"),
+                        hits: 0.5,
+                        offField: true,
+                      },
+                    ]
+                  : []),
+              ]
+            : []),
         ],
       },
       "zhongli-burst": {
@@ -907,7 +1424,11 @@ class Zhongli extends CharacterBase {
   // Rotation: hE > Q > ~10 resonance ticks (shield support, 20s rotation)
   protected override get comboDescriptor(): ComboTemplate {
     return [
-      { id: "zhongli-hold", count: 1 },
+      {
+        id: "zhongli-hold",
+        count: 1,
+        ...(this.enlightened ? { bonus: [{ minC: 1, delta: 1 }] } : {}),
+      },
       { id: "zhongli-resonance", count: 10 },
       { id: "zhongli-burst", count: 1 },
     ];
@@ -917,25 +1438,94 @@ class Zhongli extends CharacterBase {
 // 5-Star Character Implementations
 
 const huTaoOption = {
-  label: { zh: "生命值状态", en: "HP State" },
+  label: { zh: "生命值与普攻节奏", en: "HP and Normal-Attack Sequence" },
   choices: [
-    { value: "low", label: { zh: "生命值 ≤ 50%", en: "HP ≤ 50%" } },
-    { value: "high", label: { zh: "生命值 > 50%", en: "HP > 50%" } },
+    {
+      value: "low",
+      get label() {
+        return isPreviewEnhancedCharacter("hu_tao")
+          ? { zh: "生命值 < 50%", en: "HP < 50%" }
+          : { zh: "生命值 ≤ 50%", en: "HP ≤ 50%" };
+      },
+    },
+    {
+      value: "high",
+      get label() {
+        return isPreviewEnhancedCharacter("hu_tao")
+          ? { zh: "生命值 > 75%", en: "HP > 75%" }
+          : { zh: "生命值 > 50%", en: "HP > 50%" };
+      },
+    },
     {
       value: "1",
       label: { zh: "生命值为 1 (C6触发)", en: "HP = 1 (C6 Triggered)" },
       when: (tm) => (tm.constellations.hu_tao ?? 0) >= 6,
+    },
+    {
+      value: "medium",
+      label: { zh: "50% ≤ HP ≤ 75%", en: "50% ≤ HP ≤ 75%" },
+      when: (tm) => tm.isPreviewEnhanced("hu_tao"),
+    },
+    {
+      value: "recovered",
+      label: { zh: "低血回复后8秒", en: "8s After Low-HP Recovery" },
+      when: (tm) => tm.isPreviewEnhanced("hu_tao"),
+    },
+    {
+      value: "low-n4",
+      label: { zh: "低血，N4重击", en: "Low HP, N4C" },
+      when: (tm) =>
+        tm.isPreviewEnhanced("hu_tao") &&
+        tm.hasAccord() &&
+        (tm.constellations.hu_tao ?? 0) >= 1,
+    },
+    {
+      value: "high-n4",
+      label: { zh: "高血，N4重击", en: "High HP, N4C" },
+      when: (tm) =>
+        tm.isPreviewEnhanced("hu_tao") &&
+        tm.hasAccord() &&
+        (tm.constellations.hu_tao ?? 0) >= 1,
+    },
+    {
+      value: "medium-n4",
+      label: { zh: "50% ≤ HP ≤ 75%，N4重击", en: "50% ≤ HP ≤ 75%, N4C" },
+      when: (tm) =>
+        tm.isPreviewEnhanced("hu_tao") &&
+        tm.hasAccord() &&
+        (tm.constellations.hu_tao ?? 0) >= 1,
+    },
+    {
+      value: "recovered-n4",
+      label: {
+        zh: "低血回复后8秒，N4重击",
+        en: "8s After Low-HP Recovery, N4C",
+      },
+      when: (tm) =>
+        tm.isPreviewEnhanced("hu_tao") &&
+        tm.hasAccord() &&
+        (tm.constellations.hu_tao ?? 0) >= 1,
     },
   ] as const,
 } satisfies OptionDef;
 
 @RegisterCharacter("hu_tao", huTaoOption)
 class HuTao extends CharacterBase {
-  private readonly hpState = resolveOption(huTaoOption, this.option);
+  private readonly selectedState = resolveOption(
+    huTaoOption,
+    this.option,
+    this.teamMeta
+  );
+  private readonly hpState = this.selectedState.replace(/-n4$/, "");
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
+  private readonly butterflyStacks = this.selectedState.endsWith("-n4") ? 4 : 1;
 
   readonly buffs = (() => {
     const isLowHP = this.hpState === "low" || this.hpState === "1";
-    const isC6Trigger = this.hpState === "1" && this.constellation >= 6;
+    const isC6Trigger =
+      this.constellation >= 6 &&
+      (this.hpState === "1" || (this.accord && isLowHP));
 
     const buffs: StatBuff[] = [
       // P1: After E ends, all party members except Hu Tao get CR +12%
@@ -958,12 +1548,97 @@ class HuTao extends CharacterBase {
       ),
     ];
 
+    if (this.enlightened) {
+      buffs.push(
+        new StatBuff(cbs(this, "P1", ["E"]), { receiver: "self" }, [
+          { key: "cr", value: 0.12 },
+        ])
+      );
+    }
+
     if (isLowHP) {
       // P2: Below 50% HP → +33% Pyro DMG
       buffs.push(
         new StatBuff(cbs(this, "P2", ["low-hp"]), { receiver: "selfOnField" }, [
-          { key: "pyro%", value: 0.33 },
+          { key: "pyro%", value: this.enlightened ? 0.44 : 0.33 },
         ])
+      );
+    }
+
+    if (
+      this.enlightened &&
+      (this.hpState === "medium" || this.hpState === "recovered")
+    ) {
+      buffs.push(
+        new StatBuff(cbs(this, "P2", ["low-hp"]), { receiver: "selfOnField" }, [
+          { key: "pyro%", value: this.hpState === "recovered" ? 0.44 : 0.33 },
+        ])
+      );
+    }
+
+    if (this.accord) {
+      buffs.push(
+        new StatBuff(
+          cbs(this, "P4", ["E"]),
+          { receiver: "selfOnField", filter: { abilities: ["normal"] } },
+          [{ key: "baseDmg%", value: 0.75 }]
+        ),
+        new StatBuff(
+          cbs(this, "P4", ["E"]),
+          { receiver: "selfOnField", filter: { abilities: ["charge"] } },
+          [{ key: "baseDmg%", value: 0.1 }]
+        )
+      );
+      if (this.constellation >= 1) {
+        buffs.push(
+          new StatBuff(
+            cbs(this, "C1", ["E"]),
+            {
+              receiver: "selfOnField",
+              filter: { abilities: ["normal", "charge"] },
+            },
+            [{ key: "dmg%", value: 0.33 }]
+          )
+        );
+      }
+      if (this.constellation >= 2) {
+        buffs.push(
+          new ScalingBuff(
+            cbs(this, "C2", ["E"]),
+            { receiver: "selfOnField", filter: { abilities: ["normal"] } },
+            [],
+            "hp",
+            "baseDmg",
+            0.03
+          ),
+          new ScalingBuff(
+            cbs(this, "C2", ["E"]),
+            { receiver: "selfOnField", filter: { abilities: ["charge"] } },
+            [],
+            "hp",
+            "baseDmg",
+            0.0333
+          )
+        );
+      }
+    }
+    if (this.enlightened && this.teamMeta.hasGrandAccord()) {
+      buffs.push(
+        new StatBuff(cbs(this, "P4", ["E", "Q"]), { receiver: "self" }, [
+          { key: "cd", value: 0.4 },
+        ])
+      );
+    }
+    if (this.enlightened && this.constellation >= 4) {
+      buffs.push(
+        new ScalingBuff(
+          cbs(this, "C4", ["Q"]),
+          { receiver: "selfOnField", filter: { abilities: ["burst"] } },
+          [],
+          "atk",
+          "baseDmg",
+          4.5
+        )
       );
     }
 
@@ -974,6 +1649,20 @@ class HuTao extends CharacterBase {
           { key: "cr", value: 1.0 },
         ])
       );
+      if (this.accord) {
+        buffs.push(
+          new ScalingBuff(
+            cbs(this, "C6", ["low-hp"]),
+            { receiver: "selfOnField" },
+            [],
+            "cr",
+            "cd",
+            1.5,
+            1.5,
+            1
+          )
+        );
+      }
     }
 
     return buffs;
@@ -1002,8 +1691,35 @@ class HuTao extends CharacterBase {
               ability: "charge",
               reaction: "none",
             }),
+            ...(this.accord &&
+              this.constellation >= 1 && {
+                bespokeBuffs: [
+                  new ScalingBuff(
+                    { ...cbs(this, "C1", ["normal", "charge"]), maxStacks: 3 },
+                    { receiver: "self" },
+                    [],
+                    "atk",
+                    "baseDmg",
+                    this.butterflyStacks * 0.3 +
+                      (this.butterflyStacks === 4 ? 3.8 : 0)
+                  ),
+                ],
+              }),
           },
         ],
+      },
+      "hutao-normal": {
+        label: { zh: "E普攻", en: "E Normals" },
+        when: this.enlightened,
+        parts: (this.butterflyStacks === 4 ? [1, 2, 3, 4] : [1]).map(
+          (index) => ({
+            formula: new DirectFormula(this.param("A", index), {
+              element: "Pyro",
+              ability: "normal",
+              reaction: "none",
+            }),
+          })
+        ),
       },
       "hutao-blood-blossom": {
         label: { zh: "E血梅香(单次)", en: "E Blood Blossom (x1)" },
@@ -1037,8 +1753,12 @@ class HuTao extends CharacterBase {
 
   // Rotation: E > 9×N1C > Q (Pyro vape carry, 9s E window)
   protected override get comboDescriptor(): ComboTemplate {
+    const charges = this.butterflyStacks === 4 ? 3 : 9;
     return [
-      { id: "hutao-charged", count: 9 },
+      // N1C retains the established nine-charge assumption. The optional N4C
+      // sequence estimates three four-normal strings in the nine-second E.
+      ...(this.enlightened ? [{ id: "hutao-normal", count: charges }] : []),
+      { id: "hutao-charged", count: charges },
       { id: "hutao-blood-blossom", count: 2 },
       { id: "hutao-burst", count: 1 },
     ];
@@ -1046,7 +1766,7 @@ class HuTao extends CharacterBase {
 }
 
 const shenheOption = {
-  label: { zh: "E技能类型", en: "E Skill Type" },
+  label: { zh: "E技能与霜霄诀层数", en: "E Type and Skyfrost Stacks" },
   choices: [
     {
       value: "both",
@@ -1055,12 +1775,34 @@ const shenheOption = {
     },
     { value: "press", label: { zh: "点按", en: "Press" } },
     { value: "hold", label: { zh: "长按", en: "Hold" } },
+    ...(["press", "hold", "both"] as const).flatMap((type) =>
+      [10, 50].map((stacks) => ({
+        value: `${type}-${stacks}`,
+        label: {
+          zh: `${{ press: "点按", hold: "长按", both: "点按+长按" }[type]}，霜霄诀${stacks}层`,
+          en: `${{ press: "Press", hold: "Hold", both: "Press+Hold" }[type]}, ${stacks} Skyfrost`,
+        },
+        when: (tm: TeamMeta) =>
+          tm.isPreviewEnhanced("shenhe") &&
+          (tm.constellations.shenhe ?? 0) >= 4,
+      }))
+    ),
   ] as const,
 } satisfies OptionDef;
 
 @RegisterCharacter("shenhe", shenheOption)
 class Shenhe extends CharacterBase {
-  private readonly eType = resolveOption(shenheOption, this.option);
+  private readonly selectedState = resolveOption(
+    shenheOption,
+    this.option,
+    this.teamMeta
+  );
+  private readonly eType = this.selectedState.split("-")[0];
+  private readonly skyfrostStacks = Number(
+    this.selectedState.split("-")[1] ?? 0
+  );
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
 
   readonly buffs = [
     // E: Icy Quill — ATK-based flat DMG added to Cryo hits
@@ -1072,6 +1814,12 @@ class Shenhe extends CharacterBase {
     ...Object.keys(this.teamMeta.elements).flatMap((charId) => {
       const scale = this.param("E", 3);
       const isC6 = this.constellation >= 6;
+      const elements =
+        this.accord && this.teamMeta.isEnlightened(charId)
+          ? (["Cryo", "Hydro"] as const)
+          : (["Cryo"] as const);
+      const pressQuota = this.enlightened && this.constellation >= 1 ? 7 : 5;
+      const holdQuota = this.enlightened && this.constellation >= 1 ? 10 : 7;
 
       // Pre-C6: all Cryo abilities share one quota pool.
       // C6: split into an unlimited Normal/Charged pool and a quota-limited
@@ -1113,13 +1861,18 @@ class Shenhe extends CharacterBase {
             ...cbs(this, "E", ["E"]),
             ...(internalKey && { internalKey }),
             ...(maxStacks != null && { maxStacks }),
+            ...(this.accord &&
+              isC6 &&
+              maxStacks != null && {
+                stackGroup: `shenhe-quill:${charId}:${internalKey}`,
+              }),
           },
           {
             receiver: "team" as const,
             charId,
-            filter: { elements: ["Cryo" as const], abilities: [...abilities] },
+            filter: { elements: [...elements], abilities: [...abilities] },
           },
-          [],
+          this.accord && isC6 ? [{ key: "cd", value: 0.7 }] : [],
           "atk",
           "baseDmg",
           scale
@@ -1127,17 +1880,28 @@ class Shenhe extends CharacterBase {
 
       return abilityGroups.flatMap((group) => {
         if (this.eType === "both") {
+          if (this.enlightened) {
+            // Sequential casts may spend both grants, but recasting refreshes
+            // the Quill effect: a hit receives its flat bonus and C6 CD once.
+            return [
+              buildQuill(
+                group.abilities,
+                `sequence${group.suffix}`,
+                group.capped ? pressQuota + holdQuota : undefined
+              ),
+            ];
+          }
           // Separate press (5 stacks) and hold (7 stacks) quills.
           return [
             buildQuill(
               group.abilities,
               `press${group.suffix}`,
-              group.capped ? 5 : undefined
+              group.capped ? pressQuota : undefined
             ),
             buildQuill(
               group.abilities,
               `hold${group.suffix}`,
-              group.capped ? 7 : undefined
+              group.capped ? holdQuota : undefined
             ),
           ];
         }
@@ -1145,7 +1909,11 @@ class Shenhe extends CharacterBase {
           buildQuill(
             group.abilities,
             group.suffix,
-            group.capped ? (this.eType === "press" ? 5 : 7) : undefined
+            group.capped
+              ? this.eType === "press"
+                ? pressQuota
+                : holdQuota
+              : undefined
           ),
         ];
       });
@@ -1158,40 +1926,60 @@ class Shenhe extends CharacterBase {
     ),
     // P2: Press E → team Skill/Burst DMG +15%; Hold E → team Normal/Charged/Plunge DMG +15%
     // C1+ "both" mode: both effects active (press+hold in same rotation)
-    ...(this.eType === "both"
+    ...(this.enlightened
       ? [
           new StatBuff(
-            cbs(this, "P2", ["E"]),
-            {
-              receiver: "team",
-              filter: { abilities: ["skill", "burst"] },
-            },
-            [{ key: "dmg%", value: 0.15 }]
-          ),
-          new StatBuff(
-            cbs(this, "P2", ["E"]),
-            {
-              receiver: "team",
-              filter: { abilities: ["normal", "charge", "plunge"] },
-            },
-            [{ key: "dmg%", value: 0.15 }]
-          ),
-        ]
-      : [
-          new StatBuff(
-            cbs(this, "P2", ["E"]),
+            cbs(this, this.accord && this.constellation >= 2 ? "P2/C2" : "P2", [
+              "E",
+            ]),
             {
               receiver: "team",
               filter: {
-                abilities:
-                  this.eType === "hold"
-                    ? ["normal", "charge", "plunge"]
-                    : ["skill", "burst"],
+                abilities: ["normal", "charge", "plunge", "skill", "burst"],
               },
             },
-            [{ key: "dmg%", value: 0.15 }]
+            [
+              {
+                key: "dmg%",
+                value: this.accord && this.constellation >= 2 ? 0.6 : 0.15,
+              },
+            ]
           ),
-        ]),
+        ]
+      : this.eType === "both"
+        ? [
+            new StatBuff(
+              cbs(this, "P2", ["E"]),
+              {
+                receiver: "team",
+                filter: { abilities: ["skill", "burst"] },
+              },
+              [{ key: "dmg%", value: 0.15 }]
+            ),
+            new StatBuff(
+              cbs(this, "P2", ["E"]),
+              {
+                receiver: "team",
+                filter: { abilities: ["normal", "charge", "plunge"] },
+              },
+              [{ key: "dmg%", value: 0.15 }]
+            ),
+          ]
+        : [
+            new StatBuff(
+              cbs(this, "P2", ["E"]),
+              {
+                receiver: "team",
+                filter: {
+                  abilities:
+                    this.eType === "hold"
+                      ? ["normal", "charge", "plunge"]
+                      : ["skill", "burst"],
+                },
+              },
+              [{ key: "dmg%", value: 0.15 }]
+            ),
+          ]),
     // Q: Enemies in field lose Cryo RES and Physical RES (talent-level-dependent: 6% at Lv1, 15% at Lv10)
     new StatBuff(
       cbs(this, "Q", ["Q"]),
@@ -1205,6 +1993,27 @@ class Shenhe extends CharacterBase {
             cbs(this, "C2", ["Q"]),
             { receiver: "teamOnField", filter: { elements: ["Cryo"] } },
             [{ key: "cd", value: 0.15 }]
+          ),
+        ]
+      : []),
+    ...(this.enlightened && this.teamMeta.hasGrandAccord()
+      ? [
+          new StatBuff(cbs(this, "P4", ["E", "Q"]), { receiver: "self" }, [
+            { key: "atk%", value: 0.3 },
+          ]),
+        ]
+      : []),
+    ...(this.enlightened && this.constellation >= 4 && this.skyfrostStacks > 0
+      ? [
+          new StatBuff(
+            cbs(this, "C4", ["E"]),
+            { receiver: "self", filter: { abilities: ["skill"] } },
+            [
+              { key: "dmg%", value: this.skyfrostStacks * 0.05 },
+              ...(this.skyfrostStacks >= 10
+                ? [{ key: "cr" as const, value: 1 }]
+                : []),
+            ]
           ),
         ]
       : []),
@@ -1274,20 +2083,56 @@ class Shenhe extends CharacterBase {
   }
 }
 
+const ganyuC4Choices = [
+  {
+    value: "50",
+    label: { zh: "50%", en: "50%" },
+    when: (tm) =>
+      tm.isPreviewEnhanced("ganyu") && (tm.constellations.ganyu ?? 0) >= 4,
+  },
+  {
+    value: "35",
+    label: { zh: "35%", en: "35%" },
+    when: (tm) =>
+      tm.isPreviewEnhanced("ganyu") && (tm.constellations.ganyu ?? 0) >= 4,
+  },
+  { value: "25", label: { zh: "25%", en: "25%" } },
+  { value: "20", label: { zh: "20%", en: "20%" } },
+  { value: "15", label: { zh: "15%", en: "15%" } },
+  { value: "10", label: { zh: "10%", en: "10%" } },
+  { value: "5", label: { zh: "5%", en: "5%" } },
+] as const satisfies OptionDef["choices"];
+
 const ganyuOption = {
-  label: { zh: "C4增伤", en: "C4 DMG Bonus" },
+  label: { zh: "C4增伤与双冰Q层数", en: "C4 Bonus and Double-Cryo Q Stacks" },
   choices: [
-    { value: "25", label: { zh: "25%", en: "25%" } },
-    { value: "20", label: { zh: "20%", en: "20%" } },
-    { value: "15", label: { zh: "15%", en: "15%" } },
-    { value: "10", label: { zh: "10%", en: "10%" } },
-    { value: "5", label: { zh: "5%", en: "5%" } },
+    ...ganyuC4Choices,
+    ...ganyuC4Choices.flatMap((choice) =>
+      [0, 2, 4].map((stacks) => ({
+        value: `${choice.value}-q${stacks}`,
+        label: {
+          zh: `C4 ${choice.label.zh}，Q ${stacks}层`,
+          en: `C4 ${choice.label.en}, Q ${stacks} stacks`,
+        },
+        when: (tm: TeamMeta) =>
+          tm.isPreviewEnhanced("ganyu") &&
+          tm.countByElement("Cryo") >= 2 &&
+          (!("when" in choice) || choice.when(tm)),
+      }))
+    ),
   ] as const,
 } satisfies OptionDef;
 
 @RegisterCharacter("ganyu", ganyuOption)
 class Ganyu extends CharacterBase {
   private readonly o = resolveOption(ganyuOption, this.option, this.teamMeta);
+  private readonly c4Bonus = Number(this.o.split("-")[0]) / 100;
+  private readonly qRampStacks = Number(this.o.match(/q(\d)/)?.[1] ?? 4);
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
+  private readonly lotusQuota = this.constellation >= 2 ? 3 : 2;
+  private readonly giantIcicles =
+    this.enlightened && this.teamMeta.countByElement("Cryo") === 1;
   readonly buffs = [
     // P1: After Frostflake Arrow, next Frostflake +20% CR for 5s
     new StatBuff(
@@ -1309,11 +2154,46 @@ class Ganyu extends CharacterBase {
           ),
         ]
       : []),
+    ...(this.enlightened
+      ? this.teamMeta.characters
+          .filter((id) => this.teamMeta.isEnlightened(id))
+          .map(
+            (charId) =>
+              new StatBuff(
+                cbs(this, "P2", ["Q"]),
+                { receiver: "team", charId, filter: ALL_ELEMENTAL_FILTER },
+                [{ key: "dmg%", value: 0.2 }]
+              )
+          )
+      : []),
+    ...(this.accord && this.constellation >= 2
+      ? [
+          new StatBuff(cbs(this, "C2", ["E"]), { receiver: "self" }, [
+            { key: "atk%", value: 0.5 },
+          ]),
+        ]
+      : []),
+    ...(this.enlightened && this.teamMeta.hasGrandAccord()
+      ? [
+          new StatBuff(cbs(this, "P4", ["E", "Q"]), { receiver: "self" }, [
+            { key: "cd", value: 0.4 },
+          ]),
+        ]
+      : []),
+    ...(this.enlightened && !this.giantIcicles
+      ? [
+          new StatBuff(
+            cbs(this, "Q", ["Q"]),
+            { receiver: "self", filter: { abilities: ["burst"] } },
+            [{ key: "dmg%", value: this.param("Q", 6) * this.qRampStacks }]
+          ),
+        ]
+      : []),
     // C4: Opponents in Q field take increased DMG, ramps 5%→25%
     ...(this.constellation >= 4
       ? [
           new StatBuff(cbs(this, "C4", ["Q"]), { receiver: "team" }, [
-            { key: "dmg%", value: Number(this.o) / 100 },
+            { key: "dmg%", value: this.c4Bonus },
           ]),
         ]
       : []),
@@ -1323,7 +2203,38 @@ class Ganyu extends CharacterBase {
   // Arrow Lv10: 230%, Bloom Lv10: 392%, Total: 622%
   // Q Ice Shard (Q talent): Lv10 126%, Lv13 (C3+) 149%
   protected readonly formulaMap = (() => {
-    const qShardMult = this.param("Q", 1);
+    const qShardMult = this.param("Q", this.giantIcicles ? 5 : 1);
+    const bloomBuffs: StatBuff[] = [];
+    if (this.enlightened && this.constellation >= 1) {
+      bloomBuffs.push(
+        new StatBuff(cbs(this, "C1", ["Q"]), { receiver: "self" }, [
+          { key: "dmg%", value: 0.6 },
+        ])
+      );
+    }
+    if (this.accord && this.teamMeta.countByElement("Cryo") === 1) {
+      bloomBuffs.push(
+        new StatBuff(
+          { ...cbs(this, "P4", ["E", "charge"]), maxStacks: this.lotusQuota },
+          { receiver: "self" },
+          [{ key: "baseDmg%", value: 2 }]
+        )
+      );
+    }
+    const c6ArrowBuffs = (internalKey: string) =>
+      this.accord && this.constellation >= 6
+        ? [
+            new StatBuff(
+              {
+                ...cbs(this, "C6", ["E", "charge"]),
+                internalKey,
+                maxStacks: this.lotusQuota,
+              },
+              { receiver: "self" },
+              [{ key: "cd", value: 0.6 }]
+            ),
+          ]
+        : [];
     const cryoBurstTag = {
       element: "Cryo" as const,
       ability: "burst" as const,
@@ -1339,6 +2250,7 @@ class Ganyu extends CharacterBase {
               ability: "charge",
               reaction: "none",
             }),
+            bespokeBuffs: c6ArrowBuffs("arrow"),
           },
           {
             formula: new DirectFormula(this.param("A", 10), {
@@ -1346,6 +2258,37 @@ class Ganyu extends CharacterBase {
               ability: "charge",
               reaction: "none",
             }),
+            bespokeBuffs: [...bloomBuffs, ...c6ArrowBuffs("bloom")],
+          },
+        ],
+      },
+      "ganyu-enlightened-bloom": {
+        label: { zh: "玄霜章典绽放", en: "Mystic Frost Bloom" },
+        when: this.accord && this.teamMeta.countByElement("Cryo") >= 2,
+        parts: [
+          {
+            formula: new DirectFormula(this.param("A", 10), {
+              element: "Cryo",
+              ability: "charge",
+              reaction: "none",
+            }),
+            bespokeBuffs: [
+              new StatBuff(
+                cbs(this, "P4", ["E", "charge"]),
+                { receiver: "self" },
+                [{ key: "baseDmg%", value: 1 }]
+              ),
+              ...bloomBuffs,
+              ...(this.constellation >= 6
+                ? [
+                    new StatBuff(
+                      cbs(this, "C6", ["E", "charge"]),
+                      { receiver: "self" },
+                      [{ key: "cd", value: 0.6 }]
+                    ),
+                  ]
+                : []),
+            ],
           },
         ],
       },
@@ -1394,20 +2337,29 @@ class Ganyu extends CharacterBase {
   // Rotation: 6×CA + Q (~10 shards over 15s, Cryo carry melt/freeze)
   protected override get comboDescriptor(): ComboTemplate {
     return [
+      ...(this.accord ? [{ id: "ganyu-skill", count: this.lotusQuota }] : []),
       { id: "ganyu-frostflake", count: 6 },
-      { id: "ganyu-q-shard", count: 10 },
+      // The source gives no giant-icicle firing interval. Keep the real
+      // one-projectile action editable, but leave its default total unset.
+      { id: "ganyu-q-shard", count: this.giantIcicles ? 0 : 10 },
+      ...(this.accord && this.teamMeta.countByElement("Cryo") >= 2
+        ? [{ id: "ganyu-enlightened-bloom", count: this.lotusQuota }]
+        : []),
     ];
   }
 }
 
 @RegisterCharacter("keqing")
 class Keqing extends CharacterBase {
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
   readonly buffs = (() => {
     const buffs: StatBuff[] = [
       // P2: After Q, self CR +15%, ER +15%
       new StatBuff(cbs(this, "P2", ["Q"]), { receiver: "selfOnField" }, [
         { key: "cr", value: 0.15 },
         { key: "er", value: 0.15 },
+        ...(this.enlightened ? [{ key: "em" as const, value: 80 }] : []),
       ]),
     ];
 
@@ -1416,6 +2368,7 @@ class Keqing extends CharacterBase {
       this.teamMeta.hasReaction("electroCharged") ||
       this.teamMeta.hasReaction("lunarCharged") ||
       this.teamMeta.hasReaction("superconduct") ||
+      this.teamMeta.hasReaction("stellarConduct", this.charId) ||
       this.teamMeta.hasReaction("swirl") ||
       this.teamMeta.hasReaction("crystallize") ||
       this.teamMeta.hasReaction("lunarCrystallize") ||
@@ -1432,6 +2385,7 @@ class Keqing extends CharacterBase {
             "electroCharged",
             "lunarCharged",
             "superconduct",
+            "stellarConduct",
             "swirl",
             "crystallize",
             "lunarCrystallize",
@@ -1451,7 +2405,62 @@ class Keqing extends CharacterBase {
         new StatBuff(
           cbs(this, "C6", ["normal", "charge", "E", "Q"]),
           { receiver: "selfOnField" },
-          [{ key: "electro%", value: 0.24 }]
+          [
+            { key: "electro%", value: 0.24 },
+            ...(this.enlightened ? [{ key: "cd" as const, value: 0.24 }] : []),
+          ]
+        )
+      );
+    }
+
+    if (this.accord && this.constellation >= 1) {
+      buffs.push(
+        new StatBuff(cbs(this, "C1", ["E"]), { receiver: "self" }, [
+          { key: "electro%", value: 0.15 },
+        ])
+      );
+    }
+    if (
+      this.accord &&
+      this.constellation >= 4 &&
+      this.teamMeta.characters.length > 1
+    ) {
+      buffs.push(
+        new StatBuff(
+          cbs(this, "C4", ["E"]),
+          { receiver: "self", filter: { abilities: ["normal", "charge"] } },
+          [{ key: "dmg%", value: 0.2 }]
+        )
+      );
+      if (this.accord) {
+        for (const charId of this.teamMeta.characters.filter((id) =>
+          this.teamMeta.isEnlightened(id)
+        )) {
+          buffs.push(
+            new StatBuff(
+              cbs(this, "C4", ["E"]),
+              {
+                receiver: "team",
+                charId,
+                filter: { abilities: ["skill", "burst"] },
+              },
+              [{ key: "dmg%", value: 0.2 }]
+            )
+          );
+        }
+      }
+    }
+    if (this.enlightened && this.teamMeta.hasGrandAccord()) {
+      buffs.push(
+        new StatBuff(
+          cbs(this, "P4", ["E", "Q"]),
+          { receiver: "self", filter: { abilities: ["normal", "charge"] } },
+          [{ key: "baseDmg%", value: 0.15 }]
+        ),
+        new StatBuff(
+          cbs(this, "P4", ["E", "Q"]),
+          { receiver: "self", filter: { abilities: ["skill", "burst"] } },
+          [{ key: "baseDmg%", value: 0.25 }]
         )
       );
     }
@@ -1473,11 +2482,29 @@ class Keqing extends CharacterBase {
       reaction: "none" as const,
     };
     return {
+      "keqing-normal": {
+        label: { zh: "雷附魔普攻一段", en: "Infused N1" },
+        when: this.enlightened,
+        parts: [
+          {
+            formula: new DirectFormula(this.param("A", 1), {
+              element: "Electro",
+              ability: "normal",
+              reaction: "none",
+            }),
+          },
+        ],
+      },
       "keqing-stiletto": {
         label: { zh: "E雷楔", en: "E Stiletto" },
         parts: [
           { formula: new DirectFormula(this.param("E", 1), electroSkillTag) },
         ],
+      },
+      "keqing-starmark-slash": {
+        label: { zh: "玄恩星斩", en: "Stargrace Slash" },
+        when: this.accord,
+        parts: [{ formula: new DirectFormula(2.8, electroSkillTag) }],
       },
       "keqing-skill-slash": {
         label: { zh: "E斩击", en: "E Slash (re-cast)" },
@@ -1536,8 +2563,21 @@ class Keqing extends CharacterBase {
     return [
       { id: "keqing-stiletto", count: 1 },
       { id: "keqing-skill-slash", count: 1 },
+      ...(this.enlightened ? [{ id: "keqing-normal", count: 5 }] : []),
       { id: "keqing-charged", count: 5 },
       { id: "keqing-burst", count: 1 },
+      // E's mark survives Q's proc; the first charged attack consumes it.
+      // C2 also triggers a Slash from Q's opening hit. The established
+      // aggregate rows keep their order; these are Q > repeated N1C events.
+      ...(this.accord
+        ? [
+            {
+              id: "keqing-starmark-slash",
+              count: 2,
+              bonus: [{ minC: 2, delta: 1 }],
+            },
+          ]
+        : []),
     ];
   }
 }

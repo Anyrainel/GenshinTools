@@ -18,6 +18,17 @@ uv run --project scripts/pyproject.toml scripts/impl_audit.py <command> [args]
 
 **`show C <id> --detail=<XN>`** — Render a single talent's parameters at a specific level. `X` = A/E/Q, `N` = 1–15. Example: `--detail=E10` shows Elemental Skill at level 10 with rendered values.
 
+**`show <C|W|A> <id> --preview`** — Inspect an explicitly declared enhancement from
+`src/generated/catalog/previewEnhancements.ts`. Only those IDs use preview text
+and character stats in preference to released data. Unlisted duplicates retain
+released precedence; new beta-only entities still use their normal fallback.
+Missing declared preview text/stats or referenced talent parameters fail explicitly.
+Combine with `--detail=Q10` to render the same preview parameters. `showzh` accepts
+both flags and outputs Chinese only. Without `--preview`, both commands continue
+to prefer released data. Use the flag when implementing or reviewing preview
+enhancements to released entities, such as `show C ganyu --preview` or
+`show A artifact_15050 --preview`.
+
 **`check [C|W|A]`** — Find missing implementations and misplaced files. Omit mode to check all three.
 
 **`beta [C|W]`** — List characters/weapons that exist only in beta data files (not yet in official `character_{4,5}_*.json` / `weapon_*.json`), with their metadata (rarity, element, region, type) and implementation status. Omit mode to list both. Use this to discover unreleased entities that still need damage implementations.

@@ -4,6 +4,31 @@ import { ScalingBuff, StatBuff } from "../core/statBuff";
 import type { OptionDef } from "../types";
 import { ALL_ELEMENTAL_FILTER, r, wbs } from "./helpers";
 
+@RegisterWeapon("weapon_polearm")
+class WeaponPolearm extends WeaponBase {
+  get buffs() {
+    // The current 13518 source has a provisional name but a complete passive.
+    // A Liyue wielder shares both effects at their full value, including self.
+    const receiver =
+      this.teamMeta.regions[this.charId] === "Liyue" ? "team" : "self";
+    return [
+      new StatBuff(wbs(this, ["E", "Q"], "weapon-13518-atk"), { receiver }, [
+        { key: "atk%", value: r(this.refinement, [0.2, 0.25, 0.3, 0.35, 0.4]) },
+      ]),
+      new StatBuff(
+        wbs(this, ["normal-attack", "charge", "plunge"], "weapon-13518-dmg"),
+        { receiver, filter: ALL_ELEMENTAL_FILTER },
+        [
+          {
+            key: "dmg%",
+            value: r(this.refinement, [0.2, 0.27, 0.34, 0.41, 0.48]),
+          },
+        ]
+      ),
+    ];
+  }
+}
+
 const crimsonMoonsSemblanceOption = {
   label: { zh: "生命之契状态", en: "Bond of Life State" },
   choices: [

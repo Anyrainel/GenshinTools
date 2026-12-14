@@ -11,10 +11,58 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
 import beta_files  # noqa: E402
 import lunaris  # noqa: E402
+from hoyolab import generate_id  # noqa: E402
 from ts_reader import extract_json_from_ts  # noqa: E402
 
 
 class LunarisWeaponLocaleTests(unittest.TestCase):
+    def test_promoted_artifact_is_not_reintroduced_when_english_name_arrives(self):
+        rows = {"15049": {"enName": "Epochal Advent", "qualityType": "QUALITY_ORANGE"}}
+        self.assertEqual(lunaris.find_unreleased_artifacts(
+            rows, {"artifact_15049"}, {"15049": "artifact_15049"}
+        ), [])
+
+    def test_preview_talent_rows_retain_released_slot_meanings(self):
+        def kit(details):
+            return {"skills": [{"details": details}, {"details": []}, {"details": []}]}
+
+        released = kit([{"label": "下坠冲击伤害", "template": "{param3:P}"}])
+        english = kit(
+            [
+                {"label": "Plunge", "template": "{param1:P}"},
+                {"label": "New hit", "template": "{param2:P}"},
+            ]
+        )
+        chinese = kit(
+            [
+                {"label": "下坠冲击伤害", "template": "{param1:P}"},
+                {"label": "新伤害", "template": "{param2:P}"},
+            ]
+        )
+        stats = {
+            "talent": {"A": [[1, 2, 3, 4], [10, 20, 30, 40]]},
+            "region": "Liyue",
+            "releaseDate": "2020-09-28",
+        }
+        preview = {
+            "talent": {"A": [[3.5, 7], [35, 70]]},
+            "region": "None",
+            "releaseDate": "",
+        }
+        lunaris.preserve_released_talent_layout(
+            released, stats, english, chinese, preview
+        )
+        self.assertEqual(
+            preview["talent"]["A"], [[1, 2, 3.5, 4, 7], [10, 20, 35, 40, 70]]
+        )
+        self.assertEqual(english["skills"][0]["details"][0]["template"], "{param3:P}")
+        self.assertEqual(chinese["skills"][0]["details"][1]["template"], "{param5:P}")
+        self.assertEqual(preview["region"], "Liyue")
+
+    def test_released_artifact_names_keep_published_preview_ids(self):
+        self.assertEqual(generate_id("Epochal Advent"), "artifact_15049")
+        self.assertEqual(generate_id("Empyrean Sojourn"), "artifact_15050")
+
     @staticmethod
     def raw_weapon(name, descriptions):
         return {

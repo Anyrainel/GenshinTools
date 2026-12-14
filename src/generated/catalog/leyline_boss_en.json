@@ -1870,6 +1870,86 @@
           "name": "Wavebinder"
         }
       ]
+    },
+    {
+      "id": 10141,
+      "variants": [
+        {
+          "tiers": [1, 2, 3],
+          "id": 1014041,
+          "name": "Chimeric Shellspinner: Normal"
+        },
+        {
+          "tiers": [4],
+          "id": 1014051,
+          "name": "Chimeric Shellspinner: Earthen Shell"
+        },
+        {
+          "tiers": [5, 6],
+          "id": 1014061,
+          "name": "Chimeric Shellspinner: Immutable Chitin"
+        }
+      ],
+      "advantage": [
+        {
+          "tiers": [1, 2, 3, 4],
+          "text": "High-Frequency DMG Characters | Stellar Glimmer Characters"
+        },
+        {
+          "tiers": [5, 6],
+          "text": "Cryo Characters | Stellar Glimmer Characters | High-Frequency DMG Characters"
+        }
+      ],
+      "disadvantage": [
+        {
+          "tiers": [1, 2, 3, 4, 5, 6],
+          "text": "Low-Frequency DMG Characters"
+        }
+      ],
+      "bullets": [
+        {
+          "tiers": [1, 2, 3, 4],
+          "title": "Sturdy Shell",
+          "short": "When battle begins, the Nemesis gains <color=#FFD780FF>high RES</color>. Each hit builds up Rage, and fully building it up will enrage the Nemesis. After becoming enraged twice, it will launch a spinning attack.",
+          "detail": "When battle begins, the Nemesis pulls into its hard shell, gaining <color=#FFD780FF>high All Elemental RES and Physical RES</color>. Each hit builds up Rage, and fully building it up will enrage the Nemesis. After becoming enraged twice, it launches a powerful spinning attack."
+        },
+        {
+          "tiers": [1, 2, 3, 4],
+          "title": "Flip Response",
+          "short": "After the spinning attack ends, the Nemesis enters the Enraged State. If it is affected by <color=#FFD780FF>Radiance: Stellar Glimmer</color> during the attack, the spin will be interrupted, causing it to enter the Enraged State ahead of time.",
+          "detail": "After the spinning attack ends, the Nemesis enters the Enraged State. If it is affected by <color=#FFD780FF>Radiance: Stellar Glimmer</color> during the attack, the spin will be interrupted, causing it to enter the Enraged State ahead of time."
+        },
+        {
+          "tiers": [1, 2, 3, 4],
+          "title": "Enraged State",
+          "short": "Once in the \"Enraged State,\" the Nemesis <color=#FFD780FF>loses the extra RES granted while turtled up</color>. It will return to its normal state after a period of time.",
+          "detail": "While in this state, the Nemesis <color=#FFD780FF>loses the extra RES gained while turtled up</color> and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell."
+        },
+        {
+          "tiers": [5, 6],
+          "title": "Sturdy Shell: Reinforced",
+          "short": "Due to the Ley Line disturbance, the Nemesis gains <color=#FFD780FF>extremely high RES</color> at the start of battle. Taking hits builds up Rage, and fully building it up will enrage the Nemesis. Dealing Cryo DMG, or Cryo DMG treated as the corresponding Stellar Glimmer reaction DMG, builds up its Rage faster.",
+          "detail": "Due to the Ley Line disturbance, the Nemesis pulls into its hard shell at the start of battle, gaining <color=#FFD780FF>extremely high All Elemental RES and Physical RES</color>. Taking hits builds up Rage, and fully building it up will enrage the Nemesis. <color=#FFD780FF>Cryo DMG builds up more Rage, while Cryo DMG treated as the corresponding Stellar Glimmer reaction DMG builds up a massive amount of Rage</color>."
+        },
+        {
+          "tiers": [5, 6],
+          "title": "Multi-Stage Flip Response",
+          "short": "Due to the Ley Line disturbance, the Nemesis <color=#FFD780FF>loses some of its RES</color> the first time it becomes enraged. After becoming enraged a second time, it launches a spinning attack and enters the Enraged State when the attack ends. If the Nemesis is affected by <color=#FFD780FF>Radiance: Stellar Glimmer</color> during the attack, the attack will be interrupted, causing it to enter the Enraged State ahead of time.",
+          "detail": "Due to the Ley Line disturbance, the Nemesis <color=#FFD780FF>loses some of its extra RES</color> the first time it becomes enraged. The second time, it unleashes a powerful spinning attack and enters the Enraged State once the attack ends. If the Nemesis is affected by <color=#FFD780FF>Radiance: Stellar Glimmer</color> during the attack, the spin will be interrupted, forcing it into the Enraged State early and dealing backlash DMG to it."
+        },
+        {
+          "tiers": [5, 6],
+          "title": "Enraged State",
+          "short": "Once in the \"Enraged State,\" the Nemesis <color=#FFD780FF>loses the extra RES granted while turtled up</color> and suffers a further reduction to Cryo RES. It will return to its normal state after a period of time.",
+          "detail": "While in this state, the Nemesis loses the <color=#FFD780FF>extra RES gained while turtled up</color>, has its Cryo RES further reduced, and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell."
+        }
+      ],
+      "describe_names": [
+        {
+          "id": 63110,
+          "name": "Chimeric Shellspinner"
+        }
+      ]
     }
   ],
   "schedules": [
@@ -1924,6 +2004,10 @@
     {
       "id": 5269013,
       "name": "Battle Amid the Great Waves"
+    },
+    {
+      "id": 5269014,
+      "name": "Frostblade Clash"
     }
   ]
 }

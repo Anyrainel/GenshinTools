@@ -1,5 +1,8 @@
 import type { Build } from "@/domain/models";
-import { artifactIdToHalfSetId } from "@/domain/reference/catalog";
+import {
+  artifactIdToHalfSetId,
+  isPreviewEnhancedCharacter,
+} from "@/domain/reference/catalog";
 import {
   characterStatsResource,
   resolveCharacterStats,
@@ -71,6 +74,8 @@ const STATIC_CHARACTER_CR_BUDGET: Record<string, CharacterBuffEntry> = {
   nahida: { base: 0.24 },
   navia: { constellations: [{ min: 2, cr: 0.36 }] },
   nilou: { constellations: [{ min: 6, cr: 0.3 }] },
+  // Team-independent ceiling: Accord raises the P1 stack cap to six.
+  qingping: { base: 0.24, constellations: [{ min: 6, cr: 0.12 }] },
   razor: {
     constellations: [
       { min: 2, cr: 0.1 },
@@ -199,6 +204,20 @@ function getTeamResonanceCr(input: CrBudgetInput): number {
     : 0;
 }
 
+function getPreviewCharacterBuffCr(input: CrBudgetInput): number {
+  if (!isPreviewEnhancedCharacter(input.characterId)) return 0;
+  switch (input.characterId) {
+    case "hu_tao":
+      return 0.12;
+    case "yanfei":
+      return input.constellation >= 6 ? 0.2 : 0;
+    case "shenhe":
+      return input.constellation >= 4 ? 1 : 0;
+    default:
+      return 0;
+  }
+}
+
 function getStaticWeaponBuff(
   weaponId: string | undefined,
   refinement: number | undefined
@@ -283,10 +302,9 @@ function getDynamicArtifactBuff(input: CrBudgetInput): number {
 export function getCrBudget(input: CrBudgetInput): CrBudgetResult {
   const baseCr = BASE_CR;
   const ascensionCr = getAscensionCr(input);
-  const characterBuffCr = getStaticCharBuff(
-    input.characterId,
-    input.constellation
-  );
+  const characterBuffCr =
+    getStaticCharBuff(input.characterId, input.constellation) +
+    getPreviewCharacterBuffCr(input);
   const teamResonanceCr = getTeamResonanceCr(input);
   const weaponSecondaryCr = getWeaponSecondaryCr(input);
   const weaponPassiveCr =

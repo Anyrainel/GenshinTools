@@ -16,9 +16,9 @@ describe("published split achievement data", () => {
       zh as AchievementReferenceText
     );
     expect(english.categories).toHaveLength(75);
-    expect(english.achievements).toHaveLength(1909);
+    expect(english.achievements).toHaveLength(1923);
     expect(new Set(english.achievements.map((entry) => entry.id)).size).toBe(
-      1909
+      1923
     );
     expect(
       english.achievements.map(({ id, groupId }) => [id, groupId])
@@ -70,6 +70,22 @@ describe("published split achievement data", () => {
       );
       expect(data.categories.map((category) => category.id)).toEqual(
         expect.arrayContaining([73, 74])
+      );
+    }
+  });
+
+  it("includes all fourteen official 7.3 additions in both languages", () => {
+    for (const text of [en, zh]) {
+      const data = expandAchievementReferenceData(
+        logic,
+        text as AchievementReferenceText
+      );
+      const added = data.achievements.filter(
+        (entry) => entry.version === "7.3"
+      );
+      expect(added).toHaveLength(14);
+      expect(added.every((entry) => entry.name && entry.description)).toBe(
+        true
       );
     }
   });

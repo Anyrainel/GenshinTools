@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { previewEnhancementsEnabled } from "@/config/beta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   fullToStored,
@@ -111,6 +112,7 @@ export function InvestmentPanel({
     ),
   };
   const inputKey = JSON.stringify({
+    previewEnhancements: previewEnhancementsEnabled(),
     ...options,
     teamBuild: {
       configs: teamBuild.configs,

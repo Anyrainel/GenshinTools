@@ -344,20 +344,39 @@ export class TeamBuild {
           )
           .map(({ buffKey }) => buffKey)
       );
+      const withBespoke = (
+        stats: StatSheet,
+        team: Record<string, StatSheet>
+      ) =>
+        part.bespokeBuffs?.length
+          ? stats.merge(
+              buildBespokeOverlay(part.bespokeBuffs, stats, Object.values(team))
+            )
+          : stats;
+      const stats = withBespoke(base, teamStats);
       return {
         formula: part.formula,
-        stats: part.bespokeBuffs?.length
-          ? base.merge(
-              buildBespokeOverlay(
-                part.bespokeBuffs,
-                base,
-                Object.values(teamStats)
-              )
-            )
-          : base,
+        stats,
         charLevel,
         hits: part.hits ?? 1,
         canReceiveBuff: (buffKey) => eligible.has(buffKey),
+        marginalGain: (buffKeys) => {
+          if (!buffKeys.some((key) => eligible.has(key))) return 0;
+          const excluded = this.getTeamStatsExcluding(
+            sheets,
+            onFieldCharIds[i],
+            ctx,
+            new Set(buffKeys)
+          );
+          return (
+            part.formula.calc(stats, charLevel, ctx) -
+            part.formula.calc(
+              withBespoke(excluded[statsCharId], excluded),
+              charLevel,
+              ctx
+            )
+          );
+        },
       };
     });
   }

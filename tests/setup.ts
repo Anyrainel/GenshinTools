@@ -2,6 +2,9 @@ import { installNodeReferenceFetch } from "../scripts/lib/nodeReferenceFetch.mjs
 import "@/providers/reference/statLoaders";
 
 process.env.__BETA_ENABLED_OVERRIDE__ = "true";
+// Existing kit contracts assert formal values. Dedicated enhancement tests
+// opt in separately while this suite still loads unreleased entity registries.
+process.env.__PREVIEW_ENHANCEMENTS_ENABLED_OVERRIDE__ = "false";
 
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";

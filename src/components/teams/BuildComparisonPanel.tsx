@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { previewEnhancementsEnabled } from "@/config/beta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   collectOwnedWeaponChoices,
@@ -80,6 +81,7 @@ export function BuildComparisonPanel({
     null
   );
   const inputKey = JSON.stringify({
+    previewEnhancements: previewEnhancementsEnabled(),
     teamComp,
     configs,
     objectiveCombo,

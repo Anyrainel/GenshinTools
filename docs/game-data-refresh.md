@@ -21,6 +21,14 @@ The sequence is:
 5. Check mapping coverage, character catalog coverage, website assets,
    scheduled boss artwork, and positive finite character/weapon/artifact stats.
 
+If HoYoWiki listings lag behind the formal source, `released_catalog.py` promotes
+character/weapon entries only after their full formal
+stats and bilingual records are exported. It verifies the matching released
+Lunaris artwork identity online; cached runs validate the existing image.
+An entity that remains absent from the formal export stays a preview. The
+published artifact IDs `artifact_15049` and `artifact_15050` remain stable after
+their English release names arrive.
+
 All wiki generation modes fail on scraping, parsing, and asset-download exceptions;
 there is no permissive mode or optional strict flag. Expected exclusions such as
 unreleased placeholder entries remain exclusions. Detailed wiki/Fandom extraction
@@ -85,6 +93,20 @@ source provides the real effect. Retain the available source text without
 inventing a translation, following the beta Chinese-source priority rule.
 Regenerate character metadata afterward so new beta characters receive their
 burst costs and C3/C5 talent-level bonuses in the calculator.
+
+The live scan also checks released character/artifact endpoints for explicit
+Enlightened enhancements. `previewEnhancements.ts` lists those overrides;
+only opted-in preview sessions replace their formal text and stats. A declared
+override that cannot load fails explicitly. Unlisted collisions continue to use
+formal values. Character talent rows are aligned to the existing Chinese detail
+labels and AGD parameter slots, with new parameters appended, so preview source
+compression cannot repurpose the slots used by existing implementations.
+Authored/saved/imported combos retain their action IDs and repetition counts.
+New preview rotation defaults apply when creating or resetting a combo; enabling
+previews does not insert beta actions into a saved formal rotation. Derived
+rankings are invalidated at the versioned cache boundary, and input keys include
+the preview enhancement mode so formal and preview results cannot be reused
+interchangeably.
 
 Damage implementations, particle/energy data, and manually curated metadata are
 separate reviewed work; these refresh commands do not generate those implementations.

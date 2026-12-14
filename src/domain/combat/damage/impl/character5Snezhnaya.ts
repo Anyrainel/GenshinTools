@@ -323,7 +323,7 @@ class Danica extends CharacterBase {
         label: { zh: "高空下落（无锚）", en: "Plunge (No Anchor)" },
         parts: [
           {
-            formula: new DirectFormula(this.param("A", 9), {
+            formula: new DirectFormula(this.param("A", 11), {
               ...normal,
               ability: "plunge",
             }),

@@ -7,12 +7,16 @@ import type {
   StellarReactionType,
   WeaponType,
 } from "@/domain/enums";
-import { charactersById } from "@/domain/reference/catalog";
+import {
+  charactersById,
+  isPreviewEnhancedCharacter,
+} from "@/domain/reference/catalog";
 import {
   characterStatsResource,
   getCharacterDisplayMeta,
 } from "@/domain/reference/stats";
 import { charInfo } from "@/generated/catalog/characterInfo";
+import { previewCharacterEnhancements } from "@/generated/catalog/previewEnhancements";
 import {
   LUNAR_SUPERSEDES,
   PHEC_ELEMENTS,
@@ -96,6 +100,52 @@ export class TeamMeta {
 
   hasShielder(): boolean {
     return Object.values(this.isShielder).some(Boolean);
+  }
+
+  isEnlightened(charId: string): boolean {
+    return (
+      this.characters.includes(charId) &&
+      (!previewCharacterEnhancements.includes(charId) ||
+        this.isPreviewEnhanced(charId)) &&
+      (charInfo[charId]?.enlightenedAspects?.length ?? 0) > 0
+    );
+  }
+
+  isPreviewEnhanced(charId: string): boolean {
+    return (
+      this.characters.includes(charId) && isPreviewEnhancedCharacter(charId)
+    );
+  }
+
+  /** Accord only requires both traits; one dual-trait character suffices. */
+  hasAccord(): boolean {
+    return (
+      this.characters.some(
+        (id) =>
+          this.isEnlightened(id) &&
+          charInfo[id]?.enlightenedAspects?.includes("RadiantYang")
+      ) &&
+      this.characters.some(
+        (id) =>
+          this.isEnlightened(id) &&
+          charInfo[id]?.enlightenedAspects?.includes("ProfoundYin")
+      )
+    );
+  }
+
+  /** Peak E/Q availability; Grand Accord requires two distinct characters. */
+  hasGrandAccord(): boolean {
+    return this.characters.some(
+      (yangId) =>
+        this.isEnlightened(yangId) &&
+        charInfo[yangId]?.enlightenedAspects?.includes("RadiantYang") &&
+        this.characters.some(
+          (yinId) =>
+            yinId !== yangId &&
+            this.isEnlightened(yinId) &&
+            charInfo[yinId]?.enlightenedAspects?.includes("ProfoundYin")
+        )
+    );
   }
 
   /**

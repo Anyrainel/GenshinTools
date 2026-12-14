@@ -57,9 +57,11 @@ class GameDataRefreshTests(unittest.TestCase):
             self.assertEqual(generate(self.root), 0)
         commands = [call.args[0] for call in process.call_args_list]
         self.assertIn("--character", commands[0])
-        self.assertTrue(commands[1][1].endswith("gen_char_info.py"))
-        self.assertIn("--good-keys", commands[2])
-        self.assertIn("--enka", commands[2])
+        self.assertTrue(commands[1][1].endswith("released_catalog.py"))
+        self.assertIn("--half-set", commands[2])
+        self.assertTrue(commands[3][1].endswith("gen_char_info.py"))
+        self.assertIn("--good-keys", commands[4])
+        self.assertIn("--enka", commands[4])
         validate.assert_called_once_with(self.root)
 
     def test_dry_run_does_not_run_or_validate(self):

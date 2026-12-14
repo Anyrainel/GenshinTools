@@ -257,6 +257,143 @@
     ],
     "glossary": null
   },
+  "anastasya": {
+    "id": "10000149",
+    "name": "Anastasya",
+    "skills": [
+      {
+        "name": "A. The Dawn Beyond the Everwinter",
+        "descHtml": "<span style=\"color: #FFD780FF;\">Normal Attack</span><br>Performs up to 5 consecutive shots with a bow.<br><br><span style=\"color: #FFD780FF;\">Charged Attack</span><br>Performs a more precise <span style=\"color: #FFD780FF;\">Aimed Shot</span> with increased DMG.<br>While aiming, Cryo will accumulate on the arrowhead. A fully charged Cryo arrow will deal <span style=\"color: #99FFFFFF;\">Cryo DMG</span>.<br><br><span style=\"color: #FFD780FF;\">Plunging Attack</span><br>Fires off a shower of arrows in mid-air before falling and striking the ground, hitting opponents along the path and dealing AoE DMG upon impact.",
+        "details": [
+          {"label": "1-Hit DMG", "template": "{param1:F1P}"},
+          {"label": "2-Hit DMG", "template": "{param2:F1P}"},
+          {"label": "3-Hit DMG", "template": "{param3:F1P}×2"},
+          {"label": "4-Hit DMG", "template": "{param4:F1P}×3"},
+          {"label": "5-Hit DMG", "template": "{param5:F1P}"},
+          {"label": "Aimed Shot", "template": "{param6:F1P}"},
+          {"label": "Fully-Charged Aimed Shot", "template": "{param7:F1P}"},
+          {"label": "Plunge DMG", "template": "{param8:F1P}"},
+          {"label": "Low/High Plunge DMG", "template": "{param9:F1P}/{param10:F1P}"}
+        ]
+      },
+      {
+        "name": "E. Polestar's Divine Judgment",
+        "descHtml": "Reveals the true nature of Transcendence, dealing <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> and unleashing her power in different ways and gaining different <span style=\"color: #FFD780FF;\">Blessings</span> depending on whether the skill is tapped or held.<br><br><span style=\"color: #FFD780FF;\">Tap</span><br>Gains the Blessing of <span style=\"color: #FFD780FF;\">Love</span> and summons the <span style=\"color: #FFD780FF;\">Palestar Crown</span>, an heirloom of the imperial court.<br>The <span style=\"color: #FFD780FF;\">Palestar Crown</span> follows the active character and deals 2 instances of <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> to nearby opponents every 2s.<br><span style=\"color: #FFD780FF;\">Radiance: Stellar Glimmer</span>: The second instance of DMG dealt by each <span style=\"color: #FFD780FF;\">Palestar Crown</span> attack becomes <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered DMG from the corresponding Stellar Glimmer reaction.<br><br><span style=\"color: #FFD780FF;\">Hold</span><br>Gains the Blessing of <span style=\"color: #FFD780FF;\">Honor</span> and demonstrates the consummate skill at arms passed down by the imperial court.<br>In this mode, Anastasya's Normal Attacks are replaced by a sequence of up to 5 attacks with the <span style=\"color: #FFD780FF;\">Blessed Spear: Dolgomernoye</span>, dealing <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that cannot be overridden by other Elemental Infusions. She cannot perform Charged Attacks in this mode, and gains increased interruption resistance along with the ability to move over water.<br><span style=\"color: #FFD780FF;\">Radiance: Stellar Glimmer</span>: The final instance of DMG from each Normal Attack performed with the <span style=\"color: #FFD780FF;\">Blessed Spear</span> becomes <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered DMG from the corresponding Stellar Glimmer reaction.",
+        "details": [
+          {"label": "Tap Skill DMG", "template": "{param1:F1P}"},
+          {"label": "Hold Skill DMG", "template": "{param2:F1P}"},
+          {"label": "Palestar Crown Cryo DMG", "template": "{param3:F1P}×2"},
+          {"label": "Palestar Crown Stellar-Conduct/Stellar Swirl DMG", "template": "{param4:F1P}/{param5:F1P}"},
+          {"label": "1-Hit Cryo DMG", "template": "{param6:F1P}"},
+          {"label": "2-Hit Cryo DMG", "template": "{param7:F1P}×2"},
+          {"label": "3-Hit Cryo DMG", "template": "{param8:F1P}"},
+          {"label": "4-Hit Cryo DMG", "template": "{param9:F1P}×3"},
+          {"label": "5-Hit Cryo DMG", "template": "{param10:F1P}×3"},
+          {"label": "1-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param11:F1P}/{param12:F1P}"},
+          {"label": "2-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param13:F1P}/{param14:F1P}"},
+          {"label": "3-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param15:F1P}/{param16:F1P}"},
+          {"label": "4-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param17:F1P}/{param18:F1P}"},
+          {"label": "5-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param19:F1P}/{param20:F1P}"},
+          {"label": "Palestar Crown Duration", "template": "{param21:F1}s"},
+          {"label": "Blessing of Honor Duration", "template": "{param22:F1}s"},
+          {"label": "CD", "template": "{param23:F1}s"}
+        ]
+      },
+      {
+        "name": "Q. To the New World",
+        "descHtml": "Anastasya's current <span style=\"color: #FFD780FF;\">Blessing</span> determines which Elemental Burst she can use and how she wields the power of <span style=\"color: #FFD780FF;\">Sealing</span>.<br><br><span style=\"color: #FFD780FF;\">To the New World</span><br>Can be used while Anastasya holds the Blessing of <span style=\"color: #FFD780FF;\">Love</span>. Deals <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> and pauses the Palestar Crown's duration timer.<br>During this time, all nearby party members deal increased Stellar Glimmer reaction DMG, and the Palestar Crown deals 1 additional instance of <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered Stellar-Conduct reaction DMG with each attack. Anastasya also <span style=\"color: #FFD780FF;\">Seals</span> herself when she switches off-field during this time. When her <span style=\"color: #FFD780FF;\">Sealed</span> state ends, she can use the special Unsealing Elemental Skill <span style=\"color: #FFD780FF;\">Palestar Edict: Triumph</span>.<br><br><span style=\"color: #FFD780FF;\">The Evernight Yields to Dawn</span><br>Can be used while Anastasya holds the Blessing of <span style=\"color: #FFD780FF;\">Honor</span>. Unleashes the power of the <span style=\"color: #FFD780FF;\">Blessed Spear</span>, dealing <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> considered Stellar-Conduct reaction DMG, and pauses the Blessing's duration timer.<br>Anastasya also <span style=\"color: #FFD780FF;\">Seals</span> up to 3 other party members. When the <span style=\"color: #FFD780FF;\">Sealed</span> state ends, Anastasya can use the special unsealing Elemental Skill <span style=\"color: #FFD780FF;\">Palestar Edict: Doom</span>.<br><br><span style=\"color: #FFD780FF;\">Radiance: Stellar Glimmer</span>: All Stellar-Conduct reaction DMG described above is instead dealt as <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered DMG from the corresponding Stellar Glimmer reaction.",
+        "details": [
+          {"label": "To the New World Skill DMG", "template": "{param1:F1P}"},
+          {"label": "To the New World Stellar Glimmer Reaction DMG Increase", "template": "{param2:F1P}"},
+          {"label": "Palestar Crown Additional Stellar-Conduct/Stellar Swirl DMG", "template": "{param3:F1P}/{param4:F1P}"},
+          {"label": "Triumph Stellar-Conduct/Stellar Swirl DMG", "template": "{param5:F1P}/{param6:F1P}"},
+          {"label": "The Evernight Yields to Dawn Stellar-Conduct/Stellar Swirl DMG", "template": "{param7:F1P}/{param8:F1P}"},
+          {"label": "Doom 1-Hit Cryo DMG", "template": "{param9:F1P}×5"},
+          {"label": "Doom 1-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param10:F1P}/{param11:F1P}"},
+          {"label": "Doom 2-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param12:F1P}/{param13:F1P}"},
+          {"label": "Doom 3-Hit Stellar-Conduct/Stellar Swirl DMG", "template": "{param14:F1P}/{param15:F1P}"},
+          {"label": "To the New World Duration", "template": "{param16:F1}s"},
+          {"label": "The Evernight Yields to Dawn Duration", "template": "{param17:F1}s"},
+          {"label": "CD", "template": "{param18:F1}s"},
+          {"label": "Energy Cost", "template": "{param19:I}"}
+        ]
+      }
+    ],
+    "passives": [
+      {
+        "name": "The Radiant Reign of Night",
+        "descHtml": "All party members gain <span style=\"color: #FFD780FF;\">Accolades</span> for 20s after Anastasya uses her Elemental Skill <span style=\"color: #FFD780FF;\">Polestar's Divine Judgment</span>, increasing their CRIT DMG by 12%.<br>When a party member is <span style=\"color: #FFD780FF;\">Sealed</span>, their <span style=\"color: #FFD780FF;\">Accolades</span> are temporarily divided equally among party members who are not <span style=\"color: #FFD780FF;\">Sealed</span> until 8s after that character's Sealed state ends."
+      },
+      {
+        "name": "Lament for the Lost",
+        "descHtml": "While Anastasya is in the party, Stellar Glimmer reactions triggered by any party member gain the following effects:<br>·<span style=\"color: #FFD780FF;\">Stellar-Conduct</span>: The Polestar Field will be further enhanced each time it grants a buff, and creating a Starlight Prism will cause the Field to generate a buff instantly;<br>·<span style=\"color: #FFD780FF;\">Stellar Swirl</span>: Newly created Stellar Vortices and Drifting Vortices are also immediately raised to Level 2. This level increase can trigger once every 1s. Stellar Swirl's base reaction multiplier is increased by 10%."
+      },
+      {
+        "name": "Stellar Jubilee: Immaculate Return",
+        "descHtml": "Anastasya will be in the <span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> state while within a <span style=\"color: #FFD780FF;\">Polestar Field</span>, and in the <span style=\"color: #FFD780FF;\">Radiance: Stellar Swirl</span> state for 8s after a party member triggers a Stellar Swirl reaction nearby.<br>Party members trigger Stellar-Conduct/Stellar Swirl reactions instead of Superconduct/Cryo Swirl reactions, respectively. Anastasya also increases party members' Stellar-Conduct and Stellar Swirl base DMG by 0.7% for every 100 ATK she has, up to a maximum increase of 14%."
+      },
+      {
+        "name": "The Falling Snow's Favor",
+        "descHtml": "Party members gradually restore HP while out of combat in Snezhnaya (excluding Nod-Krai). This does not take effect in Domains, Trounce Domains, or the Spiral Abyss.<br>Additionally, while Anastasya is in the party, the Eye of Graeae does not lose energy, and its energy is immediately replenished to 30% if it is below 30%."
+      }
+    ],
+    "constellations": [
+      {
+        "name": "1. To Years Past, To Hearts Still Alight",
+        "descHtml": "The Ascension Passive <span style=\"color: #FFD780FF;\">The Radiant Reign of Night</span> is enhanced: <span style=\"color: #FFD780FF;\">Accolades</span> also increase the ATK of <span style=\"color: #99FFFFFF;\">Cryo</span> characters by 15% and the Elemental Mastery of characters of other Elemental Types by 60.<br>Additionally, when a character is <span style=\"color: #FFD780FF;\">Sealed</span>, the equal division of <span style=\"color: #FFD780FF;\">Accolades</span> will not cause the sharing characters' <span style=\"color: #FFD780FF;\">Accolades</span> to be dispelled. When Anastasya is <span style=\"color: #FFD780FF;\">Sealed</span>, the <span style=\"color: #FFD780FF;\">Accolades</span> split equally between each of the other characters will provide 300% of their original bonuses."
+      },
+      {
+        "name": "2. To Winter, All Who Taste Its Bite",
+        "descHtml": "After Anastasya uses her Elemental Skill, <span style=\"color: #FFD780FF;\">Polestar's Divine Judgment</span>, the following effects apply based on her current Blessing:<br>·<span style=\"color: #FFD780FF;\">Love</span>: The CRIT DMG of Stellar Glimmer Reaction DMG dealt by all nearby party members is increased by 50% for 30s;<br>·<span style=\"color: #FFD780FF;\">Honor</span>: DMG dealt by Anastasya's Normal Attacks, Elemental Burst <span style=\"color: #FFD780FF;\">The Evernight Yields to Dawn</span>, and special Unsealing Elemental Skill <span style=\"color: #FFD780FF;\">Palestar Edict: Doom</span> is increased to 130% of the original for 15s.<br><br>Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is <span style=\"color: #FFD780FF;\">Elevated</span> by 5%."
+      },
+      {
+        "name": "3. To White Nights, Set Our Grief Afire",
+        "descHtml": "Increases the Level of the Elemental Burst <span style=\"color: #FFD780FF;\">To the New World</span> by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "4. To Tyrants, Sing The Rebel's Choir",
+        "descHtml": "Enhances <span style=\"color: #FFD780FF;\">Accolades</span>, increasing CRIT DMG, ATK, and Elemental Mastery bonuses to 130% of their original values."
+      },
+      {
+        "name": "5. March On, Till Rot's Last Ember Dies",
+        "descHtml": "Increases the Level of <span style=\"color: #FFD780FF;\">Polestar's Divine Judgment</span> by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "6. Look Up, a Dawn Unstained Shall Rise",
+        "descHtml": "After Anastasya uses her Elemental Skill, <span style=\"color: #FFD780FF;\">Polestar's Divine Judgment</span>, the following effects apply based on her current Blessing:<br>·<span style=\"color: #FFD780FF;\">Love</span>: The next time another character is switched onto the field, an effect equivalent to <span style=\"color: #FFD780FF;\">Palestar Edict: Triumph</span> will be triggered, dealing 200% of its original DMG. Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is <span style=\"color: #FFD780FF;\">Elevated</span> by 10%;<br>·<span style=\"color: #FFD780FF;\">Honor</span>: The next time the Elemental Skill is tapped, an effect equivalent to the third attack of <span style=\"color: #FFD780FF;\">Palestar Edict: Doom</span> will be triggered, dealing 250% of its original DMG. If the other party members are not <span style=\"color: #FFD780FF;\">Sealed</span>, Anastasya is considered to possess the <span style=\"color: #FFD780FF;\">Accolades</span> of all party members for this attack. The above effects are removed when other party members' <span style=\"color: #FFD780FF;\">Sealed</span> status ends. Additionally, Stellar Glimmer Reaction DMG dealt by Anastasya is <span style=\"color: #FFD780FF;\">Elevated</span> by 20%.<br><br>The above effects last for 30s and can be triggered once every 15s."
+      }
+    ],
+    "glossary": [
+      {
+        "name": "Elevated",
+        "descHtml": "Special DMG Boost effect. It is calculated independently of other DMG Boost effects."
+      },
+      {
+        "name": "Polestar Field",
+        "descHtml": "When Stellar-Conduct is triggered, the surrounding area will transform into a <span style=\"color: #FFD780FF;\">Polestar Field</span> for a short period of time, and when inside a Polestar Field, certain characters will enter the <span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> state, which grants various skill buffs."
+      },
+      {
+        "name": "Blessings | Blessing",
+        "descHtml": "When Anastasya uses her Elemental Skill <span style=\"color: #FFD780FF;\">Polestar's Divine Judgment</span>, she unleashes her power in different ways and gains a different Blessing depending on whether the skill is tapped or held.<br>·<span style=\"color: #FFD780FF;\">Tap</span>: Gains the Blessing of <span style=\"color: #FFD780FF;\">Love</span>;<br>·<span style=\"color: #FFD780FF;\">Hold</span>: Gains the Blessing of <span style=\"color: #FFD780FF;\">Honor</span>.<br><br>Each Blessing allows Anastasya to use a different Elemental Burst and wield the power of <span style=\"color: #FFD780FF;\">Sealing</span> differently.<br>Anastasya always holds the Blessing of <span style=\"color: #FFD780FF;\">Love</span> when she does not hold the Blessing of <span style=\"color: #FFD780FF;\">Honor</span>."
+      },
+      {
+        "name": "Sealing | Sealed",
+        "descHtml": "A special state applied to characters when Anastasya uses her Elemental Burst. Characters in the Sealed state cannot be actively switched in.<br>The initial Sealing duration matches the duration of the corresponding Elemental Burst. Its remaining duration can be reduced through specific means.<br><br>Anastasya's <span style=\"color: #FFD780FF;\">Blessing</span> determines which Elemental Burst she uses and how she wields the power of Sealing:<br>·<span style=\"color: #FFD780FF;\">Love</span>: Anastasya Seals herself when she switches off-field. Stellar Glimmer reaction DMG dealt by any nearby party member can reduce the remaining duration of her Sealed state. For a limited time after her Sealed state ends, actively switching Anastasya in triggers the special Unsealing Elemental Skill <span style=\"color: #FFD780FF;\">Palestar Edict: Triumph</span>;<br>·<span style=\"color: #FFD780FF;\">Honor</span>: Anastasya Seals up to 3 other party members. Anastasya can reduce the remaining duration of Sealing by using Normal Attacks. For a limited time after a character's Sealed state ends, selecting that character for the first time triggers the special Unsealing Elemental Skill <span style=\"color: #FFD780FF;\">Palestar Edict: Doom</span> instead of switching them in."
+      },
+      {
+        "name": "Palestar Edict: Triumph",
+        "descHtml": "A special Elemental Skill triggered by switching Anastasya in after her own Sealed state ends. Deals <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> to nearby opponents. This DMG is considered Stellar-Conduct reaction DMG.<br><span style=\"color: #FFD780FF;\">Radiance: Stellar Glimmer</span>: The aforementioned DMG is instead dealt as <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered DMG from the corresponding Stellar Glimmer reaction."
+      },
+      {
+        "name": "Palestar Edict: Doom",
+        "descHtml": "For a limited time after another party member's Sealed state ends, selecting that character for the first time triggers this special Elemental Skill instead of switching them in.<br><span style=\"color: #FFD780FF;\">Palestar Edict: Doom</span> has 3 stages, performed in sequence by selecting the corresponding characters for the first time or pressing the Elemental Skill.<br>·Stage 1: Performs a series of slashes with the <span style=\"color: #FFD780FF;\">Blessed Spear: Dolgomernoye</span>, dealing multiple instances of <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that cannot be overridden by other Elemental Infusions and are considered Elemental Skill DMG, followed by a final instance of <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered Stellar-Conduct reaction DMG;<br>·Stage 2: Performs a slash, dealing <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> that is considered Stellar-Conduct reaction DMG;<br>·Stage 3: Fires the <span style=\"color: #FFD780FF;\">Blessed Spear</span> as an arrow, dealing greater <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> considered Stellar-Conduct reaction DMG and ending the temporary freeze on Blessed's duration.<br><br><span style=\"color: #FFD780FF;\">Radiance: Stellar Glimmer</span>: The Stellar-Conduct reaction DMG described above is instead dealt as <span style=\"color: #99FFFFFF;\">AoE Cryo DMG</span> considered DMG from the corresponding Stellar Glimmer reaction."
+      },
+      {
+        "name": "Radiance: Stellar Glimmer",
+        "descHtml": "<span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> and <span style=\"color: #FFD780FF;\">Radiance: Stellar Swirl</span> are both considered <span style=\"color: #FFD780FF;\">Radiance: Stellar Glimmer</span> states.<br>Characters can only be affected by one Radiance state at any one time, and where more than one state can be triggered, <span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> shall apply first."
+      }
+    ]
+  },
   "arataki_itto": {
     "id": "10000057",
     "name": "Arataki Itto",
@@ -1069,6 +1206,131 @@
       {
         "name": "Polestar Field",
         "descHtml": "When Stellar-Conduct is triggered, the surrounding area will transform into a <span style=\"color: #FFD780FF;\">Polestar Field</span> for a short period of time, and when inside a Polestar Field, certain characters will enter the <span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> state, which grants various skill buffs."
+      }
+    ]
+  },
+  "danica": {
+    "id": "10000147",
+    "name": "Danica",
+    "skills": [
+      {
+        "name": "A. Canon of Cleanliness",
+        "descHtml": "<span style=\"color: #FFD780FF;\">Normal Attack</span><br>Performs up to 4 consecutive strikes.<br><br><span style=\"color: #FFD780FF;\">Charged Attack</span><br>Drains Stamina over time to perform continuous slashes.<br>At the end of the sequence, performs a more powerful slash.<br><br><span style=\"color: #FFD780FF;\">Plunging Attack</span><br>Plunges from mid-air to strike the ground, damaging opponents along the path and dealing AoE DMG upon impact.",
+        "details": [
+          {"label": "1-Hit DMG", "template": "{param1:F1P}"},
+          {"label": "2-Hit DMG", "template": "{param2:F1P}"},
+          {"label": "3-Hit DMG", "template": "{param3:F1P}×2"},
+          {"label": "4-Hit DMG", "template": "{param4:F1P}"},
+          {"label": "Charged Attack Cyclic DMG", "template": "{param5:F1P}"},
+          {"label": "Charged Attack Final DMG", "template": "{param6:P}"},
+          {"label": "Charged Attack Stamina Cost", "template": "{param7:F1}/s"},
+          {"label": "Max Duration", "template": "{param8:F1}s"},
+          {"label": "Plunge DMG", "template": "{param9:F1P}"},
+          {"label": "Low/High Plunge DMG", "template": "{param10:P}/{param11:P}"}
+        ]
+      },
+      {
+        "name": "E. Scouring Anchor",
+        "descHtml": "Swings her chain and anchor to deal <span style=\"color: #FFACFFFF;\">AoE Electro DMG</span> to nearby opponents and summon a <span style=\"color: #FFD780FF;\">Storm Anchor</span>, an indispensable tool for any maid.<br>The <span style=\"color: #FFD780FF;\">Storm Anchor</span> follows your own active character and assists in combat in different ways depending on whether or not Danica is on the field. If Danica is:<br>·<span style=\"color: #FFD780FF;\">Off field</span>: The <span style=\"color: #FFD780FF;\">Storm Anchor</span> performs a coordinated attack that deals <span style=\"color: #FFACFFFF;\">AoE Electro DMG</span> when your active character's <span style=\"color: #FFACFFFF;\">Electro</span> or <span style=\"color: #99FFFFFF;\">Cryo</span> attacks hit an opponent. This effect can be triggered once every 1.5s;<br>·<span style=\"color: #FFD780FF;\">On field</span>: Danica uses the <span style=\"color: #FFD780FF;\">Storm Anchor</span> for her Normal Attacks, dealing <span style=\"color: #FFACFFFF;\">Electro DMG</span> that cannot be overridden by any other elemental infusion. She cannot perform Charged or Plunging Attacks.<br><br>Additionally, Danica can accumulate the special resource <span style=\"color: #FFD780FF;\">Will to Cleanse</span> while the <span style=\"color: #FFD780FF;\">Storm Anchor</span> is present. She gains this resource when another active character in your party hits an opponent with an <span style=\"color: #FFACFFFF;\">Electro</span> or <span style=\"color: #99FFFFFF;\">Cryo</span> attack, or when her own Normal Attacks using the <span style=\"color: #FFD780FF;\">Storm Anchor</span> hit an opponent.<br>Once <span style=\"color: #FFD780FF;\">Will to Cleanse</span> reaches its maximum, Danica can consume all her <span style=\"color: #FFD780FF;\">Will to Cleanse</span> to use a special Elemental Skill based on whether or not she is on the field. If Danica is:<br>·<span style=\"color: #FFD780FF;\">Off field</span>: Switching to Danica unleashes the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Protect</span>, creating a Royal Aegis and causing her to enter <span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form;<br>·<span style=\"color: #FFD780FF;\">On field</span>: Danica can use the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span> and enter <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form.<br><br>Using Danica's Elemental Skill again while her <span style=\"color: #FFD780FF;\">Storm Anchor</span> is active will not refresh the existing <span style=\"color: #FFD780FF;\">Storm Anchor</span>'s duration.",
+        "details": [
+          {"label": "Skill DMG", "template": "{param1:F1P}"},
+          {"label": "Will to Protect Stellar-Conduct DMG", "template": "{param2:F1P}"},
+          {"label": "Will to Purge Stellar-Conduct DMG", "template": "{param3:F1P}"},
+          {"label": "Storm Anchor Coordinated Attack DMG", "template": "{param4:F1P}"},
+          {"label": "Shield DMG Absorption", "template": "{param5:F1P} ATK+{param6:F1}"},
+          {"label": "Storm Anchor Normal Attack 1-Hit Electro DMG", "template": "{param7:F1P}"},
+          {"label": "Storm Anchor Normal Attack 2-Hit Electro DMG", "template": "{param8:F1P}"},
+          {"label": "Storm Anchor Normal Attack 3-Hit Electro DMG", "template": "{param9:F1P}×2"},
+          {"label": "Storm Anchor Normal Attack 4-Hit Electro DMG", "template": "{param10:F1P}"},
+          {"label": "Storm Anchor Duration", "template": "{param11:F1}s"},
+          {"label": "Will to Protect CD", "template": "{param12:F1}s"},
+          {"label": "Skill CD", "template": "{param13:F1}s"}
+        ]
+      },
+      {
+        "name": "Q. Rite to Cleanse the World",
+        "descHtml": "Takes command of the battlefield as befits the Tsaritsa's trusted retainer, unleashing 5 consecutive attacks that each deal <span style=\"color: #FFACFFFF;\">AoE Electro DMG</span>.<br><br><span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span>:<br>·The first and fifth attacks deal additional <span style=\"color: #FFACFFFF;\">AoE Electro DMG</span> that is considered Stellar-Conduct reaction DMG;<br>·For 20s after using her Elemental Burst, Danica also gains additional enhancements while in an <span style=\"color: #FFD780FF;\">Attendant Form</span>, depending on the form she is in. If Danica is in:<br><span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form: Increases the ATK of all party members based on Danica's ATK;<br><span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form: Fills Danica's <span style=\"color: #FFD780FF;\">Will to Cleanse</span> to its maximum and increases the DMG dealt by the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span>.<br>The corresponding enhancements are removed when Danica leaves her <span style=\"color: #FFD780FF;\">Attendant Form</span>.",
+        "details": [
+          {"label": "1-Hit Electro DMG/Stellar-Conduct DMG", "template": "{param1:F1P}/{param2:F1P}"},
+          {"label": "2/3/4-Hit Electro DMG", "template": "{param3:F1P}"},
+          {"label": "5-Hit Electro DMG/Stellar-Conduct DMG", "template": "{param4:F1P}/{param5:F1P}"},
+          {"label": "ATK Bonus Ratio", "template": "{param6:F1P}"},
+          {"label": "Max ATK Bonus", "template": "{param7:F1}"},
+          {"label": "Will to Purge DMG Increase", "template": "{param8:F1P}"},
+          {"label": "Buff Duration", "template": "{param9:F1}s"},
+          {"label": "CD", "template": "{param10:F1}s"},
+          {"label": "Energy Cost", "template": "{param11:I}"}
+        ]
+      }
+    ],
+    "passives": [
+      {
+        "name": "Hymn of Ancient Waves",
+        "descHtml": "The <span style=\"color: #FFD780FF;\">Storm Anchor</span> also reduces nearby opponents' <span style=\"color: #FFACFFFF;\">Electro RES</span> by 15%.<br><span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span>: Opponents near the <span style=\"color: #FFD780FF;\">Storm Anchor</span> have their <span style=\"color: #FFACFFFF;\">Electro RES</span> reduced by an additional 15% and their <span style=\"color: #99FFFFFF;\">Cryo RES</span> reduced by 30%."
+      },
+      {
+        "name": "Time to Clean House",
+        "descHtml": "After using <span style=\"color: #FFD780FF;\">Will to Purge</span>, Danica gains 20% ATK SPD, and her Normal Attacks using the <span style=\"color: #FFD780FF;\">Storm Anchor</span> grant her an additional 25 <span style=\"color: #FFD780FF;\">Will to Cleanse</span> when they hit an opponent. The above effects can stack up to 3 times.<br>Danica gains 20% ATK after using <span style=\"color: #FFD780FF;\">Will to Protect</span>.<br>Each of these effects lasts until its corresponding <span style=\"color: #FFD780FF;\">Attendant Form</span> ends."
+      },
+      {
+        "name": "Stellar Jubilee: Nothing Overlooked",
+        "descHtml": "When party members trigger Superconduct, it will be changed to Stellar-Conduct, and party members' Base Stellar-Conduct DMG will be increased based on Danica's ATK: Every 100 ATK she has increases the Base Stellar-Conduct DMG by 0.7%. The maximum increase that can be gained this way is 14%.<br>Additionally, when Danica is within a <span style=\"color: #FFD780FF;\">Polestar Field</span>, she will enter the <span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> state."
+      },
+      {
+        "name": "Unbothered by Frost and Snow",
+        "descHtml": "Your own party members gain the Swift Stride effect in Sheer Cold environments: Movement SPD is increased by 10% while Stamina Consumption is decreased by 10%. Does not take effect in Domains, Trounce Domains, or Spiral Abyss. Swift Stride does not stack with itself."
+      }
+    ],
+    "constellations": [
+      {
+        "name": "1. Service in the Frozen Palace",
+        "descHtml": "Danica regenerates 20 Elemental Energy when she uses the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span> or <span style=\"color: #FFD780FF;\">Will to Protect</span>. This effect can be triggered once every 14s.<br>Additionally, using the Elemental Burst <span style=\"color: #FFD780FF;\">Rite to Cleanse the World</span> increases the enhancements for <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form by 120% and the enhancements for <span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form by 100%."
+      },
+      {
+        "name": "2. Stillness Amid Searing Sands",
+        "descHtml": "Danica can immediately use the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Protect</span> when she enters combat.<br>Danica gains Cleansing Edict for 6s after using her special Elemental Skill in this way. For the duration, she can hold the Normal Attack button to use the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span>, dealing 150% of its original DMG and switching to <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form. Cleansing Edict is removed when Danica leaves the field.<br>The above effects will not be triggered again while <span style=\"color: #FFD780FF;\">Storm Anchor</span> is active.<br><br>Danica also grants 10 stacks of <span style=\"color: #FFD780FF;\">Raise a Chorus</span> to all nearby party members when she summons <span style=\"color: #FFD780FF;\">Storm Anchor</span>.<br>Characters with this effect consume 1 stack of <span style=\"color: #FFD780FF;\">Raise a Chorus</span> when dealing Stellar-Conduct reaction DMG, increasing that DMG by an amount equal to 80% of Danica's ATK.<br>Additionally, Danica can consume up to 2 stacks of <span style=\"color: #FFD780FF;\">Raise a Chorus</span> when she deals Stellar-Conduct reaction DMG in <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form, increasing that DMG by an amount equal to 500% of her ATK.<br>Resetting <span style=\"color: #FFD780FF;\">Storm Anchor</span>'s duration or using the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span> by holding the Normal Attack button resets the number of <span style=\"color: #FFD780FF;\">Raise a Chorus</span> stacks held by all nearby party members."
+      },
+      {
+        "name": "3. Shadow in a Forest of Blades",
+        "descHtml": "Increases the Level of <span style=\"color: #FFD780FF;\">Rite to Cleanse the World</span> by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "4. Shield in the Bitter Cold",
+        "descHtml": "Other nearby party members regenerate 3 Elemental Energy when the active character protected by Royal Aegis deals Stellar-Conduct reaction DMG to an opponent. This effect can be triggered once every 3.5s.<br>Danica also creates a Royal Aegis when she enters <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form. This shield lasts until she leaves this form or leaves the field."
+      },
+      {
+        "name": "5. Mediation Amid Discord",
+        "descHtml": "Increases the Level of <span style=\"color: #FFD780FF;\">Scouring Anchor</span> by 3.<br>Maximum upgrade level is 15."
+      },
+      {
+        "name": "6. The Star That Wakes Ere Dawn Breaks",
+        "descHtml": "Nearby party members' Stellar-Conduct reaction DMG is <span style=\"color: #FFD780FF;\">elevated</span> by 15% while the <span style=\"color: #FFD780FF;\">Storm Anchor</span> is present.<br>Additionally, Danica's <span style=\"color: #FFD780FF;\">Attendant Forms</span> gain the following enhancements:<br><span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form: Increases the Stellar-Conduct reaction DMG dealt by the active party member by 10% for every 1000 ATK Danica has, up to a maximum increase of 40%;<br><span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form: Danica's special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span> gains 2.5% CRIT Rate and 25% CRIT DMG for every 500 ATK she has. These bonuses are capped at 10% CRIT Rate and 100% CRIT DMG.<br>These form-specific enhancements last until Danica leaves the corresponding <span style=\"color: #FFD780FF;\">Attendant Form</span>."
+      }
+    ],
+    "glossary": [
+      {
+        "name": "elevated",
+        "descHtml": "Special DMG Boost effect. It is calculated independently of other DMG Boost effects."
+      },
+      {
+        "name": "Polestar Field",
+        "descHtml": "When Stellar-Conduct is triggered, the surrounding area will transform into a <span style=\"color: #FFD780FF;\">Polestar Field</span> for a short period of time, and when inside a Polestar Field, certain characters will enter the <span style=\"color: #FFD780FF;\">Radiance: Stellar-Conduct</span> state, which grants various skill buffs."
+      },
+      {
+        "name": "Will to Cleanse",
+        "descHtml": "While the <span style=\"color: #FFD780FF;\">Storm Anchor</span> is present, Danica accumulates <span style=\"color: #FFD780FF;\">Will to Cleanse</span> in the following ways:<br>· While off the field, Danica gains 50 Will to Cleanse when the active party member's <span style=\"color: #FFACFFFF;\">Electro</span> or <span style=\"color: #99FFFFFF;\">Cryo</span> attacks hit an opponent. This effect can be triggered once every 0.1s;<br>· While on the field, Danica gains 25 Will to Cleanse when her Normal Attacks using the <span style=\"color: #FFD780FF;\">Storm Anchor</span> hit an opponent. Each attack in her Normal Attack sequence can grant Will to Cleanse this way only once.<br><br>Additionally, in <span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form, Danica can only gain Will to Cleanse when <span style=\"color: #FFACFFFF;\">Electro</span> or <span style=\"color: #99FFFFFF;\">Cryo</span> attacks from active characters (Danica excluded) hit an opponent; in <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form, she can only gain Will to Cleanse by hitting opponents with Normal Attacks using the <span style=\"color: #FFD780FF;\">Storm Anchor</span>.<br><br>Danica can consume all her Will to Cleanse once it reaches the maximum of 100 to use a special Elemental Skill and enter the corresponding <span style=\"color: #FFD780FF;\">Attendant Form</span>. The Skill and form depend on whether or not she is on the field."
+      },
+      {
+        "name": "Will to Protect",
+        "descHtml": "A special Elemental Skill used when Danica is switched in from off-field with maximum <span style=\"color: #FFD780FF;\">Will to Cleanse</span>.<br>Deals <span style=\"color: #FFACFFFF;\">AoE Electro DMG</span> that is considered Stellar-Conduct reaction DMG, resets the duration of the <span style=\"color: #FFD780FF;\">Storm Anchor</span>, and creates a Royal Aegis. The shield's DMG Absorption scales with Danica's ATK and has 250% effectiveness against <span style=\"color: #FFACFFFF;\">Electro DMG</span>. It lasts until Danica leaves <span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form."
+      },
+      {
+        "name": "Will to Purge",
+        "descHtml": "A special Elemental Skill Danica can use while on the field with maximum <span style=\"color: #FFD780FF;\">Will to Cleanse</span>.<br>Deals <span style=\"color: #FFACFFFF;\">AoE Electro DMG</span> that is considered Stellar-Conduct reaction DMG."
+      },
+      {
+        "name": "Maid: Royal Guard | Maid: Cleaner | Attendant Form | Attendant Forms",
+        "descHtml": "Danica enters the corresponding special form after using a special Elemental Skill at maximum <span style=\"color: #FFD780FF;\">Will to Cleanse</span>.<br>Danica enters <span style=\"color: #FFD780FF;\">Maid: Royal Guard</span> form after using the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Protect</span> when switched in.<br>Danica enters <span style=\"color: #FFD780FF;\">Maid: Cleaner</span> form after using the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span> while on the field.<br>While she is in an <span style=\"color: #FFD780FF;\">Attendant Form</span>, Danica will not be able to enter the other <span style=\"color: #FFD780FF;\">Attendant Form</span> while the current <span style=\"color: #FFD780FF;\">Storm Anchor</span> remains active.<br><br><span style=\"color: #FFD780FF;\">Maid: Royal Guard</span>: Resets the duration of the <span style=\"color: #FFD780FF;\">Storm Anchor</span> upon entering this form.<br><span style=\"color: #FFD780FF;\">Maid: Cleaner</span>: Each use of the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span> while in this form causes Danica's Normal Attack sequence using the <span style=\"color: #FFD780FF;\">Storm Anchor</span> to skip 1 attack in the sequence, up to the first 3 attacks in the sequence. After 5 uses of the special Elemental Skill <span style=\"color: #FFD780FF;\">Will to Purge</span>, the <span style=\"color: #FFD780FF;\">Storm Anchor</span> is destroyed, causing Danica to leave this form."
       }
     ]
   },

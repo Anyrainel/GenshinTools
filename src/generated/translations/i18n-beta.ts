@@ -3,17 +3,14 @@
 
 export const i18nBetaData = {
   characters: {
-    "anastasya": { en: "Anastasya", zh: "安娜丝塔夏" },
-    "danica": { en: "Danica", zh: "达妮卡" },
+    "pingmo": { en: "Pingmo", zh: "萍末" },
+    "qingping": { en: "Qingping", zh: "青枰" },
   },
   weapons: {
-    "blazing_lionfang": { en: "Blazing Lionfang", zh: "炎烈狮牙" },
     "prized_isshin_blade": { en: "Prized Isshin Blade", zh: "「一心传」名刀" },
-    "silverdawn": { en: "Silverdawn", zh: "银昼" },
-    "torrents_of_spring": { en: "Torrents of Spring", zh: "春潮" },
+    "weapon_polearm": { en: "Weapon: Polearm", zh: "武器-长柄" },
   },
   artifacts: {
-    "artifact_15049": { en: "Epochal Advent", zh: "肇史之遗" },
     "artifact_15050": { en: "Empyrean Sojourn", zh: "遥天奉翠华引" },
     "glacier_and_snowfield": { en: "Glacier and Snowfield", zh: "冰之川与雪之砂" },
   },

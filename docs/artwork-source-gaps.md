@@ -1,5 +1,12 @@
 # Artwork source gaps
 
+- **Verified — 7.3 Chimeric Starlutra (2026-12-14).** Ley Line boss `10141`
+  references describe `63110`; AGD monster `26311001` declares
+  `UI_MonsterIcon_Chimera_Starlutra`. Its matching 256px WebP was fetched from
+  `https://api.lunaris.moe/data/assets/monstericon/UI_MonsterIcon_Chimera_Starlutra.webp`
+  and stored as `public/enemy/26311001.webp` (SHA256
+  `4f82001bcd53707367e518ebd8f53dfba823d8c330a27292aab7a3181a45b2b6`).
+
 - **Open — HoYoWiki artifact slot identity (2026-11-16).** Aggregate cards expose
   five unlabelled images with inconsistent order. Live acquisition mapped goblet
   to circlet and sands to plume for Heart of the Furnace and seven other recent

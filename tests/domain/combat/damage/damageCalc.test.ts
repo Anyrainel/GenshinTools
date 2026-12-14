@@ -66,6 +66,27 @@ describe("TeamMeta", () => {
   });
 });
 
+describe("TeamMeta — Enlightened Accord", () => {
+  it("allows a dual-trait character to supply Accord but not Grand Accord alone", () => {
+    const meta = new TeamMeta(["pingmo", "bennett"]);
+    expect(meta.isEnlightened("pingmo")).toBe(true);
+    expect(meta.isEnlightened("bennett")).toBe(false);
+    expect(meta.isEnlightened("qingping")).toBe(false);
+    expect(meta.hasAccord()).toBe(true);
+    expect(meta.hasGrandAccord()).toBe(false);
+  });
+
+  it("requires two different characters with opposite traits for Grand Accord", () => {
+    const yinOnly = new TeamMeta(["qingping", "bennett"]);
+    expect(yinOnly.hasAccord()).toBe(false);
+    expect(yinOnly.hasGrandAccord()).toBe(false);
+    const both = new TeamMeta(["pingmo", "qingping"]);
+    expect(both.hasAccord()).toBe(true);
+    expect(both.hasGrandAccord()).toBe(true);
+    expect(new TeamMeta(["bennett", "xiangling"]).hasAccord()).toBe(false);
+  });
+});
+
 describe("TeamMeta — Dendro team", () => {
   // Team: Nahida (Dendro), Nilou (Hydro), Sangonomiya Kokomi (Hydro), Yelan (Hydro)
   const meta = new TeamMeta(["nahida", "nilou", "sangonomiya_kokomi", "yelan"]);

@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "anime_game_data",
-    "total_enemies": 2260,
+    "total_enemies": 2303,
     "lang_note": "Names/titles from TextMap. Affix/comment from MonsterAffixExcelConfigData (CHS in AGD).",
     "sources_included": [
       "world_monster",
@@ -4419,7 +4419,17 @@
     "21010101": {
       "id": 21010101,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010102": {
       "id": 21010102,
@@ -4457,23 +4467,61 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010103": {
       "id": 21010103,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010104": {
       "id": 21010104,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010105": {
       "id": 21010105,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010106": {
       "id": 21010106,
@@ -4511,23 +4559,61 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010107": {
       "id": 21010107,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010108": {
       "id": 21010108,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010109": {
       "id": 21010109,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010110": {
       "id": 21010110,
@@ -4541,18 +4627,46 @@
           "ability_names": [
             "GeneralSkill_Monster_FullHPLimbo"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010111": {
       "id": 21010111,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010121": {
       "id": 21010121,
       "name": "丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010181": {
       "id": 21010181,
@@ -4570,22 +4684,62 @@
     "21010201": {
       "id": 21010201,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010202": {
       "id": 21010202,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010203": {
       "id": 21010203,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010204": {
       "id": 21010204,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010281": {
       "id": 21010281,
@@ -4612,6 +4766,14 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -4626,6 +4788,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -4642,23 +4812,61 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010293": {
       "id": 21010293,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010294": {
       "id": 21010294,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010295": {
       "id": 21010295,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010296": {
       "id": 21010296,
@@ -4672,18 +4880,46 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010299": {
       "id": 21010299,
       "name": "打手丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010301": {
       "id": 21010301,
       "name": "木盾丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010302": {
       "id": 21010302,
@@ -4728,6 +4964,14 @@
           "comment": "塔防丘丘格挡判断词缀",
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -4776,13 +5020,31 @@
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010304": {
       "id": 21010304,
       "name": "木盾丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010381": {
       "id": 21010381,
@@ -4800,7 +5062,17 @@
     "21010401": {
       "id": 21010401,
       "name": "射手丘丘人",
-      "title": "射手丘丘人"
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010402": {
       "id": 21010402,
@@ -4814,23 +5086,61 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21010403": {
       "id": 21010403,
       "name": "射手丘丘人",
-      "title": "射手丘丘人"
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010404": {
       "id": 21010404,
       "name": "射手丘丘人",
-      "title": "射手丘丘人"
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010405": {
       "id": 21010405,
       "name": "射手丘丘人",
-      "title": "射手丘丘人"
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010481": {
       "id": 21010481,
@@ -4866,6 +5176,29 @@
         }
       ]
     },
+    "21010490": {
+      "id": 21010490,
+      "name": "射手丘丘人",
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 5001,
+          "affix": "强攻",
+          "comment": "精英化词缀-详见对应文档",
+          "ability_names": [
+            "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
+    },
     "21010501": {
       "id": 21010501,
       "name": "火箭丘丘人",
@@ -4877,6 +5210,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -4901,6 +5242,14 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -4915,6 +5264,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -4989,6 +5346,14 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5011,6 +5376,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5035,6 +5408,14 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5049,6 +5430,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5072,6 +5461,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5108,6 +5505,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5156,6 +5561,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5171,6 +5584,14 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5185,6 +5606,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5213,7 +5642,17 @@
     "21010901": {
       "id": 21010901,
       "name": "冰箭丘丘人",
-      "title": "射手丘丘人"
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21010902": {
       "id": 21010902,
@@ -5226,6 +5665,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5276,6 +5723,14 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5290,6 +5745,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5306,13 +5769,31 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21011001": {
       "id": 21011001,
       "name": "雷箭丘丘人",
-      "title": "射手丘丘人"
+      "title": "射手丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011002": {
       "id": 21011002,
@@ -5325,6 +5806,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5375,6 +5864,14 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5389,6 +5886,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5405,6 +5910,14 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5420,13 +5933,31 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21011201": {
       "id": 21011201,
       "name": "岩盾丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011202": {
       "id": 21011202,
@@ -5472,6 +6003,14 @@
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5488,10 +6027,35 @@
         }
       ]
     },
+    "21011290": {
+      "id": 21011290,
+      "name": "岩盾丘丘人",
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
+    },
     "21011301": {
       "id": 21011301,
       "name": "冰弹丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011302": {
       "id": 21011302,
@@ -5504,6 +6068,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5524,7 +6096,17 @@
     "21011401": {
       "id": 21011401,
       "name": "冰盾丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011402": {
       "id": 21011402,
@@ -5570,13 +6152,31 @@
           "ability_names": [
             "Monster_Hili_Defend_Affix_NoCombat"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21011403": {
       "id": 21011403,
       "name": "冰盾丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011481": {
       "id": 21011481,
@@ -5599,7 +6199,17 @@
     "21011601": {
       "id": 21011601,
       "name": "雷弹丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011602": {
       "id": 21011602,
@@ -5613,13 +6223,31 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21011603": {
       "id": 21011603,
       "name": "雷弹丘丘人",
-      "title": "丘丘人"
+      "title": "丘丘人",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21011681": {
       "id": 21011681,
@@ -5637,7 +6265,17 @@
     "21020101": {
       "id": 21020101,
       "name": "木盾丘丘暴徒",
-      "title": "丘丘暴徒·木盾"
+      "title": "丘丘暴徒·木盾",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020102": {
       "id": 21020102,
@@ -5674,6 +6312,14 @@
           "comment": "塔防翻牌叠加防御力",
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5714,13 +6360,31 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020104": {
       "id": 21020104,
       "name": "木盾丘丘暴徒",
-      "title": "丘丘暴徒·木盾"
+      "title": "丘丘暴徒·木盾",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020181": {
       "id": 21020181,
@@ -5747,6 +6411,14 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5769,6 +6441,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5817,6 +6497,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5831,6 +6519,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5879,6 +6575,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5894,6 +6598,14 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5908,6 +6620,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -5974,6 +6694,14 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -5988,6 +6716,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -6004,6 +6740,14 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6018,6 +6762,14 @@
           "comment": "免疫点燃伤害",
           "ability_names": [
             "MonsterAffix_BurningResist"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -6034,6 +6786,14 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6049,13 +6809,31 @@
           "ability_names": [
             "MonsterAffix_BurningResist"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020301": {
       "id": 21020301,
       "name": "岩盾丘丘暴徒",
-      "title": "丘丘暴徒·岩盾"
+      "title": "丘丘暴徒·岩盾",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020302": {
       "id": 21020302,
@@ -6093,13 +6871,31 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020303": {
       "id": 21020303,
       "name": "岩盾丘丘暴徒",
-      "title": "丘丘暴徒·岩盾"
+      "title": "丘丘暴徒·岩盾",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020381": {
       "id": 21020381,
@@ -6138,7 +6934,17 @@
     "21020401": {
       "id": 21020401,
       "name": "丘丘霜铠王",
-      "title": "丘丘霜铠王"
+      "title": "丘丘霜铠王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020402": {
       "id": 21020402,
@@ -6183,6 +6989,14 @@
           "comment": "塔防翻牌叠加防御力",
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -6230,6 +7044,14 @@
           "comment": "塔防翻牌叠加防御力",
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -6280,18 +7102,46 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020492": {
       "id": 21020492,
       "name": "丘丘霜铠王",
-      "title": "丘丘霜铠王"
+      "title": "丘丘霜铠王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020493": {
       "id": 21020493,
       "name": "丘丘霜铠王",
-      "title": "丘丘霜铠王"
+      "title": "丘丘霜铠王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020494": {
       "id": 21020494,
@@ -6305,13 +7155,31 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020495": {
       "id": 21020495,
       "name": "丘丘霜铠王",
-      "title": "丘丘霜铠王"
+      "title": "丘丘霜铠王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020496": {
       "id": 21020496,
@@ -6325,13 +7193,31 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020501": {
       "id": 21020501,
       "name": "丘丘岩盔王",
-      "title": "丘丘岩盔王"
+      "title": "丘丘岩盔王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020502": {
       "id": 21020502,
@@ -6377,13 +7263,31 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020503": {
       "id": 21020503,
       "name": "丘丘岩盔王",
-      "title": "丘丘岩盔王"
+      "title": "丘丘岩盔王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020581": {
       "id": 21020581,
@@ -6401,12 +7305,47 @@
     "21020590": {
       "id": 21020590,
       "name": "丘丘岩盔王",
-      "title": "丘丘岩盔王"
+      "title": "丘丘岩盔王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
+    },
+    "21020591": {
+      "id": 21020591,
+      "name": "丘丘岩盔王",
+      "title": "丘丘岩盔王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020601": {
       "id": 21020601,
       "name": "冰盾丘丘暴徒",
-      "title": "丘丘暴徒·冰盾"
+      "title": "丘丘暴徒·冰盾",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020602": {
       "id": 21020602,
@@ -6444,6 +7383,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6463,7 +7410,17 @@
     "21020701": {
       "id": 21020701,
       "name": "雷斧丘丘暴徒",
-      "title": "丘丘暴徒·雷斧"
+      "title": "丘丘暴徒·雷斧",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020702": {
       "id": 21020702,
@@ -6501,6 +7458,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6516,13 +7481,31 @@
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020704": {
       "id": 21020704,
       "name": "雷斧丘丘暴徒",
-      "title": "丘丘暴徒·雷斧"
+      "title": "丘丘暴徒·雷斧",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020705": {
       "id": 21020705,
@@ -6560,13 +7543,31 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020706": {
       "id": 21020706,
       "name": "雷斧丘丘暴徒",
-      "title": "丘丘暴徒·雷斧"
+      "title": "丘丘暴徒·雷斧",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020781": {
       "id": 21020781,
@@ -6614,13 +7615,31 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21020801": {
       "id": 21020801,
       "name": "丘丘雷兜王",
-      "title": "丘丘雷兜王"
+      "title": "丘丘雷兜王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21020802": {
       "id": 21020802,
@@ -6665,6 +7684,14 @@
           "comment": "塔防翻牌叠加防御力",
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -6713,6 +7740,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6753,12 +7788,32 @@
     "21020890": {
       "id": 21020890,
       "name": "丘丘雷兜王",
-      "title": "丘丘雷兜王"
+      "title": "丘丘雷兜王",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030101": {
       "id": 21030101,
       "name": "水丘丘萨满",
-      "title": "水丘丘萨满"
+      "title": "水丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030102": {
       "id": 21030102,
@@ -6796,6 +7851,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6811,13 +7874,31 @@
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21030104": {
       "id": 21030104,
       "name": "水丘丘萨满",
-      "title": "水丘丘萨满"
+      "title": "水丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030181": {
       "id": 21030181,
@@ -6844,6 +7925,14 @@
           "ability_names": [
             "MvM_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6858,6 +7947,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -6874,6 +7971,14 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6889,13 +7994,31 @@
           "ability_names": [
             "Monster_TowerDefenceV4_HealOther"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21030194": {
       "id": 21030194,
       "name": "水丘丘萨满",
-      "title": "水丘丘萨满"
+      "title": "水丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030195": {
       "id": 21030195,
@@ -6909,13 +8032,31 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21030201": {
       "id": 21030201,
       "name": "草丘丘萨满",
-      "title": "草丘丘萨满"
+      "title": "草丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030202": {
       "id": 21030202,
@@ -6953,6 +8094,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -6967,6 +8116,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -7008,7 +8165,17 @@
     "21030301": {
       "id": 21030301,
       "name": "风丘丘萨满",
-      "title": "风丘丘萨满"
+      "title": "风丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030302": {
       "id": 21030302,
@@ -7046,6 +8213,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -7061,6 +8236,14 @@
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -7075,6 +8258,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Attack_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -7146,6 +8337,14 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -7160,6 +8359,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -7176,13 +8383,31 @@
           "ability_names": [
             "Activity_V7_1_MvM3_MonsterTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21030401": {
       "id": 21030401,
       "name": "岩丘丘萨满",
-      "title": "岩丘丘萨满"
+      "title": "岩丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030402": {
       "id": 21030402,
@@ -7195,6 +8420,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -7235,13 +8468,31 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21030404": {
       "id": 21030404,
       "name": "岩丘丘萨满",
-      "title": "岩丘丘萨满"
+      "title": "岩丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030481": {
       "id": 21030481,
@@ -7272,7 +8523,17 @@
     "21030501": {
       "id": 21030501,
       "name": "冰丘丘萨满",
-      "title": "冰丘丘萨满"
+      "title": "冰丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030502": {
       "id": 21030502,
@@ -7309,6 +8570,14 @@
           "comment": "塔防翻牌叠加防御力",
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -7350,7 +8619,17 @@
     "21030601": {
       "id": 21030601,
       "name": "雷丘丘萨满",
-      "title": "雷丘丘萨满"
+      "title": "雷丘丘萨满",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21030602": {
       "id": 21030602,
@@ -7388,6 +8667,14 @@
           "ability_names": [
             "MonsterAffix_AdditionalDefence_ForTowerDefense"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -7410,6 +8697,14 @@
           "comment": "精英化词缀-详见对应文档",
           "ability_names": [
             "MonsterEliteAffix_Support_Enhance"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -7474,6 +8769,14 @@
           "ability_names": [
             "MonsterAffix_LocalLegendTag"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -7489,13 +8792,31 @@
           "ability_names": [
             "Monster_Shaman_None_Abyss_Mark"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
     "21040101": {
       "id": 21040101,
       "name": "丘丘风行游侠",
-      "title": "丘丘风行游侠"
+      "title": "丘丘风行游侠",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21040181": {
       "id": 21040181,
@@ -7534,7 +8855,17 @@
     "21040201": {
       "id": 21040201,
       "name": "丘丘水行游侠",
-      "title": "丘丘水行游侠"
+      "title": "丘丘水行游侠",
+      "affixes": [
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
+        }
+      ]
     },
     "21040281": {
       "id": 21040281,
@@ -7582,6 +8913,14 @@
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
           ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
+          ]
         }
       ]
     },
@@ -7596,6 +8935,14 @@
           "comment": "脚底光环、出生特效",
           "ability_names": [
             "MonsterChess_Monster_Common_EnemyBottom"
+          ]
+        },
+        {
+          "id": 1073,
+          "affix": "丘丘系列怪通用词缀",
+          "comment": "丘丘系列怪通用词缀",
+          "ability_names": [
+            "MonsterAffix_Hili_CommonTag"
           ]
         }
       ]
@@ -8554,6 +9901,11 @@
       "name": "嗜雷·兽境幼兽",
       "title": "兽境幼兽"
     },
+    "22040207": {
+      "id": 22040207,
+      "name": "嗜雷·兽境幼兽",
+      "title": "兽境幼兽"
+    },
     "22050101": {
       "id": 22050101,
       "name": "嗜岩·兽境猎犬",
@@ -8621,6 +9973,11 @@
     },
     "22050205": {
       "id": 22050205,
+      "name": "嗜雷·兽境猎犬",
+      "title": "兽境猎犬"
+    },
+    "22050207": {
+      "id": 22050207,
       "name": "嗜雷·兽境猎犬",
       "title": "兽境猎犬"
     },
@@ -10592,6 +11949,11 @@
         }
       ]
     },
+    "23010690": {
+      "id": 23010690,
+      "name": "愚人众先遣队·火铳游击兵",
+      "title": "先遣队·火铳游击兵"
+    },
     "23011101": {
       "id": 23011101,
       "name": "历经百战的愚人众先遣队·冰铳重卫士",
@@ -10847,6 +12209,11 @@
     },
     "23060101": {
       "id": 23060101,
+      "name": "愚人众·霜役人",
+      "title": "役人·霜剑律从"
+    },
+    "23060190": {
+      "id": 23060190,
       "name": "愚人众·霜役人",
       "title": "役人·霜剑律从"
     },
@@ -18802,6 +20169,29 @@
         }
       ]
     },
+    "24065793": {
+      "id": 24065793,
+      "name": "机关·灵活采集型",
+      "title": "机关·灵活采集型",
+      "affixes": [
+        {
+          "id": 40602,
+          "affix": "正义机器-光",
+          "comment": "正义机器-光性词缀",
+          "ability_names": [
+            "Monster_MachinaIustitia_Ousia"
+          ]
+        },
+        {
+          "id": 40604,
+          "affix": "正义机器-电池",
+          "comment": "正义机器-电池词缀",
+          "ability_names": [
+            "Monster_MachinaIustitia_Coil_02"
+          ]
+        }
+      ]
+    },
     "24065801": {
       "id": 24065801,
       "name": "攻坚特化型机关",
@@ -22331,6 +23721,11 @@
         }
       ]
     },
+    "25110293": {
+      "id": 25110293,
+      "name": "厄灵·风之魔鸢",
+      "title": "厄灵·风之魔鸢"
+    },
     "25110301": {
       "id": 25110301,
       "name": "厄灵·炎之魔蝎",
@@ -22669,6 +24064,29 @@
           "comment": "TPS-怪通用逻辑标记GV_Entity_In_TheGrey",
           "ability_names": [
             "MonsterAffix_TPS_Register_TheGrey"
+          ]
+        }
+      ]
+    },
+    "25130192": {
+      "id": 25130192,
+      "name": "持戟羽骑士",
+      "title": "灵翼飞旋的风仙",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "affix": "妖精教学触发标记",
+          "comment": "妖精教学触发标记",
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
           ]
         }
       ]
@@ -25801,6 +27219,21 @@
         }
       ]
     },
+    "25134603": {
+      "id": 25134603,
+      "name": "浪涛锚定者",
+      "title": "浪涛锚定者",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
     "25134604": {
       "id": 25134604,
       "name": "浪涛锚定者",
@@ -26596,6 +28029,21 @@
         }
       ]
     },
+    "25137092": {
+      "id": 25137092,
+      "name": "苍遒的木灵长",
+      "title": "生于灵野的树妖",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
     "25137101": {
       "id": 25137101,
       "name": "历经百战的厄生古树种",
@@ -27117,6 +28565,29 @@
           "comment": "地脉挑战怪物成就屏蔽判定gv",
           "ability_names": [
             "MonsterAffix_LeyLineChallenge_GeneralAchievementCheck"
+          ]
+        }
+      ]
+    },
+    "25139006": {
+      "id": 25139006,
+      "name": "历经百战的矮灵雕刻师",
+      "title": "历经百战的矮灵雕刻师",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 51391,
+          "affix": "矮灵-地方传奇-深渊词缀",
+          "comment": "矮灵-地方传奇-深渊词缀",
+          "ability_names": [
+            "Monster_Karzelek_Tsereteli_Abyss"
           ]
         }
       ]
@@ -27848,6 +29319,11 @@
           ]
         }
       ]
+    },
+    "25410293": {
+      "id": 25410293,
+      "name": "镀金旅团·灵风猎手",
+      "title": "镀金旅团·魔岩役使"
     },
     "25410301": {
       "id": 25410301,
@@ -30766,6 +32242,11 @@
     },
     "26010190": {
       "id": 26010190,
+      "name": "冰霜骗骗花",
+      "title": "冰霜骗骗花"
+    },
+    "26010191": {
+      "id": 26010191,
       "name": "冰霜骗骗花",
       "title": "冰霜骗骗花"
     },
@@ -34159,6 +35640,11 @@
         }
       ]
     },
+    "26220304": {
+      "id": 26220304,
+      "name": "贪食匿叶龙山王",
+      "title": "贪食匿叶龙山王"
+    },
     "26230101": {
       "id": 26230101,
       "name": "幼绒翼龙",
@@ -34302,6 +35788,11 @@
     },
     "26240290": {
       "id": 26240290,
+      "name": "暝视龙",
+      "title": "暝视龙"
+    },
+    "26240291": {
+      "id": 26240291,
       "name": "暝视龙",
       "title": "暝视龙"
     },
@@ -35110,6 +36601,21 @@
         }
       ]
     },
+    "26302107": {
+      "id": 26302107,
+      "name": "蕴光月守宫",
+      "title": "渴求月光的鳞蜥",
+      "affixes": [
+        {
+          "id": 5638,
+          "affix": "多层护盾G教学关联词缀",
+          "comment": "多层护盾G教学关联词缀",
+          "ability_names": [
+            "Monster_Commom_MultiElementShield_Mark"
+          ]
+        }
+      ]
+    },
     "26310101": {
       "id": 26310101,
       "name": "嵌合鍪甲兽",
@@ -35234,6 +36740,29 @@
         }
       ]
     },
+    "26310203": {
+      "id": 26310203,
+      "name": "嵌合梭地兽",
+      "title": "残体合成造兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "affix": "妖精教学触发标记",
+          "comment": "妖精教学触发标记",
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
+          ]
+        }
+      ]
+    },
     "26310301": {
       "id": 26310301,
       "name": "嵌合翼象兽",
@@ -35300,6 +36829,29 @@
           "comment": "TPS-怪通用逻辑标记GV_Entity_In_TheGrey",
           "ability_names": [
             "MonsterAffix_TPS_Register_TheGrey"
+          ]
+        }
+      ]
+    },
+    "26310303": {
+      "id": 26310303,
+      "name": "嵌合翼象兽",
+      "title": "残体合成造兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "affix": "妖精教学触发标记",
+          "comment": "妖精教学触发标记",
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
           ]
         }
       ]
@@ -35401,6 +36953,29 @@
           "comment": "圣土化怪物死亡效果替换总控",
           "ability_names": [
             "MonsterAffix_SLT_DiePatternSwitch"
+          ]
+        }
+      ]
+    },
+    "26310404": {
+      "id": 26310404,
+      "name": "嵌合角熊",
+      "title": "人造的树野之灵",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 2102,
+          "affix": "妖精教学触发标记",
+          "comment": "妖精教学触发标记",
+          "ability_names": [
+            "MonsterAffix_StarModeTriggerTutorial"
           ]
         }
       ]
@@ -35681,6 +37256,21 @@
         }
       ]
     },
+    "26310703": {
+      "id": 26310703,
+      "name": "嵌合鳄蹄兽",
+      "title": "残体合成造兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
     "26310801": {
       "id": 26310801,
       "name": "嵌合蝎尾怪",
@@ -35715,6 +37305,21 @@
           "comment": "圣土化怪物死亡效果替换总控",
           "ability_names": [
             "MonsterAffix_SLT_DiePatternSwitch"
+          ]
+        }
+      ]
+    },
+    "26310803": {
+      "id": 26310803,
+      "name": "嵌合蝎尾怪",
+      "title": "鸟身蝎尾的裂壳者",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
           ]
         }
       ]
@@ -35777,6 +37382,137 @@
           "comment": "TPS-怪通用逻辑标记GV_Entity_In_TheGrey",
           "ability_names": [
             "MonsterAffix_TPS_Register_TheGrey"
+          ]
+        }
+      ]
+    },
+    "26311001": {
+      "id": 26311001,
+      "name": "嵌合海盘兽",
+      "title": "嵌合海盘兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        }
+      ]
+    },
+    "26311002": {
+      "id": 26311002,
+      "name": "嵌合海盘兽",
+      "title": "嵌合海盘兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "affix": "奇美拉-海星-深渊",
+          "comment": "奇美拉海星-深渊词缀",
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        }
+      ]
+    },
+    "26311003": {
+      "id": 26311003,
+      "name": "嵌合海盘兽",
+      "title": "嵌合海盘兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "affix": "奇美拉-海星-深渊",
+          "comment": "奇美拉海星-深渊词缀",
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        },
+        {
+          "id": 5566,
+          "affix": "地脉挑战低难度标记",
+          "comment": "地脉挑战低难度标记",
+          "ability_names": [
+            "MonsterAffix_LeyLineChallenge_LevelLow"
+          ]
+        }
+      ]
+    },
+    "26311004": {
+      "id": 26311004,
+      "name": "嵌合海盘兽",
+      "title": "嵌合海盘兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "affix": "奇美拉-海星-深渊",
+          "comment": "奇美拉海星-深渊词缀",
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        },
+        {
+          "id": 5566,
+          "affix": "地脉挑战低难度标记",
+          "comment": "地脉挑战低难度标记",
+          "ability_names": [
+            "MonsterAffix_LeyLineChallenge_LevelLow"
+          ]
+        }
+      ]
+    },
+    "26311005": {
+      "id": 26311005,
+      "name": "嵌合海盘兽",
+      "title": "嵌合海盘兽",
+      "affixes": [
+        {
+          "id": 55316,
+          "affix": "妖精-受三降影响特效",
+          "comment": "通用的特效表现",
+          "ability_names": [
+            "Monster_Fae_StarModeHandler"
+          ]
+        },
+        {
+          "id": 63105,
+          "affix": "奇美拉-海星-深渊",
+          "comment": "奇美拉海星-深渊词缀",
+          "ability_names": [
+            "Monster_Chimera_Starlutra_IsAbyss"
+          ]
+        },
+        {
+          "id": 5731,
+          "affix": "地脉n5以上难度标记",
+          "comment": "地脉n5以上难度标记",
+          "ability_names": [
+            "MonsterAffix_LeyLineChallenge_HighLevelMark"
           ]
         }
       ]
@@ -38448,6 +40184,61 @@
       "name": "死执",
       "title": "若娜瓦"
     },
+    "29170101": {
+      "id": 29170101,
+      "name": "永恒超验统辖矩阵",
+      "title": "若娜瓦"
+    },
+    "29170102": {
+      "id": 29170102,
+      "name": "永恒超验统辖矩阵",
+      "title": "若娜瓦"
+    },
+    "29170103": {
+      "id": 29170103,
+      "name": "永恒超验统辖矩阵",
+      "title": "若娜瓦",
+      "affixes": [
+        {
+          "id": 91701,
+          "affix": "天理-一阶段-周本标记",
+          "comment": "天理-一阶段-周本标记",
+          "ability_names": [
+            "Monster_Metatron_S01_Affix_Weekly"
+          ]
+        }
+      ]
+    },
+    "29170201": {
+      "id": 29170201,
+      "name": "(test)天理-召唤物01",
+      "title": "若娜瓦"
+    },
+    "29170301": {
+      "id": 29170301,
+      "name": "(test)天理-召唤物02",
+      "title": "若娜瓦"
+    },
+    "29170401": {
+      "id": 29170401,
+      "name": "(test)天理-召唤物03",
+      "title": "若娜瓦"
+    },
+    "29170501": {
+      "id": 29170501,
+      "name": "(test)天理-巨大-召唤物01",
+      "title": "若娜瓦"
+    },
+    "29170601": {
+      "id": 29170601,
+      "name": "(test)天理-巨大-召唤物02",
+      "title": "若娜瓦"
+    },
+    "29170701": {
+      "id": 29170701,
+      "name": "(test)天理-巨大-召唤物03",
+      "title": "若娜瓦"
+    },
     "84001011": {
       "id": 84001011,
       "name": "草史莱姆",
@@ -39087,10 +40878,30 @@
       "name": "有翼冰本真蕈",
       "title": "有翼冰本真蕈"
     },
+    "84620012": {
+      "id": 84620012,
+      "name": "幼嵴锋龙",
+      "title": "幼嵴锋龙"
+    },
+    "84621012": {
+      "id": 84621012,
+      "name": "幼鳍游龙",
+      "title": "幼鳍游龙"
+    },
+    "84622012": {
+      "id": 84622012,
+      "name": "幼匿叶龙",
+      "title": "幼匿叶龙"
+    },
     "84622032": {
       "id": 84622032,
       "name": "贪食匿叶龙山王",
       "title": "贪食匿叶龙山王"
+    },
+    "84623012": {
+      "id": 84623012,
+      "name": "幼绒翼龙",
+      "title": "幼绒翼龙"
     },
     "84623031": {
       "id": 84623031,
@@ -39101,6 +40912,16 @@
       "id": 84623032,
       "name": "金焰绒翼龙暴君",
       "title": "金焰绒翼龙暴君"
+    },
+    "84624012": {
+      "id": 84624012,
+      "name": "幼暝视龙",
+      "title": "幼暝视龙"
+    },
+    "84625012": {
+      "id": 84625012,
+      "name": "幼突角龙",
+      "title": "幼突角龙"
     },
     "84626012": {
       "id": 84626012,

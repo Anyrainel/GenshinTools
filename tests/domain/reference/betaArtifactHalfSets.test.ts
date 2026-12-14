@@ -75,8 +75,6 @@ it.each([true, false])(
       expect(new Set(merged.setIds).size).toBe(merged.setIds.length);
     }
     for (const [setId, halfSetId] of [
-      ["artifact_15049", "atk%-18"],
-      ["artifact_15050", "er-20"],
       ["glacier_and_snowfield", "cryo%-15"],
     ] as const) {
       expect(catalog.artifactIdToHalfSetId[setId]).toBe(
@@ -86,6 +84,9 @@ it.each([true, false])(
         catalog.artifactHalfSetsById[halfSetId]!.setIds.includes(setId)
       ).toBe(enabled);
     }
+    // The 7.3 sets keep their preview IDs after promotion to released data.
+    expect(catalog.artifactIdToHalfSetId.artifact_15049).toBe("atk%-18");
+    expect(catalog.artifactIdToHalfSetId.artifact_15050).toBe("er-20");
     expect(catalog.artifactIdToHalfSetId.gladiators_finale).toBe("atk%-18");
     expect(catalog.artifactIdToHalfSetId.emblem_of_severed_fate).toBe("er-20");
   }
@@ -103,7 +104,7 @@ it.each([true, false])(
     expect(
       matchBuild(equippedPair("artifact_15049", "artifact_15050"), [build], 0)!
         .setMatched
-    ).toBe(enabled);
+    ).toBe(true);
     expect(
       matchBuild(
         equippedPair("gladiators_finale", "emblem_of_severed_fate"),
@@ -115,7 +116,7 @@ it.each([true, false])(
       { characterId: "kaeya", builds: [build], hidden: false },
     ]);
     for (const setId of ["artifact_15049", "artifact_15050"]) {
-      expect(Object.hasOwn(filters, setId)).toBe(enabled);
+      expect(Object.hasOwn(filters, setId)).toBe(true);
     }
     expect(Object.hasOwn(filters, "gladiators_finale")).toBe(true);
     expect(Object.hasOwn(filters, "emblem_of_severed_fate")).toBe(true);

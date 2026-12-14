@@ -1,5 +1,6 @@
-import { betaEnabled } from "@/config/beta";
+import { betaEnabled, previewEnhancementsEnabled } from "@/config/beta";
 import type { CharacterStatsMap } from "@/domain/reference/stats";
+import { previewCharacterEnhancements } from "@/generated/catalog/previewEnhancements";
 import {
   artifactHalfSets,
   artifacts,
@@ -24,6 +25,13 @@ import type {
   WeaponResource,
   WeaponTypeResource,
 } from "../models";
+
+export function isPreviewEnhancedCharacter(charId: string): boolean {
+  return (
+    previewEnhancementsEnabled() &&
+    previewCharacterEnhancements.includes(charId)
+  );
+}
 
 // Beta-only entries are spliced in FIRST so stable rarity sorts rank them
 // above released same-rarity peers. Released wins on ID collision.

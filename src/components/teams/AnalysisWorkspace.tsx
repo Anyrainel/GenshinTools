@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useMediaQuery } from "@/components/ui/useMediaQuery";
+import { previewEnhancementsEnabled } from "@/config/beta";
 import limitEnRaw from "@/content/updatelog/limit_en.md?raw";
 import limitZhRaw from "@/content/updatelog/limit_zh.md?raw";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -1116,6 +1117,7 @@ export function AnalysisWorkspace({
   // Main-stat preferences filter the next optimizer run; changing them does
   // not invalidate the displayed allocation or unmount its settings popover.
   const calculationInputKey = JSON.stringify({
+    previewEnhancements: previewEnhancementsEnabled(),
     configs,
     damageConfig,
     combatOptions,

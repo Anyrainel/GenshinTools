@@ -229,7 +229,8 @@
     implementation. The current marker supplies the ordinary field effect but
     cannot represent this additional enhancement.
   detail: >
-    Re-fetched live 7.2.54 CHS and EN on 2026-12-10. P2 still says 极星辉域每次给予增益效果时，
+    Re-fetched live 7.3.50 and released 7.3.0 CHS and EN on 2026-12-14.
+    P2 still says 极星辉域每次给予增益效果时，
     使其进一步提升, but provides no amount, progression or cap. Its raw params
     are 1.0 (Vortex level-up cooldown), 0.10 (the now-reduced Stellar Swirl base
     coefficient bonus), then zeros. The changed 10% value belongs specifically
@@ -241,10 +242,20 @@
     Both locales' 30 P2 parameters still contain only 1.0, 0.10 and 28 zeros.
     Polestar Field hyperlink 11330003 describes the ordinary Radiance state
     only and has five empty parameters; it supplies no enhancement amount,
-    progression or cap either. The current live version manifest remains 7.2.54;
-    both raw character response hashes match the previously verified snapshot.
-    https://api.lunaris.moe/data/7.2.54/chs/char/10000149.json
-    https://api.lunaris.moe/data/7.2.54/en/char/10000149.json
+    progression or cap either. The current released AGD 7.3 ProudSkill1492201
+    also has exactly 1.0, 0.1 and 28 zeros, and the website's released P2 and
+    glossary preserve the same unquantified statement. No enhancement value
+    can be recovered from those newly checked fields. The live 7.3.50 CHS/EN
+    response SHA256 values are 372fe9f0b06f63e5cc5c230459ee96db89680f4cac6303329d31bd7405ed9ab1
+    and b72c6b39bbb3a773c6198d3be6f98afbc71bfeeccea1206f9f97804f7a7bdc90;
+    released 7.3.0 CHS/EN are c992028af740a4b8357e639c4adf0b1a74ae11f6d1a121985b00224b50ff2dc1
+    and 5b6ffd2b9e0619d99bc42780fc39dd47744fc78743dc850ac042efc8ab984ce7.
+    The response hashes changed with current-version text, but this P2's
+    numbers and missing field enhancement remain unchanged.
+    https://api.lunaris.moe/data/7.3.50/chs/char/10000149.json
+    https://api.lunaris.moe/data/7.3.50/en/char/10000149.json
+    https://api.lunaris.moe/data/7.3.0/chs/char/10000149.json
+    https://api.lunaris.moe/data/7.3.0/en/char/10000149.json
 
 - id: vesna-c6-final-transpose-c1-bonus
   entity: vesna

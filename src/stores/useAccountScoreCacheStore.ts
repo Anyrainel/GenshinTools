@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { previewEnhancementsEnabled } from "@/config/beta";
 import type { ArtifactScoreResult } from "@/domain/build/artifact/scoring/artifactScore";
 import type { AccountProfileId } from "@/domain/game-account/types";
 import { migrateAccountScoreCacheStore } from "./migration/accountScoreCache";
@@ -160,17 +161,27 @@ export const useAccountScoreCacheStore = create<AccountScoreCacheStore>()(
     }),
     {
       name: "account-score-cache-storage",
-      version: 6,
+      version: 7,
       migrate: migrateAccountScoreCacheStore,
       partialize: (state) => ({
         scoresByProfileId: state.scoresByProfileId,
         staleScoreCharIdsByProfileId: state.staleScoreCharIdsByProfileId,
+        previewEnhancements: previewEnhancementsEnabled(),
       }),
       merge: (persistedState, currentState) => {
         const parsed =
           PersistedAccountScoreCacheStoreSchema.safeParse(persistedState);
+        if (
+          parsed.success &&
+          parsed.data.previewEnhancements !== previewEnhancementsEnabled()
+        )
+          return currentState;
         const persisted = parsed.success
-          ? (parsed.data as Partial<AccountScoreCacheStore>)
+          ? ({
+              scoresByProfileId: parsed.data.scoresByProfileId,
+              staleScoreCharIdsByProfileId:
+                parsed.data.staleScoreCharIdsByProfileId,
+            } as Partial<AccountScoreCacheStore>)
           : {};
         return parsed.success
           ? { ...currentState, ...persisted }

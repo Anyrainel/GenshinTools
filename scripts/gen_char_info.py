@@ -259,6 +259,20 @@ def strip_html(s: str) -> str:
     return re.sub(r"<[^>]+>", "", s)
 
 
+def detect_enlightened_aspects(char_data: dict) -> list[str]:
+    aspects = []
+    for passive in char_data.get("passives", []):
+        if not strip_html(passive.get("name", "")).startswith("启玄"):
+            continue
+        # Only the unlock clause declares the owner's traits. Later Accord
+        # clauses can mention other characters with the opposite trait.
+        unlock = strip_html(passive.get("descHtml", "")).split("。")[0]
+        for label, aspect in (("显阳", "RadiantYang"), ("洞阴", "ProfoundYin")):
+            if label in unlock and aspect not in aspects:
+                aspects.append(aspect)
+    return aspects
+
+
 def detail_kv(detail) -> tuple[str, str] | None:
     """Return (label, template) for a skill detail row, or None if malformed."""
     if not isinstance(detail, dict):
@@ -530,6 +544,7 @@ def main():
                 "c3Talent": c3_talent,
                 "c5Talent": c5_talent,
                 "faction": faction,
+                "enlightenedAspects": detect_enlightened_aspects(char_data),
                 "healAction": heal_action,
             }
         )
@@ -557,8 +572,12 @@ def main():
             sup_items = ", ".join(f'"{k}"' for k in c["supStat"])
             sup_str = f" supStat: [{sup_items}],"
         f_str = f', faction: "{c["faction"]}"' if c["faction"] is not None else ""
+        aspects_str = ""
+        if c["enlightenedAspects"]:
+            values = ", ".join(f'"{aspect}"' for aspect in c["enlightenedAspects"])
+            aspects_str = f", enlightenedAspects: [{values}]"
         lines.append(
-            f'  {k}: {{ energy: {e},{sb_str}{h_str}{s_str}{ha_str}{sup_str} c3Talent: "{c["c3Talent"]}", c5Talent: "{c["c5Talent"]}"{f_str} }},'  # noqa: E501
+            f'  {k}: {{ energy: {e},{sb_str}{h_str}{s_str}{ha_str}{sup_str} c3Talent: "{c["c3Talent"]}", c5Talent: "{c["c5Talent"]}"{f_str}{aspects_str} }},'  # noqa: E501
         )
     lines.append("};")
     lines.append("")

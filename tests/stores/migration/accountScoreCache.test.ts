@@ -39,6 +39,6 @@ describe("migrateAccountScoreCacheStore", () => {
       staleScoreCharIdsByProfileId: { "0": ["odette"] },
     };
 
-    expect(migrateAccountScoreCacheStore(current, 6)).toBe(current);
+    expect(migrateAccountScoreCacheStore(current, 7)).toBe(current);
   });
 });

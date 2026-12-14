@@ -5,6 +5,174 @@ import { ScalingBuff, StatBuff } from "../core/statBuff";
 import type { ComboTemplate, OptionDef } from "../types";
 import { cbs } from "./helpers";
 
+const qingpingOption = {
+  label: { zh: "提子站场状态", en: "Capture Field State" },
+  choices: [
+    { value: "off", label: { zh: "后台提子", en: "Off-Field Captures" } },
+    { value: "on", label: { zh: "场上提子", en: "On-Field Captures" } },
+  ] as const,
+} satisfies OptionDef;
+
+@RegisterCharacter("qingping", qingpingOption)
+class Qingping extends CharacterBase {
+  private readonly offField =
+    resolveOption(qingpingOption, this.option) === "off";
+
+  get buffs() {
+    // White pieces grant random stacks, but each kind is excluded at its cap.
+    // Sustained on/off-field attacks can therefore fill all three kinds.
+    const stacks = this.teamMeta.hasAccord() ? 6 : 4;
+    const value = stacks * 0.04 * (this.constellation >= 6 ? 1.5 : 1);
+    const entries = [
+      { key: "dmg%" as const, value },
+      { key: "cr" as const, value },
+      { key: "er" as const, value },
+    ];
+    const buffs = [
+      new StatBuff(cbs(this, "P1", ["E"]), { receiver: "self" }, entries),
+    ];
+    if (this.constellation >= 2) {
+      buffs.push(
+        new StatBuff(cbs(this, "C2", ["E"]), { receiver: "self" }, [
+          { key: "dmg%", value: 0.75 },
+        ])
+      );
+    }
+    if (this.teamMeta.hasGrandAccord()) {
+      for (const charId of this.teamMeta.characters.filter(
+        (id) => id !== this.charId && this.teamMeta.isEnlightened(id)
+      )) {
+        buffs.push(
+          new StatBuff(
+            cbs(this, "P4", ["E", "Q"]),
+            { receiver: "other", charId },
+            entries.map(({ key, value: amount }) => ({
+              key,
+              value: amount * 0.75,
+            }))
+          )
+        );
+      }
+    }
+    return buffs;
+  }
+
+  protected readonly formulaMap = {
+    "qingping-normal": {
+      label: { zh: "普攻三段", en: "Normal N3" },
+      parts: [1, 2, 3].map((stage) => ({
+        formula: new DirectFormula(this.param("A", stage), {
+          element: "Cryo",
+          ability: "normal",
+          reaction: "none",
+        }),
+      })),
+    },
+    "qingping-charge": {
+      label: { zh: "重击", en: "Charged Attack" },
+      parts: [
+        {
+          formula: new DirectFormula(this.param("A", 4), {
+            element: "Cryo",
+            ability: "charge",
+            reaction: "none",
+          }),
+        },
+      ],
+    },
+    "qingping-plunge-high": {
+      label: { zh: "高空下落", en: "High Plunge" },
+      parts: [
+        {
+          formula: new DirectFormula(this.param("A", 7), {
+            element: "Cryo",
+            ability: "plunge",
+            reaction: "none",
+          }),
+        },
+      ],
+    },
+    "qingping-skill": {
+      label: { zh: "E伤害", en: "E Skill" },
+      parts: [
+        {
+          formula: new DirectFormula(this.param("E", 1), {
+            element: "Cryo",
+            ability: "skill",
+            reaction: "none",
+          }),
+        },
+      ],
+    },
+    "qingping-capture": {
+      label: { zh: "E提子", en: "E Capture" },
+      parts: [
+        {
+          formula: new DirectFormula(this.param("E", 2), {
+            element: "Cryo",
+            ability: "skill",
+            reaction: "none",
+          }),
+          offField: this.offField,
+          bespokeBuffs: [
+            // One Black Piece per enemy per field. Count only one target.
+            new ScalingBuff(
+              { ...cbs(this, "E", ["E"]), maxStacks: 1 },
+              { receiver: "self", filter: { abilities: ["skill"] } },
+              [],
+              "atk",
+              "baseDmg",
+              this.param("E", 3)
+            ),
+            // P2 replaces the next Capture's base multiplier with 444% ATK;
+            // the separate Black Stone bonus still adds to that base.
+            // It does not add another 444% to every Capture in the rotation.
+            new ScalingBuff(
+              { ...cbs(this, "P2", ["Q"]), maxStacks: 1 },
+              { receiver: "self", filter: { abilities: ["skill"] } },
+              [],
+              "atk",
+              "baseDmg",
+              4.44 - this.param("E", 2)
+            ),
+          ],
+        },
+      ],
+    },
+    "qingping-burst": {
+      label: { zh: "Q伤害", en: "Q Burst" },
+      parts: [
+        {
+          formula: new DirectFormula(this.param("Q", 1), {
+            element: "Cryo",
+            ability: "burst",
+            reaction: "none",
+          }),
+        },
+      ],
+    },
+  };
+
+  protected override get comboDescriptor(): ComboTemplate {
+    const duration = this.constellation >= 1 ? 21 : 15;
+    // Sustained hits from both source-defined streams: one on-field White
+    // Piece per 1.5s, one off-field per 1s, plus Q and C1's extra pieces.
+    // Capture consumes four pieces. Players can edit the event count for a
+    // rotation without continuous attacks from both field states.
+    const whitePieces =
+      Math.floor(duration / 1.5) +
+      Math.floor(duration / 1) +
+      this.param("Q", 2) +
+      (this.constellation >= 1 ? Math.floor(duration / 3) : 0);
+    return [
+      { id: "qingping-skill", count: 1 },
+      { id: "qingping-burst", count: 1 },
+      { id: "qingping-normal", count: this.offField ? 0 : 3 },
+      { id: "qingping-capture", count: Math.floor(whitePieces / 4) },
+    ];
+  }
+}
+
 @RegisterCharacter("lan_yan")
 class LanYan extends CharacterBase {
   get buffs() {
@@ -393,6 +561,8 @@ const chongyunOption = {
 @RegisterCharacter("chongyun", chongyunOption)
 class Chongyun extends CharacterBase {
   private readonly o = resolveOption(chongyunOption, this.option);
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
 
   readonly buffs = [
     // P1: Sword, Claymore, Polearm chars in E field get Normal ATK SPD +8%
@@ -429,6 +599,22 @@ class Chongyun extends CharacterBase {
           ),
         ]
       : []),
+    ...(this.enlightened && this.teamMeta.hasGrandAccord()
+      ? [
+          new StatBuff(
+            cbs(this, "P4", ["E", "Q"]),
+            { receiver: "self", filter: { abilities: ["skill"] } },
+            [{ key: "dmg%", value: 1 }]
+          ),
+        ]
+      : []),
+    ...(this.accord && this.constellation >= 6
+      ? [
+          new StatBuff(cbs(this, "C6", ["E", "Q"]), { receiver: "self" }, [
+            { key: "cd", value: 0.6 },
+          ]),
+        ]
+      : []),
   ];
 
   protected readonly formulaMap = (() => {
@@ -457,6 +643,21 @@ class Chongyun extends CharacterBase {
             reaction: "none",
           }),
         })),
+      },
+      "chongyun-enlightened-blade": {
+        label: { zh: "启玄协同灵刃", en: "Enlightened Spirit Blade" },
+        when: this.accord,
+        // A proc, not one per normal hit: the source imposes a 3s cooldown.
+        // The existing E/Q support rotation contains no normal/charged hits.
+        parts: [
+          {
+            formula: new DirectFormula(eMult * 0.4, {
+              element: "Cryo",
+              ability: "skill",
+              reaction: "none",
+            }),
+          },
+        ],
       },
       "chongyun-p2": {
         // P2: When E field disappears, a spirit blade strikes for 100% of E Skill DMG (Cryo)
@@ -725,6 +926,8 @@ const yanfeiOption = {
 @RegisterCharacter("yanfei", yanfeiOption)
 class Yanfei extends CharacterBase {
   private readonly o = resolveOption(yanfeiOption, this.option);
+  private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
+  private readonly accord = this.enlightened && this.teamMeta.hasAccord();
 
   readonly buffs = (() => {
     const maxSeals = this.constellation >= 6 ? 4 : 3;
@@ -752,6 +955,34 @@ class Yanfei extends CharacterBase {
           cbs(this, "C2", ["charge"]),
           { receiver: "selfOnField", filter: { abilities: ["charge"] } },
           [{ key: "cr", value: 0.2 }]
+        )
+      );
+    }
+    if (this.accord) {
+      buffs.push(
+        new StatBuff(
+          cbs(this, "P4", ["charge"]),
+          { receiver: "selfOnField", filter: { abilities: ["charge"] } },
+          [
+            { key: "baseDmg%", value: 1.4 },
+            { key: "pyro%", value: 0.2 },
+          ]
+        )
+      );
+    }
+    if (this.enlightened && this.teamMeta.hasGrandAccord()) {
+      buffs.push(
+        new StatBuff(cbs(this, "P4", ["E", "Q"]), { receiver: "self" }, [
+          { key: "pyro%", value: 0.3 },
+        ])
+      );
+    }
+    if (this.enlightened && this.constellation >= 6) {
+      buffs.push(
+        new StatBuff(
+          cbs(this, "C6", ["charge"]),
+          { receiver: "selfOnField", filter: { abilities: ["charge"] } },
+          [{ key: "cr", value: maxSeals * 0.05 }]
         )
       );
     }

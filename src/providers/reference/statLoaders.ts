@@ -1,9 +1,10 @@
-import { betaEnabled } from "@/config/beta";
+import { betaEnabled, previewEnhancementsEnabled } from "@/config/beta";
 import {
   type CharacterStatsMap,
   configureStatsLoaders,
   type WeaponStatsMap,
 } from "@/domain/reference/stats";
+import { previewCharacterEnhancements } from "@/generated/catalog/previewEnhancements";
 import { withBetaOverlay } from "@/lib/resources/cache";
 import { fetchGzipJson } from "@/providers/reference/fetchGzipJson";
 
@@ -17,7 +18,9 @@ configureStatsLoaders(
       import("@/generated/catalog/character_beta_stats.json.gz?url").then((m) =>
         fetchGzipJson<CharacterStatsMap>(m.default)
       ),
-    betaEnabled
+    betaEnabled,
+    previewCharacterEnhancements,
+    previewEnhancementsEnabled
   ),
   withBetaOverlay<WeaponStatsMap>(
     () =>
