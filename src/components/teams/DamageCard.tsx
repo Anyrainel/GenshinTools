@@ -1499,12 +1499,14 @@ function RollQualityFields({
 }
 
 function StellarDirectCoeffFields({
+  enhanced,
   activeContext,
   onCalcContextChange,
   t,
-}: CtxProps) {
+}: CtxProps & { enhanced: boolean }) {
   return (
     <StellarDirectCoeffInput
+      enhanced={enhanced}
       stellarAttachHits={activeContext.stellarAttachHits}
       stellarDirectCoeff={activeContext.stellarDirectCoeff}
       onStellarAttachHitsChange={(hits) =>
@@ -1695,8 +1697,12 @@ export function DamageCard({
   };
 
   const hasActiveFormula = comboLines?.some((l) => l.count > 0);
-  const hasStellarConduct =
-    teamBuild?.teamMeta.hasReaction("stellarConduct") ?? false;
+  const polestarControl = teamBuild?.teamMeta.hasPolestarField() && (
+    <StellarDirectCoeffFields
+      {...ctxProps}
+      enhanced={teamBuild.teamMeta.hasEnhancedPolestarField()}
+    />
+  );
 
   // DPS calculator state (per-session)
   const [dpsSeconds, setDpsSeconds] = useSessionState("dpsSeconds", "");
@@ -1822,7 +1828,7 @@ export function DamageCard({
         <CardContent className={cn(CARD_BODY_CLS, "space-y-2")}>
           <div className={CONTROLS_CLS}>
             <EnemyFields {...ctxProps} />
-            {hasStellarConduct && <StellarDirectCoeffFields {...ctxProps} />}
+            {polestarControl}
           </div>
           {currentDisplayResult && teamBuild ? (
             formulaMode === "single" && resolvedFormula ? (
@@ -1911,7 +1917,7 @@ export function DamageCard({
 
             <div className={CONTROLS_CLS}>
               <EnemyFields {...ctxProps} />
-              {hasStellarConduct && <StellarDirectCoeffFields {...ctxProps} />}
+              {polestarControl}
               <div className="flex items-center gap-0.5 md:gap-1">
                 <span className={LABEL_CLS}>
                   {t.ui("teamComp.minArtifactLevel")}
@@ -2321,7 +2327,7 @@ export function DamageCard({
           />
           <div className={CONTROLS_CLS}>
             <EnemyFields {...ctxProps} />
-            {hasStellarConduct && <StellarDirectCoeffFields {...ctxProps} />}
+            {polestarControl}
             <RollQualityFields {...ctxProps} />
             <ActionButton
               onClick={handleGenerate}

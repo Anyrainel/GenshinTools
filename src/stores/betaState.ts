@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { betaEnabled, setBetaOverride } from "@/config/beta";
+import { betaEnabled, betaPreference, setBetaOverride } from "@/config/beta";
 
 interface BetaState {
   enabled: boolean;
@@ -19,15 +19,8 @@ const devDefault = !!import.meta.env?.DEV;
  *   2. Persisted localStorage value → honored
  *   3. Otherwise → default to DEV (true) vs prod (false)
  *
- * Callers are mostly non-React (module init in ``data/constants.ts``,
- * loaders in ``lib/``), so the store exposes ``betaEnabled()`` /
- * ``setBetaEnabled()`` function shims in addition to the hook itself.
- *
- * Most surfaces that read this flag do so once at module init — the
- * ``constants.ts`` merge of released+beta entities happens during import,
- * not in React render. Callers that change the flag at runtime (the beta
- * toggle in the archive page) must ``window.location.reload()`` to pick
- * up the new merged state.
+ * The shortcut reads the pending preference. Catalogs and calculators
+ * use the page's original mode until the next reload.
  */
 const useBetaStore = create<BetaState>()(
   persist(
@@ -92,7 +85,7 @@ let pendingRevert: ReturnType<typeof setTimeout> | null = null;
 
 export function maybeHandleBetaMagic(value: string): boolean {
   if (value === MAGIC_ON) {
-    if (betaEnabled() && pendingRevert === null) return true;
+    if (betaPreference() && pendingRevert === null) return true;
     if (pendingRevert) clearTimeout(pendingRevert);
     setBetaEnabled(true);
     pendingRevert = setTimeout(() => {
@@ -102,7 +95,7 @@ export function maybeHandleBetaMagic(value: string): boolean {
     return true;
   }
   if (value === MAGIC_OFF) {
-    const wasOn = betaEnabled();
+    const wasOn = betaEnabled() || betaPreference();
     if (pendingRevert) {
       clearTimeout(pendingRevert);
       pendingRevert = null;

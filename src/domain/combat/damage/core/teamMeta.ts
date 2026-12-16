@@ -159,6 +159,10 @@ export class TeamMeta {
     );
   }
 
+  hasEnhancedPolestarField(): boolean {
+    return this.characters.includes("anastasya") && this.hasPolestarField();
+  }
+
   /** Peak source-supported state; applicable Stellar-Conduct takes priority. */
   getRadianceState(charId: string): StellarReactionType | null {
     if (!this.characters.includes(charId)) return null;

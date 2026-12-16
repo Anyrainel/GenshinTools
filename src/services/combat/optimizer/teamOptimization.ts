@@ -8,6 +8,7 @@
  * - runTeamOptimization async generator (main entry point)
  */
 
+import { calculatorWorkerName } from "@/config/beta";
 import type { ComboResult } from "@/domain/combat/damage/types";
 import { getHalfSetIds, getSetId } from "@/domain/combat/damage/utils";
 import type { Slot, StatKey } from "@/domain/enums";
@@ -800,7 +801,7 @@ export async function* runTeamOptimization(
         return new Promise<void>((resolve) => {
           const worker = new Worker(
             new URL("./optimizer.worker.ts", import.meta.url),
-            { type: "module" }
+            { type: "module", name: calculatorWorkerName() }
           );
 
           const addPassResult = (wr: WorkerResult) => {
@@ -1871,7 +1872,7 @@ export async function* runTeamOptimization(
           new Promise<Phase3Result>((resolve) => {
             const worker = new Worker(
               new URL("./optimizer.worker.ts", import.meta.url),
-              { type: "module" }
+              { type: "module", name: calculatorWorkerName() }
             );
 
             const budgetMultiplier =

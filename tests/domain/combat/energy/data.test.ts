@@ -4,6 +4,7 @@ import { artifactEnergyImpls } from "@/domain/combat/energy/artifactEnergy";
 import { allSelfEnergy, particles } from "@/domain/combat/energy/constants";
 import { weaponEnergyById } from "@/domain/combat/energy/weaponEnergy";
 import { elements, weaponTypes } from "@/domain/enums";
+import { allCharacters } from "@/domain/reference/catalog";
 import artifactData from "@/generated/catalog/artifact_en.json";
 import weaponData from "@/generated/catalog/weapon_en.json";
 import fontaineSE from "@/generated/combat/energy/selfEnergy-fontaine.json";
@@ -40,9 +41,7 @@ import sumeruSE from "@/generated/combat/energy/selfEnergy-sumeru.json";
 // ─── Enumerations the engine understands ───
 
 /** Anchors accepted by `entryMatchesAction`. `"A"` is the wildcard that matches
- *  the whole normal-attack family (NA/CA/PA) as a PER-HIT effect. `NA`,
- *  `specialE` and `specialQ` are unused by today's data but are legal anchors —
- *  keep them listed so authoring one is not treated as a typo. */
+ *  the whole normal-attack family (NA/CA/PA) as a PER-HIT effect. */
 const SELF_ENERGY_ACTIONS = [
   "E",
   "holdE",
@@ -74,7 +73,7 @@ const SelfEnergyEntrySchema = z.strictObject({
   minC: z.number().int().min(0).max(6),
   /** Tick count for a multi-proc effect, or the hit cap for an `"A"` anchor. */
   procs: z.number().int().positive().optional(),
-  /** Documentation only — the engine never gates self-energy on it (B12). */
+  /** The engine applies this cooldown between successive triggers. */
   cooldown: z.number().positive().optional(),
 
   // Amount, in the precedence order `resolveEntryPerProcFlat` reads them.
@@ -288,8 +287,8 @@ describe("selfEnergy amount fields", () => {
 
 /**
  * A `cooldown` shorter than a rotation describes an effect that fires REPEATEDLY,
- * but the engine never reads self-energy `cooldown` (B12) and pays `procs ?? 1`
- * ticks. So "short cooldown, no procs" is the exact shape of an effect modelled
+ * but the engine gates successive triggers and pays `procs ?? 1` ticks per trigger.
+ * So "short cooldown, no procs" is the exact shape of an effect modelled
  * as firing once — which is how Dori's Q, Albedo's C1, Klee's C6, Barbara's C1,
  * Qiqi's C1 and Yaoyao's C2 were all under-counting before B2's data pass.
  *
@@ -316,6 +315,12 @@ describe("selfEnergy repeating-effect heuristic", () => {
    *  UNDER-counts energy, so the tool over-states the ER requirement — the safe
    *  direction. Tracked in docs/er-calc-ga-plan.md (B2 data half / B12). */
   const KNOWN_CONSERVATIVE_GAPS = new Set([
+    // Each special skill hits once. The timeline does not identify additional
+    // Stellar-Conduct hits by a different active character under Royal Aegis.
+    "danica:C4",
+    // E and Q each create beacons and share one 8s cooldown. Additional
+    // beacons from reactions and C6 are not represented by timeline nodes.
+    "mitya:C1",
     // "If not on the field and his Energy is less than 40, regenerate 2 Energy
     // every second."
     "kamisato_ayato:P2",
@@ -418,6 +423,15 @@ describe("energy registries resolve against game data", () => {
 });
 
 describe("particle data coverage", () => {
+  it("includes every combat character in the ER roster", () => {
+    // Missing particle rows silently remove members from team calculations,
+    // changing both off-field energy and whether Electro Resonance is active.
+    const missing = allCharacters
+      .filter(({ id }) => !id.startsWith("manekin") && !particles[id])
+      .map(({ id }) => id);
+    expect(missing).toEqual([]);
+  });
+
   it("declares a real element for every particle entry", () => {
     // The element drives the 3.0x same-element vs 1.0x different-element rate,
     // and `TeamSetup.inferElement` falls back to Anemo for anything it cannot
@@ -449,6 +463,8 @@ describe("particle data coverage", () => {
     // Not a released playable character — no upstream source publishes
     // emission data. Counts as 0 particles until one does.
     traveler_cryo: "unreleased; no published emission data (see _unmodeled)",
+    pingmo: "Lunaris 7.3.50 has no emission data for this preview",
+    qingping: "Lunaris 7.3.50 has no emission data for this preview",
   };
 
   it("gives every selectable character particle data or a documented reason", () => {
@@ -469,6 +485,13 @@ describe("particle data coverage", () => {
       .filter((id) => !NO_PARTICLES_BY_DESIGN[id])
       .sort();
     expect(unexplained).toEqual([]);
+    for (const id of emitsNothing) {
+      // A missing measurement needs a visible warning. Known zero generators
+      // such as Barbara are fully modeled and should not trigger it.
+      expect(!!particles[id].emissionUnknown, id).toBe(
+        particles[id].source === "manual"
+      );
+    }
   });
 
   it("keeps the zero-particle allowlist free of stale entries", () => {

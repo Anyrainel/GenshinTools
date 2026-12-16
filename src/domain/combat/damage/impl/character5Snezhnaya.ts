@@ -1,3 +1,4 @@
+import type { StatEntry } from "@/domain/models";
 import {
   AmplifyFormula,
   type DamageFormula,
@@ -20,7 +21,7 @@ import type {
   DisplayPart,
   OptionDef,
 } from "../types";
-import { cbs } from "./helpers";
+import { cbs, getOwnAttackParts } from "./helpers";
 
 const danicaOption = {
   label: { zh: "侍者形态", en: "Maid Form" },
@@ -53,12 +54,26 @@ class Danica extends CharacterBase {
   private readonly opening = this.state === "opener";
   private readonly radianceOn =
     this.teamMeta.getRadianceState(this.charId) === "stellarConduct";
-  private readonly hasCoordinatedTrigger = Object.entries(
+  private readonly hasNativeTrigger = Object.entries(
     this.teamMeta.elements
   ).some(
     ([id, element]) =>
       id !== this.charId && (element === "Cryo" || element === "Electro")
   );
+  // A teammate's converted attack (e.g. Chasca's Electro shell) also
+  // qualifies. Its frequency depends on the rotation, so offer it manually.
+  private readonly hasCoordinatedTrigger =
+    this.hasNativeTrigger ||
+    this.teamMeta.characters.some(
+      (id) =>
+        id !== this.charId &&
+        getOwnAttackParts(id, this.teamMeta, this.combatOpts).some(
+          ({ formula, offField }) =>
+            !offField &&
+            (formula.tag.element === "Cryo" ||
+              formula.tag.element === "Electro")
+        )
+    );
 
   readonly buffs = (() => {
     const buffs: StatBuff[] = [
@@ -70,7 +85,7 @@ class Danica extends CharacterBase {
         },
         [{ key: "resReduction%", value: this.radianceOn ? 0.3 : 0.15 }]
       ),
-      // 7.2.51 ZH grants 0.7% per 100 ATK. EN still says per point.
+      // P3 grants 0.7% per 100 ATK.
       new ScalingBuff(
         cbs(this, "P3", []),
         {
@@ -84,7 +99,7 @@ class Danica extends CharacterBase {
         0.14
       ),
       new StatBuff(cbs(this, "P2", ["E"]), { receiver: "self" }, [
-        // Only the On-Field E2 effects stack to three in 7.2.51 ZH.
+        // Only the On-Field E2 effects stack to three.
         {
           key: this.defense ? "atk%" : "atkSpd%",
           value: this.defense ? 0.2 : 0.6,
@@ -130,7 +145,7 @@ class Danica extends CharacterBase {
       }
     }
     if (this.constellation >= 2) {
-      // 7.2.53 ZH grants ten stacks per character. Cleaner's two-stack
+      // Each character has ten stacks. Cleaner's two-stack
       // consumption is budgeted across its Purge and Burst entries below.
       for (const charId of this.teamMeta.characters) {
         const cleaner = !this.defense && charId === this.charId;
@@ -152,7 +167,6 @@ class Danica extends CharacterBase {
       }
     }
     if (this.constellation >= 6) {
-      // ZH says 擢升 (Elevation); EN's generic DMG wording is less precise.
       buffs.push(
         new StatBuff(
           cbs(this, "C6", ["E"]),
@@ -193,9 +207,8 @@ class Danica extends CharacterBase {
       return [
         { id: "danica-skill", count: 1 },
         // Before choosing a form, four Anchor stages fill 100 Excitement.
-        // With no Cryo/Electro teammate this is the only Defense-entry path;
-        // after entry, Defense prevents repeating the own-normal precharge.
-        ...(!this.hasCoordinatedTrigger
+        // Keep this precharge when only situational converted hits qualify.
+        ...(!this.hasNativeTrigger
           ? [1, 2, 3, 4].map((stage) => ({
               id: `danica-anchor-n${stage}`,
               count: 1,
@@ -206,7 +219,7 @@ class Danica extends CharacterBase {
         // A refreshed Anchor lasts 25s: floor(25 / 1.5) coordinated attacks.
         {
           id: "danica-coordinated",
-          count: this.hasCoordinatedTrigger ? 16 : 0,
+          count: this.hasNativeTrigger ? 16 : 0,
         },
       ];
     // Four stages initially grant 100 Excitement. After E2 #1, N2+N3
@@ -280,7 +293,9 @@ class Danica extends CharacterBase {
           { receiver: "self", filter: { reactions: ["stellarConduct"] } },
           [
             {
-              key: "reactionDmg%",
+              // FormalDress_E2Field_BonusRatio multiplies the E2 hit
+              // before Elemental Mastery and other reaction bonuses.
+              key: "baseDmg%",
               value: this.param("Q", 8) * (this.constellation >= 1 ? 2.2 : 1),
             },
           ]
@@ -489,6 +504,17 @@ class Anastasya extends CharacterBase {
   private readonly stellarReaction =
     this.radiance === "stellarSwirl" ? "stellarSwirl" : "stellarConduct";
   private readonly accoladeScale = this.constellation >= 4 ? 1.3 : 1;
+  private readonly cryoCount = this.teamMeta.countByElement("Cryo");
+
+  // C1_AttackShare and C1_MasteryShare retain the donor's element.
+  private elementalAccolades(cryo: number, other: number): StatEntry[] {
+    const entries: StatEntry[] = [];
+    if (cryo > 0)
+      entries.push({ key: "atk%", value: 0.15 * (cryo * this.accoladeScale) });
+    if (other > 0)
+      entries.push({ key: "em", value: 60 * (other * this.accoladeScale) });
+    return entries;
+  }
 
   readonly buffs = (() => {
     const buffs: StatBuff[] = [
@@ -526,18 +552,33 @@ class Anastasya extends CharacterBase {
           [{ key: "polestarField", value: 1 }]
         )
       );
-    // P2 raises newly created Vortices to level 2, which the reaction engine
-    // already uses for peak damage. 7.2.53 still gives no Polestar enhancement value.
+    // P2 adds one to each four-second field count. Newly created Vortices
+    // already use the reaction engine's peak level 2.
+    if (this.teamMeta.hasEnhancedPolestarField())
+      buffs.push(
+        new StatBuff(
+          cbs(this, "P2", ["stellarConduct"]),
+          { receiver: "team", filter: { elements: ["Cryo", "Electro"] } },
+          [{ key: "polestarExtraStack", value: 1 }]
+        )
+      );
     const count = this.teamMeta.characters.length;
     for (const charId of this.teamMeta.characters) {
       const isSelf = charId === this.charId;
       const donor = this.sealed && (this.love ? isSelf : !isSelf);
-      let accolades = donor && this.constellation < 1 ? 0 : 1;
+      if (donor && this.constellation < 1) continue;
+      const isCryo = this.teamMeta.elements[charId] === "Cryo";
+      let cryo = isCryo ? 1 : 0;
+      let other = isCryo ? 0 : 1;
+      // Love divides Anastasya's Accolade equally, tripling it at C1.
+      // Honor grants her every teammate's Accolade.
       if (this.sealed && this.love && !isSelf)
-        accolades += this.constellation >= 1 ? 3 : 1 / (count - 1);
-      if (this.sealed && !this.love && isSelf) accolades += count - 1;
-      if (accolades === 0) continue;
-      const magnitude = accolades * this.accoladeScale;
+        cryo += (this.constellation >= 1 ? 3 : 1) / (count - 1);
+      if (this.sealed && !this.love && isSelf) {
+        cryo = this.cryoCount;
+        other = count - this.cryoCount;
+      }
+      const magnitude = (cryo + other) * this.accoladeScale;
       const entries = [{ key: "cd" as const, value: 0.12 * magnitude }];
       buffs.push(
         new StatBuff(
@@ -557,14 +598,7 @@ class Anastasya extends CharacterBase {
               ...(this.sealed ? ["Q"] : []),
             ]),
             { receiver: "team", charId },
-            [
-              {
-                key: this.teamMeta.elements[charId] === "Cryo" ? "atk%" : "em",
-                value:
-                  (this.teamMeta.elements[charId] === "Cryo" ? 0.15 : 60) *
-                  magnitude,
-              },
-            ]
+            this.elementalAccolades(cryo, other)
           )
         );
     }
@@ -689,8 +723,7 @@ class Anastasya extends CharacterBase {
             ),
           ]
         : [];
-    // 7.2.52 ZH places Honor's Elevation after the seal-expiry clause;
-    // it lasts through the ordinary Doom sequence as well.
+    // Honor's Elevation lasts through the ordinary Doom sequence.
     const normalBuffs = [...c2Honor, ...c6Honor];
     const c6Accolades =
       this.constellation >= 6 && !this.sealed
@@ -703,13 +736,11 @@ class Anastasya extends CharacterBase {
                   (this.teamMeta.characters.length - 1) *
                   this.accoladeScale,
               },
-              {
-                key: "atk%",
-                value:
-                  0.15 *
-                  (this.teamMeta.characters.length - 1) *
-                  this.accoladeScale,
-              },
+              // Her own Accolade is already on the ordinary stat sheet.
+              ...this.elementalAccolades(
+                this.cryoCount - 1,
+                this.teamMeta.characters.length - this.cryoCount
+              ),
             ]),
           ]
         : [];

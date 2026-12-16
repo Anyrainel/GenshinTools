@@ -59,6 +59,7 @@ describe("Static asset cache policies", () => {
     "/logo-gi.svg",
     "/favicon.svg",
     "/good/genshin_scanner_data.json",
+    "/good/mapping_achievements.json",
   ])("requires revalidation for %s", (path) => {
     expect(headersFor(path, "cache-control")).toEqual([
       "no-cache, must-revalidate",

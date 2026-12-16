@@ -3,6 +3,8 @@
 
 export const i18nGameData = {
   "characters": {
+    "danica": { "en": "Danica", "zh": "达妮卡" },
+    "anastasya": { "en": "Anastasya", "zh": "安娜丝塔夏" },
     "valeriy": { "en": "Valeriy", "zh": "瓦列里" },
     "mitya": { "en": "Mitya", "zh": "米提亚" },
     "vodyanitsa": { "en": "Vodyanitsa", "zh": "沃雅妮莎" },
@@ -145,11 +147,11 @@ export const i18nGameData = {
     "yun_jin": { "en": "Yun Jin", "zh": "云堇" },
     "kujou_sara": { "en": "Kujou Sara", "zh": "九条裟罗" },
     "lisa": { "en": "Lisa", "zh": "丽莎" },
-    "qiqi": { "en": "Qiqi", "zh": "七七" },
-    "danica": { "en": "Danica", "zh": "达妮卡" },
-    "anastasya": { "en": "Anastasya", "zh": "安娜丝塔夏" }
+    "qiqi": { "en": "Qiqi", "zh": "七七" }
   },
   "artifacts": {
+    "artifact_15050": { "en": "Empyrean Sojourn", "zh": "遥天奉翠华引" },
+    "artifact_15049": { "en": "Epochal Advent", "zh": "肇史之遗" },
     "heart_of_the_furnace": { "en": "Heart of the Furnace", "zh": "炉火融炼之心" },
     "scarlet_proof": { "en": "Scarlet Proof", "zh": "血红之证" },
     "disenchantment_in_deep_shadow": { "en": "Disenchantment in Deep Shadow", "zh": "影中沉凝的幻灭" },
@@ -204,11 +206,11 @@ export const i18nGameData = {
     "husk_of_opulent_dreams": { "en": "Husk of Opulent Dreams", "zh": "华馆梦醒形骸记" },
     "tenacity_of_the_millelith": { "en": "Tenacity of the Millelith", "zh": "千岩牢固" },
     "brave_heart": { "en": "Brave Heart", "zh": "勇士之心" },
-    "blizzard_strayer": { "en": "Blizzard Strayer", "zh": "冰风迷途的勇士" },
-    "artifact_15049": { "en": "Epochal Advent", "zh": "肇史之遗" },
-    "artifact_15050": { "en": "Empyrean Sojourn", "zh": "遥天奉翠华引" }
+    "blizzard_strayer": { "en": "Blizzard Strayer", "zh": "冰风迷途的勇士" }
   },
   "weapons": {
+    "torrents_of_spring": { "en": "Torrents of Spring", "zh": "春潮" },
+    "silverdawn": { "en": "Silverdawn", "zh": "银昼" },
     "starsealed_edict": { "en": "Starsealed Edict", "zh": "秘星典谕" },
     "breezeborne_refrain": { "en": "Breezeborne Refrain", "zh": "柔风游弦" },
     "winters_heavy_heart": { "en": "Winter's Heavy Heart", "zh": "凝雪沉心" },
@@ -452,9 +454,7 @@ export const i18nGameData = {
     "everlasting_moonglow": { "en": "Everlasting Moonglow", "zh": "不灭月华" },
     "mappa_mare": { "en": "Mappa Mare", "zh": "万国诸海图谱" },
     "the_catch": { "en": "\"The Catch\"", "zh": "「渔获」" },
-    "blazing_lionfang": { "en": "Blazing Lionfang", "zh": "炎烈狮牙" },
-    "torrents_of_spring": { "en": "Torrents of Spring", "zh": "春潮" },
-    "silverdawn": { "en": "Silverdawn", "zh": "银昼" }
+    "blazing_lionfang": { "en": "Blazing Lionfang", "zh": "炎烈狮牙" }
   },
   "artifactHalfSets": {
     "cryo%-15": { "en": "Cryo DMG Bonus +15%", "zh": "获得15%冰元素伤害加成" },

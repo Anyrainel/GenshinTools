@@ -1841,5 +1841,63 @@
         "cd": "12s"
       }
     ]
+  },
+  "mitya": {
+    "element": "Electro",
+    "rarity": 5,
+    "events": [
+      {
+        "source": "DropElemBall",
+        "particles": 5,
+        "chance": 1.0,
+        "cd": "0.5s"
+      }
+    ]
+  },
+  "valeriy": {
+    "element": "Electro",
+    "rarity": 4,
+    "events": [
+      {
+        "source": "ElementalArt_DropBall",
+        "particles": 3,
+        "chance": 1.0,
+        "cd": "0.30000001192092896s"
+      }
+    ]
+  },
+  "pingmo": {
+    "element": "Hydro",
+    "rarity": 5,
+    "events": []
+  },
+  "qingping": {
+    "element": "Cryo",
+    "rarity": 4,
+    "events": []
+  },
+  "danica": {
+    "element": "Electro",
+    "rarity": 5,
+    "events": [
+      {
+        "source": "ElementalArt_DropBall",
+        "particles": 5,
+        "chance": 1.0,
+        "cd": "16s"
+      }
+    ]
+  },
+  "anastasya": {
+    "element": "Cryo",
+    "rarity": 5,
+    "events": [
+      {
+        "source": "UNIQUE_DropBall_CD",
+        "particles": 5,
+        "chance": 1.0,
+        "cd": "15s"
+      }
+    ]
   }
 }

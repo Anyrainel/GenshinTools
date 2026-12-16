@@ -30,6 +30,20 @@
       "minC": 1
     }
   ],
+  "qingping": [
+    {
+      "source": "C4",
+      "action": "E",
+      "amount": 5,
+      "target": "self",
+      "minC": 4,
+      "cooldown": 6,
+      "procs": 3,
+      "conditionEn": "White Stone placements during the Skill field, estimated at 3 refunds",
+      "conditionZh": "楸枰持续期间落下白子，按触发3次回能估算",
+      "note": "C1 extends the field to 21s and places a White Stone every 3s. Count guaranteed placements at 3s, 9s and 15s. Earlier placements from attacks and Burst share the same 6s cooldown."
+    }
+  ],
   "qiqi": [
     {
       "source": "C1",

@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { calculatorWorkerName } from "@/config/beta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { TeamBuild } from "@/domain/combat/damage/core/teamBuild";
 import type { CalcContext, ComboFormula } from "@/domain/combat/damage/types";
@@ -244,7 +245,7 @@ export function CharacterReplacementDetail({
           "../../services/combat/characterReplacement.worker.ts",
           import.meta.url
         ),
-        { type: "module" }
+        { type: "module", name: calculatorWorkerName() }
       );
       worker.current = taskWorker;
       taskWorker.onmessage = (

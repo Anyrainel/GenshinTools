@@ -941,7 +941,9 @@ function MainChip({
             periodicAbsorbed === 0 &&
             energyEvents.length === 0 && (
               <div className="text-muted-foreground">
-                {t.ui("erCalc.noParticleGen")}
+                {particles[act.char]?.emissionUnknown && isSkillOrBurst
+                  ? t.ui("erCalc.particlesUnverified")
+                  : t.ui("erCalc.noParticleGen")}
               </div>
             )}
         </div>

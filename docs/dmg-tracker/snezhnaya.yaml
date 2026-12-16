@@ -222,40 +222,32 @@
 - id: anastasya-p2-polestar-enhancement-data
   entity: anastasya
   rule: S7
-  status: open
+  status: completed
   category: needs-data
   summary: >
-    P2's further enhancement of each Polestar Field buff has no quantified
-    implementation. The current marker supplies the ordinary field effect but
-    cannot represent this additional enhancement.
+    Anastasya's P2 Polestar Field enhancement is missing from ordinary
+    elemental damage and direct Stellar-Conduct damage.
   detail: >
-    Re-fetched live 7.3.50 and released 7.3.0 CHS and EN on 2026-12-14.
-    P2 still says 极星辉域每次给予增益效果时，
-    使其进一步提升, but provides no amount, progression or cap. Its raw params
-    are 1.0 (Vortex level-up cooldown), 0.10 (the now-reduced Stellar Swirl base
-    coefficient bonus), then zeros. The changed 10% value belongs specifically
-    to Stellar Swirl and cannot supply the missing Stellar-Conduct field value.
-    Keep this open for an ability/buff configuration or controlled measurements
-    defining which field stat increases, its amount per application and cap.
-    Faster ramp alone remains subsumed by the existing peak-field model; do not
-    invent a numeric magnitude for the additional enhancement.
-    Both locales' 30 P2 parameters still contain only 1.0, 0.10 and 28 zeros.
-    Polestar Field hyperlink 11330003 describes the ordinary Radiance state
-    only and has five empty parameters; it supplies no enhancement amount,
-    progression or cap either. The current released AGD 7.3 ProudSkill1492201
-    also has exactly 1.0, 0.1 and 28 zeros, and the website's released P2 and
-    glossary preserve the same unquantified statement. No enhancement value
-    can be recovered from those newly checked fields. The live 7.3.50 CHS/EN
-    response SHA256 values are 372fe9f0b06f63e5cc5c230459ee96db89680f4cac6303329d31bd7405ed9ab1
-    and b72c6b39bbb3a773c6198d3be6f98afbc71bfeeccea1206f9f97804f7a7bdc90;
-    released 7.3.0 CHS/EN are c992028af740a4b8357e639c4adf0b1a74ae11f6d1a121985b00224b50ff2dc1
-    and 5b6ffd2b9e0619d99bc42780fc39dd47744fc78743dc850ac042efc8ab984ce7.
-    The response hashes changed with current-version text, but this P2's
-    numbers and missing field enhancement remain unchanged.
-    https://api.lunaris.moe/data/7.3.50/chs/char/10000149.json
-    https://api.lunaris.moe/data/7.3.50/en/char/10000149.json
-    https://api.lunaris.moe/data/7.3.0/chs/char/10000149.json
-    https://api.lunaris.moe/data/7.3.0/en/char/10000149.json
+    Applied the additional stack from Avatar_Anastasya_PermanentSkill_2
+    to both field effects, capped at 12 per ConfigAbility_Team.json.
+    Preserved recorded application counts. Type-check and numeric,
+    compiled and display tests pass, including multiple field enablers.
+
+- id: anastasya-shared-accolades
+  entity: anastasya
+  rule: U9
+  status: completed
+  category: bug
+  summary: >
+    Love C1 gives every teammate three additional Accolades instead of
+    dividing them. Shared ATK and EM follow the wrong character's element
+    in Love, Honor and the unsealed C6 Doom attack.
+  detail: >
+    Divided Love's tripled bonus by the unsealed count per AGD 7.3.0
+    AvatarTalent 1491, PS1_CritShare and C1_AttackShare. Honored the
+    donor's element for ATK and EM in both modes and C6's virtual
+    Sealing. Type-check and regression tests pass for parties of two,
+    three and four, including C4 scaling and the C6 attack.
 
 - id: vesna-c6-final-transpose-c1-bonus
   entity: vesna
@@ -338,3 +330,44 @@
     changed default lines, counts or formula action units require the full
     persisted combo/investment migration and cache invalidation described in
     S3, including existing saved teams, imports and cloud snapshots.
+
+- id: anastasya-noncombat-healing
+  entity: anastasya
+  rule: U9
+  status: completed
+  category: bug
+  summary: >
+    Anastasya's exploration-only healing incorrectly activates effects
+    requiring a combat healer.
+  detail: >
+    Excluded P4's out-of-combat recovery from generated healer metadata.
+    Range Gauge now grants neither buff on a solo Anastasya and both
+    buffs with Barbara present. Type-check and the regression test pass.
+
+- id: danica-purge-burst-bonus
+  entity: danica
+  rule: U4
+  status: completed
+  category: bug
+  summary: >
+    Danica's Burst bonus to Will to Purge adds to Elemental Mastery
+    and reaction bonuses instead of multiplying the talent damage.
+  detail: >
+    Used baseDmg% for Q param8 on both ordinary Purge attacks per
+    AGD 7.3.0 FormalDress_E2Field_BonusRatio. Type-check and C0/C1
+    regression tests pass with EM and a separate reaction bonus.
+
+- id: danica-coordinated-attack-elements
+  entity: danica
+  rule: U9
+  status: completed
+  category: bug
+  summary: >
+    Danica's Storm Anchor coordinated attack is disabled for active teammates
+    whose own Cryo or Electro attacks differ from their native element.
+  detail: >
+    Enabled the coordinated attack for teammates with on-field Electro
+    or Cryo hits in their configured kits. Converted hits leave the
+    default precharge and attack counts unchanged. Tests cover Chasca,
+    Kazuha, Varka's Electro and Hydro conversions, and Barbara with a
+    Cryo enemy aura. Type-check and damage regressions pass.

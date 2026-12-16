@@ -874,8 +874,7 @@ function collectFlatEventsAt(
   //                        wearer is actually a healer (TeamMember.healAction set).
   //    - reaction       → fire when the user toggles `reactionProc` on the
   //                        node (E or Q only).
-  //    - partyPlunge    → handled in a second pass below; fires for every plunge
-  //                        action in the timeline regardless of who performs it.
+  //    - party attacks → handled in a second pass below for all wearers.
   const we = source.weaponId ? weaponEnergyById[source.weaponId] : undefined;
   if (we && we.energy.effect === "flatEnergy") {
     const trig = we.energy.trigger;
@@ -938,13 +937,16 @@ function collectFlatEventsAt(
     }
   }
 
-  // 3b) partyPlunge-triggered weapons (e.g. Crane's Echoing Call) fire for every
-  //     plunge action (PA) anywhere in the team.
-  if (act.action === "PA") {
+  // 3b) Party-wide attack triggers can refund the wearer while off field.
+  if (PATTERN_ACTIONS.has(act.action)) {
     for (const tm of team) {
       const twe = tm.weaponId ? weaponEnergyById[tm.weaponId] : undefined;
-      if (!twe || twe.energy.effect !== "flatEnergy") continue;
-      if (twe.energy.trigger !== "partyPlunge") continue;
+      if (twe?.energy.effect !== "flatEnergy") continue;
+      if (
+        twe.energy.trigger !== "partyAttack" &&
+        !(twe.energy.trigger === "partyPlunge" && act.action === "PA")
+      )
+        continue;
       out.push({
         recipientId: tm.id,
         wearerId: tm.id,

@@ -1,4 +1,8 @@
-# Scanner achievement mappings
+# Genshin scanner data
+
+GGScanner and GGScannerOCR use `/good/genshin_scanner_data.json` for character,
+weapon and artifact names. The same file contains the capture reference.
+Both editions use the separate achievement mapping below.
 
 `/good/mapping_achievements.json` uses `schemaVersion: 3`. Each category has
 native `id`, Chinese `name.zh`, and an `achievements` list. Individual entries
@@ -19,8 +23,10 @@ Version 2's anonymous nested arrays are retired. No `replaces` fields are used.
 The complete contract is in HoyoData's `docs/achievement-reference.md`.
 Display logic remains separate from en/zh text; scanner data is self-contained.
 
-Regenerate and synchronize from HoyoData:
+From the GenshinTools checkout, refresh both files and verify them against the
+game catalog:
 
 ```sh
-uv run python -m anime_game_data reference --only achievement
+npm run data:refresh
+npm run data:scanner:check
 ```

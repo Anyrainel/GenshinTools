@@ -1,13 +1,9 @@
 import { WeaponBase } from "../core/implModel";
-import {
-  createCharacter,
-  RegisterWeapon,
-  resolveOption,
-} from "../core/registry";
+import { RegisterWeapon, resolveOption } from "../core/registry";
 import { ScalingBuff, StatBuff } from "../core/statBuff";
 import type { TeamMeta } from "../core/teamMeta";
 import type { OptionDef, OptionMap } from "../types";
-import { r, wbs } from "./helpers";
+import { getOwnAttackParts, r, wbs } from "./helpers";
 
 @RegisterWeapon("torrents_of_spring")
 class TorrentsOfSpring extends WeaponBase {
@@ -28,22 +24,12 @@ class TorrentsOfSpring extends WeaponBase {
         { key: "atk%", value: atk },
       ]),
     ];
-    const character = createCharacter(
-      charId,
-      teamMeta.charLevels[charId] ?? 90,
-      teamMeta.constellations[charId] ?? 0,
-      teamMeta,
-      combatOpts
+    const tags = getOwnAttackParts(charId, teamMeta, combatOpts).map(
+      (part) => part.formula.tag
     );
-    // Inspect enabled own hits, preserving each kit's option/constellation
-    // gates. Teammates' Electro attacks cannot grant the wearer a Decree.
-    const tags = Object.keys(character.formulaIds)
-      .flatMap((id) => character.getFormulaEntry(id)?.parts ?? [])
-      .filter((part) => !part.statsCharId || part.statsCharId === charId)
-      .map((part) => part.formula.tag);
     if (tags.some((tag) => tag.element === "Electro")) {
-      // 7.2.53 ZH also permits triggering the reaction. Native Stellar hits
-      // qualify even without the aura needed to trigger an ordinary reaction.
+      // Native Stellar hits qualify even without the aura needed to
+      // trigger an ordinary reaction.
       const enhanced =
         teamMeta.hasReaction("stellarConduct", charId) ||
         tags.some((tag) => tag.reaction === "stellarConduct");

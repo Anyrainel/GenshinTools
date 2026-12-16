@@ -1,5 +1,6 @@
 import "@/providers/reference/statLoaders";
 import { beforeAll, describe, expect, it } from "vitest";
+import { DEFAULT_CALC_CONTEXT } from "@/domain/combat/damage/constants";
 import { singleFormulaCombo } from "@/domain/combat/damage/core/combo";
 import {
   DirectFormula,
@@ -10,8 +11,12 @@ import {
   fillVarsFromSheet,
 } from "@/domain/combat/damage/core/formulaCompiler";
 import type { CharacterBase } from "@/domain/combat/damage/core/implModel";
-import { createCharacter } from "@/domain/combat/damage/core/registry";
 import {
+  createCharacter,
+  createWeapon,
+} from "@/domain/combat/damage/core/registry";
+import {
+  buildBespokeOverlay,
   getBuffInstanceKey,
   ScalingBuff,
   validateStatBuff,
@@ -64,7 +69,7 @@ function accolade(character: CharacterBase, charId: string, key: StatKey) {
 
 const atk2000 = new StatSheet([{ key: "baseAtk", value: 2000 }]);
 
-describe("new beta constellation talent metadata", () => {
+describe("7.3 constellation talent metadata", () => {
   it.each([
     ["danica", "danica-skill", "danica-burst", "danica-normal"],
     ["anastasya", "anastasya-e-tap", "anastasya-q-love", "anastasya-normal"],
@@ -88,7 +93,7 @@ describe("new beta constellation talent metadata", () => {
   );
 });
 
-describe("Danica 7.2 beta", () => {
+describe("Danica 7.3", () => {
   it("reads the formal high-impact row after the inserted stamina and duration slots", () => {
     const row = formalCharacterKits.danica.skills[0].details.find(
       (detail) => detail.label === "低空/高空坠地冲击伤害"
@@ -178,6 +183,21 @@ describe("Danica 7.2 beta", () => {
       ).not.toHaveProperty("danica-coordinated");
     }
   );
+
+  it.each(["chasca", "varka", "kaedehara_kazuha"])(
+    "allows %s's on-field Electro hits without assuming a full rotation of them",
+    (teammate) => {
+      const defense = danica(0, "defense", ["danica", teammate]);
+      expect(defense.formulaIds).toHaveProperty("danica-coordinated");
+      expect(defense.combo["danica-coordinated"]).toBe(0);
+      expect(defense.combo["danica-anchor-n1"]).toBe(1);
+    }
+  );
+
+  it("respects Varka's Hydro conversion when Electro loses priority", () => {
+    const defense = danica(0, "defense", ["danica", "varka", "barbara"]);
+    expect(defense.formulaIds).not.toHaveProperty("danica-coordinated");
+  });
 
   it("precharges Defense with own Anchor normals while keeping coordinated attacks element-gated", () => {
     const character = danica(0, "defense", ["danica", "barbara"]);
@@ -271,6 +291,33 @@ describe("Danica 7.2 beta", () => {
       ])[0]
     ).toEqual({ key: "atk", value: 800 });
   });
+
+  it.each([
+    [0, 0.70272],
+    [1, 0.70272 * 2.2],
+  ])(
+    "multiplies Purge independently of EM and reaction bonuses at C%i",
+    (c, bonus) => {
+      const character = danica(c);
+      const stats = atk2000.merge(
+        new StatSheet([
+          { key: "em", value: 250 },
+          { key: "reactionDmg%", value: 0.4 },
+        ])
+      );
+      for (const id of ["danica-e2-first", "danica-e2-battle"]) {
+        const part = character.getFormulaEntry(id)!.parts[0];
+        const buff = buildBespokeOverlay(part.bespokeBuffs!, stats, []);
+        const base = part.formula.calc(stats, 90, DEFAULT_CALC_CONTEXT);
+        const enhanced = part.formula.calc(
+          stats.merge(buff),
+          90,
+          DEFAULT_CALC_CONTEXT
+        );
+        expect(enhanced / base).toBeCloseTo(1 + bonus, 6);
+      }
+    }
+  );
 
   it("exposes the C2 combat-entry packet without changing ordinary Purge units", () => {
     expect(danica(0).formulaIds).not.toHaveProperty("danica-c2-purge");
@@ -510,7 +557,7 @@ describe("Danica 7.2 beta", () => {
     const tag = entry.parts[0].formula.tag;
     expect(base.get("atk", tag)).toBeCloseTo(2000);
     expect(base.get("cr", tag)).toBeCloseTo(0.2);
-    // 7.2.53 ZH: ten Toast pay for five double-stack hits, each receiving a
+    // Ten Toast pay for five double-stack hits, each receiving a
     // single 500% ATK bonus. C6 CRIT persists after that budget is exhausted.
     const crit = base.merge(
       new StatSheet([
@@ -649,7 +696,92 @@ describe("Danica 7.2 beta", () => {
   });
 });
 
-describe("Anastasya 7.2 beta", () => {
+describe("Anastasya 7.3", () => {
+  it.each([
+    ["kaeya", 1, 0.29, 1.45],
+    ["anastasya", 1, 0.3, 1.5],
+    ["anastasya", 7, 0.36, 1.8],
+    ["anastasya", 11, 0.4, 2],
+    ["anastasya", 12, 0.4, 2],
+  ] as const)(
+    "applies one shared field count to both damage paths with %s at %i applications",
+    (cryo, hits, bonus, coeff) => {
+      const build = new TeamBuild(
+        [
+          { charId: "danica", weaponId: "favonius_greatsword" },
+          {
+            charId: cryo,
+            weaponId: cryo === "kaeya" ? "favonius_sword" : "favonius_warbow",
+          },
+        ].map((slot) => ({
+          ...slot,
+          charLevel: 90,
+          constellation: 0,
+          refinement: 1,
+          artifactSet: null,
+        })),
+        { danica: "defense" }
+      );
+      const ctx = { ...DEFAULT_CALC_CONTEXT, stellarAttachHits: hits };
+      const sheets = { danica: new StatSheet([]), [cryo]: new StatSheet([]) };
+      const stats = build.getTeamStats(sheets, "danica", ctx);
+      const skill =
+        build.catalog.formulaIndex.get("danica-skill")!.parts[0].formula;
+      const entry =
+        build.catalog.formulaIndex.get("danica-entry")!.parts[0].formula;
+      const direct = skill.display(stats.danica, 90, ctx);
+      const stellar = entry.display(stats.danica, 90, ctx);
+      expect(
+        direct.statValues["dmg%"]! - stats.danica.get("dmg%", skill.tag)
+      ).toBeCloseTo(bonus);
+      expect(stellar.params.directCoeff).toBeCloseTo(coeff);
+      expect(stellar.params.attachHits).toBe(hits);
+      if (cryo === "anastasya") {
+        const cryoSkill =
+          build.catalog.formulaIndex.get("anastasya-e-tap")!.parts[0].formula;
+        expect(
+          cryoSkill.display(stats[cryo], 90, ctx).statValues["dmg%"]! -
+            stats[cryo].get("dmg%", cryoSkill.tag)
+        ).toBeCloseTo(bonus);
+      }
+      const combo = singleFormulaCombo("danica", "danica-skill");
+      combo.lines.push({
+        charId: "danica",
+        formulaId: "danica-entry",
+        count: 1,
+      });
+      const expected = direct.damage + stellar.damage;
+      expect(
+        build.getComboDamageResult(combo, sheets, ctx).totalDamage
+      ).toBeCloseTo(expected, 6);
+      const compiled = compileComboTeamDamage(
+        build,
+        combo,
+        "danica",
+        sheets,
+        ctx
+      );
+      expect(compiled.evaluate(new Float64Array(compiled.numVars))).toBeCloseTo(
+        expected,
+        6
+      );
+    }
+  );
+
+  it("does not enhance inherent Stellar-Conduct damage without a field", () => {
+    const character = anastasya(0, "honor-unsealed", ["anastasya"]);
+    expect(
+      character.buffs.flatMap((buff) => buff.staticBuffs).map(({ key }) => key)
+    ).not.toContain("polestarExtraStack");
+  });
+
+  it("excludes exploration-only healing from combat weapon triggers", () => {
+    const gauge = (members: string[]) =>
+      createWeapon("range_gauge", 1, "anastasya", new TeamMeta(members));
+    expect(gauge(["anastasya"]).buffs).toHaveLength(0);
+    expect(gauge(["anastasya", "barbara"]).buffs).toHaveLength(2);
+  });
+
   it.each([
     ["stellarConduct", 0.605],
     ["stellarSwirl", 0.907],
@@ -729,7 +861,7 @@ describe("Anastasya 7.2 beta", () => {
     ["stellarConduct", [0.7801, 0.8174, 0.9922, 1.134, 1.3837, 1.2024, 2.004]],
     ["stellarSwirl", [1.1701, 1.2261, 1.4883, 1.7011, 2.0755, 1.8036, 3.006]],
   ] as const)(
-    "uses the 7.2.53 Honor and Doom multipliers under %s",
+    "uses the released Honor and Doom multipliers under %s",
     (reaction, multipliers) => {
       const character = anastasya(
         0,
@@ -764,15 +896,52 @@ describe("Anastasya 7.2 beta", () => {
     expect(accolade(honor0, "kaeya", "cd")).toBe(0);
     const love1 = anastasya(1);
     expect(accolade(love1, "anastasya", "cd")).toBeCloseTo(0.12);
-    expect(accolade(love1, "kaeya", "atk%")).toBeCloseTo(0.6);
-    expect(accolade(love1, "fischl", "em")).toBe(240);
-    expect(accolade(anastasya(4), "fischl", "em")).toBe(312);
+    expect(accolade(love1, "anastasya", "atk%")).toBeCloseTo(0.15);
+    expect(accolade(love1, "kaeya", "cd")).toBeCloseTo(0.24);
+    expect(accolade(love1, "kaeya", "atk%")).toBeCloseTo(0.3);
+    expect(accolade(love1, "fischl", "cd")).toBeCloseTo(0.24);
+    expect(accolade(love1, "fischl", "atk%")).toBeCloseTo(0.15);
+    expect(accolade(love1, "fischl", "em")).toBe(60);
+    const love4 = anastasya(4);
+    expect(accolade(love4, "fischl", "cd")).toBeCloseTo(0.312);
+    expect(accolade(love4, "fischl", "atk%")).toBeCloseTo(0.195);
+    expect(accolade(love4, "fischl", "em")).toBe(78);
+    const honor1 = anastasya(1, "honor-sealed");
+    expect(accolade(honor1, "anastasya", "cd")).toBeCloseTo(0.48);
+    expect(accolade(honor1, "anastasya", "atk%")).toBeCloseTo(0.3);
+    expect(accolade(honor1, "anastasya", "em")).toBe(120);
+    expect(accolade(honor1, "fischl", "em")).toBe(60);
+    expect(accolade(honor1, "fischl", "atk%")).toBe(0);
     const unsealed = anastasya(0, "love-unsealed");
     expect(accolade(unsealed, "anastasya", "cd")).toBeCloseTo(0.12);
     expect(accolade(unsealed, "fischl", "cd")).toBeCloseTo(0.12);
   });
 
-  it("uses the 7.2.54 CHS C2 original-DMG bonus off E cast and removes C6 Honor Elevation before Doom", () => {
+  it.each([
+    [["anastasya", "fischl"], 0.48, 0.45],
+    [["anastasya", "fischl", "kaeya"], 0.3, 0.225],
+  ])("splits C1 Love among the unsealed characters in %j", (ids, cd, atk) => {
+    const love = anastasya(1, "love-sealed", ids);
+    expect(accolade(love, "fischl", "cd")).toBeCloseTo(cd);
+    expect(accolade(love, "fischl", "atk%")).toBeCloseTo(atk);
+    expect(accolade(love, "fischl", "em")).toBe(60);
+  });
+
+  it("gives C6 Doom the same Accolades in both Honor states", () => {
+    for (const mode of ["honor-sealed", "honor-unsealed"]) {
+      const character = anastasya(6, mode);
+      const part = character.getFormulaEntry("anastasya-c6-doom")!.parts[0];
+      const extras = buildBespokeOverlay(part.bespokeBuffs!, atk2000, []);
+      const total = (key: StatKey) =>
+        accolade(character, "anastasya", key) + extras.getRaw(key);
+      expect(total("cd")).toBeCloseTo(0.624);
+      expect(total("atk%")).toBeCloseTo(0.39);
+      expect(total("em")).toBe(156);
+      expect(1 + total("baseDmg%")).toBeCloseTo(1.3 * 2.5);
+    }
+  });
+
+  it("excludes the Skill cast from C2 and retains C6 Honor Elevation through Doom", () => {
     const character = anastasya(6, "honor-sealed");
     expect(
       character.getFormulaEntry("anastasya-e-hold")!.parts[0].bespokeBuffs

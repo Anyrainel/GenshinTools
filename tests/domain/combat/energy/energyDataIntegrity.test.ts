@@ -8,6 +8,7 @@ import type {
   TimelineAction,
 } from "@/domain/combat/energy/types";
 import { weaponEnergyById } from "@/domain/combat/energy/weaponEnergy";
+import { betaWeaponIds } from "@/domain/reference/catalog";
 import { characterStatsResource } from "@/domain/reference/stats";
 import weaponData from "@/generated/catalog/weapon_en.json";
 
@@ -21,6 +22,7 @@ import weaponData from "@/generated/catalog/weapon_en.json";
 describe("energy data integrity", () => {
   it("registers every energy weapon under a real weapon id", () => {
     const known = new Set(Object.keys(weaponData as Record<string, unknown>));
+    for (const id of betaWeaponIds) known.add(id);
     const dead = Object.keys(weaponEnergyById).filter((id) => !known.has(id));
     expect(dead).toEqual([]);
   });

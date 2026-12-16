@@ -86,6 +86,7 @@ Symmetric reactions are listed under both trigger directions.
 - **Type**: Transformative, but damage is dealt as a **direct hit** rather than a separate proc — see the Stellar Reactions notes in Part 3
 - **Effect**: creates a Polestar Field. All characters in the field receive Cryo/Electro DMG Bonus; eligible characters additionally enter Radiance: Stellar-Conduct. Enemies in the field lose 40% Physical RES, including in a field created directly by a talent. This replaces the ordinary Superconduct debuff rather than stacking with it.
 - **Source**: game tutorial 390, pages 1–2; `ConfigAbility_Team.json`, `StarSuperconductor_Debuff` (`Actor_PhysicalSubHurtDelta: -0.4`, removes the ordinary Superconduct modifier).
+- **Anastasya P2** grants one stack on field creation. Each subsequent four-second update uses the recorded applications plus one, capped at 12, for both the Cryo/Electro bonus and the direct Stellar-Conduct coefficient. The slider records applications before this bonus. AGD 7.3.0 `663f2f3ea15` defines both stacks in `Avatar_Anastasya_PermanentSkill_2` under `BinOutput/Ability/Temp/AvatarAbilities/3727711686618878006.json`. In `ConfigAbility_Team.json`, both modifiers read `_StarSuperconductor_AllCountGV_OnAvatar` after the adjustment.
 
 ### Frozen
 - **Trigger**: Hydro ↔ Cryo (either direction)

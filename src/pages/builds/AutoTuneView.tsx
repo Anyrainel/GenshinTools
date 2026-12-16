@@ -15,6 +15,7 @@ import { AutoTuneResultCard } from "@/components/builds/AutoTuneResultCard";
 import { AutoTuneSelectionCard } from "@/components/builds/AutoTuneSelectionCard";
 import { ScrollLayout } from "@/components/layout/ScrollLayout";
 import { Button } from "@/components/ui/button";
+import { calculatorWorkerName } from "@/config/beta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildTeamLabel } from "@/domain/build/teamLabel";
 import { TeamBuild } from "@/domain/combat/damage/core/teamBuild";
@@ -85,7 +86,7 @@ function runAutoTuneWorkers(
           "@/services/builds/auto-tune/autoTune.worker.ts",
           import.meta.url
         ),
-        { type: "module" }
+        { type: "module", name: calculatorWorkerName() }
       );
       workers.push(worker);
 

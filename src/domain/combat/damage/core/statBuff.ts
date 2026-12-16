@@ -381,6 +381,11 @@ export class StatBuff {
     );
   }
 
+  // Persisted in activation overrides. Constructor names change across builds.
+  protected get identityKind(): string {
+    return "StatBuff";
+  }
+
   protected get identityExtra(): string {
     return "";
   }
@@ -449,10 +454,13 @@ export class StatBuff {
       .map((entry) => `${entry.key}:${entry.value}`)
       .join("\u0001");
 
-    const kind = this.constructor.name || "StatBuff";
-    return [sourceKey, targetKey, staticKey, kind, this.identityExtra].join(
-      "\u0002"
-    );
+    return [
+      sourceKey,
+      targetKey,
+      staticKey,
+      this.identityKind,
+      this.identityExtra,
+    ].join("\u0002");
   }
 }
 
@@ -468,6 +476,10 @@ export function getBuffInstanceKey(
  * Covers patterns like "X% of Max HP as ATK" or "EM × 0.04% as Elemental DMG".
  */
 export class ScalingBuff extends StatBuff {
+  protected override get identityKind(): string {
+    return "ScalingBuff";
+  }
+
   constructor(
     source: BuffSource,
     target: BuffTarget,
@@ -527,6 +539,10 @@ export class ScalingBuff extends StatBuff {
  * Use for patterns like "X% of HP as ATK, cannot exceed baseAtk × 4" (Hu Tao).
  */
 export class DynamicCapScalingBuff extends ScalingBuff {
+  protected override get identityKind(): string {
+    return "DynamicCapScalingBuff";
+  }
+
   constructor(
     source: BuffSource,
     target: BuffTarget,
@@ -571,6 +587,10 @@ export class DynamicCapScalingBuff extends ScalingBuff {
  * Use for patterns like "highest party EM × 25%, cap 250" (Nahida P1).
  */
 export class TeamAggregationBuff extends StatBuff {
+  protected override get identityKind(): string {
+    return "TeamAggregationBuff";
+  }
+
   constructor(
     source: BuffSource,
     target: BuffTarget,
@@ -652,6 +672,10 @@ export class TeamAggregationBuff extends StatBuff {
  * capA is expressed in the same unit as (statA × scaleA); omit for no cap.
  */
 export class CrossScalingBuff extends StatBuff {
+  protected override get identityKind(): string {
+    return "CrossScalingBuff";
+  }
+
   constructor(
     source: BuffSource,
     target: BuffTarget,

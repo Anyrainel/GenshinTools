@@ -9327,6 +9327,226 @@
       "styles": ["off-field"],
       "roles": ["sustain", "support"],
       "source": "custom"
+    },
+    "gt73An1": {
+      "id": "gt73An1",
+      "characterId": "anastasya",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 50
+        },
+        {
+          "stat": "em",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6703948066748976,
+      "artifactSet": "artifact_15049",
+      "styles": ["on-field", "off-field"],
+      "roles": ["dps", "support"],
+      "source": "preset"
+    },
+    "gt73An2": {
+      "id": "gt73An2",
+      "characterId": "anastasya",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 50
+        },
+        {
+          "stat": "em",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6703948066748976,
+      "artifactSet": "disenchantment_in_deep_shadow",
+      "styles": ["on-field", "off-field"],
+      "roles": ["dps", "support"],
+      "source": "preset"
+    },
+    "gt73Da1": {
+      "id": "gt73Da1",
+      "characterId": "danica",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 50
+        },
+        {
+          "stat": "cd",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.696079909973665,
+      "artifactSet": "heart_of_the_furnace",
+      "styles": ["off-field"],
+      "roles": ["support", "sustain"],
+      "source": "preset"
+    },
+    "gt73Da2": {
+      "id": "gt73Da2",
+      "characterId": "danica",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 50
+        },
+        {
+          "stat": "em",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6703948066748976,
+      "artifactSet": "disenchantment_in_deep_shadow",
+      "styles": ["on-field"],
+      "roles": ["dps"],
+      "source": "preset"
     }
   },
   "characterBuilds": {
@@ -9453,7 +9673,9 @@
     "vodyanitsa": ["Kau_ZmG"],
     "vesna": ["KRbF-zO"],
     "mitya": ["KkDLdxO", "KikVIyu"],
-    "valeriy": ["KtXPLoG", "KsUEZjm"]
+    "valeriy": ["KtXPLoG", "KsUEZjm"],
+    "anastasya": ["gt73An1", "gt73An2"],
+    "danica": ["gt73Da1", "gt73Da2"]
   },
   "characterWeapons": {
     "ineffa": ["fractured_halo"],
@@ -9588,7 +9810,9 @@
     "vodyanitsa": ["hymn_of_the_maelstrom"],
     "vesna": ["beyond_the_chrysalis"],
     "mitya": ["starsealed_edict"],
-    "valeriy": ["athame_artis", "silver_light", "favonius_sword"]
+    "valeriy": ["athame_artis", "silver_light", "favonius_sword"],
+    "anastasya": ["silverdawn"],
+    "danica": ["torrents_of_spring", "blazing_lionfang"]
   },
   "computeOptions": {
     "expandElementalGoblet": true,

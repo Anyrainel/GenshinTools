@@ -42,13 +42,17 @@ export type TeamRestorePatch = TeamCloudSnapshot;
 export function teamToCloud(
   snapshot: TeamCloudSnapshot
 ): CloudExportPartition<TeamCloudPayload>[] {
-  snapshot = migrateReleasedTeamWeapons(snapshot);
+  snapshot = migrateReleasedTeamWeapons({
+    ...snapshot,
+    configsByTeamId: migratePreview7253Configs(
+      snapshot.configsByTeamId,
+      snapshot.buffIdentityVersion !== 1,
+      snapshot.compDeltas
+    ),
+  });
   const configsByTeamId = compactTeamSetupConfigs(
     migrateRadianceSetupConfigs(
-      migratePreview7253Configs(
-        migrateCharacterBuffTriggerConfigs(snapshot.configsByTeamId),
-        snapshot.buffIdentityVersion !== 1
-      )
+      migrateCharacterBuffTriggerConfigs(snapshot.configsByTeamId)
     )
   );
   return [
@@ -77,7 +81,11 @@ export function teamFromCloud(
     (partition) => partition.namespace === "teams"
   );
   const current = partition?.payload as TeamCloudPayload | undefined;
-  let configsByTeamId = current?.configsByTeamId ?? {};
+  let configsByTeamId = migratePreview7253Configs(
+    current?.configsByTeamId ?? {},
+    (partition?.schemaVersion ?? 10) < 10,
+    current?.compDeltas ?? []
+  );
   if (partition && partition.schemaVersion < 2) {
     configsByTeamId = migrateLegacyFormulaUnitConfigs(configsByTeamId);
   }
@@ -101,10 +109,7 @@ export function teamFromCloud(
     buffIdentityVersion: 1 as const,
     activePresetId: current?.activePresetId ?? null,
     compDeltas: current?.compDeltas ?? [],
-    configsByTeamId: migratePreview7253Configs(
-      configsByTeamId,
-      (partition?.schemaVersion ?? 10) < 10
-    ),
+    configsByTeamId,
     author: current?.author ?? "",
     description: current?.description ?? "",
     updatedAt:

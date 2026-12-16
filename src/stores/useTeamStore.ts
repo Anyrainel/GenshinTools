@@ -392,16 +392,20 @@ export const useTeamStore = create<TeamState>()(
       },
 
       replaceSourceState: (source) => {
-        source = migrateReleasedTeamWeapons(source);
+        source = migrateReleasedTeamWeapons({
+          ...source,
+          configsByTeamId: migratePreview7253Configs(
+            source.configsByTeamId,
+            source.buffIdentityVersion !== 1,
+            source.compDeltas
+          ),
+        });
         set((state) => {
           state.activePresetId = source.activePresetId;
           state.compDeltas = source.compDeltas;
           state.configsByTeamId = compactTeamSetupConfigs(
             migrateRadianceSetupConfigs(
-              migratePreview7253Configs(
-                migrateCharacterBuffTriggerConfigs(source.configsByTeamId),
-                source.buffIdentityVersion !== 1
-              )
+              migrateCharacterBuffTriggerConfigs(source.configsByTeamId)
             )
           );
           state.author = source.author;

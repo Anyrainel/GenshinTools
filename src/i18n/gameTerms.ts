@@ -54,6 +54,11 @@ export const i18nAppData = {
     "elemental%": { en: "Elemental DMG Bonus", zh: "元素伤害加成" },
     // Calculator internal stats
     "dmg%": { en: "DMG Bonus", zh: "伤害加成" },
+    polestarField: { en: "Polestar Field", zh: "极星辉域" },
+    polestarExtraStack: {
+      en: "Extra Polestar Field Stack",
+      zh: "极星辉域额外层数",
+    },
     baseDmg: { en: "Flat Base DMG", zh: "基础伤害" },
     "baseDmg%": { en: "Base DMG Mult", zh: "倍率乘区" },
     "reactionBaseDmg%": { en: "Rxn Base DMG%", zh: "反应基础提升" },
@@ -93,6 +98,8 @@ export const i18nAppData = {
     "elemental%": { en: "Elemental%", zh: "元素伤%" },
     // Calculator internal stats
     "dmg%": { en: "DMG%", zh: "伤害%" },
+    polestarField: { en: "Polestar Field", zh: "极星辉域" },
+    polestarExtraStack: { en: "Field Stack", zh: "辉域层数" },
     baseDmg: { en: "BaseDMG", zh: "附加伤害" },
     "baseDmg%": { en: "BaseDMG%", zh: "倍率%" },
     "reactionBaseDmg%": { en: "RxnBase%", zh: "反应基础%" },

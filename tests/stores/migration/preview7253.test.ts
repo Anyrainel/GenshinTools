@@ -1,11 +1,16 @@
-import { afterEach, describe, expect, it } from "vitest";
+import "@/providers/reference/statLoaders";
+import "@/domain/combat/damage/index";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { getLocalCloudSnapshots } from "@/contexts/backup/storeAdapters";
+import { createCharacter } from "@/domain/combat/damage/core/registry";
 import {
   getBuffInstanceKey,
   ScalingBuff,
   StatBuff,
 } from "@/domain/combat/damage/core/statBuff";
+import { TeamMeta } from "@/domain/combat/damage/core/teamMeta";
 import type { BuffActivationMap } from "@/domain/combat/damage/types";
+import { characterStatsResource } from "@/domain/reference/stats";
 import type { TeamSetupConfig } from "@/domain/team/types";
 import {
   teamFromCloud,
@@ -13,6 +18,15 @@ import {
 } from "@/services/backup/adapters/teamAdapter";
 import { useTeamResultCacheStore } from "@/stores/useTeamResultCacheStore";
 import { useTeamStore } from "@/stores/useTeamStore";
+
+beforeAll(() => characterStatsResource.preload());
+
+// The deployed v27 bundle wrote minified constructor names into its keys.
+function deployed(key: string) {
+  return key
+    .replace("\u0002StatBuff\u0002", "\u0002e\u0002")
+    .replace("\u0002ScalingBuff\u0002", "\u0002R\u0002");
+}
 
 function toast(scale: number, opener: boolean) {
   return getBuffInstanceKey(
@@ -60,13 +74,13 @@ function decree(refinement: number, enhanced: boolean, provider = "beidou") {
 
 function fixture() {
   const buffs: BuffActivationMap = {
-    [toast(3.5, false)]: { 0: 0, 1: 0.5 },
+    [deployed(toast(3.5, false))]: { 0: 0, 1: 0.5 },
     [toast(3.5, true)]: { 0: 0.25 },
     opaque: { 0: 0.7 },
   };
   for (let refinement = 1; refinement <= 5; refinement++) {
     for (const provider of ["beidou", "razor"]) {
-      buffs[decree(refinement, false, provider)] = { 0: 0, 1: 0.5 };
+      buffs[deployed(decree(refinement, false, provider))] = { 0: 0, 1: 0.5 };
     }
   }
   const config: TeamSetupConfig = {
@@ -146,6 +160,77 @@ afterEach(() => {
 });
 
 describe("7.2.53 authored buff activation migration", () => {
+  it.each([1, 4])(
+    "keeps C%i Accolade overrides on their actual recipients",
+    async (c) => {
+      const state = fixture();
+      const slots = state.compDeltas[0].value.slots;
+      if (c === 4) slots.splice(1, 1);
+      state.compDeltas[0].value.slots.push({
+        charId: "anastasya",
+        weaponId: null,
+        artifactSet: null,
+      });
+      const team = new TeamMeta(slots.map(({ charId }) => charId));
+      const scale = c === 4 ? 1.3 : 1;
+      const config = state.configsByTeamId.saved;
+      const overrides = config.damage!.combo!.buffOverrides![0];
+      const expected: BuffActivationMap = {};
+      for (const mode of ["love-sealed", "honor-sealed"]) {
+        const character = createCharacter("anastasya", 90, c, team, {
+          anastasya: mode,
+        });
+        for (const buff of character.buffs) {
+          const { charId } = buff.target;
+          const origin = buff.source.origin;
+          if (!charId || !origin || !/^(P1|C1)/.test(origin)) continue;
+          if ((mode === "honor-sealed") !== (charId === "anastasya")) continue;
+          const oldKey = origin.startsWith("P1")
+            ? "cd"
+            : ["beidou", "danica"].includes(charId)
+              ? "em"
+              : "atk%";
+          const count = charId === "anastasya" ? slots.length : 4;
+          const amount =
+            { cd: 0.12, em: 60, "atk%": 0.15 }[oldKey] * (count * scale);
+          const old = new StatBuff(buff.source, buff.target, [
+            { key: oldKey, value: amount },
+          ]);
+          const activation = { 0: 0, 1: 0.25 };
+          overrides[deployed(getBuffInstanceKey(old, "anastasya"))] =
+            activation;
+          expected[getBuffInstanceKey(buff, "anastasya")] = activation;
+        }
+      }
+      expect(Object.keys(expected)).toHaveLength(2 * slots.length);
+      const check = (result: TeamSetupConfig) => {
+        const buffs = result.damage!.combo!.buffOverrides![0];
+        expect(
+          Object.fromEntries(
+            Object.entries(buffs).filter(([key]) =>
+              key.startsWith("anastasya\u0003")
+            )
+          )
+        ).toEqual(expected);
+      };
+      localStorage.setItem(
+        "team-builder-storage",
+        JSON.stringify({ version: 27, state })
+      );
+      await useTeamStore.persist.rehydrate();
+      check(useTeamStore.getState().configsByTeamId.saved);
+      useTeamStore.getState().replaceSourceState(structuredClone(state));
+      check(useTeamStore.getState().configsByTeamId.saved);
+      const exported = teamToCloud(state)[0];
+      check(exported.payload.configsByTeamId.saved);
+      const restored = teamFromCloud([
+        { ...exported, schemaVersion: 9, payload: state },
+      ]);
+      check(restored.configsByTeamId.saved);
+      check(teamFromCloud(teamToCloud(restored)).configsByTeamId.saved);
+    }
+  );
+
   it("hydrates realistic pre-change v27 configs and retains current-key collisions", async () => {
     const state = fixture();
     localStorage.setItem(

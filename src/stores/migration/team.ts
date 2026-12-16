@@ -608,6 +608,15 @@ export function migrateTeamStore(
     );
   }
 
+  // Normalize minified buff kinds first. Older weapon and beacon migrations
+  // also need to match the stable class names in saved activation keys.
+  if (version < 28) {
+    state.configsByTeamId = migratePreview7253Configs(
+      state.configsByTeamId ?? {},
+      true,
+      state.compDeltas ?? []
+    );
+  }
   // v25 still used weapon_catalyst in slots, options and buff identities.
   if (version < 26) {
     Object.assign(state, migrateReleasedTeamWeapons(state));
@@ -630,12 +639,6 @@ export function migrateTeamStore(
   if (version < 27) {
     state.configsByTeamId = migrateRadianceSetupConfigs(
       state.configsByTeamId ?? {}
-    );
-  }
-  if (version < 28) {
-    state.configsByTeamId = migratePreview7253Configs(
-      state.configsByTeamId ?? {},
-      true
     );
   }
   state.configsByTeamId = compactTeamSetupConfigs(state.configsByTeamId ?? {});

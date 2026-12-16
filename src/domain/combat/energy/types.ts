@@ -182,6 +182,8 @@ export interface PeriodicConfig {
 /** One character's entry in particles.json. */
 export interface ParticleEntry {
   element: string;
+  /** Count unverified emissions separately from skills known to give no particles. */
+  emissionUnknown?: boolean;
   source?: "fandom" | "gcsim" | "lunaris" | "manual";
   spawnPoint?: "Character" | "Enemy" | "Construct";
   E?: ActionParticleConfig;

@@ -875,7 +875,6 @@ export function WeaponChoiceResultCard({
   const ownedToggleId = useId();
   const isMobile = useMediaQuery("(max-width: 1023px)");
   const ctx = setupConfig.damage?.calcContext ?? {};
-  const hasStellarConduct = teamMeta.hasReaction("stellarConduct");
 
   const patchCtx = useCallback(
     (patch: Partial<CalcContext>) => {
@@ -1016,8 +1015,9 @@ export function WeaponChoiceResultCard({
                 {t.ui("teamComp.ownedWeaponComparison")}
               </label>
             )}
-            {hasStellarConduct && (
+            {teamMeta.hasPolestarField() && (
               <StellarDirectCoeffInput
+                enhanced={teamMeta.hasEnhancedPolestarField()}
                 stellarAttachHits={ctx.stellarAttachHits}
                 stellarDirectCoeff={ctx.stellarDirectCoeff}
                 onStellarAttachHitsChange={(hits) =>

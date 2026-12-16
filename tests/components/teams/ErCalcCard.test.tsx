@@ -58,6 +58,24 @@ describe("ErCalcCard", () => {
     expect(screen.getByRole("radio", { name: /^Full$/ })).toBeVisible();
   });
 
+  it("flags preview particle uncertainty without dropping the character from the team", () => {
+    const teamId = useTeamStore.getState().addTeam({
+      id: "er-preview-team",
+      name: "Preview ER",
+      characters: ["pingmo", "qingping", "danica", "anastasya"],
+      setupConfig: { combatOptions: {} },
+    });
+    render(
+      <ErCalcCard
+        teamComp={useTeamStore.getState().teamCompById[teamId]}
+        setupConfig={useTeamStore.getState().getTeamSetupConfigById(teamId)}
+      />
+    );
+    expect(screen.getAllByText(/is unverified/)).toHaveLength(2);
+    expect(screen.getByText(/for Pingmo is unverified/)).toBeVisible();
+    expect(screen.getByText(/for Qingping is unverified/)).toBeVisible();
+  });
+
   it("persists reordered action positions after dragging", () => {
     const initialTimeline = {
       actions: [

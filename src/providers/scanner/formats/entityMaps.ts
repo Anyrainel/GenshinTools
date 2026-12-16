@@ -22,5 +22,8 @@ for (const [retiredId, releasedId] of Object.entries(retiredWeaponIds)) {
 
 export const artifactNameMap = new Map<string, string>();
 for (const [id, data] of Object.entries(i18nGameData.artifacts)) {
+  // Enka and HoYoLAB pass internal IDs, which can retain a numeric preview
+  // ID even after scanners start using the released English name.
+  artifactNameMap.set(normalizeEntityName(id), id);
   artifactNameMap.set(normalizeEntityName(data.en), id);
 }

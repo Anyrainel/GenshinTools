@@ -8,6 +8,7 @@ import {
   DIRECT_PARTICLE_ACTIONS,
   ORB_MULTIPLIER,
   PATTERN_ACTIONS,
+  particles,
 } from "@/domain/combat/energy/constants";
 import {
   autoPlaceFavonius,
@@ -219,6 +220,9 @@ export function ErCalcCard({ teamComp, setupConfig }: ErCalcCardProps) {
     () =>
       buildEnergyTeamSlots(teamComp, setupConfig, accountData, characterStats),
     [teamComp, setupConfig, accountData, characterStats]
+  );
+  const unverifiedEmitters = erTeam.filter(
+    ({ charId }) => particles[charId]?.emissionUnknown
   );
 
   // Scholar 4pc bonus is not modeled by the engine (particle-gain trigger
@@ -778,6 +782,17 @@ export function ErCalcCard({ teamComp, setupConfig }: ErCalcCardProps) {
 
           <div className="h-6 border-r"></div>
         </div>
+
+        {unverifiedEmitters.map(({ charId }) => (
+          <div
+            key={charId}
+            className="px-3 py-1.5 text-xs md:text-sm text-foreground border-b border-foreground/25 bg-muted/20"
+          >
+            {t
+              .ui("erCalc.missingParticles")
+              .replace("{char}", t.character(charId))}
+          </div>
+        ))}
 
         {hasScholarEquipped && (
           <div className="px-3 py-1.5 text-xs md:text-sm text-amber-400 border-b border-foreground/25 bg-amber-500/5">

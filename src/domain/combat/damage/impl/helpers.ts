@@ -1,8 +1,34 @@
 import type { Element } from "@/domain/enums";
 import type { StatEntry } from "@/domain/models";
 import type { CharacterBase } from "../core/implModel";
+import { createCharacter } from "../core/registry";
 import { StatBuff } from "../core/statBuff";
-import type { BuffSource, DamageTagFilter, OptionDef } from "../types";
+import type { TeamMeta } from "../core/teamMeta";
+import type {
+  BuffSource,
+  DamageTagFilter,
+  FormulaPart,
+  OptionDef,
+  OptionMap,
+} from "../types";
+
+/** Own enabled hits, including element conversions from the configured kit. */
+export function getOwnAttackParts(
+  charId: string,
+  teamMeta: TeamMeta,
+  combatOpts: OptionMap
+): FormulaPart[] {
+  const character = createCharacter(
+    charId,
+    teamMeta.charLevels[charId] ?? 90,
+    teamMeta.constellations[charId] ?? 0,
+    teamMeta,
+    combatOpts
+  );
+  return Object.keys(character.formulaIds)
+    .flatMap((id) => character.getFormulaEntry(id)?.parts ?? [])
+    .filter((part) => !part.statsCharId || part.statsCharId === charId);
+}
 
 /** Pick a refinement-scaled value (R1–R5, 1-indexed refinement). */
 export function r(

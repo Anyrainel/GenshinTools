@@ -50,6 +50,17 @@
       "particles": 4
     }
   },
+  "anastasya": {
+    "element": "Cryo",
+    "source": "lunaris",
+    "E": {
+      "particles": 5,
+      "notes": "UNIQUE_DropBall_CD, 15s ICD shared by both skill modes."
+    },
+    "holdE": {
+      "particles": 5
+    }
+  },
   "arataki_itto": {
     "element": "Geo",
     "source": "gcsim",
@@ -198,6 +209,14 @@
     "source": "gcsim",
     "E": {
       "particles": 3
+    }
+  },
+  "danica": {
+    "element": "Electro",
+    "source": "lunaris",
+    "E": {
+      "particles": 5,
+      "notes": "ElementalArt_DropBall, 16s ICD. No separate emission is reported for special skills."
     }
   },
   "dehya": {
@@ -629,6 +648,17 @@
       "particles": 4
     }
   },
+  "mitya": {
+    "element": "Electro",
+    "source": "lunaris",
+    "E": {
+      "particles": 5,
+      "notes": "DropElemBall, 0.5s ICD. Count the initial skill cast, not a subsequent core mode switch."
+    },
+    "holdE": {
+      "particles": 5
+    }
+  },
   "mona": {
     "element": "Hydro",
     "source": "gcsim",
@@ -722,12 +752,24 @@
       "particles": 3
     }
   },
+  "pingmo": {
+    "element": "Hydro",
+    "source": "manual",
+    "emissionUnknown": true,
+    "_unmodeled": ["Lunaris 7.3.50 reports no particle data for Pingmo."]
+  },
   "prune": {
     "element": "Anemo",
     "source": "fandom",
     "E": {
       "particles": 5
     }
+  },
+  "qingping": {
+    "element": "Cryo",
+    "source": "manual",
+    "emissionUnknown": true,
+    "_unmodeled": ["Lunaris 7.3.50 reports no particle data for Qingping."]
   },
   "qiqi": {
     "element": "Cryo",
@@ -894,6 +936,7 @@
   "traveler_cryo": {
     "element": "Cryo",
     "source": "manual",
+    "emissionUnknown": true,
     "_unmodeled": [
       "No particle data in particles.gcsim.json, particles.lunaris.json, particles.fandom.json or character_stats.json (re-checked; all four still have no entry) — emission unknown, counts as 0 particles until a source publishes it",
       "Expected shape once sourced: Ice Fog Piercer summons a Frostpierce Star that periodically fires ice crystals, so this should become a periodic.E generator (like traveler_pyro), not a cast-time E. Particle counts vary per element across the travelers (1 to 3+1@0.33), so they cannot be extrapolated from the other six"
@@ -941,6 +984,14 @@
         "particles": 1,
         "notes": "On Blazing Threshold, 2.9s CD"
       }
+    }
+  },
+  "valeriy": {
+    "element": "Electro",
+    "source": "lunaris",
+    "E": {
+      "particles": 3,
+      "notes": "ElementalArt_DropBall, 0.3s ICD."
     }
   },
   "varesa": {

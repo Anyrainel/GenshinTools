@@ -26,6 +26,52 @@
       "note": "C4 text: 15 Energy, 'can occur once every 10s'. Arlecchino absorbs Blood-Debt Directives with every Charged Attack (and with Q), so the 10s ICD is the binding limit: ~20s rotation / 10s ICD = 2 procs."
     }
   ],
+  "danica": [
+    {
+      "source": "C1",
+      "action": "specialE",
+      "amount": 20,
+      "target": "self",
+      "minC": 1,
+      "cooldown": 14,
+      "conditionEn": "Will to Purge or Will to Protect",
+      "conditionZh": "施放荡除之志或护持之志"
+    },
+    {
+      "source": "C4",
+      "action": "specialE",
+      "amount": 3,
+      "target": "partyOthers",
+      "minC": 4,
+      "cooldown": 3.5,
+      "conditionEn": "Danica deals Stellar-Conduct DMG under Royal Aegis. Add other shielded hits manually.",
+      "conditionZh": "达妮卡在御卫护盾下造成星超导伤害。其他角色在护盾下触发的回能需手动添加。",
+      "note": "Both special skills deal Stellar-Conduct DMG. Only Danica's special skill hits are counted, so the other party members exclude Danica. The timeline does not identify shielded Stellar-Conduct hits by other active characters."
+    }
+  ],
+  "mitya": [
+    {
+      "source": "C1",
+      "action": "E",
+      "amount": 10,
+      "target": "self",
+      "minC": 1,
+      "cooldown": 8,
+      "conditionEn": "Creates a Gradient Beacon. Skill and Burst share an 8s cooldown.",
+      "conditionZh": "创造递变信标，元素战技与元素爆发共用8秒回能冷却。",
+      "note": "Additional beacons created by reactions and C6 have no dedicated timeline action."
+    },
+    {
+      "source": "C1",
+      "action": "Q",
+      "amount": 10,
+      "target": "self",
+      "minC": 1,
+      "cooldown": 8,
+      "conditionEn": "Creates Gradient Beacons. Skill and Burst share an 8s cooldown.",
+      "conditionZh": "创造递变信标，元素战技与元素爆发共用8秒回能冷却。"
+    }
+  ],
   "tartaglia": [
     {
       "source": "Q",
@@ -44,6 +90,19 @@
       "minC": 2,
       "conditionEn": "on defeating enemy with Riptide",
       "conditionZh": ""
+    }
+  ],
+  "valeriy": [
+    {
+      "source": "C1",
+      "action": "CA",
+      "amount": 6,
+      "target": "self",
+      "minC": 1,
+      "cooldown": 15,
+      "conditionEn": "Special Charged Attack at 40 Impact Momentum. Add 1.5 Energy per extra 10 Momentum, up to 15 Energy total.",
+      "conditionZh": "按消耗40点冲击势能的特殊重击计算。每多消耗10点可手动补充1.5点能量，合计至多15点。",
+      "note": "Uses the minimum refund because the timeline does not track Impact Momentum."
     }
   ]
 }

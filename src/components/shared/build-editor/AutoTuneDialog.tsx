@@ -9,6 +9,7 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@/components/ui/responsive-dialog";
+import { calculatorWorkerName } from "@/config/beta";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildTeamLabel } from "@/domain/build/teamLabel";
 import { ELEMENT_ELIGIBLE_REACTIONS } from "@/domain/combat/damage/constants";
@@ -360,7 +361,7 @@ export function AutoTuneDialog({
           "@/services/builds/auto-tune/autoTune.worker.ts",
           import.meta.url
         ),
-        { type: "module" }
+        { type: "module", name: calculatorWorkerName() }
       );
       worker.onmessage = (e: MessageEvent<AutoTuneWorkerResponse>) => {
         markDeploymentAssetsHealthy();

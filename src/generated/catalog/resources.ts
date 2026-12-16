@@ -11,8 +11,8 @@ import type {
 } from '../../domain/models';
 
 export const characters: CharacterResource[] = [
-  {"id": "anastasya", "rarity": 5, "imagePath": "/character/anastasya.webp"},
   {"id": "danica", "rarity": 5, "imagePath": "/character/danica.webp"},
+  {"id": "anastasya", "rarity": 5, "imagePath": "/character/anastasya.webp"},
   {"id": "valeriy", "rarity": 4, "imagePath": "/character/valeriy.webp"},
   {"id": "mitya", "rarity": 5, "imagePath": "/character/mitya.webp"},
   {"id": "vodyanitsa", "rarity": 5, "imagePath": "/character/vodyanitsa.webp"},
@@ -264,9 +264,9 @@ export const artifactHalfSets: ArtifactHalfSet[] = [
 ];
 
 export const weapons: WeaponResource[] = [
-  {"id": "silverdawn", "rarity": 5, "imagePath": "/weapon/silverdawn.webp"},
-  {"id": "torrents_of_spring", "rarity": 5, "imagePath": "/weapon/torrents_of_spring.webp"},
   {"id": "blazing_lionfang", "rarity": 4, "imagePath": "/weapon/blazing_lionfang.webp"},
+  {"id": "torrents_of_spring", "rarity": 5, "imagePath": "/weapon/torrents_of_spring.webp"},
+  {"id": "silverdawn", "rarity": 5, "imagePath": "/weapon/silverdawn.webp"},
   {"id": "starsealed_edict", "rarity": 5, "imagePath": "/weapon/starsealed_edict.webp"},
   {"id": "breezeborne_refrain", "rarity": 4, "imagePath": "/weapon/breezeborne_refrain.webp"},
   {"id": "winters_heavy_heart", "rarity": 4, "imagePath": "/weapon/winters_heavy_heart.webp"},

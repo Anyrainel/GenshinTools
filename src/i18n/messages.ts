@@ -1885,8 +1885,8 @@ export const i18nUiData = {
     },
     stellarAttachHits: { en: "Polestar applications", zh: "极星附着" },
     stellarAttachHitsTip: {
-      en: "Applications recorded by the Polestar Field every 4s (1–12). They determine its Cryo/Electro DMG Bonus and the direct Stellar-Conduct coefficient (1.45× at 1 hit → 2.0× at 12). Direct Stellar Swirl always uses 1.0×.",
-      zh: "极星辉域每 4 秒记录的附着次数（1–12），决定辉域的冰、雷元素伤害加成与星超导直伤系数（1 次 1.45×，12 次 2.0×）。星扩散直伤系数恒为 1.0×。",
+      en: "Set the number of Cryo and Electro applications every 4s. With Anastasya, the field starts at 1 stack and adds 1 to each count, up to 12. Stacks determine the Cryo/Electro DMG Bonus and direct Stellar-Conduct multiplier. Direct Stellar Swirl stays at 1.0×.",
+      zh: "设置每 4 秒内冰、雷元素的附着次数。安娜丝塔夏在队时，极星辉域初始为 1 层，每次结算时在附着次数基础上额外增加 1 层，上限 12 层。层数决定冰、雷元素伤害加成和星超导直伤系数。星扩散直伤系数恒为 1.0×。",
     },
     emptyOptMsg: {
       en: "Press Run Optimization to find the best artifact loadout.",
@@ -3708,6 +3708,14 @@ export const i18nUiData = {
     noParticleGen: {
       en: "No particle generation",
       zh: "此动作不产生微粒",
+    },
+    particlesUnverified: {
+      en: "Particle generation unverified",
+      zh: "产球数量待确认",
+    },
+    missingParticles: {
+      en: "Particle generation for {char} is unverified. Excluding these particles may raise the team's estimated ER needs.",
+      zh: "{char}的产球数量尚未确认，暂未计入。队伍的充能需求可能偏高。",
     },
     scholarNotImplemented: {
       en: "Note: Scholar 4pc (energy to bow/catalyst on particle gain) is not modeled; ER estimates ignore this bonus.",

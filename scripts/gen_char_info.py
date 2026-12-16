@@ -198,11 +198,12 @@ SHIELDER_ADD: dict[str, int] = {
     "columbina": 1,
 }
 
-# Known self-sustain characters that should NOT count as team healers/shielders.
+# Self-sustain and exploration effects do not provide combat support.
 # Some of these are already filtered by the clause-level team-marker check, but
 # we list them here defensively — if the regexes are loosened in the future,
 # this set still prevents false positives.
 HEALER_EXCLUDE: set[str] = {
+    "anastasya",  # P4 only heals outside combat in Snezhnaya.
     "hu_tao",  # Q self-heals only
     "gaming",  # Q self-heals only
     "clorinde",  # E bond-of-life self-heal

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { betaEnabled } from "@/config/beta";
+import { betaCharacterIds } from "@/domain/reference/catalog";
 import particlesData from "@/generated/combat/energy/particles.json";
 import fontaineSE from "@/generated/combat/energy/selfEnergy-fontaine.json";
 import inazumaSE from "@/generated/combat/energy/selfEnergy-inazuma.json";
@@ -17,7 +19,7 @@ import type {
   SelfEnergyMap,
 } from "./types";
 
-export const allSelfEnergy: SelfEnergyMap = {
+const authoredSelfEnergy: SelfEnergyMap = {
   ...mondstadtSE,
   ...liyueSE,
   ...inazumaSE,
@@ -28,6 +30,15 @@ export const allSelfEnergy: SelfEnergyMap = {
   ...nodKraiSE,
   ...noneSE,
 };
+
+function enabledCharacters<T>(entries: Record<string, T>): Record<string, T> {
+  if (betaEnabled()) return entries;
+  return Object.fromEntries(
+    Object.entries(entries).filter(([id]) => !betaCharacterIds.has(id))
+  );
+}
+
+export const allSelfEnergy = enabledCharacters(authoredSelfEnergy);
 
 // ─── Particle data schema validation ───
 
@@ -54,6 +65,7 @@ const PeriodicConfigSchema = z.object({
 
 const ParticleEntrySchema = z.object({
   element: z.string(),
+  emissionUnknown: z.boolean().optional(),
   source: z.enum(["fandom", "gcsim", "lunaris", "manual"]).optional(),
   spawnPoint: z.enum(["Character", "Enemy", "Construct"]).optional(),
   E: ActionParticleSchema.optional(),
@@ -71,9 +83,9 @@ const ParticleEntrySchema = z.object({
   _unmodeled: z.array(z.string()).optional(),
 });
 
-export const particles: Record<string, ParticleEntry> = z
-  .record(z.string(), ParticleEntrySchema)
-  .parse(particlesData) as Record<string, ParticleEntry>;
+export const particles = enabledCharacters<ParticleEntry>(
+  z.record(z.string(), ParticleEntrySchema).parse(particlesData)
+);
 
 // ─── Battery ER assumption ───
 

@@ -17,6 +17,7 @@ The merge script picks gcsim > fandom per-character after human review.
 v2 schema per character (see docs/er-calc-particle.md):
   {
     "element": "<Element>",
+    "emissionUnknown"?: true,
     "source": "fandom" | "lunaris" | "gcsim" | "manual",
     "spawnPoint"?: "Character" | "Enemy" | "Construct",
     "E"?:        { "particles": Particles, "notes"?: str },
@@ -718,12 +719,17 @@ def main():
                     # Nothing anywhere. Emit a stub so charInfo stays fully
                     # covered, but say so instead of implying a datamine source.
                     entry["source"] = "manual"
+                    entry["emissionUnknown"] = True
                     entry["_unmodeled"] = [
                         "No particle data in Fandom, character_stats.json or"
                         " particles.lunaris.json — emission unknown, counts as 0"
                         " particles until a source publishes it"
                     ]
                     print(f"    → {cid}: no particle data, emitting stub")
+                # Both modes share one emission source. Keep hold available as
+                # a distinct timeline action even when it generates the same count.
+                if cid in {"anastasya", "mitya"} and "E" in entry:
+                    entry["holdE"] = {"particles": entry["E"]["particles"]}
                 output[cid] = entry
 
         extra = scraped_ids - known_ids

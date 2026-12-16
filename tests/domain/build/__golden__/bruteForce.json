@@ -346,6 +346,78 @@
             "has4pcBuild": false
           }
         ]
+      },
+      {
+        "flowerPlume": {
+          "mainStats": [],
+          "substats": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "minStatCount": 3
+        },
+        "sands": {
+          "mainStats": [
+            "atk%"
+          ],
+          "substats": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "minStatCount": 3
+        },
+        "goblet": {
+          "mainStats": [
+            "atk%"
+          ],
+          "substats": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "minStatCount": 3
+        },
+        "circlet": {
+          "mainStats": [
+            "cr",
+            "cd"
+          ],
+          "substats": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr",
+            "atk%"
+          ],
+          "minStatCount": 3
+        },
+        "servedCharacters": [
+          {
+            "characterId": "anastasya",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          }
+        ]
       }
     ]
   },
@@ -1782,7 +1854,17 @@
         },
         "servedCharacters": [
           {
+            "characterId": "anastasya",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
             "characterId": "cyno",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "danica",
             "hasPerfectMerge": true,
             "has4pcBuild": true
           },
@@ -3195,6 +3277,11 @@
             "characterId": "charlotte",
             "hasPerfectMerge": true,
             "has4pcBuild": false
+          },
+          {
+            "characterId": "danica",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
           },
           {
             "characterId": "shenhe",

@@ -16,6 +16,7 @@ import {
 } from "@/domain/combat/damage/constants";
 import type { SubstatBudgetPreset } from "@/domain/combat/damage/types";
 import {
+  getPolestarStacks,
   getStellarDirectCoeffForHits,
   nearestStellarAttachHitsForCoeff,
 } from "@/domain/combat/damage/utils";
@@ -183,6 +184,7 @@ export function RollQualityInputs({
 // ─── Polestar Field applications ───
 
 type StellarAttachHitsInputProps = {
+  enhanced: boolean;
   stellarAttachHits?: number;
   stellarDirectCoeff?: number;
   onStellarAttachHitsChange: (hits: number) => void;
@@ -190,6 +192,7 @@ type StellarAttachHitsInputProps = {
 };
 
 export function StellarDirectCoeffInput({
+  enhanced,
   stellarAttachHits,
   stellarDirectCoeff,
   onStellarAttachHitsChange,
@@ -201,7 +204,8 @@ export function StellarDirectCoeffInput({
       : stellarDirectCoeff != null
         ? nearestStellarAttachHitsForCoeff(stellarDirectCoeff)
         : STELLAR_ATTACH_HITS_DEFAULT;
-  const coeff = getStellarDirectCoeffForHits(hits);
+  const stacks = getPolestarStacks(hits, enhanced);
+  const coeff = getStellarDirectCoeffForHits(stacks);
 
   return (
     <div
@@ -222,7 +226,8 @@ export function StellarDirectCoeffInput({
         }
       />
       <span className="whitespace-nowrap font-mono text-[10px] text-foreground/80 md:text-xs">
-        {hits} (×{coeff.toFixed(2)})
+        {hits}
+        {stacks > hits && "+1"} (×{coeff.toFixed(2)})
       </span>
     </div>
   );

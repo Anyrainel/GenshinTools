@@ -58,7 +58,7 @@ export const charInfo: Record<string, CharacterInfo> = {
   albedo: { energy: 40, c3Talent: "E", c5Talent: "Q", faction: "Hexerei" },
   alhaitham: { energy: 70, c3Talent: "E", c5Talent: "Q" },
   aloy: { energy: 40, c3Talent: "E", c5Talent: "Q" },
-  anastasya: { energy: 50, healerC: 0, c3Talent: "Q", c5Talent: "E" },
+  anastasya: { energy: 50, c3Talent: "Q", c5Talent: "E" },
   arataki_itto: { energy: 70, c3Talent: "E", c5Talent: "Q" },
   arlecchino: { energy: 60, c3Talent: "A", c5Talent: "Q" },
   baizhu: { energy: 80, healerC: 0, shielderC: 0, healAction: "E", supStat: ["hp%"], c3Talent: "Q", c5Talent: "E" },

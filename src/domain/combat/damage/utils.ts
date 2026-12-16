@@ -76,9 +76,19 @@ export function resolveStellarAttachHits(ctx: CalcContext): number {
   return STELLAR_ATTACH_HITS_DEFAULT;
 }
 
+/** Anastasya adds one stack per field update, independent of the number of enablers. */
+export function getPolestarStacks(hits: number, enhanced: boolean): number {
+  return clampStellarAttachHits(hits + (enhanced ? 1 : 0));
+}
+
 /** Attach-count directCoeff for StellarDirectFormula (datamine table lookup). */
-export function resolveStellarDirectCoeff(ctx: CalcContext): number {
-  return getStellarDirectCoeffForHits(resolveStellarAttachHits(ctx));
+export function resolveStellarDirectCoeff(
+  ctx: CalcContext,
+  enhanced = false
+): number {
+  return getStellarDirectCoeffForHits(
+    getPolestarStacks(resolveStellarAttachHits(ctx), enhanced)
+  );
 }
 
 /**
@@ -86,8 +96,13 @@ export function resolveStellarDirectCoeff(ctx: CalcContext): number {
  * Live values are 20% at 0 hits, 29% at 1, then +1% per hit through 40% at 12.
  * The user-facing control currently covers the live 1-12 range.
  */
-export function resolvePolestarElementDmgBonus(ctx: CalcContext): number {
-  return 0.28 + resolveStellarAttachHits(ctx) * 0.01;
+export function resolvePolestarElementDmgBonus(
+  ctx: CalcContext,
+  enhanced = false
+): number {
+  return (
+    0.28 + getPolestarStacks(resolveStellarAttachHits(ctx), enhanced) * 0.01
+  );
 }
 
 /** Extract the 4pc set ID, or null if not a 4pc config. */

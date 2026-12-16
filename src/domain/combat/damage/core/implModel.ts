@@ -52,7 +52,7 @@ export abstract class CharacterBase implements IStatProvider, IFormulaProvider {
     readonly charLevel: number,
     readonly constellation: number,
     readonly teamMeta: TeamMeta,
-    combatOpts: OptionMap = {},
+    protected readonly combatOpts: OptionMap = {},
     talentLevels?: TalentLevels
   ) {
     this.stats = resolveCharacterStats(charId, charLevel);

@@ -1,4 +1,6 @@
+import { betaEnabled } from "@/config/beta";
 import type { WeaponType } from "@/domain/enums";
+import { betaWeaponIds } from "@/domain/reference/catalog";
 
 export type WeaponEnergyEffect =
   | {
@@ -18,7 +20,7 @@ export type WeaponEnergyEffect =
       effect: "flatEnergy";
       /** Amount per event (per trigger fire); for burst/skill/heal/reaction
        *  this is typically the rotation-total for a single trigger, for
-       *  `partyPlunge` it's the per-plunge-hit amount. */
+       *  party attacks it's the per-hit amount. */
       totalEnergy: [number, number, number, number, number];
       /** Which action triggers the effect */
       trigger:
@@ -27,7 +29,8 @@ export type WeaponEnergyEffect =
         | "thirdSkillOrBurst" // Every third E/Q cast; sequence resets on swap-out
         | "heal" // Wearer is a healer (approximated: fires at wearer's Q)
         | "reaction" // Wearer participates in a reaction (fires at wearer's Q)
-        | "partyPlunge"; // Per plunge (NA/CA/PA gated to plunge) by any team member
+        | "partyPlunge" // Plunging Attack by any party member
+        | "partyAttack"; // Normal, Charged or Plunging Attack by any party member
       /** Who receives the energy. Defaults to the wearer. Frostbreath restores
        *  energy to the wearer's teammates instead. */
       target?: "self" | "partyOthers";
@@ -73,6 +76,30 @@ const favoniusWeapons: WeaponEnergyEntry[] = [
 ];
 
 const otherWeapons: WeaponEnergyEntry[] = [
+  {
+    id: "silverdawn",
+    type: "Bow",
+    energy: {
+      effect: "flatEnergy",
+      totalEnergy: [10, 10.5, 11, 11.5, 12],
+      trigger: "reaction",
+      cooldown: 18,
+      reactionCondition: {
+        en: "Triggers a Stellar Glimmer reaction or deals Stellar Glimmer DMG",
+        zh: "触发星烁反应或造成星烁反应伤害",
+      },
+    },
+  },
+  {
+    id: "weapon_polearm",
+    type: "Polearm",
+    energy: {
+      effect: "flatEnergy",
+      totalEnergy: [2, 2, 2, 2, 2],
+      trigger: "partyAttack",
+      cooldown: 2,
+    },
+  },
   {
     id: "beyond_the_chrysalis",
     type: "Sword",
@@ -346,4 +373,8 @@ const otherWeapons: WeaponEnergyEntry[] = [
 const allWeapons = [...favoniusWeapons, ...otherWeapons];
 
 export const weaponEnergyById: Record<string, WeaponEnergyEntry> =
-  Object.fromEntries(allWeapons.map((w) => [w.id, w]));
+  Object.fromEntries(
+    allWeapons
+      .filter((w) => !betaWeaponIds.has(w.id) || betaEnabled())
+      .map((w) => [w.id, w])
+  );
