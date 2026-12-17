@@ -45,6 +45,7 @@ import {
 } from "@/domain/reference/stats";
 import { fmtStat } from "@/domain/team/displayFormatter";
 import { cn } from "@/lib/utils";
+import { GearReservationButton } from "./GearReservationButton";
 import { ScoreUpActionCard } from "./ScoreUpActionCard";
 
 interface ScoreUpCardProps {
@@ -108,7 +109,7 @@ function resolveBuildArtifact(
 function ArtifactStrip({
   artifacts,
   beforeArtifacts,
-  t,
+  actions,
   compact,
   changedSlots,
   changeLabel,
@@ -117,13 +118,14 @@ function ArtifactStrip({
 }: {
   artifacts: Partial<Record<Slot, ArtifactData | null>>;
   beforeArtifacts?: Partial<Record<Slot, ArtifactData | null>>;
-  t: ReturnType<typeof useLanguage>["t"];
+  actions: ScoreUpAction[];
   compact: boolean;
   changedSlots?: ReadonlySet<Slot>;
   changeLabel?: string;
   keepLabel?: string;
   emptyMode?: "blank" | "placeholder";
 }) {
+  const { t, language } = useLanguage();
   const showChangeLabels = !!changedSlots && !!changeLabel && !!keepLabel;
 
   return (
@@ -132,6 +134,18 @@ function ArtifactStrip({
         const art = artifacts[slot] ?? null;
         const beforeArt = beforeArtifacts?.[slot] ?? null;
         const isChanged = changedSlots?.has(slot) ?? false;
+        const action =
+          isChanged && art
+            ? actions.find(
+                (a) => a.slot === slot && a.sourceArtifactId === art.id
+              )
+            : undefined;
+        const donor = action?.donorCharacterId;
+        const source = donor
+          ? t.format("accountData.insights.fromCharacter", t.character(donor))
+          : action
+            ? t.ui("accountData.insights.fromInventory")
+            : null;
         const tile = (
           <div
             className={cn(
@@ -181,6 +195,16 @@ function ArtifactStrip({
                 )}
               </div>
             )}
+            {source && (
+              <span
+                title={source}
+                className="mt-1 max-w-full text-center text-[11px] leading-tight text-foreground [overflow-wrap:anywhere]"
+              >
+                {donor
+                  ? getCompactEnglishCharacterName(t.character(donor), language)
+                  : t.ui("accountData.inventory")}
+              </span>
+            )}
           </div>
         );
 
@@ -193,7 +217,9 @@ function ArtifactStrip({
               afterArtifact={art}
               slot={slot}
               currentLabel={t.ui("accountData.current")}
-              upgradeLabel={t.ui("accountData.insights.bestAllocation")}
+              upgradeLabel={
+                source ?? t.ui("accountData.insights.bestAllocation")
+              }
             >
               {tile}
             </ArtifactComparisonHoverCard>
@@ -605,6 +631,9 @@ function ScoreUpCardComponent({
         {/* ScoreUp */}
         {tier !== "Pool" && (
           <CardContent className="p-0 flex-1 flex flex-col">
+            <div className="flex justify-end px-1">
+              <GearReservationButton char={char} />
+            </div>
             {resolvedAllocationStatus !== "allocated" && (
               <AllocationStatusMessage
                 status={resolvedAllocationStatus}
@@ -655,8 +684,8 @@ function ScoreUpCardComponent({
                 </div>
                 <ArtifactStrip
                   artifacts={allocationArtifacts}
+                  actions={allocationRecs}
                   beforeArtifacts={currentArtifacts}
-                  t={t}
                   compact={isCompact}
                   changedSlots={changedSlots}
                   changeLabel={t.ui("accountData.insights.swap")}

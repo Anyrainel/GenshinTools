@@ -4,7 +4,7 @@ import type { Slot } from "@/domain/enums";
 import { allSlots } from "@/domain/enums";
 import { DEFAULT_ACCOUNT_PROFILE_ID } from "@/domain/game-account/accountProfile";
 import type { AccountProfileId } from "@/domain/game-account/types";
-import type { AccountData, ArtifactData } from "@/domain/models";
+import type { AccountData, ArtifactData, CharacterData } from "@/domain/models";
 import { cloneData } from "@/lib/cloneData.ts";
 import { migrateFreezeStore } from "./migration/freeze";
 import { PersistedFreezeStoreSchema } from "./schemas";
@@ -96,6 +96,10 @@ interface FreezeState {
   freezeArtifact: (id: string) => void;
   /** Unfreeze a standalone artifact by ID. */
   unfreezeArtifact: (id: string) => void;
+  /** Session-only undo ownership for the active profile. The reservations
+   * themselves persist as ordinary individual IDs managed in Loadouts. */
+  gearReservationOwners: ReadonlyMap<string, string>;
+  setGearReserved: (char: CharacterData, reserve: boolean) => void;
   /** True if any character in the team is frozen. */
   isFrozen: (teamId: string) => boolean;
   /** True if a specific character is frozen within a team. */
@@ -270,16 +274,25 @@ const getProfileState = (
 const updateProfileState = (
   state: FreezeState,
   profileId: AccountProfileId,
-  profile: FrozenProfileState
-) => ({
-  ...(profileId === getActiveProfileId()
-    ? applyProfileState(profile, profileId)
-    : {}),
-  freezesByProfileId: {
-    ...state.freezesByProfileId,
-    [profileId]: normalizeProfileState(profile),
-  },
-});
+  profile: FrozenProfileState,
+  owners = state.gearReservationOwners
+) => {
+  const active = profileId === getActiveProfileId();
+  // An individual release (or import validation) must revoke the shortcut's
+  // undo rights even if the same ID is later reserved again in Loadouts.
+  if (active && profile.frozenArtifactIds !== state.frozenArtifactIds) {
+    const ids = new Set(profile.frozenArtifactIds);
+    owners = new Map([...owners].filter(([id]) => ids.has(id)));
+  }
+  return {
+    ...(active ? applyProfileState(profile, profileId) : {}),
+    gearReservationOwners: owners,
+    freezesByProfileId: {
+      ...state.freezesByProfileId,
+      [profileId]: normalizeProfileState(profile),
+    },
+  };
+};
 
 const remapProfileArtifacts = (
   profile: FrozenProfileState,
@@ -361,6 +374,7 @@ export const useFreezeStore = create<FreezeState>()(
       frozenTeams: {},
       reuseMode: "sameChar" as ArtifactReuseMode,
       frozenArtifactIds: [],
+      gearReservationOwners: new Map(),
       freezesByProfileId: {
         [DEFAULT_ACCOUNT_PROFILE_ID]: cloneDefaultProfileState(),
       },
@@ -488,6 +502,32 @@ export const useFreezeStore = create<FreezeState>()(
           });
         }),
 
+      setGearReserved: (char, reserve) =>
+        set((state) => {
+          const profileId = getActiveProfileId();
+          const profile = getProfileState(state, profileId);
+          const reserved = state.getFrozenArtifactIds();
+          const standalone = new Set(profile.frozenArtifactIds);
+          const owners = new Map(state.gearReservationOwners);
+          for (const id of Object.values(toArtifactIdSlots(char.artifacts))) {
+            if (reserve && !reserved.has(id)) {
+              standalone.add(id);
+              owners.set(id, char.key);
+            } else if (!reserve && owners.get(id) === char.key) {
+              standalone.delete(id);
+            }
+          }
+          return updateProfileState(
+            state,
+            profileId,
+            {
+              ...profile,
+              frozenArtifactIds: [...standalone],
+            },
+            owners
+          );
+        }),
+
       isFrozen: (teamId) => {
         const entry = get().frozenTeams[teamId];
         return entry != null && (entry.frozenCharIds?.length ?? 0) > 0;
@@ -531,7 +571,10 @@ export const useFreezeStore = create<FreezeState>()(
           return updateProfileState(
             state,
             targetProfileId,
-            remapProfileArtifacts(profile, mapping)
+            remapProfileArtifacts(profile, mapping),
+            targetProfileId === getActiveProfileId()
+              ? new Map()
+              : state.gearReservationOwners
           );
         }),
 
@@ -571,9 +614,13 @@ export const useFreezeStore = create<FreezeState>()(
         }),
 
       setActiveProfile: (profileId) =>
-        set((state) =>
-          applyProfileState(getStoredProfileState(state, profileId), profileId)
-        ),
+        set((state) => ({
+          ...applyProfileState(
+            getStoredProfileState(state, profileId),
+            profileId
+          ),
+          gearReservationOwners: new Map(),
+        })),
     }),
     {
       name: "frozen-teams-storage",
@@ -612,6 +659,7 @@ export const useFreezeStore = create<FreezeState>()(
         return {
           ...currentState,
           ...applyProfileState(activeProfile, getActiveProfileId()),
+          gearReservationOwners: new Map(),
           freezesByProfileId,
         };
       },

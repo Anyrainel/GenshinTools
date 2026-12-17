@@ -1208,8 +1208,22 @@ export const i18nUiData = {
       zh: "保护预留圣遗物（{0}）",
     },
     respectFrozenArtifactsDesc: {
-      en: "Reserved artifacts from saved team loadouts are protected from recommendations for other characters.",
-      zh: "配装方案中预留的圣遗物不会被推荐给其他角色。",
+      en: "Keep individually reserved artifacts and saved loadout pieces out of other characters’ recommendations.",
+      zh: "单独预留和配装方案中的圣遗物不会被推荐给其他角色。",
+    },
+    reserveGear: { en: "Reserve current gear", zh: "预留当前圣遗物" },
+    reserveGearDesc: {
+      en: "Reserve equipped artifacts for this character. In-game locks stay unchanged.",
+      zh: "为该角色预留当前装备的圣遗物，不影响游戏内的锁定状态。",
+    },
+    releaseGear: {
+      en: "Release new reservations ({0})",
+      zh: "取消本次预留（{0}）",
+    },
+    gearReserved: { en: "Gear reserved", zh: "已预留" },
+    reservationsIgnored: {
+      en: "Gear reserved. Recommendations currently ignore reservations.",
+      zh: "已预留圣遗物。提分推荐当前未开启预留保护。",
     },
     manageFrozen: { en: "Manage reservations", zh: "管理预留" },
     applyRecommendationsToGame: {

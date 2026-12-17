@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { AccountDataHelpButton } from "@/components/game-account/AccountDataHelpButton";
 import { AccountDataNeedsBothState } from "@/components/game-account/AccountDataNeedsBothState";
 import { AccountDataSourceAgeBadge } from "@/components/game-account/AccountDataSourceAge";
+import { GearReservationButton } from "@/components/game-account/GearReservationButton";
 import { ScoreUpHelpDialog } from "@/components/game-account/RecommendationHelpDialog";
 import { ScoreUpCard } from "@/components/game-account/ScoreUpCard";
 import { ScrollLayout } from "@/components/layout/ScrollLayout";
@@ -622,15 +623,13 @@ export function ScoreUpView({
           frozenArtifactIdsForRecommendations.length
         )}
       </Label>
-      {frozenArtifactIdsForRecommendations.length > 0 && (
-        <Link
-          to="/team-comp/loadouts"
-          className="flex items-center gap-0.5 whitespace-nowrap text-xs text-amber-400/70 hover:text-amber-400 transition-colors"
-        >
-          {t.ui("accountData.manageFrozen")}
-          <ArrowUpRight className="h-3 w-3" />
-        </Link>
-      )}
+      <Link
+        to="/team-comp/loadouts"
+        className="flex items-center gap-0.5 whitespace-nowrap text-xs text-primary hover:underline"
+      >
+        {t.ui("accountData.manageFrozen")}
+        <ArrowUpRight className="h-3 w-3" />
+      </Link>
     </div>
   );
 
@@ -886,7 +885,12 @@ export function ScoreUpView({
               {poolChars.map((c) => {
                 const charInfo = charactersById[c.key];
                 if (!charInfo) return null;
-                return <ItemIcon key={c.key} characterId={c.key} size="md" />;
+                return (
+                  <div key={c.key} className="flex flex-col items-center">
+                    <ItemIcon characterId={c.key} size="md" />
+                    <GearReservationButton char={c} compact />
+                  </div>
+                );
               })}
             </div>
           </div>

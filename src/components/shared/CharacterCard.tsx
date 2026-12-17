@@ -1,5 +1,5 @@
 import { Pencil, Sword } from "lucide-react";
-import { memo } from "react";
+import { type ComponentType, memo } from "react";
 import { Link } from "react-router-dom";
 import { ArtifactScoreHoverCard } from "@/components/shared/ArtifactScoreHoverCard";
 import { ArtifactTooltip } from "@/components/shared/ArtifactTooltip";
@@ -46,6 +46,7 @@ interface CharacterCardProps {
   char: CharacterData;
   score?: ArtifactScoreResult | null;
   onEdit?: () => void;
+  actions?: ComponentType<{ char: CharacterData }>;
   /** Pass pre-computed layout to avoid per-card useMediaQuery overhead in lists. */
   layout?: CardLayout;
 }
@@ -54,6 +55,7 @@ function CharacterCardComponent({
   char,
   score,
   onEdit,
+  actions: Actions,
   layout = DEFAULT_LAYOUT,
 }: CharacterCardProps) {
   const { t } = useLanguage();
@@ -344,6 +346,11 @@ function CharacterCardComponent({
           })}
         </div>
       </CardContent>
+      {Actions && (
+        <div className="mt-auto flex flex-wrap items-center justify-end gap-1 bg-gradient-select px-2">
+          <Actions char={char} />
+        </div>
+      )}
     </Card>
   );
 }
