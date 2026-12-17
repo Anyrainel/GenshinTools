@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { AccountData, ArtifactData } from "@/domain/models";
+import {
+  buildBatchEquipInstructions,
+  buildEquipInstructions,
+} from "@/providers/scanner/companion/instructions";
 import type {
   EquipPayload,
   InstructionResult,
@@ -371,6 +375,157 @@ function makeChar(
 }
 
 describe("applyEquipResults", () => {
+  const a = makeArtifact({ id: "a", setKey: "gladiators_finale" });
+  const b = makeArtifact({ id: "b", setKey: "emblem_of_severed_fate" });
+  const c = makeArtifact({ id: "c", setKey: "crimson_witch_of_flames" });
+  const toAmber = makeResult("equip:0");
+  const toCollei = makeResult("equip:1");
+
+  it.each([
+    { name: "a partial chain", results: [toAmber, toCollei] },
+    { name: "a reversed chain", results: [toCollei, toAmber] },
+    {
+      name: "a cycle completed by implicit swaps",
+      results: [toAmber, toCollei, makeResult("equip:2", "already_correct")],
+    },
+    {
+      name: "a cycle with all successes",
+      results: [toAmber, toCollei, makeResult("equip:2")],
+    },
+  ])("tracks displaced pieces through $name", ({ results }) => {
+    const account = makeAccount({
+      characters: [
+        makeChar("amber", { flower: a }),
+        makeChar("barbara", { flower: b }),
+        makeChar("collei", { flower: c }),
+      ],
+    });
+    const payload = buildEquipInstructions(
+      ["amber", "collei", "barbara"],
+      {
+        amber: { flower: b },
+        collei: { flower: a },
+        barbara: { flower: c },
+      },
+      account
+    );
+    const before = structuredClone({ account, payload, results });
+
+    const updated = applyEquipResults(account, payload, results);
+
+    expect(updated.characters.map((ch) => ch.artifacts.flower)).toEqual([
+      b,
+      c,
+      a,
+    ]);
+    expect(updated.extraArtifacts).toEqual([]);
+    expect({ account, payload, results }).toEqual(before);
+  });
+
+  it("swaps through inventory without overwriting the first replacement", () => {
+    const account = makeAccount({
+      characters: [
+        makeChar("amber", { flower: a }),
+        makeChar("barbara", { flower: b }),
+      ],
+      extraArtifacts: [c],
+    });
+    const payload = buildEquipInstructions(
+      ["amber", "barbara"],
+      { amber: { flower: c }, barbara: { flower: a } },
+      account
+    );
+    const updated = applyEquipResults(account, payload, [
+      makeResult("equip:0"),
+      makeResult("equip:1"),
+    ]);
+
+    expect(updated.characters.map((ch) => ch.artifacts.flower)).toEqual([c, a]);
+    expect(updated.extraArtifacts).toEqual([b]);
+    expect(account.extraArtifacts).toEqual([c]);
+  });
+
+  it("empties only the current source slot during interleaved flower and plume moves", () => {
+    const plume = makeArtifact({ id: "p", slotKey: "plume" });
+    const account = makeAccount({
+      characters: [
+        makeChar("A", { flower: a, plume }),
+        makeChar("B", { flower: b }),
+        makeChar("C"),
+      ],
+      extraArtifacts: [c],
+    });
+    const payload = makeEquipPayload(
+      ["b", "p", "a", "c"],
+      new Map([
+        ["b", { fromChar: "B", toChar: "A" }],
+        ["p", { fromChar: "A", toChar: "B" }],
+        ["a", { fromChar: "A", toChar: "C" }],
+        ["c", { fromChar: null, toChar: "B" }],
+      ])
+    );
+    const updated = applyEquipResults(account, payload, [
+      makeResult("equip:0"),
+      makeResult("equip:1"),
+      makeResult("equip:2"),
+      makeResult("equip:3", "aborted"),
+    ]);
+
+    expect(updated.characters.map((ch) => ch.artifacts)).toEqual([
+      { flower: b },
+      { plume },
+      { flower: a },
+    ]);
+    expect(updated.extraArtifacts).toEqual([c]);
+  });
+
+  it("leaves the account untouched for missing pieces, targets and invalid results", () => {
+    const account = makeAccount({
+      characters: [makeChar("A", { flower: a })],
+      extraArtifacts: [b],
+    });
+    const payload = makeEquipPayload(
+      ["b", "a", "c"],
+      new Map([
+        ["b", { fromChar: null, toChar: "A" }],
+        ["a", { fromChar: "A", toChar: "B" }],
+        ["c", { fromChar: null, toChar: "A" }],
+      ])
+    );
+    expect(
+      applyEquipResults(account, payload, [
+        makeResult("lock:0"),
+        makeResult("equip:"),
+        makeResult("equip:0:1"),
+        makeResult("equip:3"),
+        makeResult("equip:0", "already_correct"),
+        makeResult("equip:1"),
+        makeResult("equip:2"),
+      ])
+    ).toBe(account);
+  });
+
+  it("replays conflicting batch targets in result order, using IDs only for lookup", () => {
+    const account = makeAccount({
+      characters: [makeChar("amber", { flower: a })],
+      extraArtifacts: [b, c],
+    });
+    const payload = buildBatchEquipInstructions(
+      [b, c].map((flower) => ({
+        characters: ["amber"],
+        optimizedArtifactsByChar: { amber: { flower } },
+      })),
+      account
+    );
+    const updated = applyEquipResults(account, payload, [
+      makeResult("equip:1"),
+      makeResult("equip:0"),
+    ]);
+
+    expect(updated.characters[0].artifacts.flower).toBe(b);
+    expect(updated.extraArtifacts).toEqual([a, c]);
+  });
+
   it("moves artifact from one character to another on success", () => {
     const artA = makeArtifact({ id: "artA", slotKey: "flower" });
     const account = makeAccount({

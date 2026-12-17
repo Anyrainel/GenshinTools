@@ -119,6 +119,7 @@ export function useArtifactManagerJob(port = 8765) {
         input.payload,
         result.results
       );
+      if (updated === account.data) return;
       useAccountStore.getState().addOrUpdateAccount(account.id, {
         data: updated,
       });
