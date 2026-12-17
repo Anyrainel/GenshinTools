@@ -205,6 +205,18 @@ describe("conditional Cryo resonance", () => {
       true
     );
     expect(display.totalDamage).toBeCloseTo(partial.totalDamage);
+
+    // A rotation with a character formula keeps its existing ledger, even
+    // when a team reaction appears before the first character line.
+    const mixed = { ...combo, lines: [...combo.lines, ...skill.lines] };
+    const activeKeys = (objective: ComboFormula) =>
+      team
+        .getComboDisplayResult(objective, sheets, ctx)
+        .buffs.filter((buff) => buff.active)
+        .map((buff) => buff.buffKey);
+    const mixedKeys = activeKeys(mixed);
+    expect(mixedKeys).toEqual(activeKeys(skill));
+    expect(mixedKeys).toContain(key);
   });
 
   it("chooses the better CRIT circlet for the actual hit coverage", async () => {

@@ -550,10 +550,13 @@ export class TeamBuild {
     // Use resolveFormulaBuffs (lightweight) instead of getDisplayResult.
     const buffMap = new Map<string, ResolvedBuff>();
 
+    // Keep the character formulas as the ledger context for mixed rotations.
+    // A reaction-only objective can still use Cryo resonance (e.g. Lunar-Charged).
+    const characterLines = activeLines.filter(
+      (line) => !line.formulaId.startsWith("rx-")
+    );
     const seenFormulas = new Set<string>();
-    for (const line of activeLines) {
-      // Reaction formulas can also use CRIT Rate (e.g. Lunar-Charged).
-      // resolveFormulaBuffs checks which stats each part actually reads.
+    for (const line of characterLines.length ? characterLines : activeLines) {
       const fKey = JSON.stringify([
         line.charId,
         line.formulaId,
