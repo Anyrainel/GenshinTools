@@ -391,7 +391,7 @@ function stripPrefix(value: string, prefix: string): string {
 function parseEnkaUidPath(value: string): string | null {
   const segments = value.split("/").filter(Boolean);
   if (segments.length !== 2 || segments[0] !== "uid") return null;
-  return /^\d{9}$/.test(segments[1]) ? segments[1] : null;
+  return isUid(segments[1]) ? segments[1] : null;
 }
 
 function isHoyolabRegion(value: string | undefined): value is HoyolabRegion {

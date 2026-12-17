@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/responsive-dialog";
 import { SCANNER_DOWNLOAD_PAGE } from "@/config/scannerDownloads";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { isValidImportUid } from "@/domain/game-account/accountProfile";
 import {
   type HoyolabCredentials,
   uidToRegion,
@@ -100,10 +101,11 @@ export const AccountImportControl = forwardRef<
   const [hoyolabClear, setHoyolabClear] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
-  const isValidUid = (uid: string) => /^\d{9,10}$/.test(uid.trim());
-  const hoyolabRegion = isValidUid(uidInput)
-    ? uidToRegion(uidInput.trim())
-    : null;
+  const uid = uidInput.trim();
+  const hasValidUid = isValidImportUid(uid);
+  const hoyolabRegion = hasValidUid ? uidToRegion(uid) : null;
+  const localUid = localUidInput.trim();
+  const invalidLocalUid = !!localUid && !isValidImportUid(localUid);
 
   const hoyolabCookieReady =
     !!hoyolabLtuidV2.trim() &&
@@ -161,7 +163,7 @@ export const AccountImportControl = forwardRef<
         } else {
           localStorage.removeItem("gg_last_local_uid");
         }
-        onLocalImport(imported, localUidInput.trim(), {
+        onLocalImport(imported, localUid, {
           keepFourStarOfFiveStarSets,
         });
         setIsOpen(false);
@@ -177,7 +179,7 @@ export const AccountImportControl = forwardRef<
   };
 
   const handleHoyolabImport = async () => {
-    if (!uidInput || !isValidUid(uidInput) || !hoyolabRegion) return;
+    if (!hoyolabRegion) return;
     if (!hoyolabCookieReady) {
       setErrorMessage(t.ui("import.hoyolabMissingCookie"));
       return;
@@ -189,7 +191,7 @@ export const AccountImportControl = forwardRef<
       localStorage.setItem("gg_hoyolab_ltuid_v2", hoyolabLtuidV2.trim());
       localStorage.setItem("gg_hoyolab_ltmid_v2", hoyolabLtmidV2.trim());
       localStorage.setItem("gg_hoyolab_ltoken_v2", hoyolabLtokenV2.trim());
-      await onHoyolabImport(uidInput, hoyolabCredentials(), hoyolabClear);
+      await onHoyolabImport(uid, hoyolabCredentials(), hoyolabClear);
       setIsOpen(false);
     } catch (error: unknown) {
       console.error("HoYoLAB Import failed", error);
@@ -204,12 +206,12 @@ export const AccountImportControl = forwardRef<
   };
 
   const handleUidImport = async () => {
-    if (!uidInput || !isValidUid(uidInput)) return;
+    if (!hasValidUid) return;
 
     setIsBusy(true);
     setErrorMessage(null);
     try {
-      await onUidImport(uidInput, clearData);
+      await onUidImport(uid, clearData);
       setIsOpen(false);
     } catch (error: unknown) {
       console.error("UID Import failed", error);
@@ -288,7 +290,7 @@ export const AccountImportControl = forwardRef<
                 className="flex h-9 w-32 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 sm:w-36"
                 disabled={isBusy}
               />
-              {localUidInput.trim() && !isValidUid(localUidInput) && (
+              {invalidLocalUid && (
                 <p className="text-xs text-destructive">
                   {t.ui("import.uidInvalid")}
                 </p>
@@ -313,10 +315,7 @@ export const AccountImportControl = forwardRef<
                   accept="application/json,.json"
                   onChange={handleLocalImport}
                   className="sr-only"
-                  disabled={
-                    isBusy ||
-                    (!!localUidInput.trim() && !isValidUid(localUidInput))
-                  }
+                  disabled={isBusy || invalidLocalUid}
                 />
               </label>
             </div>
@@ -362,7 +361,7 @@ export const AccountImportControl = forwardRef<
                   size="sm"
                   variant="secondary"
                   onClick={handleUidImport}
-                  disabled={!uidInput || !isValidUid(uidInput) || isBusy}
+                  disabled={!hasValidUid || isBusy}
                   className="grow sm:flex-1 lg:ml-6 border-2 border-primary bg-primary/15 text-foreground font-semibold"
                 >
                   {isBusy ? (
@@ -372,7 +371,7 @@ export const AccountImportControl = forwardRef<
                   )}
                 </Button>
               </div>
-              {uidInput.trim() && !isValidUid(uidInput) && (
+              {uid && !hasValidUid && (
                 <p className="text-xs text-destructive">
                   {t.ui("import.uidInvalid")}
                 </p>
@@ -461,13 +460,7 @@ export const AccountImportControl = forwardRef<
                   size="sm"
                   variant="secondary"
                   onClick={handleHoyolabImport}
-                  disabled={
-                    !uidInput ||
-                    !isValidUid(uidInput) ||
-                    !hoyolabRegion ||
-                    !hoyolabCookieReady ||
-                    isBusy
-                  }
+                  disabled={!hoyolabRegion || !hoyolabCookieReady || isBusy}
                   className="grow sm:flex-1 lg:ml-6 border-2 border-primary bg-primary/15 text-foreground font-semibold"
                 >
                   {isBusy ? (

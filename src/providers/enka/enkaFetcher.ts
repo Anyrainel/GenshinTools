@@ -1,3 +1,4 @@
+import { isValidImportUid } from "@/domain/game-account/accountProfile";
 import artifactStatData from "@/generated/catalog/artifact_stat.json";
 import { skillTypeMap, statIdMap } from "@/generated/catalog/enkaIdMap";
 import type {
@@ -275,8 +276,9 @@ export function hasCloudflareProxyForLocation({
   return false;
 }
 
-export async function fetchEnkaData(uid: string): Promise<EnkaResponse> {
-  if (!uid?.match(/^\d{9}$/)) {
+export async function fetchEnkaData(input: string): Promise<EnkaResponse> {
+  const uid = input?.trim();
+  if (!isValidImportUid(uid)) {
     throw new Error("Invalid UID format");
   }
 

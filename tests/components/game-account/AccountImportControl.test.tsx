@@ -118,28 +118,45 @@ describe("AccountImportControl", () => {
     ).toBe(false);
   });
 
-  it("handles UID import", async () => {
-    const onUidImport = vi.fn().mockResolvedValue(undefined);
+  it.each([
+    ["123456789", "123456789"],
+    ["1800000000", "1800000000"],
+    [" 123456789 ", "123456789"],
+    [" 1800000000 ", "1800000000"],
+  ])(
+    "submits Enka UID %j without surrounding whitespace",
+    async (input, uid) => {
+      const onUidImport = vi.fn().mockResolvedValue(undefined);
+      render(<TestWrapper onUidImport={onUidImport} />);
+      fireEvent.click(screen.getByRole("button", { name: /import.uidTitle/ }));
+      fireEvent.change(screen.getByPlaceholderText("import.uidPlaceholder"), {
+        target: { value: input },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "import.action" }));
+
+      await waitFor(() => expect(onUidImport).toHaveBeenCalledWith(uid, false));
+    }
+  );
+
+  it.each([
+    "12345678",
+    "12345678901",
+    "12345678a",
+    "12345 6789",
+    "１２３４５６７８９",
+    "123456789/details",
+  ])("blocks Enka UID %j on click and Enter", (value) => {
+    const onUidImport = vi.fn();
     render(<TestWrapper onUidImport={onUidImport} />);
-
     fireEvent.click(screen.getByRole("button", { name: /import.uidTitle/ }));
-
-    await waitFor(() => {
-      expect(
-        screen.getAllByPlaceholderText("import.uidPlaceholder").length
-      ).toBeGreaterThan(0);
-    });
-
-    // First UID input belongs to the Enka/GOOD card; second belongs to hoyolab.
-    const input = screen.getAllByPlaceholderText("import.uidPlaceholder")[0];
-    fireEvent.change(input, { target: { value: "123456789" } });
-
-    const importBtn = screen.getAllByRole("button", {
-      name: "import.action",
-    })[0];
-    fireEvent.click(importBtn);
-
-    expect(onUidImport).toHaveBeenCalledWith("123456789", false); // Default clearData is false
+    const input = screen.getByPlaceholderText("import.uidPlaceholder");
+    fireEvent.change(input, { target: { value } });
+    const submit = screen.getByRole("button", { name: "import.action" });
+    expect(screen.getByText("import.uidInvalid")).toBeInTheDocument();
+    expect(submit).toBeDisabled();
+    fireEvent.click(submit);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onUidImport).not.toHaveBeenCalled();
   });
 
   it("handles UID import error", async () => {
@@ -225,7 +242,10 @@ describe("AccountImportControl", () => {
     );
   });
 
-  it("assembles global HoYoLAB import with the same v2 LToken cookie fields", async () => {
+  it.each([
+    ["800000000", "800000000"],
+    [" 1800000000 ", "1800000000"],
+  ])("submits global HoYoLAB UID %j", async (input, uid) => {
     const onHoyolabImport = vi.fn().mockResolvedValue(undefined);
     render(<TestWrapper onHoyolabImport={onHoyolabImport} />);
 
@@ -240,7 +260,7 @@ describe("AccountImportControl", () => {
     });
 
     fireEvent.change(screen.getByPlaceholderText("import.uidPlaceholder"), {
-      target: { value: "800000000" },
+      target: { value: input },
     });
 
     await waitFor(() => {
@@ -259,14 +279,16 @@ describe("AccountImportControl", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "import.action" }));
 
-    expect(onHoyolabImport).toHaveBeenCalledWith(
-      "800000000",
-      {
-        ltuidV2: "123456789",
-        ltmidV2: "mid-value",
-        ltokenV2: "token-value",
-      },
-      false
+    await waitFor(() =>
+      expect(onHoyolabImport).toHaveBeenCalledWith(
+        uid,
+        {
+          ltuidV2: "123456789",
+          ltmidV2: "mid-value",
+          ltokenV2: "token-value",
+        },
+        false
+      )
     );
   });
 

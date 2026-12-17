@@ -186,6 +186,24 @@ describe("routeLocalImport", () => {
 // ─── routeUidImport ───────────────────────────────────────────────────────────
 
 describe("routeUidImport", () => {
+  it("keeps a ten-digit Enka UID distinct from a profile matching its last nine digits", () => {
+    const accounts = { 800000000: makeAccount(800000000) };
+    const result = routeUidImport(
+      accounts,
+      "1800000000",
+      dataA,
+      "",
+      false,
+      identityMerge
+    );
+    expect(result).toMatchObject({
+      kind: "direct",
+      id: 1800000000,
+      activeId: 1800000000,
+      name: "1800000000",
+    });
+  });
+
   it("merges into existing UID profile directly", () => {
     const accounts = { 800000000: makeAccount(800000000, { data: dataA }) };
     let mergeCalled = false;

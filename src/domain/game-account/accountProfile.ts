@@ -6,6 +6,11 @@ export function isDefaultAccountProfile(id: AccountProfileId): boolean {
   return id === DEFAULT_ACCOUNT_PROFILE_ID;
 }
 
+/** User-entered import UIDs have a stricter format than legacy profile IDs. */
+export function isValidImportUid(uid: string): boolean {
+  return /^\d{9,10}$/.test(uid);
+}
+
 export function uidToAccountProfileId(uid: string): AccountProfileId | null {
   const trimmed = uid.trim();
   if (!/^\d+$/.test(trimmed)) return null;

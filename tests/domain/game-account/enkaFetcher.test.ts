@@ -54,21 +54,31 @@ describe("enka", () => {
   });
 
   describe("fetchEnkaData", () => {
-    it("fetches Enka through the local Cloudflare proxy on Workers hosts", async () => {
-      setWindowLocation("ggartifact.anyrainel.workers.dev");
-      const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-        new Response(JSON.stringify({ playerInfo: { nickname: "A" } }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        })
-      );
+    it.each([
+      ["123456789", "123456789"],
+      ["1234567890", "1234567890"],
+      [" 123456789 ", "123456789"],
+      ["\t1800000000\n", "1800000000"],
+    ])(
+      "fetches %j through the local proxy using only the UID digits",
+      async (input, uid) => {
+        setWindowLocation("ggartifact.anyrainel.workers.dev");
+        const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+          new Response(JSON.stringify({ playerInfo: { nickname: "A" } }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          })
+        );
 
-      await expect(fetchEnkaData("123456789")).resolves.toMatchObject({
-        playerInfo: { nickname: "A" },
-      });
+        await expect(fetchEnkaData(input)).resolves.toMatchObject({
+          playerInfo: { nickname: "A" },
+        });
 
-      expect(fetchMock).toHaveBeenCalledWith("/api/enka/uid/123456789");
-    });
+        expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+          `/api/enka/uid/${uid}`
+        );
+      }
+    );
 
     it("does not call a public CORS proxy on unsupported hosts", async () => {
       setWindowLocation("example.com");
@@ -80,25 +90,23 @@ describe("enka", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    describe("UID validation", () => {
-      it("throws error for empty UID", async () => {
-        await expect(fetchEnkaData("")).rejects.toThrow("Invalid UID format");
-      });
-
-      it("throws error for UID with wrong length", async () => {
-        await expect(fetchEnkaData("12345678")).rejects.toThrow(
-          "Invalid UID format"
-        );
-        await expect(fetchEnkaData("1234567890")).rejects.toThrow(
-          "Invalid UID format"
-        );
-      });
-
-      it("throws error for UID with non-numeric characters", async () => {
-        await expect(fetchEnkaData("12345678a")).rejects.toThrow(
-          "Invalid UID format"
-        );
-      });
+    it.each([
+      "",
+      "   ",
+      "12345678",
+      "12345678901",
+      "12345678a",
+      "12345 6789",
+      "１２３４５６７８９",
+      "123456789/details",
+      "123456789?extra=1",
+    ])("rejects invalid UID %j before fetching", async (uid) => {
+      setWindowLocation("ggartifact.anyrainel.workers.dev");
+      const fetchMock = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue(new Response());
+      await expect(fetchEnkaData(uid)).rejects.toThrow("Invalid UID format");
+      expect(fetchMock).not.toHaveBeenCalled();
     });
   });
 

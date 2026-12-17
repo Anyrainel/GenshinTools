@@ -56,39 +56,62 @@ describe("Worker API routing", () => {
     });
   });
 
-  it("proxies only the Enka UID endpoint", async () => {
-    const upstreamRequests: UpstreamRequest[] = [];
-    network.use(
-      http.get("https://enka.network/api/uid/123456789", ({ request }) => {
-        upstreamRequests.push(request);
-        return HttpResponse.json({ playerInfo: {} });
-      })
-    );
+  it.each(["123456789", "1800000000"])(
+    "proxies the exact Enka UID %s",
+    async (uid) => {
+      const upstreamRequests: UpstreamRequest[] = [];
+      network.use(
+        http.get(`https://enka.network/api/uid/${uid}`, ({ request }) => {
+          upstreamRequests.push(request);
+          return HttpResponse.json({ uid, playerInfo: {} });
+        })
+      );
 
-    const response = await exports.default.fetch(
-      "https://example.com/api/enka/uid/123456789"
-    );
+      const response = await exports.default.fetch(
+        `https://example.com/api/enka/uid/${uid}`
+      );
 
-    expect(response.status).toBe(200);
-    expect(upstreamRequests).toHaveLength(1);
-    expect(upstreamRequests[0].url).toBe(
-      "https://enka.network/api/uid/123456789"
-    );
-    expect(upstreamRequests[0].method).toBe("GET");
-  });
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toMatchObject({ uid });
+      expect(upstreamRequests).toHaveLength(1);
+      expect(upstreamRequests[0].url).toBe(
+        `https://enka.network/api/uid/${uid}`
+      );
+      expect(upstreamRequests[0].method).toBe("GET");
+    }
+  );
 
-  it("rejects unsupported Enka proxy paths before upstream fetch", async () => {
+  it.each([
+    "uid/",
+    "uid/12345678",
+    "uid/12345678901",
+    "uid/12345678a",
+    "uid/%201800000000%20",
+    "uid/12345%206789",
+    "uid/１２３４５６７８９",
+    "avatar/123456789",
+    "uid/1800000000/details",
+    "uid/123456789%2Fdetails",
+  ])("rejects Enka path %s before upstream fetch", async (path) => {
     const fetchMock = captureOutboundRequests();
-
-    const response = await worker.fetch(
-      new Request("https://example.com/api/enka/avatar/123456789"),
-      fakeAssetEnv()
+    const response = await exports.default.fetch(
+      `https://example.com/api/enka/${path}`
     );
 
     expect(response.status).toBe(404);
     await expect(response.json()).resolves.toEqual({
       error: "path_not_allowed",
     });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects non-GET Enka requests before upstream fetch", async () => {
+    const fetchMock = captureOutboundRequests();
+    const response = await exports.default.fetch(
+      "https://example.com/api/enka/uid/1800000000",
+      { method: "POST" }
+    );
+    expect(response.status).toBe(405);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
