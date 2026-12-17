@@ -341,8 +341,7 @@ export type ResolvedBuff = {
   buffKey: string;
   source: BuffSource;
   /**
-   * The ID of the character who provided this buff.
-   * Undefined for team resonance buffs.
+   * Character ID, "resonance" for team-wide effects, or absent for extra buffs.
    */
   providerCharId?: string;
   target: BuffTarget;

@@ -1,5 +1,6 @@
 import type { Element } from "@/domain/enums";
 import type { StatEntry } from "@/domain/models";
+import { CRYO_RESONANCE_CR } from "../constants";
 import type { BuffSource, BuffTarget } from "../types";
 import type { IStatProvider } from "./implModel";
 import { ScalingBuff, StatBuff } from "./statBuff";
@@ -47,13 +48,13 @@ export class TeamResonance implements IStatProvider {
       );
     }
 
-    // Cryo 2+: CR +15% against Cryo-affected/Frozen (assume active)
+    // Team composition unlocks the bonus. Activation defaults to all hits.
     if ((elemCounts.get("Cryo") ?? 0) >= 2) {
       buffs.push(
         new StatBuff(
           { type: "teamResonance", id: "cryo", triggers: ["frozen", "cryo"] },
           { receiver: "team" },
-          [{ key: "cr", value: 0.15 }]
+          [{ key: "cr", value: CRYO_RESONANCE_CR }]
         )
       );
     }

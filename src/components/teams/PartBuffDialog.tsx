@@ -29,6 +29,7 @@ import type {
   ResolvedBuff,
   ResolvedStatEntry,
 } from "@/domain/combat/damage/types";
+import { isFixedResonance } from "@/domain/combat/damage/utils";
 import { getSourceIcon } from "@/domain/team/buffDisplayUtils";
 import {
   useBuffFilterLabel,
@@ -57,6 +58,16 @@ type Props = {
   /** Combo store key (e.g. "combo:myCombo:ganyu.charged"). Required when comboCount is set. */
   comboKey?: string;
 };
+
+function canAdjustPartBuff(buff: ResolvedBuff, partIndex: number): boolean {
+  return (
+    buff.active &&
+    !buff.bespokeLabel &&
+    !isFixedResonance(buff.source, buff.providerCharId) &&
+    (buff.activePartIndices === undefined ||
+      buff.activePartIndices.includes(partIndex))
+  );
+}
 
 // ─── Tab Content (per part) ──────────────────────────────────────────────────
 
@@ -105,12 +116,7 @@ function PartTab({
   // Filter to buffs active for THIS part (per-part tag resolution)
   const applicableBuffs = useMemo(() => {
     const pi = part.sourcePartIndex ?? partIndex;
-    return buffs.filter(
-      (b) =>
-        b.active &&
-        !b.bespokeLabel &&
-        (b.activePartIndices === undefined || b.activePartIndices.includes(pi))
-    );
+    return buffs.filter((buff) => canAdjustPartBuff(buff, pi));
   }, [buffs, part.sourcePartIndex, partIndex]);
 
   // Group buffs by provider character (resonance buffs grouped separately)
@@ -312,19 +318,7 @@ export function PartBuffDialog({
   // Check if THIS part has any applicable buffs (per-part filter)
   const thisPart = parts[initialTab ?? 0];
   const thisPartIdx = thisPart?.sourcePartIndex ?? initialTab ?? 0;
-  const applicableBuffs = useMemo(
-    () =>
-      buffs.filter(
-        (b) =>
-          b.active &&
-          !b.bespokeLabel &&
-          (b.activePartIndices === undefined ||
-            b.activePartIndices.includes(thisPartIdx))
-      ),
-    [buffs, thisPartIdx]
-  );
-
-  if (applicableBuffs.length === 0) return null;
+  if (!buffs.some((buff) => canAdjustPartBuff(buff, thisPartIdx))) return null;
 
   // Show dot when THIS part has a buff not at full activation
   const hasOverrides =

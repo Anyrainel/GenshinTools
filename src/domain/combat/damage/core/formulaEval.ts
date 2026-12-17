@@ -18,16 +18,13 @@ import type {
   FormulaPart,
   ReactionOverride,
 } from "../types";
+import { isFixedResonance } from "../utils";
 import { resolvePartReaction } from "./combo";
 import { createReactionVariant, type DamageFormula } from "./damageFormula";
 import { isPartOffField } from "./fieldState";
-import {
-  bespokeMaxStacks,
-  buildBespokeOverlay,
-  getBuffInstanceKey,
-  type StatBuff,
-} from "./statBuff";
+import { bespokeMaxStacks, buildBespokeOverlay } from "./statBuff";
 import type { StatSheet } from "./statSheet";
+import type { TeamBuffLedger } from "./teamBuffLedger";
 import type { TeamStatSheet } from "./teamStatSheet";
 
 /** Build a deterministic cache key from a set of excluded buff keys. */
@@ -261,43 +258,37 @@ export function computeBlendedDamage(
 }
 
 /**
- * Build BuffActivationMap from user overrides for non-stack-limited buffs.
- *
- * @param isApplicable Optional predicate to check whether a buff actually
- *   applies to the formula character. When provided, buffs that fail the
- *   check are silently skipped — their toggles should have no effect on a
- *   character they don't target (e.g. a self-buff from character A should
- *   not affect character B's formula).
+ * Merge per-cast hit counts with the greedy stack allocation. Validate every
+ * user key against the current lineup, even when other buffs have stacks.
  */
-export function buildUserOverrideInfos(
-  userOverrides: BuffActivationMap,
-  allStaticBuffs: { buff: StatBuff; providerCharId: string }[],
+export function resolveBuffActivation(
+  ledger: TeamBuffLedger,
+  charId: string,
   parts: FormulaPart[],
-  isApplicable?: (buff: StatBuff, providerCharId: string) => boolean
+  defaults: BuffActivationMap,
+  userOverrides?: BuffActivationMap
 ): BuffActivationMap {
-  const result: BuffActivationMap = {};
+  if (!userOverrides) return defaults;
+  const result = { ...defaults };
 
   for (const [bKey, partMap] of Object.entries(userOverrides)) {
-    const hasPartial = parts.some((p, idx) => {
-      const h = p.hits ?? 1;
-      const activated = partMap[idx];
-      return activated !== undefined && activated < h;
-    });
-    if (!hasPartial) continue;
-
-    const match = allStaticBuffs.find((b) => {
-      if (b.providerCharId === "resonance" || b.providerCharId === "extra")
-        return false;
-      return getBuffInstanceKey(b.buff, b.providerCharId) === bKey;
-    });
+    const match = ledger.getBuffByKey(bKey);
     if (!match) continue;
-
-    if (match.buff.source.maxStacks != null) continue;
-
-    if (isApplicable && !isApplicable(match.buff, match.providerCharId))
+    const { buff, providerCharId } = match;
+    if (
+      providerCharId === "extra" ||
+      isFixedResonance(buff.source, providerCharId)
+    )
       continue;
-
-    result[bKey] = partMap;
+    if (buff.source.maxStacks != null) {
+      // Full hits can override a smaller allocation on a stack-limited buff.
+      result[bKey] = { ...defaults[bKey], ...partMap };
+    } else if (
+      ledger.couldBuffApplyToChar(buff, providerCharId, charId) &&
+      parts.some((part, idx) => partMap[idx] < (part.hits ?? 1))
+    ) {
+      result[bKey] = partMap;
+    }
   }
 
   return result;

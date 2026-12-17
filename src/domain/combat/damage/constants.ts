@@ -7,6 +7,8 @@ import type {
 } from "@/domain/enums";
 import type { CalcContext, ReactionRequirement } from "./types";
 
+export const CRYO_RESONANCE_CR = 0.15;
+
 /**
  * Stats that flow into the damage formula but never feed back into sheet stats.
  * ScalingBuffs that output to these keys can safely read from post-sheet-dynamic

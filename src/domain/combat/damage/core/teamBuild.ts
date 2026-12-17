@@ -37,9 +37,9 @@ import {
   resolvePartOnFieldCharIds,
 } from "./fieldState";
 import {
-  buildUserOverrideInfos,
   evaluateFormulaDamage,
   evaluateFormulaDisplay,
+  resolveBuffActivation,
 } from "./formulaEval";
 import { computeSubstatMarginals } from "./marginalGain";
 import {
@@ -382,21 +382,6 @@ export class TeamBuild {
   }
 
   /**
-   * Merge user buff overrides on top of a base activation map (mutates target).
-   */
-  private static mergeActivationOverrides(
-    target: BuffActivationMap,
-    overrides: BuffActivationMap
-  ): void {
-    for (const [bKey, partMap] of Object.entries(overrides)) {
-      if (!target[bKey]) target[bKey] = {};
-      for (const [pidx, hits] of Object.entries(partMap)) {
-        target[bKey][Number(pidx)] = hits;
-      }
-    }
-  }
-
-  /**
    * Evaluate a combo formula: weighted sum of multiple formula lines,
    * potentially from different characters with different reaction overrides.
    *
@@ -408,7 +393,7 @@ export class TeamBuild {
     artifactStats: Record<string, StatSheet>,
     ctx: CalcContext,
     /** Per-line BuffActivationMap, keyed by line index in validLines. */
-    buffOverrides?: Record<number, BuffActivationMap>
+    buffOverrides: ComboFormula["buffOverrides"] = combo.buffOverrides
   ): ComboResult {
     // Skip lines with zero count or whose formula no longer exists
     const validLines = combo.lines.filter((line) => {
@@ -461,7 +446,7 @@ export class TeamBuild {
     combo: ComboFormula,
     artifactStats: Record<string, StatSheet>,
     ctx: CalcContext,
-    buffOverrides?: Record<number, BuffActivationMap>
+    buffOverrides: ComboFormula["buffOverrides"] = combo.buffOverrides
   ): DisplayResult {
     // Skip lines whose formula no longer exists
     const allFormulas = this.catalog.getFormulaIds();
@@ -488,29 +473,30 @@ export class TeamBuild {
       statSheets[cid] = { onField, offField };
     }
 
-    // ── Base combo damage ──
+    // Marginal and level-up gains compare full-buff baselines, even for an
+    // optimizer objective that carries its own per-line activation.
+    const fullBuffCombo = {
+      ...combo,
+      lines: activeLines,
+      buffOverrides: undefined,
+    };
     const baseResult = this.getComboDamageResult(
-      { ...combo, lines: activeLines },
+      fullBuffCombo,
       artifactStats,
       ctx,
       buffOverrides
     );
     const baseDamage = baseResult.totalDamage;
     const fullBuffBaseDamage = buffOverrides
-      ? this.getComboDamageResult(
-          { ...combo, lines: activeLines },
-          artifactStats,
-          ctx
-        ).totalDamage
+      ? this.getComboDamageResult(fullBuffCombo, artifactStats, ctx).totalDamage
       : baseDamage;
 
     // ── Marginal gains ──
     const marginalGains: Record<string, Partial<Record<StatKey, number>>> = {};
 
     if (fullBuffBaseDamage > 0) {
-      const comboConfig = { ...combo, lines: activeLines };
       const evalFn = (sheets: Record<string, StatSheet>): number =>
-        this.getComboDamageResult(comboConfig, sheets, ctx).totalDamage;
+        this.getComboDamageResult(fullBuffCombo, sheets, ctx).totalDamage;
 
       const deltas = computeSubstatMarginals(
         evalFn,
@@ -536,9 +522,8 @@ export class TeamBuild {
           !marginalGains[cid] || Object.keys(marginalGains[cid]).length === 0
       );
       if (zeroGainCharIds.length > 0 && fullBuffBaseDamage > 0) {
-        const comboConfig = { ...combo, lines: activeLines };
         const evalFn = (sheets: Record<string, StatSheet>): number =>
-          this.getComboDamageResult(comboConfig, sheets, ctx).totalDamage;
+          this.getComboDamageResult(fullBuffCombo, sheets, ctx).totalDamage;
         const emptySheets = { ...artifactStats };
         for (const cid of zeroGainCharIds) {
           emptySheets[cid] = new StatSheet([]);
@@ -567,7 +552,8 @@ export class TeamBuild {
 
     const seenFormulas = new Set<string>();
     for (const line of activeLines) {
-      if (line.formulaId.startsWith("rx-")) continue;
+      // Reaction formulas can also use CRIT Rate (e.g. Lunar-Charged).
+      // resolveFormulaBuffs checks which stats each part actually reads.
       const fKey = JSON.stringify([
         line.charId,
         line.formulaId,
@@ -628,7 +614,7 @@ export class TeamBuild {
               this.extraBuffs
             );
             const newResult = tweakedTeam.getComboDamageResult(
-              { ...combo, lines: activeLines },
+              fullBuffCombo,
               artifactStats,
               ctx
             );
@@ -907,57 +893,24 @@ export class TeamBuild {
     // comparisons (getDamageResult without partial buffs returns this value).
     const fullBuffDamage = totalDamage;
 
-    // ── Stack allocation + buff activation ──
-    // When `externalPartialBuffs` is provided, the caller is supplying the
-    // distribution directly (used by tests to compare all 3 paths under the
-    // same stack allocation). Skip internal compute in that case.
-    const useExternal = externalActivation !== undefined;
-    const stackLimited = useExternal
-      ? []
-      : collectStackLimitedBuffs(this.buffLedger, preStats, teamPreStatsArr);
+    // Use the same activation rules as single-formula damage and optimization.
     let buffActivation: BuffActivationMap | undefined;
 
     if (entry) {
-      // Greedy allocation for stack-limited buffs
-      let mergedActivation: BuffActivationMap = {};
-      if (stackLimited.length > 0) {
-        const partEvals = this.buildPartEvals(
+      const allActivation =
+        externalActivation ??
+        this.computePartialBuffSpecs(
           charId,
-          entry,
+          formulaId,
           artifactStats,
           ctx,
+          reactionOverride,
+          userBuffOverrides,
           forceOnField
         );
-        const defaultActivation = computeDefaultActivation(
-          partEvals,
-          stackLimited,
-          ctx
-        );
-        mergedActivation = { ...defaultActivation };
-      }
-
-      // 3. Merge user overrides on top
-      if (!useExternal && userBuffOverrides) {
-        TeamBuild.mergeActivationOverrides(mergedActivation, userBuffOverrides);
-      }
-
-      // 4. Build unified BuffActivationMap from stack-limited + user-overridden buffs
-      let userActivation: BuffActivationMap = {};
-      if (!useExternal && userBuffOverrides) {
-        userActivation = buildUserOverrideInfos(
-          userBuffOverrides,
-          this.buffLedger.allBuffs,
-          entry.parts,
-          (buff, providerId) =>
-            this.couldBuffApplyToChar(buff, providerId, charId)
-        );
-      }
-      const allActivation: BuffActivationMap = useExternal
-        ? externalActivation!
-        : { ...mergedActivation, ...userActivation };
 
       if (Object.keys(allActivation).length > 0) {
-        buffActivation = mergedActivation;
+        buffActivation = allActivation;
 
         const activatedDisplay = evaluateFormulaDisplay(
           entry,
@@ -970,8 +923,6 @@ export class TeamBuild {
         );
         parts = activatedDisplay.parts;
         totalDamage = activatedDisplay.totalDamage;
-      } else if (Object.keys(mergedActivation).length > 0) {
-        buffActivation = mergedActivation;
       }
     }
 
@@ -1565,31 +1516,16 @@ export class TeamBuild {
         forceOnField
       );
 
-      const defaultActivation = computeDefaultActivation(
-        partEvals,
-        stackLimited,
-        ctx
-      );
-      // Merge user overrides on top of greedy defaults
-      activation = { ...defaultActivation };
-      if (userOverrides) {
-        TeamBuild.mergeActivationOverrides(activation, userOverrides);
-      }
+      activation = computeDefaultActivation(partEvals, stackLimited, ctx);
     }
 
-    // Non-stack-limited user overrides
-    if (userOverrides && Object.keys(userOverrides).length > 0) {
-      const userActivation = buildUserOverrideInfos(
-        userOverrides,
-        this.buffLedger.allBuffs,
-        entry.parts,
-        (buff, providerId) =>
-          this.couldBuffApplyToChar(buff, providerId, carryCharId)
-      );
-      activation = { ...activation, ...userActivation };
-    }
-
-    return activation;
+    return resolveBuffActivation(
+      this.buffLedger,
+      carryCharId,
+      entry.parts,
+      activation,
+      userOverrides
+    );
   }
 
   /**
@@ -1608,8 +1544,11 @@ export class TeamBuild {
   ): Record<number, BuffActivationMap> | undefined {
     if (activeLines.length === 0) return undefined;
 
-    const { defaultActivations, stackLimited, lineEntries } =
-      this.buildComboDefaults(activeLines, sheets, ctx);
+    const { defaultActivations, lineEntries } = this.buildComboDefaults(
+      activeLines,
+      sheets,
+      ctx
+    );
 
     const result: Record<number, BuffActivationMap> = {};
 
@@ -1617,30 +1556,13 @@ export class TeamBuild {
       const entry = lineEntries[lineIdx];
       if (!entry) continue;
 
-      const merged: BuffActivationMap = { ...defaultActivations[lineIdx] };
-      const userOv = perLineUserOverrides?.get(lineIdx);
-      if (userOv) {
-        TeamBuild.mergeActivationOverrides(merged, userOv);
-      }
-
-      let lineActivation: BuffActivationMap = {};
-
-      if (stackLimited.length > 0) {
-        // merged already contains the stack-limited activation
-        lineActivation = { ...merged };
-      }
-
-      if (userOv && Object.keys(userOv).length > 0) {
-        const lineCharId = activeLines[lineIdx].charId;
-        const userActivation = buildUserOverrideInfos(
-          userOv,
-          this.buffLedger.allBuffs,
-          entry.parts,
-          (buff, providerId) =>
-            this.couldBuffApplyToChar(buff, providerId, lineCharId)
-        );
-        lineActivation = { ...lineActivation, ...userActivation };
-      }
+      const lineActivation = resolveBuffActivation(
+        this.buffLedger,
+        activeLines[lineIdx].charId,
+        entry.parts,
+        defaultActivations[lineIdx],
+        perLineUserOverrides?.get(lineIdx)
+      );
 
       if (Object.keys(lineActivation).length > 0) {
         result[lineIdx] = lineActivation;

@@ -75,7 +75,9 @@ export function compileComboTeamDamage(
   swapCharId: string | string[],
   baseSheets: Record<string, StatSheet>,
   calcContext: CalcContext,
-  buffOverrides?: Record<string, BuffActivationMap>,
+  buffOverrides:
+    | Record<string, BuffActivationMap>
+    | undefined = combo.buffOverrides,
   erCheckCharId?: string,
   minEr?: number,
   minCr?: number
@@ -110,36 +112,59 @@ export function compileComboTeamDamage(
   );
 
   // Group lines by formula owner (= line.charId)
-  const linesByCharId = new Map<string, typeof validLines>();
-  for (const line of validLines) {
+  const linesByCharId = new Map<string, number[]>();
+  for (const [index, line] of validLines.entries()) {
     let group = linesByCharId.get(line.charId);
     if (!group) {
       group = [];
       linesByCharId.set(line.charId, group);
     }
-    group.push(line);
+    group.push(index);
   }
 
   const allPartExprs: Expr[] = [];
 
-  for (const [charId, lines] of linesByCharId) {
+  for (const [charId, indices] of linesByCharId) {
     const onFieldCharId = getDefaultOnFieldCharId(charId, configs);
 
-    for (const line of lines) {
+    for (const lineIdx of indices) {
+      const line = validLines[lineIdx];
       const entry = teamBuild.catalog.formulaIndex.get(line.formulaId);
       if (!entry) continue;
+      const lineBuffs =
+        buffOverrides?.[lineIdx] ??
+        buffOverrides?.[`line:${lineIdx}`] ??
+        buffOverrides?.[`${line.charId}.${line.formulaId}`];
 
       // Multi-contributor entries: each part has its own statsCharId and
       // weighted formula — compile per-part exprs directly.
       if (entry.isMultiContributor) {
         const partExprs: Expr[] = [];
-        for (const part of entry.parts) {
+        for (const [partIdx, part] of entry.parts.entries()) {
           const partCharId = part.statsCharId ?? line.charId;
           const partStats = teamExprStats.getExprStats(partCharId, charId);
           if (!partStats) continue;
           const partLevel = teamExprStats.getCharLevel(partCharId);
-          partExprs.push(
-            part.formula.buildExpr(partStats, partLevel, calcContext)
+          const variants = lineBuffs
+            ? teamExprStats.buildBuffVariants(
+                lineBuffs,
+                entry.parts,
+                partCharId,
+                charId
+              )
+            : undefined;
+          const hits = part.hits ?? 1;
+          emitBlendedPartExprs(
+            partExprs,
+            part.formula,
+            partStats,
+            partLevel,
+            calcContext,
+            hits,
+            hits,
+            partIdx,
+            lineBuffs,
+            variants
           );
         }
         if (partExprs.length > 0) {
@@ -161,12 +186,6 @@ export function compileComboTeamDamage(
       const offFieldFormulaStats = hasOffField
         ? teamExprStats.getExprStats(statsCharId, onFieldCharId)
         : undefined;
-
-      // Look up by line index first (for per-line combo overrides), then formula key
-      const lineIdx = validLines.indexOf(line);
-      const lineKey = `${line.charId}.${line.formulaId}`;
-      const lineBuffs =
-        buffOverrides?.[`line:${lineIdx}`] ?? buffOverrides?.[lineKey];
 
       // Pre-build ExprStats variants for partial buff blending
       let lineExprVariants: Map<string, ExprStatSheet> | undefined;

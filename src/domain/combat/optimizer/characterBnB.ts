@@ -401,7 +401,8 @@ export function runCharacterBnB(
     combo,
     swapCharId,
     baseSheets,
-    calcContext
+    calcContext,
+    buffOverrides
   );
   const marginalCharIdx = marginalCompiled.charIdxMap?.get(swapCharId) ?? 0;
   const marginalVars = new Float64Array(marginalCompiled.numVars);
@@ -591,24 +592,13 @@ export function runCharacterBnB(
     }
   }
 
-  // Convert buffOverrides to the string-keyed format for the compiler
-  const buffOverridesStr: Record<string, BuffActivationMap> | undefined =
-    buffOverrides
-      ? Object.fromEntries(
-          Object.entries(buffOverrides).map(([idx, activation]) => [
-            `line:${idx}`,
-            activation,
-          ])
-        )
-      : undefined;
-
   const compiled = compileComboTeamDamage(
     teamBuild,
     combo,
     swapCharId,
     baseSheets,
     calcContext,
-    buffOverridesStr,
+    buffOverrides,
     constraints.active ? constraints.charId : undefined,
     constraints.minEr,
     constraints.minCr

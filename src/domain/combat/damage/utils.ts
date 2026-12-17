@@ -10,7 +10,20 @@ import {
   STELLAR_DIRECT_COEFF_MAX,
   STELLAR_DIRECT_COEFF_MIN,
 } from "./constants";
-import type { CalcContext, DamageTag, DamageTagFilter } from "./types";
+import type {
+  BuffSource,
+  CalcContext,
+  DamageTag,
+  DamageTagFilter,
+} from "./types";
+
+/** Unconditional team resonance is determined entirely by the lineup. */
+export function isFixedResonance(
+  source: BuffSource,
+  providerCharId?: string
+): boolean {
+  return providerCharId === "resonance" && !source.triggers?.length;
+}
 
 export function filterMatchesTag(
   filter: DamageTagFilter,

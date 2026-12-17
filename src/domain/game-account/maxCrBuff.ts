@@ -1,3 +1,4 @@
+import { CRYO_RESONANCE_CR } from "@/domain/combat/damage/constants";
 import type { Build } from "@/domain/models";
 import {
   artifactIdToHalfSetId,
@@ -200,7 +201,7 @@ function getTeamResonanceCr(input: CrBudgetInput): number {
   // Score-up recommendations are character-centric and do not carry a team.
   // Model the expected double-Cryo, Cryo-affected enemy ceiling for Cryo builds.
   return characterStatsResource.peek()?.[input.characterId]?.element === "Cryo"
-    ? 0.15
+    ? CRYO_RESONANCE_CR
     : 0;
 }
 

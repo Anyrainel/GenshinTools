@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { getReceiverColor } from "@/components/shared/colors";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import { Switch } from "@/components/ui/switch";
@@ -8,6 +8,7 @@ import type {
   ResolvedBuff,
   ResolvedStatEntry,
 } from "@/domain/combat/damage/types";
+import { isFixedResonance } from "@/domain/combat/damage/utils";
 import type { StatKey } from "@/domain/enums";
 import { charactersById } from "@/domain/reference/catalog";
 import { getSourceIcon } from "@/domain/team/buffDisplayUtils";
@@ -40,6 +41,7 @@ function BuffChip({
   formulas?: BuffLedgerFormula[];
 }) {
   const { source, target, staticEntries, dynamicEntries, active } = buff;
+  const nameId = useId();
   const icon = getSourceIcon(source);
   const sourceName = useBuffSourceName();
   const filterLabel = useBuffFilterLabel();
@@ -47,9 +49,10 @@ function BuffChip({
   const filterDesc = filterLabel(target);
 
   return (
-    <div
+    <fieldset
+      aria-labelledby={nameId}
       className={cn(
-        "flex flex-col rounded-lg border bg-card/50",
+        "flex min-w-0 flex-col rounded-lg border bg-card/50",
         "gap-1 p-1 lg:p-2",
         active
           ? "border-foreground/25 hover:border-primary"
@@ -86,7 +89,10 @@ function BuffChip({
 
           <div className="flex flex-col min-w-0 leading-tight gap-0.5 md:gap-1">
             <div className="flex flex-wrap items-center gap-1 md:gap-1.5">
-              <span className="font-bold text-xs md:text-sm text-foreground/90 truncate">
+              <span
+                id={nameId}
+                className="font-bold text-xs md:text-sm text-foreground/90 truncate"
+              >
                 {source.type === "extra"
                   ? sourceName(source)
                   : source.type === "teamResonance"
@@ -191,6 +197,7 @@ function BuffChip({
                   )}
                   {active &&
                     !buff.bespokeLabel &&
+                    !isFixedResonance(source, buff.providerCharId) &&
                     formulas &&
                     formulas.length > 0 && (
                       <BuffDialog buff={buff} formulas={formulas} t={t} />
@@ -201,7 +208,7 @@ function BuffChip({
           );
         })}
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -212,9 +219,13 @@ export function BuffLedger({ buffs, characters, t, formulas }: Props) {
   const activeCount = buffs.filter((b) => b.active).length;
   const visibleBuffs = buffs.filter((b) => showAll || b.active);
 
-  const resonanceBuffs = visibleBuffs.filter(
-    (b) => !b.providerCharId || b.source.type === "extra"
+  const teamBuffs = buffs.filter(
+    (b) =>
+      !b.providerCharId ||
+      b.providerCharId === "resonance" ||
+      b.source.type === "extra"
   );
+  const resonanceBuffs = teamBuffs.filter((b) => showAll || b.active);
 
   return (
     <Collapsible
@@ -276,11 +287,7 @@ export function BuffLedger({ buffs, characters, t, formulas }: Props) {
                 </span>
                 <span className="text-xs font-black text-muted-foreground bg-background/25 px-1 md:px-1.5 py-0.5 rounded-[4px]">
                   {resonanceBuffs.filter((b) => b.active).length}/
-                  {
-                    buffs.filter(
-                      (b) => !b.providerCharId || b.source.type === "extra"
-                    ).length
-                  }
+                  {teamBuffs.length}
                 </span>
               </div>
               <TeamCharacterGrid>

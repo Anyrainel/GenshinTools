@@ -3,6 +3,8 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_CALC_CONTEXT } from "@/domain/combat/damage/constants";
 import { StatSheet } from "@/domain/combat/damage/core/statSheet";
 import { TeamBuild } from "@/domain/combat/damage/core/teamBuild";
+import { TeamMeta } from "@/domain/combat/damage/core/teamMeta";
+import { TeamResonance } from "@/domain/combat/damage/core/teamResonance";
 import type {
   DamageTag,
   OptionMap,
@@ -228,6 +230,11 @@ describe("getCrBudget", () => {
     });
 
     expect(result.teamResonanceCr).toBe(0.15);
+    const resonance = new TeamResonance(new TeamMeta(["ganyu", "diona"]));
+    const cryo = resonance.buffs.find((buff) => buff.source.id === "cryo");
+    expect(cryo?.staticBuffs).toEqual([
+      { key: "cr", value: result.teamResonanceCr },
+    ]);
     expect(result.totalNonArtifactCr).toBeCloseTo(
       result.baseCr +
         result.ascensionCr +
