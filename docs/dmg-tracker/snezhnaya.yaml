@@ -232,6 +232,11 @@
     to both field effects, capped at 12 per ConfigAbility_Team.json.
     Preserved recorded application counts. Type-check and numeric,
     compiled and display tests pass, including multiple field enablers.
+    Rechecked on 2026-12-17 against live Lunaris 7.3.50 CHS/EN and live AGD
+    663f2f3e ability data: PermanentSkill_2_InitStack and ExtraStack remain
+    1, and both team-field stack mutations retain maxValue 12. The live
+    ability documents match the local JSON semantically. Keep completed;
+    the former missing-parameter conclusion no longer applies.
 
 - id: anastasya-shared-accolades
   entity: anastasya

@@ -377,7 +377,7 @@
     both current locales call 3000 the maximum damage increase. The source
     does not reconcile that clause with E's separately labeled usable-ATK cap.
   detail: >
-    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-14. E's detail row
+    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-17. E's detail row
     says 涤尘利用攻击力上限 / ATK Used in Cleansing = 2500. C1 instead says
     涤尘的伤害提升效果上限提高至3000点 / The max DMG increase granted by
     Cleansing is increased to 3,000. character5Liyue.ts multiplies 3000 by
@@ -390,7 +390,7 @@
     cap regression test as independent evidence for the interpretation.
     https://api.lunaris.moe/data/7.3.50/chs/char/10000142.json
     https://api.lunaris.moe/data/7.3.50/en/char/10000142.json
-    Unified triage on 2026-12-14 keeps this open: CHS, EN and the fixed 3000
+    Unified triage on 2026-12-17 keeps this open: CHS, EN and the fixed 3000
     C1 parameter do not resolve the internal inconsistency. At E10, C0's
     explicitly labeled 2500 usable-ATK ceiling already gives 3283.25 Normal
     flat damage (2500 times 1.3133), so treating C1 as a literal 3000 output
@@ -410,7 +410,7 @@
     retaining its Black Piece increase, but the source describes the damage
     of the attack as increasing to 444% without specifying that composition.
   detail: >
-    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-14. P2 says
+    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-17. P2 says
     提升本次攻击造成的伤害，提升至相当于青枰攻击力的444%; its only nonzero
     parameter is 4.44. E10 separately supplies 216% Capture and 403.2% Black
     Piece damage increase, and the glossary states that Black Piece is removed
@@ -426,7 +426,7 @@
     cannot establish the intended game mechanic.
     https://api.lunaris.moe/data/7.3.50/chs/char/10000144.json
     https://api.lunaris.moe/data/7.3.50/en/char/10000144.json
-    Unified triage on 2026-12-14 keeps this open. CHS is authoritative, but
+    Unified triage on 2026-12-17 keeps this open. CHS is authoritative, but
     its increase-to wording does not identify the component that is replaced.
     At E10 the ordinary Black Piece Capture already totals 619.2% ATK
     (216% plus 403.2%); replacing that entire hit with 444% would lower it.
@@ -489,7 +489,7 @@
     Double-Cryo continues to use the ordinary icicle path.
     https://api.lunaris.moe/data/7.3.50/chs/char/10000037.json
     https://api.lunaris.moe/data/7.3.50/en/char/10000037.json
-    Unified triage re-fetched both locales on 2026-12-14 and keeps this open.
+    Unified triage re-fetched both locales on 2026-12-17 and keeps this open.
     Raw Q has thirty params: the only nonzero values at level one are
     0.70272 (ordinary icicle), 15 duration, 15 cooldown, 60 Energy, 4.216
     (giant icicle) and 0.01 (double-Cryo damage increment). The available
