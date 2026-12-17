@@ -4,9 +4,14 @@ import type { OptimizedBuild } from "@/domain/game-account/buildOptimizer";
 import type { CandidateArtifact } from "@/domain/game-account/candidatePool";
 import type { ArtifactData } from "@/domain/models";
 import {
+  characterStatsResource,
+  weaponStatsResource,
+} from "@/domain/reference/stats";
+import {
   createArtifactData,
   createArtifactScoreResult,
   createCharacterData,
+  createWeaponData,
 } from "../../fixtures";
 import { fireEvent, render, screen } from "../../utils/render";
 
@@ -79,6 +84,50 @@ describe("ScoreUpCard", () => {
     key: "hu_tao",
     level: 90,
     constellation: 0,
+  });
+
+  it("shares the equipped stat estimate and retains before, after and gain columns for swaps", async () => {
+    await Promise.all([
+      characterStatsResource.preload(),
+      weaponStatsResource.preload(),
+    ]);
+    const allocatedBuild = makeOptimizedBuild(80);
+    for (const slot of allSlots)
+      allocatedBuild.artifacts[slot].substats = { cd: 7.8 };
+    const char = createCharacterData({
+      level: 78,
+      weapon: createWeaponData({ level: 30 }),
+      artifacts: { flower: createArtifactData({ substats: { cr: 3.9 } }) },
+    });
+    render(
+      <ScoreUpCard
+        char={char}
+        allocatedBuild={allocatedBuild}
+        recommendations={[
+          {
+            actionType: "swap",
+            characterId: char.key,
+            slot: "flower",
+            sourceArtifactId: "alloc-flower",
+            currentArtifactId: "art-1",
+            setKey: "crimson_witch_of_flames",
+            slotScoreDiff: 5,
+            buildScoreDiff: 5,
+            maxPotentialScore: 75,
+          },
+        ]}
+        artifactLookup={makeLookup(allocatedBuild.artifacts)}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Swap details" }));
+    expect(screen.getByText(/Character Lv. 80 · Weapon Lv. 90/)).toBeVisible();
+    expect(screen.getAllByRole("columnheader")).toHaveLength(4);
+    expect(screen.getByText("8.9%")).toBeVisible();
+    expect(screen.getByText("154.6%")).toBeVisible();
+    expect(screen.getByText("36.1%")).toBeVisible();
+    expect(screen.getByText("+27.2%")).toBeVisible();
+    expect(screen.getByText("61.6%")).toBeVisible();
+    expect(screen.getByText("+61.6%")).toBeVisible();
   });
 
   it("shows an explicit no-allocation state", () => {

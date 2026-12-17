@@ -1213,6 +1213,23 @@ export const i18nUiData = {
       zh: "单独预留和配装方案中的圣遗物不会被推荐给其他角色。",
     },
     reserveGear: { en: "Reserve current gear", zh: "预留当前圣遗物" },
+    equippedStats: { en: "Equipped stats", zh: "当前面板" },
+    equippedStatsDesc: {
+      en: "Includes base stats, equipped artifacts and unconditional 2-piece bonuses. Excludes weapon passives and combat buffs.",
+      zh: "计入基础属性、当前圣遗物和常驻两件套效果，不计武器被动和战斗增益。",
+    },
+    statLevels: {
+      en: "Estimate · Character Lv. {0} · Weapon Lv. 90",
+      zh: "估算面板 · 角色按 {0} 级、武器按 90 级计算",
+    },
+    statLevel: {
+      en: "Estimate · Character Lv. {0} · No weapon",
+      zh: "估算面板 · 角色按 {0} 级计算，未装备武器",
+    },
+    statsUnavailable: {
+      en: "Stats unavailable for this character or weapon.",
+      zh: "暂无该角色或武器的属性数据。",
+    },
     reserveGearDesc: {
       en: "Reserve equipped artifacts for this character. In-game locks stay unchanged.",
       zh: "为该角色预留当前装备的圣遗物，不影响游戏内的锁定状态。",

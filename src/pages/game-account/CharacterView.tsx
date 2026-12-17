@@ -10,7 +10,7 @@ import {
 } from "react";
 import { ArtifactScoreGlobalSettings } from "@/components/game-account/ArtifactScoreGlobalSettings";
 import { CharacterEditDialog } from "@/components/game-account/CharacterEditDialog";
-import { GearReservationButton } from "@/components/game-account/GearReservationButton";
+import { CharacterGearActions } from "@/components/game-account/CharacterGearActions";
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import {
   type CardLayout,
@@ -435,7 +435,7 @@ function VirtualizedCharacterGrid({
                     char={char}
                     score={scores[char.key]}
                     onEdit={isEditMode ? () => onEdit(char) : undefined}
-                    actions={GearReservationButton}
+                    actions={CharacterGearActions}
                     layout={cardLayout}
                   />
                 </div>
