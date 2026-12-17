@@ -771,7 +771,7 @@ export function ScoreUpView({
                     jump(tier);
                   }}
                   className={cn(
-                    "inline-flex min-h-7 min-w-7 items-center justify-center rounded-md border px-2 text-xs font-semibold [overflow-wrap:anywhere] hover:border-primary",
+                    "inline-flex min-h-7 min-w-7 items-center justify-center rounded-md border px-1.5 text-xs font-semibold [overflow-wrap:anywhere] hover:border-primary",
                     getTierColor(tier, "bg"),
                     current === tier ? "border-primary" : "border-border"
                   )}
@@ -789,6 +789,21 @@ export function ScoreUpView({
       }
       bodyClassName="space-y-4"
     >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-relaxed">
+        <span>{t.ui("accountData.hint")}</span>
+        <Link
+          to="/team-comp/analysis"
+          className="underline underline-offset-2 hover:text-primary"
+        >
+          {t.ui("accountData.hintDamageLink")}
+        </Link>
+        <Link
+          to="/team-comp/loadouts"
+          className="underline underline-offset-2 hover:text-primary"
+        >
+          {t.ui("accountData.hintLoadoutsLink")}
+        </Link>
+      </div>
       {!hasRankedChars && (
         <div className="flex flex-col items-center justify-center gap-4 py-12">
           <div className="rounded-full bg-primary/10 w-12 h-12 flex items-center justify-center">
@@ -949,28 +964,6 @@ export function ScoreUpView({
           </div>
         );
       })()}
-
-      {/* Hint: recommendations are quick suggestions */}
-      <p className="text-xs text-muted-foreground text-center pb-2">
-        {t
-          .ui("accountData.hint")
-          .split("{0}")
-          .map((part, i, arr) =>
-            i < arr.length - 1 ? (
-              <span key={i}>
-                {part}
-                <Link
-                  to="/team-comp/analysis"
-                  className="underline text-foreground hover:text-primary"
-                >
-                  {t.ui("accountData.hintDamageLink")}
-                </Link>
-              </span>
-            ) : (
-              <span key={i}>{part}</span>
-            )
-          )}
-      </p>
 
       <ArtifactManagerDialog
         open={equipDialogOpen}

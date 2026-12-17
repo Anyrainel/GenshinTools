@@ -51,7 +51,7 @@ export function GearReservationButton({
       )}
     </>
   );
-  const style = cn("h-7 gap-1", full && "text-primary");
+  const style = cn("h-7 gap-1", full && "bg-primary/15 text-foreground");
   if (manage) {
     return (
       <Button variant="ghost" size="xs" className={style} asChild>

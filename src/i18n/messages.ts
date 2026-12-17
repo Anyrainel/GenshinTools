@@ -1133,16 +1133,24 @@ export const i18nUiData = {
       zh: "提分推荐是如何选择的",
     },
     recommendationsHelpDesc: {
-      en: "This page builds an upgrade plan for ranked characters from your imported artifacts and visible build targets.",
-      zh: "这个页面会根据已导入的圣遗物和已启用的配装目标，为已评级角色生成提升方案。",
+      en: "Recommendations use your build weights and current artifact levels. Check team damage and Energy Recharge needs in Team Analysis.",
+      zh: "提分推荐按配装权重和圣遗物当前等级评分。想看队伍伤害和充能需求，请前往队伍分析。",
     },
     recommendationsHelpPriorityTitle: {
       en: "Only ranked tiers receive recommendations",
       zh: "只有已评级角色会生成推荐",
     },
     recommendationsHelpPriorityDesc: {
-      en: "The search runs S, A, B, C, then D. Pool characters are skipped: they do not get recommendations and they are not part of the tier score being maximized.",
-      zh: "系统会依次处理 S、A、B、C、D。角色池会被跳过：角色池中的角色不会生成推荐，也不会计入需要最大化的优先级总分。",
+      en: "Higher tiers choose first. Characters in the Pool receive no recommendations.",
+      zh: "优先级越高，越先分配圣遗物。角色池中的角色不生成推荐。",
+    },
+    recommendationsHelpCritTitle: {
+      en: "How CRIT Rate is scored",
+      zh: "暴击率如何计分",
+    },
+    recommendationsHelpCritDesc: {
+      en: "Scoring uses the equipped weapon at Lv. 90 and assumes maximum conditional CRIT Rate bonuses from the character, weapon and target set. For Cryo characters, scoring assumes a second Cryo teammate and +{0}% from Cryo Resonance against enemies affected by Cryo. Team Analysis settings are separate. CRIT Rate above 100% adds no score.",
+      zh: "当前武器按 90 级计算。角色、武器和目标套装中需要满足条件的暴击率加成均按最高值计算。冰元素角色额外按双冰共鸣生效计算，默认敌人处于冰元素影响下，暴击率提高 {0}%。该假设与队伍分析中的设置无关。暴击率超过 100% 的部分不计分。",
     },
     recommendationsHelpPoolLabel: {
       en: "Pool",
@@ -1153,20 +1161,20 @@ export const i18nUiData = {
       zh: "S-D",
     },
     recommendationsHelpPoolTitle: {
-      en: "Pool artifacts can still be allowed into the search",
-      zh: "角色池圣遗物仍可选择是否参与搜索",
+      en: "Choose whose artifacts can move",
+      zh: "哪些圣遗物可以调配",
     },
     recommendationsHelpPoolDesc: {
-      en: "The checkbox only controls whether artifacts equipped by Pool characters can be used by ranked tiers. It does not make Pool characters receive recommendations.",
-      zh: "勾选项只控制角色池角色身上的圣遗物是否能被已评级角色使用；它不会让角色池角色生成推荐。",
+      en: "You can allow swaps from the Pool. Keep reservation protection on to exclude reserved pieces from other characters’ suggestions. Reserving gear leaves in-game locks unchanged.",
+      zh: "可允许使用角色池中的圣遗物。开启预留保护后，已预留的圣遗物不会推荐给其他角色。预留不影响游戏内的锁定状态。",
     },
     recommendationsHelpAllocationTitle: {
       en: "Artifacts are allocated to maximize tier score",
       zh: "圣遗物会按优先级内总分分配",
     },
     recommendationsHelpAllocationDesc: {
-      en: "Artifacts are assigned to maximize each tier's total score, so an individual character may lose score. Current and allocated scores use actual artifact levels; the change is allocated score minus current score. Maximum Crit Rate buffs are assumed, and Crit Rate above 100% adds no score.",
-      zh: "系统按优先级内的总分分配圣遗物，个别角色的评分可能下降。当前评分与分配后评分都按圣遗物实际等级计算，括号内为分配后评分减去当前评分。评分假设最大暴击率增益，超过 100% 的暴击率不再计分。",
+      en: "A character can lose points if another in the same tier gains more. The number in parentheses shows the change from the current build.",
+      zh: "同一优先级内会优先提高总分，个别角色的评分可能下降。括号内为分配后相对当前配装的分数变化。",
     },
     recommendationsHelpUpgradeTitle: {
       en: "Upgrade actions estimate future level-up value",
@@ -1279,12 +1287,16 @@ export const i18nUiData = {
       hopeful: { en: "Hopeful", zh: "乐观" },
     },
     hint: {
-      en: "These are quick suggestions based on artifact scoring. For precise team damage optimization, use the {0} tab.",
-      zh: "以上为基于圣遗物评分的快速建议。如需精确的队伍伤害优化，请使用{0}。",
+      en: "Recommendations assign artifacts by tier and weighted score.",
+      zh: "提分推荐按优先级和加权评分分配圣遗物。",
     },
     hintDamageLink: {
-      en: "Damage",
-      zh: "伤害计算",
+      en: "Team Analysis for damage, weapons and Energy Recharge targets",
+      zh: "在队伍分析中对比伤害、武器和充能需求",
+    },
+    hintLoadoutsLink: {
+      en: "Saved Loadouts to reuse gear across teams",
+      zh: "在配装方案中跨队复用圣遗物",
     },
   },
   charEdit: {

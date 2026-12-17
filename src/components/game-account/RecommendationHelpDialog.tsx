@@ -8,6 +8,7 @@ import {
   ResponsiveDialogTitle,
 } from "@/components/ui/responsive-dialog";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { CRYO_RESONANCE_CR } from "@/domain/combat/damage/constants";
 
 function RuleSection({
   index,
@@ -109,6 +110,15 @@ export function ScoreUpHelpDialog({
 
           <RuleSection
             index={2}
+            title={t.ui("accountData.recommendationsHelpCritTitle")}
+            description={t.format(
+              "accountData.recommendationsHelpCritDesc",
+              Math.round(CRYO_RESONANCE_CR * 100)
+            )}
+          />
+
+          <RuleSection
+            index={3}
             title={t.ui("accountData.recommendationsHelpPoolTitle")}
             description={t.ui("accountData.recommendationsHelpPoolDesc")}
           >
@@ -121,13 +131,13 @@ export function ScoreUpHelpDialog({
           </RuleSection>
 
           <RuleSection
-            index={3}
+            index={4}
             title={t.ui("accountData.recommendationsHelpAllocationTitle")}
             description={t.ui("accountData.recommendationsHelpAllocationDesc")}
           />
 
           <RuleSection
-            index={4}
+            index={5}
             title={t.ui("accountData.recommendationsHelpUpgradeTitle")}
             description={t.ui("accountData.recommendationsHelpUpgradeDesc")}
           />

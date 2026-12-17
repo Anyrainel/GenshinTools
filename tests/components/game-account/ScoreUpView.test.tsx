@@ -189,6 +189,47 @@ describe("ScoreUpView", () => {
     };
   }
 
+  it.each(["en", "zh"])(
+    "explains score, team and loadout choices and the separate CRIT assumptions in %s",
+    (lang) => {
+      prepareCachedRun();
+      localStorage.setItem("app_language", lang);
+      try {
+        render(<ScoreUpView scores={{ hu_tao: mockScoreResult }} />);
+        expect(
+          screen.getByText(/tier and weighted score|优先级和加权评分/)
+        ).toBeVisible();
+        expect(
+          screen.getByRole("link", {
+            name: /Team Analysis.*damage.*weapons.*Energy Recharge|队伍分析.*伤害.*武器.*充能/,
+          })
+        ).toHaveAttribute("href", "/team-comp/analysis");
+        expect(
+          screen.getByRole("link", {
+            name: /Saved Loadouts.*reuse|配装方案.*复用/,
+          })
+        ).toHaveAttribute("href", "/team-comp/loadouts");
+        fireEvent.click(screen.getByRole("button", { name: /^Help$|^帮助$/ }));
+        const help = screen.getByRole("dialog");
+        expect(help).toHaveTextContent(
+          /equipped weapon.*Lv. 90|当前武器.*90 级/
+        );
+        expect(help).toHaveTextContent(
+          /conditional CRIT Rate|满足条件的暴击率/
+        );
+        expect(help).toHaveTextContent(
+          /Cryo.*15%.*Cryo Resonance|冰元素角色.*双冰.*15%/
+        );
+        expect(help).toHaveTextContent(
+          /above 100% adds no score|超过 100% 的部分不计分/
+        );
+        expect(help).toHaveTextContent(/in-game locks|游戏内.*锁定/);
+      } finally {
+        localStorage.removeItem("app_language");
+      }
+    }
+  );
+
   function prepareTiers() {
     prepareCachedRun();
     const data = createAccountData({
