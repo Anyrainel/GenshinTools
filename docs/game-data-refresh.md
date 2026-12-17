@@ -117,3 +117,16 @@ entity-scoped `dmg-agents` workers: implement, independent review, triage any ne
 tracker tickets, then implement new actionable tickets. Verify the resulting
 changes and normal commit/push checks without weakening calculator readiness.
 Keep source gaps explicit instead of registering placeholder implementations.
+
+## Version update log
+
+When adding data for a new game version, prepare a What's New entry before
+publishing the release. Follow the [update-log skill](../.agents/skills/update-log/SKILL.md)
+to review player-facing changes since the last entry, including the current
+release work. Name the game version and distinguish opt-in previews from
+released content.
+
+After copy approval, update `src/content/updatelog/en.md` and
+`src/content/updatelog/zh.md` together. Check that the dates, sections and
+bullet order match. Include both files in the release, merging into the same
+date if an entry already exists.

@@ -3,6 +3,20 @@
 - P1: Better graduation celebration effects
 - TODO: Manage artifact stars with customizable options
 
+## 2026-12-16
+
+### features
+- Added Version 7.3 characters Anastasya and Danica, with recommended builds, damage calculations and Energy Recharge estimates.
+- Added Silverdawn, Torrents of Spring and Blazing Lionfang, plus the Epochal Advent and Empyrean Sojourn artifact sets.
+- GGScanner and GGScannerOCR now recognize the new characters, equipment and 14 new achievements.
+- Artifact Triage now protects all four-star artifacts by default. In Apply to Game, you can choose which rarities to lock or unlock.
+- Preview mode now includes Pingmo, Qingping and updated talents for 10 characters, including Zhongli and Ganyu.
+
+### fixes
+- Fixed limited-use buffs being assigned to attacks that couldn’t benefit from them.
+- Saved teams now retain custom buff settings after site updates.
+- Fixed Artifact Triage ignoring minimum keep counts for four-star sets without matching builds.
+
 ## 2026-11-14
 
 ### features

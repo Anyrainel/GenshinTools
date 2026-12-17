@@ -3,10 +3,11 @@ name: update-log
 description: >
   Draft and publish player-facing "What's New" / update log entries for GenshinTools.
   TRIGGER when the user asks to write, update, draft, or publish the update log / changelog /
-  "what's new" / 更新日志. Gathers commits since the last published entry, summarizes only
+  "what's new" / 更新日志, or when adding data for a new Genshin version.
+  Gathers changes since the last published entry, summarizes only
   user-facing changes (no infra/refactors, no engineering tone), proposes bilingual zh+en
   entries for approval, then writes them to src/content/updatelog/{en,zh}.md under the current date.
-  Do NOT auto-run on commit or on a schedule — this is an on-demand, approval-gated flow.
+  Run as part of version updates or on request. Do not run on every commit or on a schedule.
 ---
 
 # Update Log
@@ -42,6 +43,10 @@ Rules the parser and existing entries rely on:
 - `en.md` and `zh.md` must stay structurally identical: same date, same sections, same number of bullets in the same order. They are two views of one entry, not independent files.
 
 ## Step 1 — Gather commits since the last published entry
+
+For a game version update, prepare the entry before publishing. Include verified
+changes in the current release even if they are still uncommitted. Name the game
+version and label opt-in previews separately from released content.
 
 **Fetch first.** Commits can land on the remote from another device or agent that aren't in your local `HEAD` yet — if you scan only local history you'll silently miss them. Update remote-tracking refs before gathering, and scan up to whichever tip is ahead:
 
@@ -115,4 +120,6 @@ Write for a Genshin player using the app, not for an engineer reading git histor
    - If an entry for today's date already exists, merge new bullets into it instead of adding a duplicate header.
    - Keep `en.md` and `zh.md` structurally identical.
 
-5. Do **not** commit or push unless the user asks. Leave the files as pending changes for them to review.
+5. For a game version update, include both approved files in the release commit.
+   For standalone drafts, leave the files for review unless the user asks to commit.
+   Push only when the user has authorized publication.
