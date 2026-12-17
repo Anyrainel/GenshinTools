@@ -4,8 +4,11 @@ import type {
   NormalizedScoreInfo,
   StatScoreBreakdown,
 } from "@/domain/build/artifact/scoring/artifactScore";
-import type { SubStat } from "@/domain/enums";
-import type { AllActions } from "@/domain/game-account/scoreUpEngine";
+import { allSlots, type SubStat } from "@/domain/enums";
+import {
+  type AllActions,
+  generateAllScoreActions,
+} from "@/domain/game-account/scoreUpEngine";
 import type { Build } from "@/domain/models";
 import { ScoreUpView } from "@/pages/game-account/ScoreUpView";
 import { useAccountStore } from "@/stores/useAccountStore";
@@ -13,7 +16,25 @@ import { useBuildsStore } from "@/stores/useBuildsStore";
 import { useScoreUpCacheStore } from "@/stores/useScoreUpCacheStore";
 import { useScoreUpSettingsStore } from "@/stores/useScoreUpSettingsStore";
 import { useTierStore } from "@/stores/useTierStore";
-import { act, fireEvent, render, screen, waitFor } from "../../utils/render";
+import {
+  createAccountData,
+  createArtifactData,
+  createCharacterData,
+} from "../../fixtures";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "../../utils/render";
+
+vi.mock("@/hooks/useArtifactManagerConnection", () => ({
+  useArtifactManagerConnection: () => ({
+    connection: { status: "disconnected" },
+  }),
+}));
 
 const gameStatReadiness = vi.hoisted(() => ({
   character: true,
@@ -24,6 +45,7 @@ const recommendationSpies = vi.hoisted(() => ({
   stop: vi.fn(),
 }));
 const recommendationState = vi.hoisted(() => ({
+  computing: false,
   recommendations: null as AllActions | null,
   error: null as Error | null,
   progress: { completedTierCount: 1, totalTierCount: 1, currentTier: null },
@@ -50,7 +72,7 @@ vi.mock("@/hooks/useAsyncRecommendations", () => ({
   useAsyncScoreUp: () => ({
     recommendations: recommendationState.recommendations,
     progress: recommendationState.progress,
-    isComputing: false,
+    isComputing: recommendationState.computing,
     error: recommendationState.error,
     start: recommendationSpies.start,
     stop: recommendationSpies.stop,
@@ -114,6 +136,8 @@ describe("ScoreUpView", () => {
     recommendationSpies.start.mockClear();
     recommendationSpies.stop.mockClear();
     recommendationState.recommendations = null;
+    recommendationState.computing = false;
+    vi.mocked(Element.prototype.scrollIntoView).mockClear();
     recommendationState.error = null;
     recommendationState.progress = {
       completedTierCount: 1,
@@ -164,6 +188,154 @@ describe("ScoreUpView", () => {
       perCharacter: {},
     };
   }
+
+  function prepareTiers() {
+    prepareCachedRun();
+    const data = createAccountData({
+      characters: ["hu_tao", "xingqiu", "bennett", "kaeya", "ganyu"].map(
+        (key) =>
+          createCharacterData({
+            key,
+            artifacts:
+              key !== "xingqiu"
+                ? {}
+                : Object.fromEntries(
+                    allSlots.map((slot) => [
+                      slot,
+                      createArtifactData({
+                        id: slot,
+                        slotKey: slot,
+                        mainStatKey: slot === "flower" ? "hp" : "atk",
+                      }),
+                    ])
+                  ),
+          })
+      ),
+    });
+    useAccountStore.getState().addOrUpdateAccount(0, { data });
+    const assignments = {
+      hu_tao: { tier: "S", position: 0 },
+      xingqiu: { tier: "A", position: 0 },
+      bennett: { tier: "B", position: 0 },
+      kaeya: { tier: "D", position: 0 },
+    } as const;
+    useTierStore.getState().setTierAssignments(assignments);
+    useTierStore.getState().setTierCustomization({
+      A: { displayName: "Favorites", hidden: false },
+      B: { displayName: "Hidden", hidden: true },
+    });
+    const scores = {
+      hu_tao: mockScoreResult,
+      xingqiu: mockScoreResult,
+      bennett: mockScoreResult,
+      kaeya: mockScoreResult,
+    };
+    recommendationState.recommendations = generateAllScoreActions(
+      data,
+      { xingqiu: mockScoreResult },
+      assignments
+    );
+    return { scores, data };
+  }
+
+  it("jumps to visible named tiers and restores the target only once the rerun is complete", () => {
+    const { scores } = prepareTiers();
+    const { rerender } = render(<ScoreUpView scores={scores} />);
+    const nav = within(
+      screen.getByRole("navigation", { name: "Jump to tier" })
+    );
+    expect(nav.getAllByRole("link").map((a) => a.textContent)).toEqual([
+      "S",
+      "Favorites",
+      "D",
+      "Pool",
+    ]);
+    const scroll = vi.mocked(Element.prototype.scrollIntoView);
+    expect(scroll).not.toHaveBeenCalled();
+    fireEvent.click(nav.getByRole("link", { name: "Favorites" }));
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-A")
+    );
+    scroll.mockClear();
+    recommendationState.computing = true;
+    fireEvent.click(screen.getByTitle("Recalculate"));
+    expect(scroll).not.toHaveBeenCalled();
+    recommendationState.computing = false;
+    rerender(<ScoreUpView scores={scores} />);
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-A")
+    );
+    expect(scroll).toHaveBeenCalledTimes(1);
+    fireEvent.click(nav.getByRole("link", { name: "Pool" }));
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-Pool")
+    );
+    const pool = document.getElementById("recommendations-Pool")!;
+    const body = pool.parentElement!.parentElement!;
+    Object.defineProperties(body, {
+      scrollHeight: { value: 900 },
+      clientHeight: { value: 600 },
+    });
+    body.scrollTop = 300;
+    vi.spyOn(pool, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 400, 300, 200)
+    );
+    vi.spyOn(
+      document.getElementById("recommendations-D")!,
+      "getBoundingClientRect"
+    ).mockReturnValue(new DOMRect(0, -50, 300, 420));
+    fireEvent.scroll(body);
+    expect(nav.getByRole("link", { name: "Pool" })).toHaveAttribute(
+      "aria-current",
+      "location"
+    );
+  });
+
+  it("returns to the applied character's tier after a synthetic account update behind the manager dialog", () => {
+    const { scores, data } = prepareTiers();
+    render(<ScoreUpView scores={scores} />);
+    fireEvent.click(screen.getByRole("link", { name: "D" }));
+    fireEvent.click(screen.getByTitle("Apply this character"));
+    const scroll = vi.mocked(Element.prototype.scrollIntoView);
+    scroll.mockClear();
+    act(() =>
+      useAccountStore.getState().addOrUpdateAccount(0, {
+        data: {
+          ...data,
+          extraArtifacts: [createArtifactData({ id: "returned" })],
+        },
+      })
+    );
+    expect(scroll).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-A")
+    );
+  });
+
+  it("remembers a manually scrolled tier and falls forward then back when ranked tiers disappear", () => {
+    const { scores } = prepareTiers();
+    const { rerender } = render(<ScoreUpView scores={scores} />);
+    const section = document.getElementById("recommendations-A")!;
+    const body = section.parentElement!.parentElement!;
+    vi.spyOn(section, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, -20, 300, 300)
+    );
+    fireEvent.scroll(body);
+    const scroll = vi.mocked(Element.prototype.scrollIntoView);
+    fireEvent.click(screen.getByTitle("Recalculate"));
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-A")
+    );
+    rerender(<ScoreUpView scores={{ ...scores, xingqiu: null }} />);
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-D")
+    );
+    rerender(<ScoreUpView scores={{ hu_tao: mockScoreResult }} />);
+    expect(scroll.mock.contexts.at(-1)).toBe(
+      document.getElementById("recommendations-S")
+    );
+  });
 
   it("separates cached results by luck settings and reuses the matching cache", async () => {
     prepareCachedRun();

@@ -9,6 +9,7 @@ import { ScoreUpHelpDialog } from "@/components/game-account/RecommendationHelpD
 import { ScoreUpCard } from "@/components/game-account/ScoreUpCard";
 import { ScrollLayout } from "@/components/layout/ScrollLayout";
 import { ArtifactManagerDialog } from "@/components/shared/ArtifactManagerDialog";
+import { getTierColor } from "@/components/shared/colors";
 import { ItemIcon } from "@/components/shared/ItemIcon";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -33,7 +34,9 @@ import {
 } from "@/domain/reference/stats";
 import { useActiveAccount } from "@/hooks/useActiveAccount";
 import { useAsyncScoreUp } from "@/hooks/useAsyncRecommendations";
+import { useRecommendationTierNavigation } from "@/hooks/useRecommendationTierNavigation";
 import { useResource } from "@/hooks/useResource";
+import { cn } from "@/lib/utils";
 import { buildScoreUpEquipInstructions } from "@/providers/scanner/companion/instructions";
 import {
   selectActiveTierAssignments,
@@ -410,6 +413,36 @@ export function ScoreUpView({
     isCalculating,
   ]);
 
+  const poolChars = useMemo(
+    () =>
+      accountData?.characters.filter(
+        (c) => (tierAssignments[c.key]?.tier || "Pool") === "Pool"
+      ) ?? [],
+    [accountData, tierAssignments]
+  );
+  const visibleTiers = useMemo(
+    () =>
+      tiers.filter(
+        (tier) =>
+          !tierCustomization[tier]?.hidden &&
+          (tier === "Pool"
+            ? poolChars.length > 0
+            : !!charactersByTier[tier]?.length)
+      ),
+    [charactersByTier, poolChars, tierCustomization]
+  );
+  const { bodyRef, current, jump, rememberApplyTier } =
+    useRecommendationTierNavigation(
+      activeAccount?.id,
+      visibleTiers,
+      !!displayedRecommendations &&
+        !isCalculating &&
+        !recommendationError &&
+        displayedProgress.completedTierCount ===
+          displayedProgress.totalTierCount,
+      equipDialogOpen
+    );
+
   const selectedApplyTierSet = useMemo(
     () => new Set(selectedApplyTiers),
     [selectedApplyTiers]
@@ -472,6 +505,7 @@ export function ScoreUpView({
     (characterId: string) => {
       const entry = displayedRecommendations?.perCharacter[characterId];
       if (!entry?.allocatedBuild) return;
+      rememberApplyTier(entry.tier);
       setApplyTarget({
         type: "character",
         characterId,
@@ -479,7 +513,7 @@ export function ScoreUpView({
       });
       setEquipDialogOpen(true);
     },
-    [displayedRecommendations]
+    [displayedRecommendations, rememberApplyTier]
   );
 
   const handleToggleApplyTier = useCallback((tier: Tier, checked: boolean) => {
@@ -605,7 +639,7 @@ export function ScoreUpView({
   );
 
   const renderRespectFrozenArtifactsSetting = () => (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <Checkbox
         id="recommendation-respect-frozen-artifacts"
         checked={respectFrozenArtifacts}
@@ -625,7 +659,7 @@ export function ScoreUpView({
       </Label>
       <Link
         to="/team-comp/loadouts"
-        className="flex items-center gap-0.5 whitespace-nowrap text-xs text-primary hover:underline"
+        className="flex items-center gap-0.5 whitespace-nowrap text-xs text-foreground hover:underline"
       >
         {t.ui("accountData.manageFrozen")}
         <ArrowUpRight className="h-3 w-3" />
@@ -709,8 +743,9 @@ export function ScoreUpView({
 
   return (
     <ScrollLayout
+      bodyRef={bodyRef}
       header={
-        <div className="flex flex-wrap items-center gap-3 pb-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h2 className="text-xl font-bold text-white">
             {t.ui("accountData.recommendations")}
           </h2>
@@ -721,8 +756,32 @@ export function ScoreUpView({
           <AccountDataSourceAgeBadge lastUpdate={activeAccount?.lastUpdate} />
           {renderPoolStealSetting()}
           {renderRespectFrozenArtifactsSetting()}
-          <div className="flex-1" />
-          <div className="flex items-center gap-2">
+          {visibleTiers.length > 0 && (
+            <nav
+              aria-label={t.ui("accountData.jumpToTier")}
+              className="flex min-w-0 flex-wrap gap-1"
+            >
+              {visibleTiers.map((tier) => (
+                <a
+                  key={tier}
+                  href={`#recommendations-${tier}`}
+                  aria-current={current === tier ? "location" : undefined}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    jump(tier);
+                  }}
+                  className={cn(
+                    "inline-flex min-h-7 min-w-7 items-center justify-center rounded-md border px-2 text-xs font-semibold [overflow-wrap:anywhere] hover:border-primary",
+                    getTierColor(tier, "bg"),
+                    current === tier ? "border-primary" : "border-border"
+                  )}
+                >
+                  {tierCustomization[tier]?.displayName || t.tier(tier)}
+                </a>
+              ))}
+            </nav>
+          )}
+          <div className="ml-auto flex items-center gap-2">
             {renderRecalculateButton()}
             {renderApplyButton()}
           </div>
@@ -754,22 +813,19 @@ export function ScoreUpView({
         </div>
       )}
 
-      {tiers.map((tier) => {
+      {visibleTiers.map((tier) => {
         if (tier === "Pool") return null;
         const customization = tierCustomization[tier];
-        if (customization?.hidden) return null;
-
-        const chars = charactersByTier[tier] || [];
-        if (chars.length === 0) return null;
+        const chars = charactersByTier[tier];
 
         const displayName = customization?.displayName || t.tier(tier);
         const luckExpectation = luckExpectationByTier[tier];
 
         return (
-          <div key={tier} className="space-y-3">
+          <div key={tier} id={`recommendations-${tier}`} className="space-y-3">
             {/* Tier Header */}
             <div className="flex flex-wrap items-center gap-4 border-b border-white/10 pb-2">
-              <h2 className="text-lg font-bold text-white pb-1">
+              <h2 className="min-w-0 text-lg font-bold text-white pb-1 [overflow-wrap:anywhere]">
                 {displayName}
                 <span className="text-base font-normal text-muted-foreground pl-2">
                   ({chars.length})
@@ -853,14 +909,11 @@ export function ScoreUpView({
 
       {/* Pool tier info */}
       {(() => {
-        const poolChars = accountData.characters.filter(
-          (c) => (tierAssignments[c.key]?.tier || "Pool") === "Pool"
-        );
-        if (poolChars.length === 0) return null;
+        if (!visibleTiers.includes("Pool")) return null;
         const poolDisplayName =
           tierCustomization.Pool?.displayName || t.tier("Pool");
         return (
-          <div className="space-y-3">
+          <div id="recommendations-Pool" className="space-y-3">
             <div className="flex flex-wrap items-center gap-4 border-b border-white/10 pb-2">
               <h2 className="text-2xl font-bold text-white pb-1">
                 {poolDisplayName}

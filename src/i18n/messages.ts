@@ -906,6 +906,7 @@ export const i18nUiData = {
     characters: { en: "Characters", zh: "角色" },
     inventory: { en: "Inventory", zh: "仓库" },
     recommendations: { en: "Recommendations", zh: "提分推荐" },
+    jumpToTier: { en: "Jump to tier", zh: "跳转到优先级" },
     weapons: { en: "Weapons", zh: "武器" },
     artifacts: { en: "Artifacts", zh: "圣遗物" },
     equipped: { en: "Equipped", zh: "已装备" },
