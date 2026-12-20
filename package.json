@@ -25,6 +25,9 @@
     "test:deploy-migrations": "node --test tests/scripts/cloudflareMigrations.test.mjs",
     "check:worker": "npm run check:worker:cheap && npm run build:app && npm run check:worker-build && npm run test:worker && npm run cf:dry-run",
     "feedback:fetch": "node scripts/dev/fetch-feedback-report.js",
+    "maintenance": "node .agents/skills/site-maintenance/scripts/inbox.mjs",
+    "maintenance:preview": "node .agents/skills/site-maintenance/scripts/inbox.mjs preview",
+    "maintenance:e2e": "node .agents/skills/site-maintenance/scripts/browser.mjs",
     "data:refresh": "uv run --project scripts python scripts/refresh_game_data.py",
     "data:scanner:check": "node scripts/check-scanner-data.mjs",
     "type-check": "npm run cf:types:check && tsc -b --noEmit && npm run type-check:scripts",
@@ -68,7 +71,7 @@
     "test:dependency-rules": "node --test scripts/dependency-rules.test.mjs",
     "check:app": "npm run styles:check && npm run lint && npm run type-check && npm run depcheck && npm run test:tooling && npm test && npm run regtest -- run --quiet && npm run check:boss-icons && npm run check:artifact-set-roles && npm run data:scanner:check",
     "check": "npm run check:app && npm run check:worker && npm run check:python",
-    "test:tooling": "node --test scripts/dependency-rules.test.mjs scripts/related-tests.test.mjs scripts/architecture-layout.test.mjs scripts/dev/er-calc-cli.test.mjs scripts/dev/check-hoyolab-version.test.mjs",
+    "test:tooling": "node --test scripts/dependency-rules.test.mjs scripts/related-tests.test.mjs scripts/architecture-layout.test.mjs scripts/dev/er-calc-cli.test.mjs scripts/dev/check-hoyolab-version.test.mjs .agents/skills/site-maintenance/scripts/inbox.test.mjs",
     "check:python": "uv run --project scripts ty check scripts && uv run --project scripts python -m unittest discover -s scripts/tests"
   },
   "lint-staged": {

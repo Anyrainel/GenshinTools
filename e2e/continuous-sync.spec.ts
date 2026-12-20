@@ -6,6 +6,9 @@ import fixture from "../tests/fixtures/goodscanner-v3.json" with {
 test("one account-management toggle controls continuous sync with deterministic UID routing", async ({
   page,
 }, testInfo) => {
+  // Advance through a full scanner interval without sleeping between snapshots.
+  await page.clock.install();
+  const nextPoll = () => page.clock.fastForward(6000);
   if (testInfo.project.name === "mobile")
     await page.setViewportSize({ width: 320, height: 720 });
   await page.addInitScript(() => {
@@ -143,6 +146,7 @@ test("one account-management toggle controls continuous sync with deterministic 
   await page.screenshot({ path: testInfo.outputPath("background-sync.png") });
   revision = 2;
   level = 21;
+  await nextPoll();
   await expect
     .poll(() =>
       page.evaluate(
@@ -156,6 +160,7 @@ test("one account-management toggle controls continuous sync with deterministic 
   detectedUid = "700000002";
   level = 22;
   revision = 3;
+  await nextPoll();
   await expect
     .poll(() =>
       page.evaluate(() => {
@@ -181,6 +186,7 @@ test("one account-management toggle controls continuous sync with deterministic 
   sessionId = "next-login";
   revision = 1;
   level = 23;
+  await nextPoll();
   await expect
     .poll(() =>
       page.evaluate(() => {
@@ -207,7 +213,7 @@ test("one account-management toggle controls continuous sync with deterministic 
   await syncToggle.click();
   await expect(status).toHaveCount(0);
   const stoppedAt = polls;
-  await page.waitForTimeout(3300);
+  await nextPoll();
   expect(polls).toBe(stoppedAt);
   await page.reload();
   await expect(status).toHaveCount(0);

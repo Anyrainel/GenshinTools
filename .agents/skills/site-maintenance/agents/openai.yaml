@@ -1,0 +1,4 @@
+interface:
+  display_name: "Twin Site Maintenance"
+  short_description: "Fix and verify Genshin and Star Rail player workflows"
+  default_prompt: "Use $site-maintenance to run one feedback and player workflow maintenance cycle on MainPC."

@@ -78,6 +78,9 @@ general folder descriptions. Read it before reorganizing modules.
 
 ## Skills And Domain References
 
+- For scheduled maintenance of both sites on MainPC use the `site-maintenance` skill.
+  `npm run maintenance:preview` reads the local feedback queue without fetching or editing.
+
 - For Genshin game data, formulas, damage implementations, or calculator review, use the `genshin-knowledge` skill first.
 - Whenever a release adds data for a new Genshin version, use the `update-log` skill to prepare the English and Simplified Chinese What's New entry. Include the approved entry in the same release. See [Game data refresh](docs/game-data-refresh.md#version-update-log).
 - Combat options must follow the [canonical option boundary](.agents/skills/genshin-knowledge/translator-rules.md#combat-option-boundary): derive setup-determined mechanics centrally and preserve meaningful unresolved playstyle/state choices.
