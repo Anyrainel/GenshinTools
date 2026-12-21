@@ -42,6 +42,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from typing import TypedDict
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -242,9 +243,15 @@ def parse_element(text: str) -> str | None:
     return m.group(1) if m else None
 
 
-def parse_table(wikitext: str) -> dict:
+class ParticleEntry(TypedDict):
+    element: str | None
+    spawnPoint: str | None
+    variants: list[dict[str, float | str]]
+
+
+def parse_table(wikitext: str) -> dict[str, ParticleEntry]:
     """Parse the Elemental Skills table from wikitext."""
-    characters = {}
+    characters: dict[str, ParticleEntry] = {}
 
     # Find the first table (Elemental Skills)
     table_match = re.search(
@@ -355,7 +362,7 @@ def parse_table(wikitext: str) -> dict:
                 cell_idx += 1
 
             # Build entry
-            entry = {"element": element, "spawnPoint": spawn_point, "variants": []}
+            entry: ParticleEntry = {"element": element, "spawnPoint": spawn_point, "variants": []}
 
             variant = {}
             if press_val is not None:

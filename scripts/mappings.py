@@ -6,7 +6,15 @@ Extracted from codedump.py — OCR mapping generation lives here.
 import json
 import os
 import re
-from typing import Any
+from typing import Any, NotRequired, TypedDict
+
+
+class ItemMapping(TypedDict):
+    id: str
+    r: int
+    wt: NotRequired[str]
+    n: dict[str, str]
+
 
 _DEDUPE_PREFIXES = ("traveler_", "manekin_", "manekina_")
 
@@ -120,7 +128,7 @@ def generate_scanner_mappings(project_root: str) -> None:
     with open(os.path.join(game_dir, "weapon_stats.json"), encoding="utf-8") as f:
         w_stats = json.load(f)
 
-    weapons = []
+    weapons: list[ItemMapping] = []
     for key in w_en:
         if key not in w_stats or w_stats[key]["rarity"] < 3:
             continue
@@ -141,7 +149,7 @@ def generate_scanner_mappings(project_root: str) -> None:
     with open(os.path.join(game_dir, "artifact_zh.json"), encoding="utf-8") as f:
         a_zh = json.load(f)
 
-    artifact_sets = []
+    artifact_sets: list[ItemMapping] = []
     for key in a_en:
         rarity = a_en[key].get("rarity")
         if rarity is None or rarity < 4:

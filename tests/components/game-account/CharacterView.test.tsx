@@ -22,7 +22,7 @@ describe("equipped stats", () => {
   });
   beforeEach(() => {
     useAccountStore.getState().clearAccounts();
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(768);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(768);
   });
   afterEach(() => {
     vi.restoreAllMocks();

@@ -2,7 +2,7 @@
 
 ## Project Snapshot
 
-React 19 + TypeScript 7 + Vite 8 app for Genshin Impact player tools, using Node 24 LTS. UI uses Tailwind CSS 4, shadcn/ui, radix-ui primitives, Vaul drawers, Lucide icons, and Sonner toasts. State is Zustand 5 with Immer and persist middleware. Cloudflare Workers use `worker/`, `dist/`, and Wrangler for deployment.
+React 19 + TypeScript 7 + Vite 8 app for Genshin Impact player tools, using Node 26 LTS. UI uses Tailwind CSS 4, shadcn/ui, radix-ui primitives, Vaul drawers, Lucide icons, and Sonner toasts. State is Zustand 5 with Immer and persist middleware. Cloudflare Workers use `worker/`, `dist/`, and Wrangler for deployment.
 
 ## Related Repositories
 

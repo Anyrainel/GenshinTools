@@ -110,7 +110,7 @@ describe("current gear reservations", () => {
   });
 
   it("treats rehydrated reservations as individual and ignores empty gear", async () => {
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(768);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(768);
     const { data } = prepareRoster();
     const owner = data.characters[1];
     useAccountStore.getState().addOrUpdateAccount(0, {
@@ -131,7 +131,7 @@ describe("current gear reservations", () => {
   });
 
   it("adds only unreserved pieces from Characters and releases only those additions from Recommendations", async () => {
-    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(768);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(768);
     const { data, scores } = prepareRoster();
     useFreezeStore.getState().freezeArtifact("plume");
     useFreezeStore.getState().freezeCharacters("saved", ["xingqiu"], {

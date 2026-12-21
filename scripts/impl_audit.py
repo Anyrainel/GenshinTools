@@ -236,7 +236,7 @@ def load_resources(mode: Mode, *, preview_id: str | None = None) -> dict[str, En
             result[a["id"]] = a
         for ah in data.get("artifactHalfSets", []):
             h_id = str(ah["id"])
-            result[h_id] = cast(EntityMeta, {"id": h_id, "rarity": 5, "isHalfSet": True})
+            result[h_id] = {"id": h_id, "rarity": 5, "isHalfSet": True}
     return result
 
 
@@ -1198,17 +1198,17 @@ def cmd_check(modes_to_test: list[Mode]) -> None:
             if mode == "A":
                 # Sort 2pc first, then 4pc; alphabetical within each group
                 def _sort_key(eid: str, _res: dict[str, EntityMeta] = resources) -> tuple[int, str]:
-                    meta = _res.get(eid, cast(EntityMeta, {"id": eid}))
+                    meta = _res.get(eid, {"id": eid})
                     return (0 if meta.get("isHalfSet") else 1, eid)
 
                 for eid in sorted(missing, key=_sort_key):
-                    meta = resources.get(eid, cast(EntityMeta, {"id": eid}))
+                    meta = resources.get(eid, {"id": eid})
                     print(f"    - {_format_missing(mode, eid, meta, i18n)}")
             else:
                 # Group by rarity
                 by_rarity: dict[int, list[str]] = defaultdict(list)
                 for eid in missing:
-                    meta = resources.get(eid, cast(EntityMeta, {"id": eid}))
+                    meta = resources.get(eid, {"id": eid})
                     rarity = meta.get("rarity", 0)
                     by_rarity[rarity].append(_format_missing(mode, eid, meta, i18n))
                 for rarity in sorted(by_rarity.keys(), reverse=True):
@@ -1381,7 +1381,7 @@ def cmd_beta(mode_filter: Mode | None = None) -> None:
         impls = scan_impls(mode)
 
         for eid in sorted(beta_ids):
-            meta = resources.get(eid, cast(EntityMeta, {"id": eid}))
+            meta = resources.get(eid, {"id": eid})
             zh_entry = i18n.get(eid, {})
             # i18n layout: flat {en, zh} for both characters and weapons
             if isinstance(zh_entry, dict):
@@ -1591,7 +1591,7 @@ def main() -> None:
             if mode_str not in ("C", "W", "A"):
                 print("Invalid mode. Use C, W, or A.")
                 sys.exit(1)
-            mode = cast(Mode, mode_str)
+            mode = mode_str
 
             if detail_spec:
                 if mode != "C":

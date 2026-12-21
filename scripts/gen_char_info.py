@@ -2,6 +2,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import TypedDict
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from beta_files import read_beta_json  # noqa: E402
@@ -432,6 +433,20 @@ def resolve_heal_shield(char_id: str, char_data: dict) -> tuple[int | None, int 
     return healer_c, shielder_c, supstats
 
 
+class CharacterInfo(TypedDict):
+    id: str
+    energy: int
+    specialBurstCost: int | None
+    healerC: int | None
+    shielderC: int | None
+    supStat: list[str]
+    c3Talent: str
+    c5Talent: str
+    faction: str | None
+    enlightenedAspects: list[str]
+    healAction: str | None
+
+
 def main():
     data = {}
     for path in CHAR_ZH_PATHS:
@@ -440,7 +455,7 @@ def main():
 
     talent_data = load_talent_data()
 
-    output = []
+    output: list[CharacterInfo] = []
 
     for char_id, char_data in data.items():
         energy = 0
