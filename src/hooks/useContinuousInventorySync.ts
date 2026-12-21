@@ -3,6 +3,8 @@ import { DEFAULT_ACCOUNT_PROFILE_ID } from "@/domain/game-account/accountProfile
 import type { AccountData } from "@/domain/models";
 import {
   ArtifactManagerError,
+  type ContinuousCursor,
+  type ContinuousSnapshot,
   fetchContinuous,
 } from "@/providers/scanner/companion/client";
 import { readGOODIdentity } from "@/providers/scanner/formats/goodIdentity";
@@ -34,7 +36,25 @@ interface ContinuousState {
   routing?: "uid" | "default";
 }
 
-/** Identified captures update their UID profile; anonymous captures only update Default. */
+const POLL_INTERVAL_MS = 3000;
+
+function isNewerThan(snapshot: ContinuousSnapshot, cursor: ContinuousCursor) {
+  return (
+    snapshot.sessionId !== cursor.sessionId ||
+    snapshot.revision > cursor.revision
+  );
+}
+
+/**
+ * Identified captures update their UID profile; anonymous captures only update Default.
+ *
+ * Once a snapshot has been processed, requests ask the scanner to hold them
+ * until a newer snapshot exists (long polling). After the scanner has proven
+ * that it waits by answering `204`, the next request follows at once, without
+ * ending `isRequesting`, until an error or an answer that is not newer than the
+ * cursor withdraws that proof. Otherwise the hook polls every three seconds,
+ * which keeps scanners without the extension at their previous load.
+ */
 export function useContinuousInventorySync(enabled: boolean, port: number) {
   const [state, setState] = useState<ContinuousState>({
     status: "off",
@@ -49,6 +69,9 @@ export function useContinuousInventorySync(enabled: boolean, port: number) {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     let latestRevision: { sessionId: string; revision: number } | null = null;
+    // Only ever names a fully processed snapshot, so a failed import is received again.
+    let cursor: ContinuousCursor | null = null;
+    let longPolling = false;
     let imported: {
       profileId: number;
       content: string;
@@ -61,9 +84,27 @@ export function useContinuousInventorySync(enabled: boolean, port: number) {
         isRequesting: true,
         requestStartedAt: Date.now(),
       }));
+      const sent = cursor;
+      let delay = POLL_INTERVAL_MS;
       try {
-        const snapshot = await fetchContinuous(port, controller.signal);
+        // Without a cursor, call with two arguments as before the extension.
+        const snapshot = sent
+          ? await fetchContinuous(port, controller.signal, sent)
+          : await fetchContinuous(port, controller.signal);
         if (disposed) return;
+        // An answer that is not newer than the cursor shows the scanner did not wait.
+        if (snapshot !== null && sent && !isNewerThan(snapshot, sent))
+          longPolling = false;
+        if (snapshot === null) {
+          longPolling = true;
+          delay = 0;
+          setState((previous) => ({
+            ...previous,
+            status: "synced",
+            details: undefined,
+          }));
+          return;
+        }
         const receivedAt = Date.now();
         if (
           latestRevision?.sessionId === snapshot.sessionId &&
@@ -126,8 +167,12 @@ export function useContinuousInventorySync(enabled: boolean, port: number) {
             targetProfileId: profileId,
             routing: identity ? "uid" : "default",
           }));
+        cursor = { sessionId: snapshot.sessionId, revision: snapshot.revision };
+        if (longPolling && sent && isNewerThan(snapshot, sent)) delay = 0;
       } catch (error) {
         if (disposed) return;
+        // The scanner may have been replaced on the same port; it must prove again that it waits.
+        longPolling = false;
         let status: ContinuousStatus = "disconnected";
         let details: string | undefined;
         if (error instanceof ArtifactManagerError) {
@@ -167,8 +212,10 @@ export function useContinuousInventorySync(enabled: boolean, port: number) {
         setState((previous) => ({ ...previous, status, details }));
       } finally {
         if (!disposed) {
-          setState((previous) => ({ ...previous, isRequesting: false }));
-          timer = setTimeout(poll, 3000);
+          // An immediate re-request continues the open request without a visible gap.
+          if (delay > 0)
+            setState((previous) => ({ ...previous, isRequesting: false }));
+          timer = setTimeout(poll, delay);
         }
       }
     };
