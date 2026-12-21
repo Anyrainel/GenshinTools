@@ -112,10 +112,10 @@
     "@babel/types": "8.1.8",
     "@biomejs/biome": "2.5.15",
     "@cloudflare/vite-plugin": "1.72.3",
-    "@cloudflare/vitest-plugin": "1.13.0",
+    "@cloudflare/vitest-plugin": "1.12.1",
     "@msw/cloudflare": "0.2.0",
     "@playwright/test": "1.66.1",
-    "@swc/core": "1.16.32",
+    "@swc/core": "1.16.2",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
@@ -138,7 +138,7 @@
     "typescript": "7.1.2",
     "vite": "8.4.4",
     "vitest": "5.1.2",
-    "wrangler": "4.176.0"
+    "wrangler": "4.175.0"
   },
   "engines": {
     "node": ">=24 <25"
