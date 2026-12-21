@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   calculateTeamER,
+  getAbsorberForAction,
   getActionParticles,
   getAvailableActions,
   getNodeEnergyEvents,
+  getTimelineActionParticles,
 } from "@/domain/combat/energy/erCalculator";
 import type { TeamMember, TimelineAction } from "@/domain/combat/energy/types";
 import { charInfo } from "@/generated/catalog/characterInfo";
@@ -129,14 +131,78 @@ describe("preview energy data", () => {
       const { weaponEnergyById } = await import(
         "@/domain/combat/energy/weaponEnergy"
       );
-      expect(!!particles.pingmo?.emissionUnknown).toBe(enabled);
-      expect(!!particles.qingping?.emissionUnknown).toBe(enabled);
+      expect(particles.pingmo?.E?.particles).toBe(enabled ? 5 : undefined);
+      expect(particles.qingping?.E?.particles).toBe(enabled ? 3 : undefined);
       expect(!!allSelfEnergy.qingping).toBe(enabled);
       expect(!!weaponEnergyById.weapon_polearm).toBe(enabled);
       expect(particles.danica.element).toBe("Electro");
       expect(weaponEnergyById.silverdawn.type).toBe("Bow");
     }
   );
+
+  it.each([
+    ["pingmo", "Hydro", 5],
+    ["qingping", "Cryo", 3],
+  ] as const)(
+    "credits %s's guaranteed skill particles",
+    (id, element, count) => {
+      const [result] = run(
+        [{ id, element, burstCost: charInfo[id].energy }],
+        [
+          { char: id, action: "E" },
+          { char: id, action: "Q" },
+        ]
+      );
+      expect(result.qWindows?.[0].particleEnergy).toBe(3 * count);
+    }
+  );
+
+  it("keeps Pingmo's particle cooldown across bursts without extending it on a blocked cast", () => {
+    const skill = { char: "pingmo", action: "E" } as const;
+    const burst = { char: "pingmo", action: "Q" } as const;
+    const actions: TimelineAction[] = [
+      skill,
+      burst,
+      ...Array.from(
+        { length: 8 },
+        () => ({ char: "pingmo", action: "wait" }) as const
+      ),
+      { char: "pingmo", action: "NA" },
+      skill, // 11s
+      skill, // 12s
+      burst,
+    ];
+    const [result] = run(
+      [{ id: "pingmo", element: "Hydro", burstCost: 55 }],
+      actions
+    );
+    expect(result.qWindows?.map((w) => w.particleEnergy)).toEqual([15, 15]);
+    const timeline = { actions, periodic: [] };
+    expect(getAbsorberForAction(timeline, 11)).toBeNull();
+    expect(getAbsorberForAction(timeline, 12)).toBe("pingmo");
+  });
+
+  it("carries Pingmo's cooldown from startup to loop and through a short repeat", () => {
+    const team = [{ id: "pingmo", element: "Hydro", burstCost: 55 }];
+    const skill = { char: "pingmo", action: "E" } as const;
+    const burst = { char: "pingmo", action: "Q" } as const;
+    const startup = { actions: [skill], periodic: [] };
+    const loop = { actions: [skill, burst], periodic: [] };
+    expect(getTimelineActionParticles([startup, loop], "expected")).toEqual([
+      [5],
+      [0, 0],
+    ]);
+    const [first] = calculateTeamER(team, startup, {
+      calcMode: "zero-energy-start",
+      timeline2: loop,
+    });
+    expect(first.qWindows?.[0].particleEnergy).toBe(15);
+    const [repeat] = calculateTeamER(team, {
+      actions: [burst, skill],
+      periodic: [],
+    });
+    expect(repeat.qWindows?.map((w) => w.particleEnergy)).toEqual([15, 0]);
+  });
 
   it("credits the preview polearm wearer on party attacks with one shared cooldown", () => {
     const [wearer] = run(

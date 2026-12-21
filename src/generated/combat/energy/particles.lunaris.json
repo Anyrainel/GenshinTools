@@ -409,6 +409,12 @@
     "rarity": 5,
     "events": [
       {
+        "source": "P3_Shoot_1IceAvatarHasSelected",
+        "particles": 2,
+        "chance": 1.0,
+        "cd": "Instant"
+      },
+      {
         "source": "Ball",
         "particles": 2,
         "chance": 1.0,
@@ -1869,12 +1875,26 @@
   "pingmo": {
     "element": "Hydro",
     "rarity": 5,
-    "events": []
+    "events": [
+      {
+        "source": "DropElemBall_CD",
+        "particles": 5,
+        "chance": 1.0,
+        "cd": "12s"
+      }
+    ]
   },
   "qingping": {
     "element": "Cryo",
     "rarity": 4,
-    "events": []
+    "events": [
+      {
+        "source": "DropElemBall",
+        "particles": 3,
+        "chance": 1.0,
+        "cd": "0.5s"
+      }
+    ]
   },
   "danica": {
     "element": "Electro",

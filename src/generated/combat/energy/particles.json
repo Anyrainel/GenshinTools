@@ -739,10 +739,10 @@
   },
   "odette": {
     "element": "Cryo",
-    "source": "lunaris",
+    "source": "fandom",
     "E": {
       "particles": 5,
-      "notes": "from particles.lunaris.json (GenerateBall, 12s ICD)"
+      "notes": "On Skill DMG or Coda at Dawn's Tolling DoT; 12s CD"
     }
   },
   "ororon": {
@@ -754,9 +754,11 @@
   },
   "pingmo": {
     "element": "Hydro",
-    "source": "manual",
-    "emissionUnknown": true,
-    "_unmodeled": ["Lunaris 7.3.50 reports no particle data for Pingmo."]
+    "source": "lunaris",
+    "E": {
+      "particles": 5,
+      "notes": "from particles.lunaris.json (DropElemBall_CD, 12s ICD)"
+    }
   },
   "prune": {
     "element": "Anemo",
@@ -767,9 +769,11 @@
   },
   "qingping": {
     "element": "Cryo",
-    "source": "manual",
-    "emissionUnknown": true,
-    "_unmodeled": ["Lunaris 7.3.50 reports no particle data for Qingping."]
+    "source": "lunaris",
+    "E": {
+      "particles": 3,
+      "notes": "from particles.lunaris.json (DropElemBall, 0.5s ICD)"
+    }
   },
   "qiqi": {
     "element": "Cryo",

@@ -33,7 +33,6 @@ import {
   RESONANCE_PARTY_SIZE,
 } from "@/domain/combat/energy/constants";
 import {
-  getActionParticles,
   getAvailableActions,
   getHitParticles,
   getNodeEnergyEvents,
@@ -69,6 +68,7 @@ interface ParticleBridge {
 interface TimelineStripProps {
   label: React.ReactNode;
   ert: ERTimeline;
+  directParticles: number[];
   team: TeamSlot[];
   particleMode: ParticleMode;
   bindingQIndices?: Set<number>;
@@ -89,6 +89,7 @@ interface TimelineStripProps {
 export function TimelineStrip({
   label,
   ert,
+  directParticles,
   team,
   particleMode,
   bindingQIndices,
@@ -272,7 +273,7 @@ export function TimelineStrip({
       const act = actions[i];
       if (!act) return 0;
       if (DIRECT_PARTICLE_ACTIONS.has(act.action)) {
-        return getActionParticles(act.char, act.action, particleMode);
+        return directParticles[i];
       }
       if (PATTERN_ACTIONS.has(act.action)) {
         return getHitParticles(
@@ -284,7 +285,7 @@ export function TimelineStrip({
       }
       return 0;
     },
-    [actions, hitIndexAt, particleMode]
+    [actions, directParticles, hitIndexAt, particleMode]
   );
 
   const addPopover = (

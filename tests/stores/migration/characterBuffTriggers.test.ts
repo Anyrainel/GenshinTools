@@ -110,6 +110,48 @@ afterEach(() => {
 });
 
 describe("character activation identity migration", () => {
+  it("preserves Xiao's saved C2 activation through v28 hydration and cloud v10 restore", async () => {
+    const state = snapshot();
+    state.compDeltas[0].value.slots[0].charId = "xiao";
+    const config = state.configsByTeamId["saved-team"];
+    config.combatOptions = { xiao: "3-hit2" };
+    const combo = config.damage!.combo!;
+    combo.lines = [
+      { charId: "xiao", formulaId: "xiao-plunge-high", count: 11 },
+    ];
+    const key = (trigger: string) =>
+      getBuffInstanceKey(
+        new StatBuff(
+          { type: "character", id: "xiao", origin: "C2", triggers: [trigger] },
+          { receiver: "selfOnField" },
+          [{ key: "cd", value: 0.5 }]
+        ),
+        "xiao"
+      );
+    combo.buffOverrides = { 0: { [key("taking-dmg")]: { 0: 7 } } };
+    const check = (saved: TeamSetupConfig) => {
+      expect(saved.combatOptions).toEqual({ xiao: "3-hit2" });
+      expect(saved.damage?.combo?.buffOverrides).toEqual({
+        0: { [key("hp-loss")]: { 0: 7 } },
+      });
+    };
+    localStorage.setItem(
+      "team-builder-storage",
+      JSON.stringify({ version: 28, state })
+    );
+    await useTeamStore.persist.rehydrate();
+    check(useTeamStore.getState().configsByTeamId["saved-team"]);
+    useTeamStore.getState().replaceSourceState(structuredClone(state));
+    check(useTeamStore.getState().configsByTeamId["saved-team"]);
+    const exported = teamToCloud(state);
+    check(exported[0].payload.configsByTeamId["saved-team"]);
+    const restored = teamFromCloud([
+      { ...exported[0], schemaVersion: 10, payload: state },
+    ]);
+    check(restored.configsByTeamId["saved-team"]);
+    check(teamFromCloud(teamToCloud(restored)).configsByTeamId["saved-team"]);
+  });
+
   it.each([
     ["yanfei", "P1", "A1", "charge"],
     ["yun_jin", "P2", "A4,Q", "Q"],
@@ -192,7 +234,7 @@ describe("character activation identity migration", () => {
     const unpublished = teamFromCloud([{ ...oldPartition, schemaVersion: 7 }]);
     expectMigrated(unpublished.configsByTeamId["saved-team"]);
     const exported = teamToCloud(restored);
-    expect(exported[0].schemaVersion).toBe(10);
+    expect(exported[0].schemaVersion).toBe(11);
     expectMigrated(exported[0].payload.configsByTeamId["saved-team"]);
     expect(teamFromCloud(exported)).toEqual(restored);
   });

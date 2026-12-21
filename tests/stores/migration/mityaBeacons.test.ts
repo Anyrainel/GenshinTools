@@ -117,7 +117,7 @@ describe("Mitya carried-Beacon activation migration", () => {
       expect(local.description).toBe(before.description);
       expect(
         JSON.parse(localStorage.getItem("team-builder-storage")!).version
-      ).toBe(28);
+      ).toBe(29);
       expect(before).toEqual(untouched);
     }
   );
@@ -151,7 +151,7 @@ describe("Mitya carried-Beacon activation migration", () => {
       configsByTeamId: useTeamStore.getState().configsByTeamId,
     };
     const exported = teamToCloud(current);
-    expect(exported[0].schemaVersion).toBe(10);
+    expect(exported[0].schemaVersion).toBe(11);
     const restored = teamFromCloud(exported);
     expect(overrides(restored.configsByTeamId)).toEqual({
       [oldKey]: oldActivation,

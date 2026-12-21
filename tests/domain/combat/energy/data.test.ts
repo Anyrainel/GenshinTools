@@ -463,8 +463,6 @@ describe("particle data coverage", () => {
     // Not a released playable character — no upstream source publishes
     // emission data. Counts as 0 particles until one does.
     traveler_cryo: "unreleased; no published emission data (see _unmodeled)",
-    pingmo: "Lunaris 7.3.50 has no emission data for this preview",
-    qingping: "Lunaris 7.3.50 has no emission data for this preview",
   };
 
   it("gives every selectable character particle data or a documented reason", () => {

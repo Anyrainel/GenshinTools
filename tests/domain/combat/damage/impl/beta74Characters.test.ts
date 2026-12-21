@@ -41,22 +41,30 @@ function pingmo(constellation = 0, window = "20") {
 
 describe("7.4 character and equipment previews", () => {
   it("caps Cleansing's usable ATK and shares it only through Accord", () => {
-    const capped = new StatSheet([{ key: "baseAtk", value: 10000 }]);
     for (const constellation of [0, 1, 2]) {
       const character = pingmo(constellation);
       const buffs = character.buffs.filter(
         (buff) => buff.source.stackGroup === "pingmo-cleansing:qingping"
       );
       expect(buffs).toHaveLength(2);
-      const normal = buffs.find((buff) =>
-        buff.target.filter?.abilities?.includes("normal")
-      )!;
-      // C3 is not reached here: both C0 and C2 still use the E10 row.
-      const expectedScale = 1.3133 * (constellation >= 2 ? 1.5 : 1);
-      expect(normal.dynamicBuffs(capped, [capped])[0].value).toBeCloseTo(
-        (constellation >= 1 ? 3000 : 2500) * expectedScale,
-        3
-      );
+      // The same input limit applies to both E10 coefficients, before C2.
+      const cap = constellation >= 1 ? 3000 : 2500;
+      for (const atk of [cap - 1, cap, cap + 1]) {
+        const stats = new StatSheet([{ key: "baseAtk", value: atk }]);
+        const usable = Math.min(atk, cap) * (constellation >= 2 ? 1.5 : 1);
+        for (const [ability, scale] of [
+          ["normal", 1.3133],
+          ["skill", 0.5832],
+        ] as const) {
+          const buff = buffs.find((entry) =>
+            entry.target.filter?.abilities?.includes(ability)
+          )!;
+          expect(buff.dynamicBuffs(stats, [stats])[0].value).toBeCloseTo(
+            usable * scale,
+            6
+          );
+        }
+      }
       expect(
         character.buffs.some(
           (buff) => buff.source.stackGroup === "pingmo-cleansing:fischl"
@@ -121,7 +129,7 @@ describe("7.4 character and equipment previews", () => {
     ).toBe(false);
   });
 
-  it("applies the Black Piece and P2 replacement once across a Capture combo", () => {
+  it("adds Black Piece and P2 once each to the first Capture", () => {
     const build = new TeamBuild([
       {
         charId: "qingping",
@@ -180,7 +188,10 @@ describe("7.4 character and equipment previews", () => {
     const entry = build.catalog.formulaIndex.get("qingping-capture")!;
     const base = build.getTeamStats(sheets, "qingping").qingping!;
     const plainHit = entry.parts[0].formula.calc(base, 90, context);
-    expect(evaluate(7) - evaluate(1)).toBeCloseTo(6 * plainHit, 6);
+    const firstHit = evaluate(1);
+    // E10 Capture, one Black Piece and the next-Capture bonus from Q.
+    expect(firstHit).toBeCloseTo((plainHit / 2.16) * (2.16 + 4.032 + 4.44), 6);
+    expect(evaluate(7) - firstHit).toBeCloseTo(6 * plainHit, 6);
   });
 
   it("shares one real Cleansing pool across Qingping's on/off-field hits in both evaluators", () => {

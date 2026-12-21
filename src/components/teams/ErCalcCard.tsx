@@ -15,11 +15,11 @@ import {
   autoPlacePeriodic,
   autoPlaceReactionProcs,
   calculateTeamERSequence,
-  getActionParticles,
   getDefaultProcCount,
   getEnergyLoopRepeatCount,
   getHitParticles,
   getParticleElement,
+  getTimelineActionParticles,
   hasPeriodicGeneration,
   hasReactionEnergyTrigger,
   toTeamMember,
@@ -162,7 +162,8 @@ function getHitIndexAt(actions: TimelineAction[], index: number): number {
 function getBoundaryParticleBridge(
   timeline: ERTimeline,
   team: TeamSlot[],
-  particleMode: ParticleMode
+  particleMode: ParticleMode,
+  directParticles: number[]
 ): BoundaryParticleBridge | undefined {
   const index = timeline.actions.length - 1;
   const act = timeline.actions[index];
@@ -174,7 +175,7 @@ function getBoundaryParticleBridge(
     particleCount = (act.orbCount ?? 0) * ORB_MULTIPLIER;
     particleElement = act.orbElement ?? "Clear";
   } else if (DIRECT_PARTICLE_ACTIONS.has(act.action)) {
-    particleCount = getActionParticles(act.char, act.action, particleMode);
+    particleCount = directParticles[index];
     particleElement = getParticleElement(act.char);
   } else if (PATTERN_ACTIONS.has(act.action)) {
     particleCount = getHitParticles(
@@ -594,14 +595,23 @@ export function ErCalcCard({ teamComp, setupConfig }: ErCalcCardProps) {
     return indices;
   }, [results]);
 
+  const directParticles = useMemo(
+    () => getTimelineActionParticles(timelines, particleMode),
+    [timelines, particleMode]
+  );
   const boundaryBridges = useMemo(
     () =>
       timelines.map((timeline, index) =>
         index < timelines.length - 1
-          ? getBoundaryParticleBridge(timeline, erTeam, particleMode)
+          ? getBoundaryParticleBridge(
+              timeline,
+              erTeam,
+              particleMode,
+              directParticles[index]
+            )
           : undefined
       ),
-    [timelines, erTeam, particleMode]
+    [timelines, erTeam, particleMode, directParticles]
   );
 
   // Auto-apply Favonius defaults whenever a wielder's weapon or refinement
@@ -1133,6 +1143,7 @@ export function ErCalcCard({ teamComp, setupConfig }: ErCalcCardProps) {
                 key={tlIdx}
                 label={labelNode}
                 ert={tl}
+                directParticles={directParticles[tlIdx]}
                 team={erTeam}
                 particleMode={particleMode}
                 bindingQIndices={isLast ? bindingQIndices : undefined}

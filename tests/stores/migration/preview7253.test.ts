@@ -241,7 +241,7 @@ describe("7.2.53 authored buff activation migration", () => {
     expectMigrated(useTeamStore.getState().configsByTeamId.saved);
     expect(
       JSON.parse(localStorage.getItem("team-builder-storage")!).version
-    ).toBe(28);
+    ).toBe(29);
 
     state.configsByTeamId.saved.damage!.combo!.buffOverrides![0][
       toast(5, true)
@@ -277,7 +277,7 @@ describe("7.2.53 authored buff activation migration", () => {
       decree(1, true)
     ];
     const exported = teamToCloud(snapshot);
-    expect(exported[0].schemaVersion).toBe(10);
+    expect(exported[0].schemaVersion).toBe(11);
     const current = teamFromCloud(exported);
     useTeamStore.getState().replaceSourceState(current);
     await useTeamStore.persist.rehydrate();

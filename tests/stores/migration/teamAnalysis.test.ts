@@ -196,7 +196,7 @@ describe("team analysis persistence boundaries", () => {
     ).toHaveLength(1);
     expect(
       JSON.parse(localStorage.getItem("team-builder-storage")!).version
-    ).toBe(28);
+    ).toBe(29);
   });
   it("uses the same transform for old cloud snapshots and exports only the new semantics", () => {
     const old = fixture();
@@ -216,7 +216,7 @@ describe("team analysis persistence boundaries", () => {
     );
     expect(investment?.legacyInputs?.enemyAura).toBe("Cryo");
     const exported = teamToCloud(restored)[0];
-    expect(exported.schemaVersion).toBe(10);
+    expect(exported.schemaVersion).toBe(11);
     expect(
       teamFromCloud([exported]).configsByTeamId["custom-team"].investment
     ).toEqual(investment);

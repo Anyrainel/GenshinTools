@@ -483,7 +483,7 @@ export const useTeamStore = create<TeamState>()(
     })),
     {
       name: "team-builder-storage",
-      version: 28,
+      version: 29,
       migrate: migrateTeamStore,
       partialize: (state) =>
         ({

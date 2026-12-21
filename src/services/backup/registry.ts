@@ -3,6 +3,8 @@ import type {
   CloudNamespace,
 } from "@/domain/backup/types";
 
+export const TEAM_CLOUD_VERSION = 11;
+
 export const CLOUD_BACKUP_DESCRIPTORS: CloudBackupDescriptor[] = [
   {
     id: "account",
@@ -34,7 +36,7 @@ export const CLOUD_BACKUP_DESCRIPTORS: CloudBackupDescriptor[] = [
     class: "teams",
     includeInBackup: true,
     namespaces: ["teams"],
-    currentVersion: 10,
+    currentVersion: TEAM_CLOUD_VERSION,
     conflictPolicy: "explicit-choice",
   },
   {

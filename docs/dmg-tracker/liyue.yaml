@@ -370,71 +370,38 @@
 - id: pingmo-c1-cleansing-cap-semantics
   entity: pingmo
   rule: S6
-  status: open
+  status: completed
   category: needs-data
   summary: >
-    C1 is implemented as raising Cleansing's usable-ATK cap to 3000, although
-    both current locales call 3000 the maximum damage increase. The source
-    does not reconcile that clause with E's separately labeled usable-ATK cap.
+    C1 raises the ATK that Cleansing can use from 2500 to 3000 for both
+    on-field and off-field damage.
   detail: >
-    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-17. E's detail row
-    says 涤尘利用攻击力上限 / ATK Used in Cleansing = 2500. C1 instead says
-    涤尘的伤害提升效果上限提高至3000点 / The max DMG increase granted by
-    Cleansing is increased to 3,000. character5Liyue.ts multiplies 3000 by
-    the talent coefficient, so E10/C1 can grant 3939.9 flat Normal/Charged/
-    Plunging damage, and C2 can grant 5909.85. A literal output cap and the
-    current input-cap interpretation therefore differ materially. Neither
-    locale nor the fixed C1 parameter 3000 establishes which E/C1 relation
-    is intended; retain this uncertainty until an ability configuration or
-    controlled measurement resolves it. Do not treat the implementation's
-    cap regression test as independent evidence for the interpretation.
-    https://api.lunaris.moe/data/7.3.50/chs/char/10000142.json
-    https://api.lunaris.moe/data/7.3.50/en/char/10000142.json
-    Unified triage on 2026-12-17 keeps this open: CHS, EN and the fixed 3000
-    C1 parameter do not resolve the internal inconsistency. At E10, C0's
-    explicitly labeled 2500 usable-ATK ceiling already gives 3283.25 Normal
-    flat damage (2500 times 1.3133), so treating C1 as a literal 3000 output
-    ceiling would lower that bonus despite saying it is increased. Conversely,
-    treating 3000 as an input ceiling changes the stat named by C1. Neither
-    interpretation is independently established; retain the current estimate
-    without claiming the cap is verified, pending ability evidence or a
-    controlled high-ATK C0/C1 comparison at more than one talent level.
+    Lunaris 7.3.51 CHS clarifies that C1 raises the 攻击力利用上限, matching
+    the usable ATK limit in E. Under U0b this resolves the ambiguity in EN.
+    The existing calculation caps ATK before applying the appropriate talent
+    coefficient and C2's 1.5 multiplier. On 2026-12-21 the focused tests in
+    beta74Characters.test.ts passed for both E10 coefficients at one point
+    below, at and one point above the limit for C0, C1 and C2.
+    https://api.lunaris.moe/data/7.3.51/chs/char/10000142.json
+    https://api.lunaris.moe/data/7.3.51/en/char/10000142.json
 
 - id: qingping-p2-black-piece-composition
   entity: qingping
   rule: U4
-  status: open
+  status: completed
   category: needs-data
   summary: >
-    P2 replaces the next Capture's base coefficient with 444% ATK while
-    retaining its Black Piece increase, but the source describes the damage
-    of the attack as increasing to 444% without specifying that composition.
+    P2 adds 444% ATK to the next Capture after Q. That hit can also consume
+    a Black Stone for its separate damage increase.
   detail: >
-    Independently re-fetched Lunaris 7.3.50 CHS/EN on 2026-12-17. P2 says
-    提升本次攻击造成的伤害，提升至相当于青枰攻击力的444%; its only nonzero
-    parameter is 4.44. E10 separately supplies 216% Capture and 403.2% Black
-    Piece damage increase, and the glossary states that Black Piece is removed
-    by a Capture and is available once per enemy per field. character4Liyue.ts
-    adds the first-only difference 4.44 - E2 and separately adds E3 on that same
-    attack, yielding 847.2% ATK for a P2 Capture against a Black Piece at E10.
-    That may represent a base-coefficient replacement, but neither locale
-    explicitly says whether P2 replaces the base component or the entire
-    attack including Black Piece. Resolve from source ability configuration
-    or controlled measurements before claiming that the combined first hit
-    is independently verified. Keep the one-use counts separate from this
-    composition question; the current numeric/compiled agreement alone
-    cannot establish the intended game mechanic.
-    https://api.lunaris.moe/data/7.3.50/chs/char/10000144.json
-    https://api.lunaris.moe/data/7.3.50/en/char/10000144.json
-    Unified triage on 2026-12-17 keeps this open. CHS is authoritative, but
-    its increase-to wording does not identify the component that is replaced.
-    At E10 the ordinary Black Piece Capture already totals 619.2% ATK
-    (216% plus 403.2%); replacing that entire hit with 444% would lower it.
-    Base-only replacement gives 847.2%, while the source never explicitly
-    states that Black Piece is excluded from the replacement. The lone
-    4.44 passive parameter and empty Black Piece glossary params cannot
-    establish the order of those effects. A non-Black-Piece Capture and a
-    Black-Piece Capture after Q must be compared before resolving this.
+    Lunaris 7.3.51 CHS changes 提升至 to 提升值相当于, identifying the
+    increase as an additive amount. The updated calculation applies P2
+    and Black Stone once each. At E10 their combined hit totals 1063.2%
+    ATK (216% + 403.2% + 444%). Subsequent unbuffed Captures deal 216%.
+    On 2026-12-21 beta74Characters.test.ts verified the first hit and
+    subsequent hits through both the numeric and compiled evaluators.
+    https://api.lunaris.moe/data/7.3.51/chs/char/10000144.json
+    https://api.lunaris.moe/data/7.3.51/en/char/10000144.json
 
 - id: pingmo-cleansing-temporal-allocation
   entity: pingmo

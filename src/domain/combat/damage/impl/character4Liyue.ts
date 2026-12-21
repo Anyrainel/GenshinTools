@@ -124,16 +124,15 @@ class Qingping extends CharacterBase {
               "baseDmg",
               this.param("E", 3)
             ),
-            // P2 replaces the next Capture's base multiplier with 444% ATK;
-            // the separate Black Stone bonus still adds to that base.
-            // It does not add another 444% to every Capture in the rotation.
+            // P2 adds 444% ATK to the next Capture after Q, independently
+            // of the Black Stone consumed by the same hit.
             new ScalingBuff(
               { ...cbs(this, "P2", ["Q"]), maxStacks: 1 },
               { receiver: "self", filter: { abilities: ["skill"] } },
               [],
               "atk",
               "baseDmg",
-              4.44 - this.param("E", 2)
+              4.44
             ),
           ],
         },

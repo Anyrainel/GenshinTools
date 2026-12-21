@@ -4,6 +4,7 @@ import {
   type TeamCompDelta,
 } from "@/domain/team/teamDeltas";
 import type { TeamSetupConfig } from "@/domain/team/types";
+import { TEAM_CLOUD_VERSION } from "@/services/backup/registry";
 import { migrateCharacterBuffTriggerConfigs } from "@/stores/migration/characterBuffTriggers";
 import { migrateLegacyMityaBeaconConfigs } from "@/stores/migration/mityaBeacons";
 import { migratePreview7253Configs } from "@/stores/migration/preview7253";
@@ -59,7 +60,7 @@ export function teamToCloud(
     {
       namespace: "teams",
       partitionKey: "all",
-      schemaVersion: 10,
+      schemaVersion: TEAM_CLOUD_VERSION,
       conflictPolicy: "explicit-choice",
       isDefaultState: isDefaultTeamSnapshot(snapshot, configsByTeamId),
       payload: {
@@ -83,7 +84,7 @@ export function teamFromCloud(
   const current = partition?.payload as TeamCloudPayload | undefined;
   let configsByTeamId = migratePreview7253Configs(
     current?.configsByTeamId ?? {},
-    (partition?.schemaVersion ?? 10) < 10,
+    (partition?.schemaVersion ?? TEAM_CLOUD_VERSION) < 10,
     current?.compDeltas ?? []
   );
   if (partition && partition.schemaVersion < 2) {
@@ -95,7 +96,7 @@ export function teamFromCloud(
   if (partition && partition.schemaVersion < 5) {
     configsByTeamId = migrateTeamAnalysisConfigs(configsByTeamId);
   }
-  // Canonicalize v7 snapshots created during this unpublished release too.
+  // Canonicalize legacy activation keys, including pre-v11 Xiao C2.
   configsByTeamId = migrateValeriySupportConfigs(
     migrateCharacterBuffTriggerConfigs(configsByTeamId)
   );

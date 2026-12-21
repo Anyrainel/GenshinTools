@@ -716,7 +716,7 @@ describe("released and beta weapon ID persistence", () => {
       "new_bough",
       "starsealed_edict",
     ]);
-    expect(teamToCloud(teamSnapshot())[0].schemaVersion).toBe(10);
+    expect(teamToCloud(teamSnapshot())[0].schemaVersion).toBe(11);
     expect(
       tiersToCloud({
         character: { ...tier, tierLists: {} },

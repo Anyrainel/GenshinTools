@@ -97,5 +97,10 @@ export function migrateTeamResultCacheStore(
     // counts remain unchanged; new preview defaults apply on creation/reset.
     state.resultsByTeamId = {};
   }
+  if (version < 13) {
+    // The 7.3.51 preview changes Xiao C2 and Qingping's Capture damage.
+    // The same team inputs now give different optimization and ranking results.
+    state.resultsByTeamId = {};
+  }
   return state;
 }

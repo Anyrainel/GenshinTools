@@ -81,6 +81,8 @@ const CHANGES: readonly (readonly [
   ["traveler_cryo", "P3", "passive", ""],
   ["traveler_dendro", "P2", "A4", ""],
   ["kachina", "P2", "A2", ""],
+  // Through team v28 / cloud v10 the preview counted incoming hits only.
+  ["xiao", "C2", "taking-dmg", "hp-loss", "", undefined, "selfOnField"],
 ];
 
 export function migrateCharacterBuffActivationMap(

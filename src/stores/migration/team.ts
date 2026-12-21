@@ -631,7 +631,8 @@ export function migrateTeamStore(
       state.configsByTeamId ?? {}
     );
   }
-  if (version < 25) {
+  if (version < 29) {
+    // v29 also canonicalizes the preview Xiao C2 HP-loss trigger.
     state.configsByTeamId = migrateCharacterBuffTriggerConfigs(
       state.configsByTeamId ?? {}
     );
@@ -678,8 +679,7 @@ export function mergeTeamStore<
   const activePresetId = parsed.data.activePresetId;
   const preset = getCachedTeamPreset(activePresetId);
   const deduped = dedupeTeamCompDeltasAgainstPreset(compDeltas, preset);
-  // The unpublished v25 migration also canonicalizes labels on v25 saves made
-  // while testing this release; do not bump again for the same push.
+  // Keep activation labels canonical on same-version snapshot imports too.
   const nextConfigsByTeamId = compactTeamSetupConfigs(
     migrateRadianceSetupConfigs(
       migrateValeriySupportConfigs(

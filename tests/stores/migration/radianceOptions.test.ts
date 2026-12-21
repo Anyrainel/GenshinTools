@@ -208,7 +208,7 @@ describe("automatic Radiance persistence migration", () => {
     expectMigrated(useTeamStore.getState().configsByTeamId.saved);
     expect(
       JSON.parse(localStorage.getItem("team-builder-storage")!).version
-    ).toBe(28);
+    ).toBe(29);
     const restored = teamFromCloud([
       {
         namespace: "teams",
@@ -220,7 +220,7 @@ describe("automatic Radiance persistence migration", () => {
     ]);
     expectMigrated(restored.configsByTeamId.saved);
     const exported = teamToCloud(old);
-    expect(exported[0].schemaVersion).toBe(10);
+    expect(exported[0].schemaVersion).toBe(11);
     expectMigrated(exported[0].payload.configsByTeamId.saved);
     expect(teamFromCloud(exported)).toEqual(restored);
     useTeamStore.getState().replaceSourceState(old);
@@ -363,7 +363,7 @@ describe("automatic Radiance persistence migration", () => {
     await useTeamResultCacheStore.persist.rehydrate();
     expect(useTeamResultCacheStore.getState().resultsByTeamId).toEqual({});
     expect(JSON.parse(localStorage.getItem("team-result-cache")!).version).toBe(
-      12
+      13
     );
   });
 

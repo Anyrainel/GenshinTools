@@ -1095,21 +1095,23 @@ class Yelan extends CharacterBase {
 }
 
 const xiaoOption = {
-  label: { zh: "E层数与受击层数", en: "E and Damage-Taken Stacks" },
+  label: { zh: "E层数与扣血层数", en: "E and HP Loss Stacks" },
   choices: [
-    { value: "3", label: { zh: "3层", en: "3 stacks" } },
-    { value: "2", label: { zh: "2层", en: "2 stacks" } },
-    ...[2, 3].flatMap((eStacks) =>
-      [1, 2, 3].map((hits) => ({
-        value: `${eStacks}-hit${hits}`,
+    // Preview C2 (ZH) counts HP loss, including Q's own drain. Default to
+    // peak stacks, retaining the saved "-hit" values for earlier ramp stages.
+    ...[3, 2].flatMap((eStacks) =>
+      [3, 2, 1].map((losses) => ({
+        value: `${eStacks}-hit${losses}`,
         label: {
-          zh: `E ${eStacks}层，受击${hits}层`,
-          en: `E ${eStacks}, Damage Taken ${hits}`,
+          zh: `E ${eStacks}层，扣血${losses}层`,
+          en: `E ${eStacks}, HP Loss ${losses}`,
         },
         when: (tm: TeamMeta) =>
           tm.isPreviewEnhanced("xiao") && (tm.constellations.xiao ?? 0) >= 2,
       }))
     ),
+    { value: "3", label: { zh: "仅E 3层", en: "E 3 only" } },
+    { value: "2", label: { zh: "仅E 2层", en: "E 2 only" } },
   ] as const,
 } satisfies OptionDef;
 
@@ -1121,7 +1123,7 @@ class Xiao extends CharacterBase {
     this.teamMeta
   );
   private readonly p2Stacks = Number(this.selectedStacks.split("-")[0]);
-  private readonly damageTakenStacks = Number(
+  private readonly hpLossStacks = Number(
     this.selectedStacks.match(/hit(\d)/)?.[1] ?? 0
   );
   private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
@@ -1158,14 +1160,12 @@ class Xiao extends CharacterBase {
           ),
         ]
       : []),
-    ...(this.enlightened &&
-    this.constellation >= 2 &&
-    this.damageTakenStacks > 0
+    ...(this.enlightened && this.constellation >= 2 && this.hpLossStacks > 0
       ? [
           new StatBuff(
-            cbs(this, "C2", ["taking-dmg"]),
+            cbs(this, "C2", ["hp-loss"]),
             { receiver: "selfOnField" },
-            [{ key: "cd", value: 0.25 * this.damageTakenStacks }]
+            [{ key: "cd", value: 0.25 * this.hpLossStacks }]
           ),
         ]
       : []),

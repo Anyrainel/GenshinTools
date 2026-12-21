@@ -65,6 +65,46 @@ export function getActionParticles(
   return 0;
 }
 
+// Reviewed direct emissions only. Lunaris 7.3.51 lists DropElemBall_CD for
+// Pingmo separately from the skill's cast cooldown.
+const skillParticleCooldown: Partial<Record<string, number>> = {
+  pingmo: 12,
+  qingping: 0.5,
+};
+
+function emitDirectParticles(
+  act: TimelineAction,
+  mode: ParticleMode,
+  time: number,
+  state: { skillParticlesReadyAt: number }
+): number {
+  const count = getActionParticles(act.char, act.action, mode);
+  const cooldown = skillParticleCooldown[act.char];
+  if (!count || !cooldown || act.action !== "E") return count;
+  if (time < state.skillParticlesReadyAt) return 0;
+  state.skillParticlesReadyAt = time + cooldown;
+  return count;
+}
+
+/** One clock across the authored startup and loop strips, like the simulation. */
+export function getTimelineActionParticles(
+  timelines: readonly ERTimeline[],
+  mode: ParticleMode
+): number[][] {
+  let time = 0;
+  const states = new Map<string, { skillParticlesReadyAt: number }>();
+  return timelines.map(({ actions }) =>
+    actions.map((act) => {
+      if (act.action === "enemyOrb") return 0;
+      const state = states.get(act.char) ?? { skillParticlesReadyAt: 0 };
+      states.set(act.char, state);
+      const count = emitDirectParticles(act, mode, time, state);
+      time += actionDuration(act.action);
+      return count;
+    })
+  );
+}
+
 /** Per-hit pattern particles for NA/CA/PA (infusion chars).
  *  hitIndex is the char's consecutive count of this action type. */
 export function getHitParticles(
@@ -519,6 +559,7 @@ interface CharSimState {
   erScalingAccum: number;
   erScalingSources: Record<string, { per100: number; max?: number }>;
   weaponLastFireTime: number;
+  skillParticlesReadyAt: number;
   /** Phase of a weapon's three-cast E/Q sequence; cleared on leaving field. */
   weaponCastPhase: number;
   /** Current NA on-hit pity probability (0–1). Increments each miss, resets on proc or swap-in. */
@@ -561,6 +602,7 @@ function freshState(): CharSimState {
     erScalingAccum: 0,
     erScalingSources: {},
     weaponLastFireTime: -999,
+    skillParticlesReadyAt: 0,
     weaponCastPhase: 0,
     naPityDist: [1],
     hitCounts: { NA: 0, CA: 0, PA: 0 },
@@ -1258,7 +1300,7 @@ function simulateSequence(
 
     // Direct per-cast particles (E / holdE / specialE)
     if (DIRECT_PARTICLE_ACTIONS.has(act.action)) {
-      const n = getActionParticles(act.char, act.action, particleMode);
+      const n = emitDirectParticles(act, particleMode, currentTime, s);
       if (n > 0) {
         const absorber = getAbsorber(actions, i, isRepeating, repeatStartIndex);
         distributeParticles(
@@ -1578,15 +1620,20 @@ function concatTimelines(t1: ERTimeline, t2: ERTimeline): ERTimeline {
  * sequences remain unchanged. A three-cast weapon needs all three phases
  * plus another phase cycle to expose cooldown-blocked short-loop refunds. */
 export function getEnergyLoopRepeatCount(team: TeamMember[]): number {
-  return team.some((member) => {
+  const hasThreeCastWeapon = team.some((member) => {
     const energy = member.weaponId
       ? weaponEnergyById[member.weaponId]?.energy
       : undefined;
     return (
       energy?.effect === "flatEnergy" && energy.trigger === "thirdSkillOrBurst"
     );
-  })
-    ? 6
+  });
+  if (hasThreeCastWeapon) return 6;
+  // Q → E needs a third Q to observe a blocked second emission.
+  return team.some(
+    ({ id }) => (skillParticleCooldown[id] ?? 0) > actionDuration("E")
+  )
+    ? 3
     : 2;
 }
 
@@ -1756,7 +1803,7 @@ export function getAbsorberForAction(
   const particleMode: ParticleMode = "expected";
   let produces = 0;
   if (DIRECT_PARTICLE_ACTIONS.has(act.action))
-    produces = getActionParticles(act.char, act.action, particleMode);
+    produces = getTimelineActionParticles([timeline], particleMode)[0][i];
   // For pattern chars we'd need hit index — skip for UI indicator (conservative: consider producing)
   if (
     PATTERN_ACTIONS.has(act.action) &&
