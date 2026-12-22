@@ -492,6 +492,66 @@ test("GOOD scanner upload reaches converted account and survives reload", async 
   await expect(replacement).toContainText(/[1-9][\d,.]*(?:[kmbKMB])? damage/);
   expect(errors).toEqual([]);
 });
+
+test("investment results remain usable when the browser rejects the result cache", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const errors = bundleErrors(page);
+  await page.goto("/team-comp/analysis");
+  await page.getByRole("button", { name: /Browse Presets/ }).click();
+  await page.getByRole("button", { name: /Flagship Teams/ }).click();
+  await page.getByRole("button", { name: "Apply preset" }).click();
+  await page
+    .locator('[data-tour-step-id="tc-optimize"]:enabled')
+    .first()
+    .click();
+  await page.getByRole("tab", { name: "Investment" }).click();
+  const panel = page.getByRole("tabpanel", { name: "Investment" });
+  // Keep the computation small while exercising the real investment path.
+  for (const [name, value] of [
+    ["Constellation ceiling", "C1"],
+    ["Refinement ceiling", "R1"],
+  ]) {
+    const pickers = panel.getByRole("combobox", { name });
+    await expect(pickers.first()).toBeVisible();
+    for (const picker of await pickers.all()) {
+      await picker.click();
+      await page.getByRole("option", { name: value, exact: true }).click();
+    }
+  }
+  const run = panel.getByRole("button", { name: "Run Analysis" });
+  const rows = panel.locator("tbody tr");
+  await run.click();
+  await expect(rows.first()).toContainText(/[1-9][\d,]* \(100\.0%\)/);
+  const normal = await rows.allTextContents();
+  expect(normal.length).toBeGreaterThan(1);
+
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === "team-result-cache")
+        throw new DOMException("Storage full", "QuotaExceededError");
+      write.call(this, key, value);
+    };
+  });
+  await run.click();
+  await expect(panel.getByText(/Browser storage is full/)).toBeVisible();
+  await expect(panel.getByRole("alert")).toHaveCount(0);
+  expect(await rows.allTextContents()).toEqual(normal);
+  expect(
+    await page.evaluate(() => localStorage.getItem("team-result-cache"))
+  ).toBeNull();
+  await page.reload();
+  await expect(run).toBeVisible();
+  await expect(rows).toHaveCount(0);
+  await run.click();
+  await expect(rows).toHaveCount(normal.length);
+  expect(await rows.allTextContents()).toEqual(normal);
+  await expect(panel.getByText(/Browser storage is full/)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("game reference catalogs stay out of home and load on their own routes", async ({
   page,
 }) => {

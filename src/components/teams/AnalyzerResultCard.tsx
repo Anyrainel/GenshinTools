@@ -19,6 +19,7 @@ import { fmtDamage } from "@/domain/team/displayFormatter";
 import { AnalyzerChart } from "./AnalyzerChart";
 import { AnalyzerSequence } from "./AnalyzerSequence";
 import { AnalyzerTable } from "./AnalyzerTable";
+import { TeamResultStorageNotice } from "./TeamResultStorageNotice";
 
 interface AnalyzerResultCardProps {
   charConfigs: AnalyzerCharConfig[];
@@ -77,6 +78,7 @@ export function AnalyzerResultCard({
       )}
       {result && baseline ? (
         <>
+          <TeamResultStorageNotice />
           <Tabs value={view} onValueChange={setView}>
             <TabsList>
               <TabsTrigger value="path">

@@ -1,6 +1,54 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { migrateTeamResultCacheStore } from "@/stores/migration/teamResultCache";
 import { useTeamResultCacheStore } from "@/stores/useTeamResultCacheStore";
+
+describe("team result cache storage", () => {
+  it("keeps comparisons in memory and removes only the stale cache on quota failure", () => {
+    const store = useTeamResultCacheStore.getState();
+    store.clearAll();
+    localStorage.setItem("team-builder-storage", "saved teams");
+    localStorage.setItem("genshin-account-storage", "saved accounts");
+    const write = vi
+      .spyOn(localStorage, "setItem")
+      .mockImplementationOnce(() => {
+        throw new DOMException("Storage full", "QuotaExceededError");
+      });
+    try {
+      const result = {
+        mode: "weapon",
+        timestamp: 1,
+        perCharacter: {},
+      } as const;
+      store.setChoiceResult("team", "weapon", result, "current");
+      expect(store.getForTeam("team")?.weaponChoiceResult).toEqual(result);
+      expect(localStorage.getItem("team-result-cache")).toBeNull();
+      expect(localStorage.getItem("team-builder-storage")).toBe("saved teams");
+      expect(localStorage.getItem("genshin-account-storage")).toBe(
+        "saved accounts"
+      );
+    } finally {
+      write.mockRestore();
+      localStorage.removeItem("team-builder-storage");
+      localStorage.removeItem("genshin-account-storage");
+      store.clearAll();
+    }
+  });
+
+  it("does not suppress other storage errors", () => {
+    const write = vi
+      .spyOn(localStorage, "setItem")
+      .mockImplementationOnce(() => {
+        throw new DOMException("Access denied", "SecurityError");
+      });
+    try {
+      expect(() => useTeamResultCacheStore.getState().clearAll()).toThrow(
+        "Access denied"
+      );
+    } finally {
+      write.mockRestore();
+    }
+  });
+});
 
 describe("migrateTeamResultCacheStore", () => {
   it("clears pre-v3 results after formula entry units or branches change", () => {

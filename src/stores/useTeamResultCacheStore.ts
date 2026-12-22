@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import type { AnalyzerResult } from "@/domain/combat/analyzer/types";
 import type {
   ChoiceResultCache,
@@ -189,6 +189,9 @@ function clearChoiceResultsFromEntry(
   return rest;
 }
 
+// Keep storage status outside persist so reporting a failed write cannot retry it.
+export const useTeamResultsMemoryOnly = create(() => false);
+
 export const useTeamResultCacheStore = create<TeamResultCacheState>()(
   persist(
     (set, get) => ({
@@ -251,6 +254,28 @@ export const useTeamResultCacheStore = create<TeamResultCacheState>()(
     }),
     {
       name: "team-result-cache",
+      storage: createJSONStorage(() => ({
+        getItem: (key) => localStorage.getItem(key),
+        removeItem: (key) => localStorage.removeItem(key),
+        setItem: (key, value) => {
+          try {
+            localStorage.setItem(key, value);
+          } catch (error) {
+            if (
+              !(error instanceof DOMException) ||
+              error.name !== "QuotaExceededError"
+            ) {
+              throw error;
+            }
+            // The in-memory results are current. Don't restore a superseded
+            // snapshot on reload. Only this derived cache is disposable.
+            localStorage.removeItem(key);
+            useTeamResultsMemoryOnly.setState(true);
+            return;
+          }
+          useTeamResultsMemoryOnly.setState(false);
+        },
+      })),
       version: 13,
       migrate: migrateTeamResultCacheStore,
       partialize: (state) => ({ resultsByTeamId: state.resultsByTeamId }),

@@ -1763,6 +1763,10 @@ export const i18nUiData = {
     selectTeam: { en: "Select a team", zh: "选择队伍" },
     switchTeam: { en: "Switch team", zh: "切换队伍" },
     modeInvestment: { en: "Investment", zh: "补金" },
+    resultsMemoryOnly: {
+      en: "Browser storage is full. You can view the results now, but you’ll need to recalculate after refreshing.",
+      zh: "浏览器存储空间不足，当前结果仍可查看，刷新后需重新计算。",
+    },
     modeEnergy: { en: "Energy", zh: "充能" },
     investmentAddChange: {
       en: "+ Add constellation change",

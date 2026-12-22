@@ -62,6 +62,7 @@ import {
   StellarDirectCoeffInput,
 } from "./GeneratorControls";
 import { TeamCharacterGrid } from "./TeamCharacterGrid";
+import { TeamResultStorageNotice } from "./TeamResultStorageNotice";
 
 // Substat display order (most common optimization targets first)
 const SUBSTAT_ORDER: SubStat[] = [
@@ -1139,6 +1140,11 @@ export function WeaponChoiceResultCard({
         )}
 
         {error && <p className="text-sm text-destructive">{error.message}</p>}
+        {result &&
+          !isComputing &&
+          !(ownedWeaponsOnly && choiceMode === "weapon") && (
+            <TeamResultStorageNotice />
+          )}
 
         {choiceMode === "artifact" &&
           result?.artifactAssignmentSuggestion &&

@@ -7,7 +7,10 @@ import type {
 import type { TeamBuild } from "@/domain/combat/damage/core/teamBuild";
 import { useAnalyzer } from "@/hooks/useAnalyzer";
 import { useAnalyzerCacheStore } from "@/stores/useAnalyzerCacheStore";
-import { useTeamResultCacheStore } from "@/stores/useTeamResultCacheStore";
+import {
+  useTeamResultCacheStore,
+  useTeamResultsMemoryOnly,
+} from "@/stores/useTeamResultCacheStore";
 
 const run = vi.hoisted(() => vi.fn());
 vi.mock("@/domain/combat/analyzer/analyzer", () => ({
@@ -51,6 +54,43 @@ beforeEach(() => {
 });
 
 describe("investment result input scope", () => {
+  it("keeps fresh and cached results usable when storage is full, without reviving stale results", async () => {
+    const store = useTeamResultCacheStore.getState();
+    store.setInvestmentResult("team", result, "previous");
+    const hook = renderHook(({ key }) => useAnalyzer("team", key), {
+      initialProps: { key: "current" },
+    });
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage full", "QuotaExceededError");
+    });
+    try {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        await act(async () => {
+          await hook.result.current.start(options);
+        });
+        expect(hook.result.current.error).toBeNull();
+        expect(hook.result.current.result).toEqual(result);
+        expect(store.getInvestmentResult("team", "current")).toEqual(result);
+        expect(useTeamResultsMemoryOnly.getState()).toBe(true);
+        expect(localStorage.getItem("team-result-cache")).toBeNull();
+      }
+      expect(run).toHaveBeenCalledTimes(1);
+      hook.rerender({ key: "changed" });
+      expect(hook.result.current.result).toBeNull();
+      expect(store.getInvestmentResult("team")).toBeUndefined();
+    } finally {
+      write.mockRestore();
+    }
+    await useTeamResultCacheStore.persist.rehydrate();
+    expect(store.getInvestmentResult("team", "previous")).toBeUndefined();
+    await act(async () => {
+      await hook.result.current.start(options);
+    });
+    expect(useTeamResultsMemoryOnly.getState()).toBe(false);
+    await useTeamResultCacheStore.persist.rehydrate();
+    expect(store.getInvestmentResult("team", "changed")).toEqual(result);
+  });
+
   it("restores matching persisted inputs through public hydration, and rejects other account/objective inputs", async () => {
     localStorage.setItem(
       "team-result-cache",
