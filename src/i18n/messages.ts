@@ -3497,6 +3497,10 @@ export const i18nUiData = {
       en: "Scanner data available",
       zh: "扫描器数据可用",
     },
+    syncSkipped: {
+      en: "The account data or scanner job changed. Check the original account and import its latest artifacts again.",
+      zh: "账号数据或扫描任务已变更。请核对原账号，重新导入最新的圣遗物数据。",
+    },
     snapshotDiff: {
       en: "Scanner: {0} artifacts ({1} locked) — Local: {2} artifacts ({3} locked)",
       zh: "扫描器：{0}个圣遗物（{1}个锁定）— 本地：{2}个（{3}个锁定）",

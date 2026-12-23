@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { AccountState } from "@/domain/game-account/types";
 import {
   ArtifactManagerError,
   fetchArtifacts,
@@ -29,8 +30,9 @@ export type JobPhase =
       type: "completed";
       result: ResultResponse;
       input: JobInput;
-      snapshot: IGOODArtifact[] | null;
+      snapshot: { target: AccountState; artifacts: IGOODArtifact[] } | null;
     }
+  | { type: "stale" }
   | { type: "error"; message: string };
 
 export type JobInput =
@@ -39,10 +41,53 @@ export type JobInput =
 
 const POLL_INTERVAL = 1000;
 
+async function syncJobResult(
+  account: AccountState | null,
+  input: JobInput,
+  result: ResultResponse,
+  jobId: string,
+  port: number
+): Promise<JobPhase> {
+  const completed = {
+    type: "completed" as const,
+    result,
+    input,
+    snapshot: null,
+  };
+  if (!account) return completed;
+
+  // Artifact IDs are local to one inventory and may be reused on import.
+  const store = useAccountStore.getState();
+  if (store.accounts[account.id] !== account) return { type: "stale" };
+  const data =
+    input.type === "manage"
+      ? applyJobResults(account.data, input.payload, result.results)
+      : applyEquipResults(account.data, input.payload, result.results);
+  if (data !== account.data) store.addOrUpdateAccount(account.id, { data });
+
+  // Full replacement still needs confirmation in the original profile.
+  const target = getActiveAccount(useAccountStore.getState());
+  if (
+    input.type !== "manage" ||
+    result.summary.aborted !== 0 ||
+    target?.id !== account.id
+  )
+    return completed;
+  try {
+    const artifacts = await fetchArtifacts(port, jobId);
+    if (
+      artifacts?.length &&
+      getActiveAccount(useAccountStore.getState()) === target
+    )
+      return { ...completed, snapshot: { target, artifacts } };
+  } catch (error) {
+    console.warn("[manager] Snapshot fetch failed:", error);
+  }
+  return completed;
+}
+
 export function useArtifactManagerJob(port = 8765) {
   const [phase, setPhase] = useState<JobPhase>({ type: "idle" });
-  const jobInputRef = useRef<JobInput | null>(null);
-  const jobIdRef = useRef<string | null>(null);
   const mountedRef = useRef(true);
   const pollTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -61,135 +106,61 @@ export function useArtifactManagerJob(port = 8765) {
     }
   }, []);
 
-  const applyManageSync = useCallback(
-    async (result: ResultResponse): Promise<IGOODArtifact[] | null> => {
-      const input = jobInputRef.current;
-      if (input?.type !== "manage") return null;
-
-      // Phase 1: apply lock state changes from job results
-      const account = getActiveAccount(useAccountStore.getState());
-      if (account) {
-        const updated = applyJobResults(
-          account.data,
-          input.payload,
-          result.results
-        );
-        useAccountStore.getState().addOrUpdateAccount(account.id, {
-          data: updated,
-        });
-        console.log(
-          "[manager] Applied lock sync:",
-          result.results.length,
-          "results"
-        );
-      }
-
-      // Phase 2: fetch snapshot but do NOT auto-apply — store for user confirmation
-      if (result.summary.aborted === 0) {
+  const startPolling = useCallback(
+    (jobId: string, input: JobInput, account: AccountState | null) => {
+      stopPolling();
+      let polling = false;
+      const timer = setInterval(async () => {
+        if (polling || !mountedRef.current) return;
+        polling = true;
         try {
-          const snapshot = await fetchArtifacts(port);
-          if (snapshot && mountedRef.current) {
-            console.log(
-              "[manager] Snapshot fetched:",
-              snapshot.length,
-              "artifacts,",
-              snapshot.filter((a) => a.lock).length,
-              "locked"
-            );
-            return snapshot;
+          const status = await pollStatus(port);
+          if (!mountedRef.current || pollTimerRef.current !== timer) return;
+          if (status.state === "idle" || status.jobId !== jobId) {
+            stopPolling();
+            setPhase({ type: "stale" });
+            return;
           }
-          console.log("[manager] No snapshot available");
-        } catch (e) {
-          console.log("[manager] Snapshot fetch failed:", e);
-        }
-      }
-      return null;
-    },
-    [port]
-  );
-
-  const applyEquipSync = useCallback((result: ResultResponse) => {
-    const input = jobInputRef.current;
-    if (input?.type !== "equip") return;
-
-    const account = getActiveAccount(useAccountStore.getState());
-    if (account) {
-      const updated = applyEquipResults(
-        account.data,
-        input.payload,
-        result.results
-      );
-      if (updated === account.data) return;
-      useAccountStore.getState().addOrUpdateAccount(account.id, {
-        data: updated,
-      });
-      console.log(
-        "[manager] Applied equip sync:",
-        result.results.filter((r) => r.status === "success").length,
-        "equipped"
-      );
-    }
-    // No snapshot fetch for equip jobs — the API doesn't produce one
-  }, []);
-
-  const startPolling = useCallback(() => {
-    stopPolling();
-    pollTimerRef.current = setInterval(async () => {
-      if (!mountedRef.current) return;
-      try {
-        const status = await pollStatus(port);
-        if (!mountedRef.current) return;
-
-        if (status.state === "running") {
-          setPhase({
-            type: "running",
-            jobId: status.jobId,
-            completed: status.progress?.completed ?? 0,
-            total: status.progress?.total ?? 0,
-          });
-        } else if (status.state === "completed") {
-          stopPolling();
-
-          const jobId = jobIdRef.current;
-          if (!jobId) {
-            setPhase({ type: "error", message: "Lost job ID" });
+          if (status.state === "running") {
+            setPhase({
+              type: "running",
+              jobId,
+              completed: status.progress?.completed ?? 0,
+              total: status.progress?.total ?? 0,
+            });
             return;
           }
 
           const result = await getResult(jobId, port);
-          if (!mountedRef.current) return;
-
-          const input = jobInputRef.current;
-          let snapshot: IGOODArtifact[] | null = null;
-          if (input?.type === "manage") {
-            snapshot = await applyManageSync(result);
-          } else if (input?.type === "equip") {
-            applyEquipSync(result);
-          }
-
-          setPhase({
-            type: "completed",
-            result,
-            input: input!,
-            snapshot,
-          });
-        } else if (status.state === "idle") {
+          if (!mountedRef.current || pollTimerRef.current !== timer) return;
           stopPolling();
-          setPhase({
-            type: "error",
-            message: "Server returned idle during job execution",
-          });
+
+          const next = await syncJobResult(account, input, result, jobId, port);
+          if (mountedRef.current) setPhase(next);
+        } catch (error) {
+          if (!mountedRef.current) return;
+          // Another job can replace the result between /status and /result.
+          // Retry transient polling errors, but never replay a local write.
+          if (pollTimerRef.current === timer) {
+            if (
+              !(error instanceof ArtifactManagerError && error.status === 404)
+            )
+              return;
+            stopPolling();
+          } else if (pollTimerRef.current !== null) return;
+          setPhase({ type: "stale" });
+        } finally {
+          polling = false;
         }
-      } catch {
-        // Network error during polling — keep polling, server might recover
-      }
-    }, POLL_INTERVAL);
-  }, [stopPolling, port, applyManageSync, applyEquipSync]);
+      }, POLL_INTERVAL);
+      pollTimerRef.current = timer;
+    },
+    [stopPolling, port]
+  );
 
   const submit = useCallback(
     async (input: JobInput) => {
-      jobInputRef.current = input;
-      jobIdRef.current = null;
+      const account = getActiveAccount(useAccountStore.getState());
       setPhase({ type: "submitting" });
 
       try {
@@ -211,9 +182,8 @@ export function useArtifactManagerJob(port = 8765) {
           response = await submitEquipJob(input.payload.request, port);
         }
         if (!mountedRef.current) return;
-        jobIdRef.current = response.jobId;
         setPhase({ type: "submitted", jobId: response.jobId });
-        startPolling();
+        startPolling(response.jobId, input, account);
       } catch (e) {
         if (!mountedRef.current) return;
         const message =
@@ -232,8 +202,6 @@ export function useArtifactManagerJob(port = 8765) {
 
   const reset = useCallback(() => {
     stopPolling();
-    jobInputRef.current = null;
-    jobIdRef.current = null;
     setPhase({ type: "idle" });
   }, [stopPolling]);
 

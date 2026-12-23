@@ -5,6 +5,7 @@ import { useContinuousInventorySync } from "@/hooks/useContinuousInventorySync";
 import type { ContinuousSnapshot } from "@/providers/scanner/companion/client";
 import {
   buildEquipInstructions,
+  buildTriageInstructions,
   toGOODArtifact,
 } from "@/providers/scanner/companion/instructions";
 import type {
@@ -31,7 +32,7 @@ afterEach(() => {
   useAccountStore.getState().clearAccounts();
 });
 
-async function runEquipJob(payload: EquipPayload, result: ResultResponse) {
+function mockJob(result: ResultResponse) {
   const jobId = "job";
   const { summary } = result;
   scannerFetch
@@ -40,6 +41,10 @@ async function runEquipJob(payload: EquipPayload, result: ResultResponse) {
       Response.json({ state: "completed", jobId, summary })
     )
     .mockResolvedValueOnce(Response.json(result));
+}
+
+async function runEquipJob(payload: EquipPayload, result: ResultResponse) {
+  mockJob(result);
   const job = renderHook(() => useArtifactManagerJob());
   await act(() => job.result.current.submit({ type: "equip", payload }));
   await act(async () => vi.advanceTimersToNextTimerAsync());
@@ -55,6 +60,184 @@ async function runEquipJob(payload: EquipPayload, result: ResultResponse) {
     })
   );
 }
+
+function startProfileJob(type: "manage" | "equip") {
+  const flower = createArtifactData({ id: "artifact-0" });
+  const other = createArtifactData({ id: "artifact-1", lock: true });
+  const data = createAccountData({
+    characters: [
+      createCharacterData({ key: "amber", artifacts: { flower: other } }),
+    ],
+    extraArtifacts: [flower],
+  });
+  const store = useAccountStore.getState();
+  store.addOrUpdateAccount(0, { data });
+  store.addOrUpdateAccount(42, {
+    data: createAccountData({
+      characters: [createCharacterData({ key: "amber" })],
+      extraArtifacts: [{ ...flower, level: 4 }],
+    }),
+  });
+  const job = renderHook(() => useArtifactManagerJob());
+  const manage = type === "manage";
+  mockJob({
+    summary: {
+      total: manage ? 2 : 1,
+      success: 1,
+      already_correct: 0,
+      not_found: manage ? 1 : 0,
+      errors: 0,
+      aborted: 0,
+    },
+    results: manage
+      ? [
+          { id: "lock:0", status: "success" },
+          { id: "unlock:0", status: "not_found" },
+        ]
+      : [{ id: "equip:0", status: "success" }],
+  });
+  return {
+    job,
+    submit: () =>
+      job.result.current.submit(
+        manage
+          ? {
+              type: "manage",
+              payload: buildTriageInstructions([flower], [other]),
+            }
+          : {
+              type: "equip",
+              payload: buildEquipInstructions(
+                ["amber"],
+                { amber: { flower } },
+                data
+              ),
+            }
+      ),
+  };
+}
+
+it.each(["manage", "equip"] as const)(
+  "keeps %s results in the submitting profile across a switch and reload",
+  async (type) => {
+    const { job, submit } = startProfileJob(type);
+    const second = useAccountStore.getState().accounts[42];
+    await act(async () => {
+      const submitted = submit();
+      useAccountStore.getState().setActiveAccount(42);
+      await submitted;
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(job.result.current.phase).toMatchObject({
+      type: "completed",
+      snapshot: null,
+    });
+    expect(scannerFetch).toHaveBeenCalledTimes(3);
+    await useAccountStore.persist.rehydrate();
+    const { accounts, activeAccountId } = useAccountStore.getState();
+    expect(activeAccountId).toBe(42);
+    expect(accounts[42]).toEqual(second);
+    const { characters, extraArtifacts } = accounts[0].data;
+    expect(characters[0].artifacts.flower).toMatchObject(
+      type === "manage"
+        ? { id: "artifact-1", lock: true }
+        : { id: "artifact-0", lock: false }
+    );
+    expect(extraArtifacts).toMatchObject([
+      { id: type === "manage" ? "artifact-0" : "artifact-1", lock: true },
+    ]);
+  }
+);
+
+it("stops without requesting results when the scanner switches jobs", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  scannerFetch
+    .mockReset()
+    .mockResolvedValueOnce(
+      Response.json({ state: "completed", jobId: "other" })
+    );
+  await act(async () => vi.advanceTimersByTimeAsync(3000));
+  expect(scannerFetch).toHaveBeenCalledTimes(1);
+  expect(job.result.current.phase.type).toBe("stale");
+  expect(useAccountStore.getState().accounts).toBe(before);
+});
+
+it("stops when the completed job is replaced before its results arrive", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  scannerFetch
+    .mockReset()
+    .mockResolvedValueOnce(Response.json({ state: "completed", jobId: "job" }))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }));
+  await act(async () => vi.advanceTimersByTimeAsync(3000));
+  expect(scannerFetch).toHaveBeenCalledTimes(2);
+  expect(job.result.current.phase.type).toBe("stale");
+  expect(useAccountStore.getState().accounts).toBe(before);
+});
+
+it("only offers the completed job's snapshot for the updated profile", async () => {
+  const { job, submit } = startProfileJob("manage");
+  const artifacts = [toGOODArtifact(createArtifactData({ lock: true }))];
+  scannerFetch.mockResolvedValueOnce(Response.json(artifacts));
+  await act(submit);
+  await act(async () => vi.advanceTimersByTimeAsync(1000));
+  expect(scannerFetch.mock.calls.at(-1)?.[0]).toBe(
+    "http://127.0.0.1:8765/artifacts?jobId=job"
+  );
+  const { phase } = job.result.current;
+  expect(phase).toMatchObject({ type: "completed", snapshot: { artifacts } });
+  if (phase.type === "completed")
+    expect(phase.snapshot?.target).toBe(useAccountStore.getState().accounts[0]);
+});
+
+it("never offers an empty inventory after a successful lock", async () => {
+  const { job, submit } = startProfileJob("manage");
+  scannerFetch.mockResolvedValueOnce(Response.json([]));
+  await act(submit);
+  await act(async () => vi.advanceTimersByTimeAsync(1000));
+  expect(job.result.current.phase).toMatchObject({
+    type: "completed",
+    snapshot: null,
+  });
+  const { data } = useAccountStore.getState().accounts[0];
+  expect(data.extraArtifacts).toMatchObject([{ id: "artifact-0", lock: true }]);
+});
+
+it("drops a full snapshot when the player switches during download", async () => {
+  const { job, submit } = startProfileJob("manage");
+  scannerFetch.mockImplementationOnce(async () => {
+    useAccountStore.getState().setActiveAccount(42);
+    return Response.json([toGOODArtifact(createArtifactData())]);
+  });
+  await act(submit);
+  await act(async () => vi.advanceTimersByTimeAsync(1000));
+  expect(scannerFetch).toHaveBeenCalledTimes(4);
+  expect(job.result.current.phase).toMatchObject({
+    type: "completed",
+    snapshot: null,
+  });
+  const { accounts } = useAccountStore.getState();
+  expect(accounts[0].data.extraArtifacts[0].lock).toBe(true);
+  expect(accounts[42].data.extraArtifacts[0].lock).toBe(false);
+});
+
+it.each(["delete", "replace"] as const)(
+  "ignores late results after profile %s",
+  async (change) => {
+    const { job, submit } = startProfileJob("manage");
+    await act(submit);
+    const store = useAccountStore.getState();
+    if (change === "delete") store.deleteAccount(0);
+    else store.addOrUpdateAccount(0, { data: store.accounts[42].data });
+    const before = useAccountStore.getState().accounts;
+    await act(async () => vi.advanceTimersByTimeAsync(1000));
+    expect(useAccountStore.getState().accounts).toBe(before);
+    expect(job.result.current.phase.type).toBe("stale");
+  }
+);
 
 it("does not rewrite the account when no equip succeeded", async () => {
   const flower = createArtifactData();

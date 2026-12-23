@@ -6,6 +6,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { toast } from "sonner";
 import { ScrollableDialogContent as DialogContent } from "@/components/shared/ScrollableDialogContent";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { AccountState } from "@/domain/game-account/types";
 import { useArtifactManagerConnection } from "@/hooks/useArtifactManagerConnection";
 import type { JobInput } from "@/hooks/useArtifactManagerJob";
 import { useArtifactManagerJob } from "@/hooks/useArtifactManagerJob";
@@ -89,6 +91,7 @@ export function ArtifactManagerDialog({
 
   const { connection } = useArtifactManagerConnection(open, port);
   const { phase, submit, reset } = useArtifactManagerJob(port);
+  const activeAccount = useAccountStore(getActiveAccount);
 
   // Sync port input → port number on blur or enter
   const commitPort = useCallback(() => {
@@ -104,11 +107,14 @@ export function ArtifactManagerDialog({
   useEffect(() => {
     if (!open && phase.type !== "idle") {
       // Only reset if completed or errored — don't reset running jobs
-      if (phase.type === "completed" || phase.type === "error") {
+      if (phase.type === "stale") {
+        toast.warning(t.ui("manager.syncSkipped"));
+        reset();
+      } else if (phase.type === "completed" || phase.type === "error") {
         reset();
       }
     }
-  }, [open, phase.type, reset]);
+  }, [open, phase.type, reset, t]);
 
   const isConnected = connection.status === "connected";
   const isReady =
@@ -159,9 +165,12 @@ export function ArtifactManagerDialog({
     }
   }, [job, submit, managePayload, lockCount, unlockCount, skipUnchangedEquip]);
 
-  const applySnapshot = useCallback((snapshot: IGOODArtifact[]) => {
-    const account = getActiveAccount(useAccountStore.getState());
-    if (account) {
+  const applySnapshot = useCallback(
+    (account: AccountState, snapshot: IGOODArtifact[]) => {
+      if (getActiveAccount(useAccountStore.getState()) !== account) {
+        toast.warning(t.ui("manager.syncSkipped"));
+        return;
+      }
       const { data: updated, artifactIdMap } = rebuildAccountFromSnapshot(
         account.data,
         snapshot
@@ -172,24 +181,30 @@ export function ArtifactManagerDialog({
         artifactIdMap,
       });
       console.log(`Synced ${snapshot.length} artifacts from scanner`);
-    }
-  }, []);
+    },
+    [t]
+  );
 
   const handleFetchAndSync = useCallback(async () => {
+    if (!activeAccount) return;
     try {
       const snapshot = await fetchArtifacts(port);
-      if (!snapshot) {
-        console.warn("No snapshot available (404/503)");
+      if (!snapshot?.length) {
+        console.warn("No artifacts available to sync");
         return;
       }
-      applySnapshot(snapshot);
+      applySnapshot(activeAccount, snapshot);
     } catch (e) {
       console.error("Failed to fetch artifacts:", e);
     }
-  }, [port, applySnapshot]);
+  }, [port, applySnapshot, activeAccount]);
 
   const handleClose = useCallback(() => {
-    if (phase.type === "completed" || phase.type === "error") {
+    if (
+      phase.type === "completed" ||
+      phase.type === "error" ||
+      phase.type === "stale"
+    ) {
       reset();
     }
     onOpenChange(false);
@@ -197,7 +212,7 @@ export function ArtifactManagerDialog({
 
   const handleApplySnapshot = useCallback(() => {
     if (phase.type === "completed" && phase.snapshot) {
-      applySnapshot(phase.snapshot);
+      applySnapshot(phase.snapshot.target, phase.snapshot.artifacts);
     }
     handleClose();
   }, [phase, applySnapshot, handleClose]);
@@ -347,17 +362,25 @@ export function ArtifactManagerDialog({
             <JobResultSummary
               result={phase.result}
               input={phase.input}
-              snapshot={phase.snapshot}
+              snapshot={
+                phase.snapshot && phase.snapshot.target === activeAccount
+                  ? phase.snapshot.artifacts
+                  : null
+              }
               t={t}
               onApplySync={handleApplySnapshot}
               onSkipSync={handleClose}
             />
           )}
 
-          {phase.type === "error" && (
+          {(phase.type === "error" || phase.type === "stale") && (
             <div className="flex items-start gap-3">
               <XCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
-              <p className="text-sm">{phase.message}</p>
+              <p className="text-sm">
+                {phase.type === "stale"
+                  ? t.ui("manager.syncSkipped")
+                  : phase.message}
+              </p>
             </div>
           )}
         </div>
