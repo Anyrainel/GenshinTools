@@ -80,13 +80,18 @@ describe("cloud store adapters", () => {
   });
 
   it("never includes local achievement completion in cloud partitions", () => {
+    useAchievementStore.getState().clearAll();
+    // A valid timestamp can contain the same digits as an achievement ID.
+    useBuildsStore.setState({ updatedAt: 1798100159299 });
+    const before = JSON.stringify(buildLocalBackupPartitions());
+
     useAchievementStore.getState().replaceEarnedIds(0, [81001, 82001]);
-
-    const serialized = JSON.stringify(buildLocalBackupPartitions());
-
-    expect(serialized).not.toContain("achievement");
-    expect(serialized).not.toContain("81001");
-    expect(serialized).not.toContain("82001");
+    expect(useAchievementStore.getState().earnedIdsByProfileId[0]).toEqual([
+      81001, 82001,
+    ]);
+    const after = JSON.stringify(buildLocalBackupPartitions());
+    expect(after).toBe(before);
+    expect(after).not.toMatch(/achievement|earnedIds/i);
   });
 
   it("restores four-star protection for legacy triage settings and round-trips an explicit opt-out", () => {
