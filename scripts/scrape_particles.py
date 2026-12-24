@@ -1,60 +1,9 @@
-#!/usr/bin/env python3
-"""
-Scrape elemental skill particle data from the Genshin Impact Fandom Wiki and
-write the ER calculator's v2 particle schema.
-
-Output: src/generated/combat/energy/particles.fandom.json  (per-source; v2 schema; source="fandom")
-
-Source files and the merge pipeline:
-  - particles.fandom.json  — this script's output
-  - particles.gcsim.json   — from gcsim-particle-extract agents
-  - particles.lunaris.json — from scrape_particles_lunaris.py (raw-event reference,
-                             and this script's fallback for characters Fandom lacks)
-  - particles.json         — production, built by merge_particles_sources.py
-
-The merge script picks gcsim > fandom per-character after human review.
-
-v2 schema per character (see docs/er-calc-particle.md):
-  {
-    "element": "<Element>",
-    "emissionUnknown"?: true,
-    "source": "fandom" | "lunaris" | "gcsim" | "manual",
-    "spawnPoint"?: "Character" | "Enemy" | "Construct",
-    "E"?:        { "particles": Particles, "notes"?: str },
-    "holdE"?:    { "particles": Particles, "notes"?: str },
-    "NA"?:       { "pattern":   Particles[], "notes"?: str },  // Phase 2
-    "periodic"?: { "E"?: { "procs": int, "particles": Particles, "notes"?: str },
-                   "Q"?: { ... } }
-  }
-
-Particles = number | Array<[count, chance]>
-
-Classification (simple E / periodic / multi-hit) mirrors v1's
-src/domain/combat/energy/particleConfig.ts. Keep the PERIODIC_GENERATORS /
-EXPECTED_PERIODIC_PROCS / MULTI_HIT_E_TOTAL dicts below in sync with that
-file until v1 is removed.
-
-Data source: https://genshin-impact.fandom.com/wiki/Energy/Data
-"""
+"""Particle table parsing and site-specific combat rules. HoyoData owns acquisition."""
 
 import json
 import math
 import re
-import sys
-from pathlib import Path
 from typing import TypedDict
-from urllib.request import Request, urlopen
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from beta_files import read_beta_json  # noqa: E402
-
-ROOT = Path(__file__).resolve().parent.parent
-OUT_PATH = ROOT / "src" / "generated" / "combat" / "energy" / "particles.fandom.json"
-
-WIKI_API = (
-    "https://genshin-impact.fandom.com/api.php"
-    "?action=parse&page=Energy/Data&format=json&prop=wikitext"
-)
 
 # ── Classification (mirrors src/domain/combat/energy/particleConfig.ts) ───────────────
 # Characters whose E deploys a periodic particle generator. For these, the
@@ -632,123 +581,9 @@ def build_output(characters: dict) -> dict:
     return output
 
 
-def main():
-    print("Fetching Fandom Wiki Energy/Data page...")
-    req = Request(WIKI_API, headers={"User-Agent": "GenshinTools-ParticleScraper/1.0"})
-    with urlopen(req, timeout=30) as resp:
-        api_data = json.loads(resp.read().decode())
-
-    wikitext = api_data["parse"]["wikitext"]["*"]
-
-    print("Parsing Elemental Skills table...")
-    characters = parse_table(wikitext)
-    print(f"  Parsed {len(characters)} characters from wiki")
-
-    if len(characters) < 50:
-        print(
-            f"WARNING: Only {len(characters)} characters parsed — expected 100+.",
-            file=sys.stderr,
-        )
-
-    output = build_output(characters)
-
-    # Fallback: supplement missing characters from character_stats.json, then
-    # from the Lunaris datamine dump for anyone character_stats has no energy for.
-    lunaris_path = ROOT / "src" / "generated" / "combat" / "energy" / "particles.lunaris.json"
-    lunaris: dict = {}
-    if lunaris_path.exists():
-        lunaris = json.loads(lunaris_path.read_text(encoding="utf-8"))
-
-    char_stats_path = ROOT / "src" / "generated" / "catalog" / "character_stats.json"
-    beta_stats_path = ROOT / "src" / "generated" / "catalog" / "character_beta_stats.json.gz"
-    all_stats = {}
-    for sp in [char_stats_path, beta_stats_path]:
-        if not sp.exists():
-            continue
-        if sp.suffix == ".gz":
-            all_stats.update(read_beta_json(sp))
-        else:
-            with open(sp, encoding="utf-8") as f:
-                all_stats.update(json.load(f))
-
-    # Validate against charInfo
-    char_info_path = ROOT / "src" / "generated" / "catalog" / "characterInfo.ts"
-    # NPC template IDs to exclude from missing check
-    npc_ids = {
-        *[f"manekin_{e}" for e in ("anemo", "cryo", "dendro", "electro", "geo", "hydro", "pyro")],
-        *[f"manekina_{e}" for e in ("anemo", "cryo", "dendro", "electro", "geo", "hydro", "pyro")],
-    }
-    if char_info_path.exists():
-        with open(char_info_path, encoding="utf-8") as f:
-            content = f.read()
-        known_ids = set(re.findall(r"^\s+(\w+):", content, re.MULTILINE))
-        scraped_ids = set(output.keys())
-        missing = known_ids - scraped_ids - npc_ids
-        if missing:
-            print(f"  Characters in charInfo but not in scraped data: {sorted(missing)}")
-            # Fill from character_stats.json energy data (lunaris-derived,
-            # integer-only since character_stats drops the chance field), then
-            # from particles.lunaris.json — which keeps the chance field and is
-            # the only source that covers characters too new for both Fandom and
-            # character_stats. Run scripts/scrape_particles_lunaris.py to refresh it.
-            for cid in sorted(missing):
-                stats_entry = all_stats.get(cid, {})
-                energy_data = stats_entry.get("energy")
-                lunaris_entry = lunaris.get(cid) or {}
-                element = stats_entry.get("element") or lunaris_entry.get("element")
-                entry: dict = {"element": element, "source": "lunaris"}
-                if energy_data:
-                    total = sum(int(e.get("particles", 0)) for e in energy_data)
-                    if cid in PERIODIC_GENERATORS:
-                        procs = EXPECTED_PERIODIC_PROCS.get(cid, 3)
-                        per_proc = max(1, round(total / procs)) if total > 0 else 0
-                        if per_proc > 0:
-                            entry["periodic"] = {
-                                "E": {
-                                    "procs": procs,
-                                    "particles": per_proc,
-                                    "notes": "from character_stats.json (integer, split by procs)",
-                                }
-                            }
-                    elif total > 0:
-                        entry["E"] = {
-                            "particles": total,
-                            "notes": "from character_stats.json (integer)",
-                        }
-                    print(f"    → {cid}: filled from character_stats.json (total={total})")
-                elif lunaris_entry.get("events"):
-                    # character_stats.json has no `energy` for this character
-                    # (typical for just-released / beta ids). The Lunaris dump
-                    # keeps the full per-event distribution, so use it directly.
-                    entry.update(from_lunaris_events(cid, lunaris_entry["events"]))
-                    print(f"    → {cid}: filled from particles.lunaris.json")
-                else:
-                    # Nothing anywhere. Emit a stub so charInfo stays fully
-                    # covered, but say so instead of implying a datamine source.
-                    entry["source"] = "manual"
-                    entry["emissionUnknown"] = True
-                    entry["_unmodeled"] = [
-                        "No particle data in Fandom, character_stats.json or"
-                        " particles.lunaris.json — emission unknown, counts as 0"
-                        " particles until a source publishes it"
-                    ]
-                    print(f"    → {cid}: no particle data, emitting stub")
-                # Both modes share one emission source. Keep hold available as
-                # a distinct timeline action even when it generates the same count.
-                if cid in {"anastasya", "mitya"} and "E" in entry:
-                    entry["holdE"] = {"particles": entry["E"]["particles"]}
-                output[cid] = entry
-
-        extra = scraped_ids - known_ids
-        if extra:
-            print(f"  Characters in scraped data but not in charInfo: {sorted(extra)}")
-
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
-
-    print(f"Wrote {len(output)} characters to {OUT_PATH}")
-
-
 if __name__ == "__main__":
-    main()
+    import sys
+
+    from refresh_game_data import main
+
+    raise SystemExit(main(["--target", "energy", *sys.argv[1:]]))

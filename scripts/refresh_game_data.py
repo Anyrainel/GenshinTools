@@ -2,7 +2,6 @@
 
 import argparse
 import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -10,74 +9,49 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def normalize_export_layout(root: Path) -> None:
-    """Adapt upstream website exports to this repository's architecture."""
-    upstream = root / "src" / "data"
-    generated = root / "src" / "generated"
-    data = generated / "catalog"
-    translations = generated / "translations"
-    destinations = {
-        "i18n-game.ts": translations / "i18n-game.ts",
-        "i18n-beta.ts": translations / "i18n-beta.ts",
-        "charInfo.ts": data / "characterInfo.ts",
-        "characterInfo.ts": data / "characterInfo.ts",
-        "resources.ts": data / "resources.ts",
-        "resources_beta.ts": data / "resources_beta.ts",
-        "enkaIdMap.ts": data / "enkaIdMap.ts",
-    }
-    for name, target in destinations.items():
-        source = upstream / name
-        if source.is_file():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            source.replace(target)
-    game = upstream / "game"
-    if game.is_dir():
-        if not game.resolve().is_relative_to(root.resolve()):
-            raise ValueError("Upstream game export must be inside the website checkout")
-        shutil.copytree(game, data, dirs_exist_ok=True)
-        # Remove only the copied upstream export tree, inside this checkout.
-        shutil.rmtree(game)
-    if upstream.is_dir() and not any(upstream.iterdir()):
-        upstream.rmdir()
-    for name in ("resources.ts", "resources_beta.ts", "characterInfo.ts"):
-        target = data / name
-        if target.is_file():
-            original = target.read_text(encoding="utf-8")
-            adapted = original.replace('from "./types"', 'from "../../domain/models"')
-            adapted = adapted.replace("from './types'", "from '../../domain/models'")
-            adapted = adapted.replace('from "../domain/models"', 'from "../../domain/models"')
-            adapted = adapted.replace("from '../domain/models'", "from '../../domain/models'")
-            if adapted != original:
-                target.write_text(adapted, encoding="utf-8")
+TARGETS = {
+    "released": "genshintools",
+    "preview": "genshin-preview",
+    "energy": "genshin-energy",
+    "details": "genshin-details",
+    "gcsim": "genshin-gcsim",
+}
 
 
 def refresh(
     root: Path,
     hoyodata_root: Path,
     *,
+    target: str = "released",
+    version: str | None = None,
     pull: bool = True,
     cached_sources: bool = False,
     dry_run: bool = False,
 ) -> int:
     if not (hoyodata_root / "src/hoyodata/cli.py").is_file():
         raise ValueError(f"HoyoData checkout not found: {hoyodata_root}; use --hoyodata-root")
-    command = ["uv", "run", "hoyodata", "genshintools", "--website-root", str(root)]
-    if pull and not cached_sources:
+    command = ["uv", "run", "hoyodata", TARGETS[target]]
+    if target != "gcsim":
+        command.extend(["--website-root", str(root)])
+    if target in ("released", "gcsim") and pull and not cached_sources:
         command.append("--pull")
-    if cached_sources:
+    if cached_sources and target != "gcsim":
         command.append("--cached-sources")
+    if version:
+        if target != "preview":
+            raise ValueError("--version is only valid for preview")
+        command.extend(["--version", version])
     if dry_run:
         command.append("--dry-run")
     env = dict(os.environ)
     env.pop("VIRTUAL_ENV", None)
-    result = subprocess.run(command, cwd=hoyodata_root, env=env, check=False).returncode
-    if result == 0 and not dry_run:
-        normalize_export_layout(root)
-    return result
+    return subprocess.run(command, cwd=hoyodata_root, env=env, check=False).returncode
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", help="Use a specific Lunaris preview snapshot")
+    parser.add_argument("--target", choices=TARGETS, default="released")
     parser.add_argument("--hoyodata-root", type=Path, default=ROOT.parent / "HoyoData")
     parser.add_argument("--skip-pull", action="store_true", help="Export the existing raw checkout")
     parser.add_argument("--cached-sources", action="store_true", help="Use cached website sources")
@@ -87,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
         return refresh(
             ROOT,
             args.hoyodata_root.resolve(),
+            target=args.target,
+            version=args.version,
             pull=not args.skip_pull,
             cached_sources=args.cached_sources,
             dry_run=args.dry_run,

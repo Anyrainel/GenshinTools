@@ -1,43 +1,34 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.refresh_game_data import normalize_export_layout
+from scripts.refresh_game_data import refresh
 
 
-class ReferenceLayoutTests(unittest.TestCase):
-    def test_upstream_exports_keep_new_owners_and_canonical_types(self):
+class RefreshTests(unittest.TestCase):
+    def test_dispatch_only_writes_to_selected_checkout(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            data = root / "src" / "data"
-            data.mkdir(parents=True)
-            for name in ("i18n-game.ts", "i18n-beta.ts"):
-                (data / name).write_text("export const names = {};", encoding="utf-8")
-            for name in ("resources.ts", "resources_beta.ts", "charInfo.ts"):
-                (data / name).write_text(
-                    'import type { Model } from "./types";\n', encoding="utf-8"
-                )
-            game = data / "game"
-            game.mkdir()
-            (game / "character_stats.json").write_text('{"a": 1}', encoding="utf-8")
-            (data / "enkaIdMap.ts").write_text("export const statIdMap = {};", encoding="utf-8")
-            normalize_export_layout(root)
-            self.assertFalse(data.exists())
-            catalog = root / "src" / "generated" / "catalog"
-            self.assertEqual((catalog / "character_stats.json").read_text(), '{"a": 1}')
-            self.assertTrue((catalog / "enkaIdMap.ts").is_file())
-            for name in ("i18n-game.ts", "i18n-beta.ts"):
-                self.assertFalse((data / name).exists())
-                self.assertEqual(
-                    (root / "src" / "generated" / "translations" / name).read_text(),
-                    "export const names = {};",
-                )
-            for name in ("resources.ts", "resources_beta.ts", "characterInfo.ts"):
-                self.assertIn('from "../../domain/models"', (catalog / name).read_text())
-            before = (catalog / "resources.ts").stat().st_mtime_ns
-            normalize_export_layout(root)
-            self.assertEqual((catalog / "resources.ts").stat().st_mtime_ns, before)
-
-
-if __name__ == "__main__":
-    unittest.main()
+            entry = root / "src/hoyodata/cli.py"
+            entry.parent.mkdir(parents=True)
+            entry.touch()
+            site = root / "test site"
+            for target, command, options in (
+                ("released", "genshintools", ["--website-root", str(site), "--pull"]),
+                ("energy", "genshin-energy", ["--website-root", str(site)]),
+                ("preview", "genshin-preview", ["--website-root", str(site)]),
+                ("details", "genshin-details", ["--website-root", str(site)]),
+                ("gcsim", "genshin-gcsim", ["--pull"]),
+            ):
+                with self.subTest(target=target), patch("subprocess.run") as run:
+                    run.return_value.returncode = 11
+                    self.assertEqual(refresh(site, root, target=target), 11)
+                    self.assertEqual(
+                        run.call_args.args[0], ["uv", "run", "hoyodata", command, *options]
+                    )
+                    self.assertEqual(run.call_args.kwargs["cwd"], root)
+                    refresh(site, root, target=target, cached_sources=True)
+                    self.assertNotIn("--pull", run.call_args.args[0])
+                    self.assertEqual("--cached-sources" in run.call_args.args[0], target != "gcsim")
+            self.assertFalse(site.exists())

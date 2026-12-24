@@ -9,7 +9,7 @@ Launch parallel worker subagents to extract per-character particle generation da
 
 Fandom (`particles.json`) and Lunaris (`particles.lunaris.json`) remain as-is for cross-validation. This skill produces a third, higher-fidelity reference sourced from gcsim's actual runtime logic (`done` flags, probability rolls, ICD gating, etc.).
 
-> **Prerequisites**: gcsim cloned at `F:/Codes/genshin/gcsim`. Particle-location index built via `uv run --project scripts/pyproject.toml scripts/gcsim_particle_locations.py` → `scripts/out/particle-locations.json`.
+> **Prerequisites**: gcsim synced by HoyoData at `../HoyoData/data/raw/gcsim`. Particle-location index built via `uv run --project scripts/pyproject.toml scripts/gcsim_particle_locations.py` → `scripts/out/particle-locations.json`.
 
 ## Coverage
 

@@ -28,7 +28,6 @@ from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
-GCSIM_REPO = PROJECT_ROOT.parent / "gcsim"
 GCSIM_RELEASE_TAG = "v2.41.1"
 GCSIM_RELEASE_URL = (
     f"https://github.com/genshinsim/gcsim/releases/download/{GCSIM_RELEASE_TAG}"

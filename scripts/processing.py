@@ -10,7 +10,7 @@ from tqdm import tqdm
 
 import fandom
 from halfset_finder import ARTIFACT_SKIP_LIST
-from hoyolab import HoyolabScraper, generate_id
+from hoyolab import generate_id
 from models import (
     ArtifactOutput,
     ArtifactSource,
@@ -69,7 +69,6 @@ def match_items[T: BaseItemSource](
     items_en: Sequence[T],
     items_zh: Sequence[T],
     item_type: Literal["character", "artifact", "weapon", "enemy"] = "character",
-    scraper: HoyolabScraper | None = None,
 ) -> list[MatchedItem[T]]:
     """Match items across languages using entry ID and validate consistency."""
     matched_items: list[MatchedItem[T]] = []
@@ -110,42 +109,8 @@ def match_items[T: BaseItemSource](
                     )
             # Match found
             matched_items.append(MatchedItem(en=item_en, zh=item_zh))
-        elif item_en:
-            tqdm.write(
-                f"{item_type.capitalize()} '{item_en.name}' (ID: {eid}) "
-                "only exists in EN. Attempting to fetch ZH name..."
-            )
-            dummy_zh = item_en.model_copy(deep=True)
-
-            zh_name = None
-            if scraper:
-                zh_name = scraper.fetch_entry_name(item_en.entry_id, "zh-cn")
-
-            dummy_zh.name = zh_name if zh_name else "???"
-
-            if hasattr(dummy_zh, "effects"):
-                dummy_zh.effects = ["???", "???"]  # type: ignore
-            if hasattr(dummy_zh, "effect"):
-                dummy_zh.effect = "???"  # type: ignore
-            matched_items.append(MatchedItem(en=item_en, zh=dummy_zh))
-        elif item_zh:
-            tqdm.write(
-                f"{item_type.capitalize()} '{item_zh.name}' (ID: {eid}) "
-                "only exists in ZH. Attempting to fetch EN name..."
-            )
-            dummy_en = item_zh.model_copy(deep=True)
-
-            en_name = None
-            if scraper:
-                en_name = scraper.fetch_entry_name(item_zh.entry_id, "en-us")
-
-            dummy_en.name = en_name if en_name else "???"
-
-            if hasattr(dummy_en, "effects"):
-                dummy_en.effects = ["???", "???"]  # type: ignore
-            if hasattr(dummy_en, "effect"):
-                dummy_en.effect = "???"  # type: ignore
-            matched_items.append(MatchedItem(en=dummy_en, zh=item_zh))
+        else:
+            raise ValueError(f"Missing bilingual {item_type} entry: {eid}")
 
     return matched_items
 
@@ -239,18 +204,15 @@ def process_characters(
     characters_zh: list[CharacterSource],
     fandom_data: dict[tuple[str, int, str], fandom.CharacterData],
     existing_characters: dict[str, dict[str, Any]],
-    scraper: HoyolabScraper | None = None,
     details: bool = True,
 ) -> tuple[list[CharacterOutput], dict[str, dict[str, str]], list[MatchedItem[CharacterSource]]]:
     if details:
         enriched_characters_en = enrich_character_data_with_fandom(
             characters_en, fandom_data, existing_characters
         )
-        matched_characters = match_items(
-            enriched_characters_en, characters_zh, "character", scraper
-        )
+        matched_characters = match_items(enriched_characters_en, characters_zh, "character")
     else:
-        matched_characters = match_items(characters_en, characters_zh, "character", scraper)
+        matched_characters = match_items(characters_en, characters_zh, "character")
 
     final_characters: list[CharacterOutput] = []
     i18n_chars: dict[str, dict[str, str]] = {}
@@ -339,9 +301,8 @@ def process_characters(
 def process_artifacts(
     artifacts_en: list[ArtifactSource],
     artifacts_zh: list[ArtifactSource],
-    scraper: HoyolabScraper | None = None,
 ) -> tuple[list[ArtifactOutput], dict[str, I18nArtifactData], list[MatchedItem[ArtifactSource]]]:
-    matched_artifacts = match_items(artifacts_en, artifacts_zh, "artifact", scraper)
+    matched_artifacts = match_items(artifacts_en, artifacts_zh, "artifact")
 
     final_artifacts: list[ArtifactOutput] = []
     i18n_artifacts: dict[str, I18nArtifactData] = {}
@@ -386,9 +347,8 @@ def process_weapons(
     weapons_en: list[WeaponSource],
     weapons_zh: list[WeaponSource],
     existing_weapons: dict[str, dict[str, Any]],
-    scraper: HoyolabScraper | None = None,
 ) -> tuple[list[WeaponOutput], dict[str, dict[str, Any]], list[MatchedItem[WeaponSource]]]:
-    matched_weapons = match_items(weapons_en, weapons_zh, "weapon", scraper)
+    matched_weapons = match_items(weapons_en, weapons_zh, "weapon")
 
     final_weapons: list[WeaponOutput] = []
     i18n_weapons: dict[str, dict[str, Any]] = {}
@@ -459,9 +419,8 @@ def process_weapons(
 def process_enemies(
     enemies_en: list[EnemySource],
     enemies_zh: list[EnemySource],
-    scraper: HoyolabScraper | None = None,
 ) -> tuple[list[EnemyOutput], dict[str, dict[str, str]], list[MatchedItem[EnemySource]]]:
-    matched_enemies = match_items(enemies_en, enemies_zh, "enemy", scraper)
+    matched_enemies = match_items(enemies_en, enemies_zh, "enemy")
 
     final_enemies: list[EnemyOutput] = []
     i18n_enemies: dict[str, dict[str, str]] = {}

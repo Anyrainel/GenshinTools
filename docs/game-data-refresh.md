@@ -21,7 +21,7 @@ The sequence is:
 5. Check mapping coverage, character catalog coverage, website assets,
    scheduled boss artwork, and positive finite character/weapon/artifact stats.
 
-If HoYoWiki listings lag behind the formal source, `released_catalog.py` promotes
+If HoYoWiki listings lag behind the formal source, HoyoData promotes
 character/weapon entries only after their full formal
 stats and bilingual records are exported. It verifies the matching released
 Lunaris artwork identity online; cached runs validate the existing image.
@@ -32,7 +32,7 @@ their English release names arrive.
 All wiki generation modes fail on scraping, parsing, and asset-download exceptions;
 there is no permissive mode or optional strict flag. Expected exclusions such as
 unreleased placeholder entries remain exclusions. Detailed wiki/Fandom extraction
-is retained behind `codedump.py --details` for explicit maintenance; routine refreshes
+is retained behind `npm run data:details` for explicit maintenance; routine refreshes
 use HoYoWiki catalogs/names/artwork and HoyoData for detailed game data.
 
 The command stops on failure and exits unsuccessfully. Earlier successful steps
@@ -67,20 +67,23 @@ npm run data:refresh -- --skip-pull
 npm run data:refresh -- --cached-sources
 ```
 
-Use this repository's `npm run data:refresh` entry point. It also normalizes
-upstream website exports into `src/generated/` and updates their canonical type
-imports; running the upstream target directly can recreate obsolete paths.
-The old `reference` target has been removed. `scripts/generate_website_data.py`
-is the internal website-generation stage called by HoyoData; it cannot refresh
-source data by itself. GenshinTools coverage excludes unrelated lore and engine
-constants and still rejects missing required data, mappings, catalogs, or assets.
+The producer stages updates in the target checkout and validates them before
+replacing any website files. The runtime catalog, translations and GOOD
+mappings keep their existing formats and paths.
+
+- `npm run data:gcsim` updates the source index in HoyoData. Review changes in
+  `data/reference/gcsim/source.json` against the indexed Go sources. A match is a
+  review hint, not a particle count. Missing matches do not imply zero particles.
+- `npm run data:energy` refreshes Fandom and Lunaris and merges the local
+  gcsim batch. Without a batch, existing gcsim rows remain intact. No
+  simulator code runs during either command.
+- `npm run data:details` caches optional wiki details in HoyoData.
 
 For a complete update including unreleased previews, finish the released-data
 refresh first, then refresh Lunaris from its live API:
 
 ```powershell
-uv run --project scripts python scripts/lunaris.py
-uv run --project scripts python scripts/gen_char_info.py
+npm run data:preview
 ```
 
 This independently detects the latest Lunaris version and refreshes beta
@@ -91,7 +94,7 @@ accepting an update; missing upstream data must not replace valid cached records
 An empty English effect alone does not identify a placeholder when the Chinese
 source provides the real effect. Retain the available source text without
 inventing a translation, following the beta Chinese-source priority rule.
-Regenerate character metadata afterward so new beta characters receive their
+The command regenerates character metadata afterward so new beta characters receive their
 burst costs and C3/C5 talent-level bonuses in the calculator.
 
 The live scan also checks released character/artifact endpoints for explicit

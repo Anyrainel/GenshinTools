@@ -54,7 +54,7 @@ Use **our** character IDs as keys (see Rule R3), not gcsim's.
 
 1. **Schema reference**: `docs/er-calc-particle.md` — full v2 schema spec. Skim the "Schema Definition", "Particles", and "Character Patterns" sections.
 2. **Location index**: `scripts/out/particle-locations.json` — per-character list of files, functions, and line ranges containing particle logic. Use this to read only the relevant functions, not full files.
-3. **gcsim source**: `F:/Codes/genshin/gcsim/internal/characters/<gcsim_id>/`. Read the functions flagged in the index. If ambiguous, read the full file (`skill.go`, `burst.go`, `cons.go`, `asc.go`) — they're usually under 500 lines.
+3. **gcsim source**: `../HoyoData/data/raw/gcsim/internal/characters/<gcsim_id>/`. Read the functions flagged in the index. If ambiguous, read the full file (`skill.go`, `burst.go`, `cons.go`, `asc.go`) — they're usually under 500 lines.
 
 ---
 
@@ -63,7 +63,7 @@ Use **our** character IDs as keys (see Rule R3), not gcsim's.
 1. Look up `<gcsim_id>` in `particle-locations.json` → get list of files and functions.
 2. Read each flagged function (use `Read` with `offset` and `limit` based on the `lines` range — add ±5 lines of padding for context).
 3. Also read top-level `constants` from each file listed.
-4. If the location index has no entry for this char (e.g., Barbara), emit an empty-particles entry: `{ "element": <known>, "source": "gcsim" }`.
+4. If the index has no entry, read the character source. Flag unresolved emissions for review. Do not infer zero from missing matches.
 5. Apply the rules below to build the v2 entry.
 6. Add to the batch JSON.
 
@@ -75,7 +75,7 @@ After all assigned characters are processed, write the batch file.
 
 ### Input & Output
 
-**R1** — Source of truth is gcsim Go code at `F:/Codes/genshin/gcsim/internal/characters/<gcsim_id>/`. Do not consult `particles.json` or `particles.lunaris.json` — their biases are exactly what we're trying to transcend.
+**R1** — Source of truth is gcsim Go code at `../HoyoData/data/raw/gcsim/internal/characters/<gcsim_id>/`. Do not consult `particles.json` or `particles.lunaris.json` — their biases are exactly what we're trying to transcend.
 
 **R2** — Every entry has `"source": "gcsim"`. Every entry has `"element"` (pull from the `attributes.<Element>` argument to `QueueParticle`; capitalize to match our types, e.g. `Pyro`, `Cryo`, `Hydro`, `Electro`, `Anemo`, `Geo`, `Dendro`).
 

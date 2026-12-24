@@ -1,18 +1,13 @@
-"""Generate GenshinTools website outputs after HoyoData exports source data.
-
-Internal pipeline stage; use npm run data:refresh for the complete export.
-"""
+"""Validate local catalog outputs. Direct calls delegate to the HoyoData producer."""
 
 import argparse
 import json
 import math
-import os
-import subprocess
 import sys
 from pathlib import Path
 
 from mappings import _to_good_key
-from refresh_game_data import normalize_export_layout
+from refresh_game_data import refresh
 from ts_reader import extract_json_from_ts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,74 +108,9 @@ def generate(
     cached_sources: bool = False,
     dry_run: bool = False,
 ) -> int:
-    # Upstream exports retain their own layout. Adapt before generators read
-    # catalogs, not only after the complete refresh has already finished.
-    if not dry_run:
-        normalize_export_layout(root)
-    commands: list[tuple[str, list[str], Path]] = []
-    if not cached_sources:
-        commands.append(
-            (
-                "Refresh website catalogs, artifact half sets, and artwork",
-                [
-                    sys.executable,
-                    str(root / "scripts" / "codedump.py"),
-                    "--character",
-                    "--weapon",
-                    "--artifact",
-                ],
-                root,
-            )
-        )
-    commands.extend(
-        [
-            (
-                "Complete formal-source catalog promotions",
-                [sys.executable, str(root / "scripts" / "released_catalog.py")]
-                + (["--cached-sources"] if cached_sources else []),
-                root,
-            ),
-            (
-                "Rebuild artifact half sets from existing game JSON",
-                [sys.executable, str(root / "scripts" / "codedump.py"), "--half-set"],
-                root,
-            ),
-            (
-                "Regenerate character metadata",
-                [sys.executable, str(root / "scripts" / "gen_char_info.py")],
-                root,
-            ),
-            (
-                "Regenerate Enka stat IDs and GOODScanner mappings",
-                [sys.executable, str(root / "scripts" / "codedump.py"), "--enka", "--good-keys"],
-                root,
-            ),
-            (
-                "Check scheduled boss artwork",
-                ["node", str(root / "scripts" / "dev" / "check-leyline-boss-icons.js")],
-                root,
-            ),
-        ]
+    return refresh(
+        root, root.parent / "HoyoData", pull=False, cached_sources=cached_sources, dry_run=dry_run
     )
-    for label, command, cwd in commands:
-        print(f"\n=== {label} ===", flush=True)
-        if dry_run:
-            print(f"cwd={cwd}\n{subprocess.list2cmdline(command)}", flush=True)
-            continue
-        env = dict(os.environ)
-        if command[0] == "uv":
-            env.pop("VIRTUAL_ENV", None)
-        completed = subprocess.run(command, cwd=cwd, env=env, check=False)
-        if completed.returncode:
-            print(f"Refresh stopped: {label} (exit {completed.returncode})", file=sys.stderr)
-            return completed.returncode
-    if not dry_run:
-        validate_outputs(root)
-        print(
-            "Website generation and coverage checks complete. "
-            "Review the generated diff before publishing."
-        )
-    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

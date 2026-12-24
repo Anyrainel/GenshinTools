@@ -1,60 +1,27 @@
-#!/usr/bin/env python3
-"""
-Orchestrator script for Genshin Impact data scraping and code generation.
-Combines data from Fandom and Hoyolab wikis.
-
-NOTE: Enemy data scraping/emission is disabled. The full enemy table
-(thousands of entries, ~30KB inlined into i18n-game.ts and a parallel
-array in resources.ts) was costing bundle size for ~20 leyline boss
-images that are now mapped explicitly in src/config/game/resourceOverrides.ts.
-Enemy code paths below are commented out rather than removed so we can
-restore them if a future feature actually needs the table.
-"""
+"""Local website serialization, artifact half sets, Enka and scanner mappings."""
 
 import argparse
 import json
 import os
 import re
-import sys
 from collections.abc import Sequence
-from typing import Any, cast
+from typing import Any
 
 from pydantic import BaseModel
-from tqdm import tqdm
 
 import enka
-import fandom
-from mappings import generate_scanner_mappings
-from ts_reader import load_ts_data
-
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
 from halfset_finder import process_artifact_effects
-from hoyolab import HoyolabAssetManager, HoyolabScraper
+from mappings import generate_scanner_mappings
 from models import (
     ArtifactOutput,
-    ArtifactSource,
     CharacterOutput,
-    CharacterSource,
     EffectData,
-    # EnemyOutput,  # enemy disabled
-    # EnemySource,  # enemy disabled
     HalfSet,
     I18nArtifactData,
-    MatchedItem,
     ResourceOutput,
     WeaponOutput,
-    WeaponSource,
 )
-from processing import (
-    SHARED_IMAGE_PREFIXES,
-    process_artifacts,
-    process_characters,
-    # process_enemies,  # enemy disabled
-    process_weapons,
-)
-
-SKIP_EXISTING_IMAGES = True
+from ts_reader import load_ts_data
 
 
 def load_existing_data(project_root: str) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -109,19 +76,9 @@ def write_data(
     elements: list[ResourceOutput],
     weapon_types: list[ResourceOutput],
     i18n_data: dict[str, dict[str, Any]],
-    updated_types: set[str] | None = None,
     details: bool = True,
-    # enemy_data: list[EnemyOutput] | None = None,  # enemy disabled
 ) -> None:
-    """Write processed data to TypeScript files and per-language game JSON.
-
-    Args:
-        updated_types: entity types that were freshly scraped (e.g. {"weapon", "artifact"}).
-            Only these types will have their game JSON files regenerated.
-            If None, all types are written (backwards-compatible full run).
-        details: when False, only lean fields (id, rarity, imagePath) are written
-            to resources.ts.
-    """
+    """Serialize resources and translations. Formal JSON belongs to HoyoData."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.abspath(os.path.join(script_dir, ".."))
     data_dir = os.path.join(project_root, "src", "generated", "catalog")
@@ -137,11 +94,7 @@ def write_data(
         elements,
         weapon_types,
         details=details,
-        # enemy_data=enemy_data or [],  # enemy disabled
     )
-    # NOTE: All game JSON files (weapon_*.json, artifact_*.json, character_*.json)
-    # are now manually maintained. Uncomment to re-enable generation.
-    # _write_game_json(i18n_data, game_dir, updated_types)
     _write_i18n_game_ts(data_dir, i18n_data)
 
 
@@ -170,7 +123,6 @@ def _write_resources_ts(
     elements: Sequence[ResourceOutput],
     weapon_types: Sequence[ResourceOutput],
     details: bool = True,
-    # enemy_data: Sequence[EnemyOutput] = (),  # enemy disabled
 ) -> None:
     """Write src/generated/catalog/resources.ts with all entity arrays.
 
@@ -188,7 +140,6 @@ def _write_resources_ts(
         ("artifacts", "ArtifactSetResource[]", artifact_data, True),
         ("artifactHalfSets", "ArtifactHalfSet[]", half_sets, False),
         ("weapons", "WeaponResource[]", weapon_data, True),
-        # ("enemies", "EnemyResource[]", enemy_data, False),  # enemy disabled
     ]
 
     path = os.path.join(data_dir, "resources.ts")
@@ -263,23 +214,6 @@ def _extract_name(data: Any) -> dict[str, str]:
     return {}
 
 
-def _load_artifact_i18n_models(
-    i18n_artifacts: dict[str, Any],
-) -> dict[str, I18nArtifactData]:
-    """Build I18nArtifactData models from freshly-scraped i18n data.
-
-    Used when artifacts were scraped with --details, so i18n_artifacts contains
-    Pydantic models or full dicts with name+effects.
-    """
-    result: dict[str, I18nArtifactData] = {}
-    for aid, data in i18n_artifacts.items():
-        if isinstance(data, I18nArtifactData):
-            result[aid] = data
-        elif isinstance(data, dict):
-            result[aid] = I18nArtifactData(**data)
-    return result
-
-
 def _load_artifact_data_from_json(
     game_dir: str,
 ) -> tuple[list[str], dict[str, I18nArtifactData]]:
@@ -318,369 +252,40 @@ def _load_artifact_data_from_json(
     return artifact_ids, result
 
 
-def _write_game_json(
-    i18n_data: dict[str, dict[str, Any]],
-    game_dir: str,
-    updated_types: set[str] | None = None,
-) -> None:
-    """Write weapon_*.json and artifact_*.json per language to game_dir.
+def main() -> None:
+    from pathlib import Path
 
-    Only writes JSON files for entity types listed in updated_types.
-    Character name injection always runs (only needs names from i18n).
-    """
-    write_all = updated_types is None
-    weapons_raw = i18n_data.get("weapons", {})
-    artifacts_raw = i18n_data.get("artifacts", {})
-
-    for lang in ("en", "zh"):
-        # ── Weapons ─────────────────────────────────────────────────────
-        if write_all or (updated_types is not None and "weapon" in updated_types):
-            weapon_out: dict[str, dict[str, str]] = {}
-            for wid, wdata in weapons_raw.items():
-                if isinstance(wdata, BaseModel):
-                    d = wdata.model_dump(by_alias=True)
-                else:
-                    d = wdata
-                weapon_out[wid] = {
-                    "name": d.get("name", {}).get(lang, ""),
-                    "effect": d.get("effect", {}).get(lang, ""),
-                }
-            wp = os.path.join(game_dir, f"weapon_{lang}.json")
-            with open(wp, "w", encoding="utf-8") as f:
-                json.dump(weapon_out, f, indent=2, ensure_ascii=False)
-                f.write("\n")
-            print(f"Written {len(weapon_out)} weapons to {wp}")
-
-        # ── Artifacts ───────────────────────────────────────────────────
-        if write_all or (updated_types is not None and "artifact" in updated_types):
-            artifact_out: dict[str, dict[str, str]] = {}
-            for aid, adata in artifacts_raw.items():
-                if isinstance(adata, BaseModel):
-                    d = adata.model_dump(by_alias=True)
-                else:
-                    d = adata
-                effects = d.get("effects", {})
-                if isinstance(effects, dict):
-                    lang_effects = effects.get(lang, [])
-                else:
-                    lang_effects = []
-                artifact_out[aid] = {
-                    "name": d.get("name", {}).get(lang, ""),
-                    "effect2": lang_effects[0] if len(lang_effects) > 0 else "",
-                    "effect4": lang_effects[1] if len(lang_effects) > 1 else "",
-                }
-            ap = os.path.join(game_dir, f"artifact_{lang}.json")
-            with open(ap, "w", encoding="utf-8") as f:
-                json.dump(artifact_out, f, indent=2, ensure_ascii=False)
-                f.write("\n")
-            print(f"Written {len(artifact_out)} artifacts to {ap}")
-
-
-def download_all_images(
-    characters: list[MatchedItem[CharacterSource]],
-    artifacts: list[MatchedItem[ArtifactSource]],
-    weapons: list[MatchedItem[WeaponSource]],
-    elements: list[ResourceOutput] | None = None,
-    weapon_types: list[ResourceOutput] | None = None,
-    # enemies: list[MatchedItem[EnemySource]] | None = None,  # enemy disabled
-) -> None:
-    """Download all character, artifact, element, weapon, and enemy images"""
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.abspath(os.path.join(script_dir, ".."))
-
-    downloaded_shared: set[str] = set()
-    with tqdm(characters, desc="Downloading Characters", unit="img") as pbar:
-        for match in pbar:
-            char = match["en"]
-            # Characters whose element variants share a single portrait
-            shared_base = next(
-                (p.lower() for p in SHARED_IMAGE_PREFIXES if char.name.startswith(p)),
-                None,
-            )
-            if shared_base:
-                if shared_base in downloaded_shared:
-                    continue
-                downloaded_shared.add(shared_base)
-                HoyolabAssetManager.download_character_assets(
-                    char, project_root, override_id=shared_base
-                )
-            else:
-                HoyolabAssetManager.download_character_assets(char, project_root)
-
-    print("Downloading artifact images...")
-
-    with tqdm(
-        artifacts,
-        desc="Downloading Artifacts",
-        unit="set",
-        bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt}",
-    ) as pbar:
-        for match in pbar:
-            art = match["en"]
-            HoyolabAssetManager.download_artifact_assets(art, project_root)
-
-    with tqdm(
-        weapons,
-        desc="Downloading Weapons",
-        unit="img",
-        bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt}",
-    ) as pbar:
-        for match in pbar:
-            weap = match["en"]
-            HoyolabAssetManager.download_weapon_assets(weap, project_root)
-
-    if elements:
-        print("Downloading element images...")
-        for element in elements:
-            HoyolabAssetManager.download_element_asset(element, project_root)
-
-    if weapon_types:
-        print("Downloading weapon type images...")
-        for weapon_type in weapon_types:
-            HoyolabAssetManager.download_weapon_type_asset(weapon_type, project_root)
-
-    # enemy disabled — see banner at top of file.
-    # if enemies:
-    #     with tqdm(
-    #         enemies,
-    #         desc="Downloading Enemies",
-    #         unit="img",
-    #         bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt}",
-    #     ) as pbar:
-    #         for match in pbar:
-    #             enemy = match["en"]
-    #             HoyolabAssetManager.download_enemy_assets(enemy, project_root)
-
-
-def main():
-    parser = argparse.ArgumentParser(description="Genshin Impact Data Scraper")
-    parser.add_argument("--character", action="store_true", help="Update character data")
-    parser.add_argument("--weapon", action="store_true", help="Update weapon data")
-    parser.add_argument("--artifact", action="store_true", help="Update artifact data")
-    # enemy disabled:
-    # parser.add_argument("--enemy", action="store_true", help="Update enemy/monster data")
-    parser.add_argument("--half-set", action="store_true", help="Recompute half sets only")
-    parser.add_argument("--enka", action="store_true", help="Generate Enka ID maps")
-    parser.add_argument("--good-keys", action="store_true", help="Generate GOOD-format keys JSON")
-    parser.add_argument(
-        "--details",
-        action="store_true",
-        default=False,
-        help=(
-            "Scrape detail pages for full data (weapon stats, effects, character regions, etc.). "
-            "When omitted (default), individual entry pages are skipped and only lean fields "
-            "(id, rarity, imagePath) are written to resources.ts."
-        ),
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--half-set", action="store_true")
+    parser.add_argument("--enka", action="store_true")
+    parser.add_argument("--good-keys", action="store_true")
     args = parser.parse_args()
-
-    # Full refresh orchestration has one entry point: npm run data:refresh.
-    # (enemy disabled — see banner at top of file.)
-    if not (
-        args.character
-        or args.weapon
-        or args.artifact
-        # or args.enemy
-        or args.half_set
-        or args.enka
-        or args.good_keys
-    ):
-        if args.details:
-            args.character = args.weapon = args.artifact = args.good_keys = True
-        else:
-            parser.error("Choose a generation mode; for a full refresh run npm run data:refresh")
-
-    print("=== Genshin Impact Data Scraper ===")
-    print(
-        f"Modes: Character={args.character}, Weapon={args.weapon}, "
-        f"Artifact={args.artifact}, Enka={args.enka}, Details={args.details}"
-    )
-    if not args.details:
-        print("  (lean mode: individual entry pages will NOT be visited)")
-
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.abspath(os.path.join(script_dir, ".."))
-
-    # Load existing data
-    existing_resources, existing_i18n = load_existing_data(project_root)
-
-    # Initialize data containers with existing data or defaults
-    character_data = existing_resources.get("characters", [])
-    artifact_data = existing_resources.get("artifacts", [])
-    weapon_data = existing_resources.get("weapons", [])
-    # enemy_data = existing_resources.get("enemies", [])  # enemy disabled
-    half_sets = existing_resources.get("artifactHalfSets", [])
-    elements = existing_resources.get("elementResources", [])
-    weapon_types = existing_resources.get("weaponTypeResources", [])
-
-    # Build ID-keyed lookups for fallback during processing
-    existing_char_map: dict[str, dict[str, Any]] = {
-        c["id"]: c for c in character_data if isinstance(c, dict) and "id" in c
-    }
-    existing_weapon_map: dict[str, dict[str, Any]] = {
-        w["id"]: w for w in weapon_data if isinstance(w, dict) and "id" in w
-    }
-
-    i18n_data: dict[str, dict[str, Any]] = (
-        cast(dict[str, dict[str, Any]], existing_i18n)
-        if existing_i18n
-        else {
-            "characters": {},
-            "artifacts": {},
-            "weapons": {},
-        }
-    )
-
-    # Tracking for downloads
-    matched_chars = []
-    matched_arts = []
-    matched_weaps = []
-    # matched_enemies: list[MatchedItem[EnemySource]] = []  # enemy disabled
-    new_elements = None
-    new_weapon_types = None
-
-    # 1. Scrape Fandom (only when --details is set, needed for weapon type / region / release date)
-    fandom_data: dict = {}
-    if args.character and args.details:
-        print("=== [1/5] Fandom Wiki Data ===")
-        fandom_data = fandom.get_character_data()
-    elif args.character:
-        print("=== [1/5] Fandom Wiki Data (skipped — --details not set) ===")
-
-    if args.character or args.artifact or args.weapon:  # enemy disabled
-        print("=== [2/5] Hoyolab Data ===")
-        with HoyolabScraper() as scraper:
-            if args.character:
-                print("--- Character ---")
-                chars_en = scraper.scrape_characters("en")
-                new_elements, new_weapon_types = scraper.scrape_elements_and_weapons("en")
-                chars_zh = scraper.scrape_characters("zh")
-                c_data, c_i18n, matched_chars = process_characters(
-                    chars_en,
-                    chars_zh,
-                    fandom_data,
-                    existing_char_map,
-                    scraper,
-                    details=args.details,
-                )
-                character_data = c_data
-                i18n_data["characters"] = c_i18n
-                elements = new_elements
-                weapon_types = new_weapon_types
-
-            if args.artifact:
-                print("--- Artifact ---")
-                arts_en = scraper.scrape_artifacts("en")
-                arts_zh = scraper.scrape_artifacts("zh")
-                a_data, a_i18n, matched_arts = process_artifacts(arts_en, arts_zh, scraper)
-                artifact_data = a_data
-                i18n_data["artifacts"] = a_i18n
-
-            if args.weapon:
-                print("--- Weapon ---")
-                weaps_en = scraper.scrape_weapons("en", fetch_details=args.details)
-                weaps_zh = scraper.scrape_weapons("zh", fetch_details=args.details)
-
-                w_data, w_i18n, matched_weaps = process_weapons(
-                    weaps_en, weaps_zh, existing_weapon_map, scraper
-                )
-                weapon_data = w_data
-                i18n_data["weapons"] = w_i18n
-
-            # enemy disabled — see banner at top of file.
-            # if args.enemy:
-            #     print("--- Enemy ---")
-            #     enemies_en = scraper.scrape_enemies("en")
-            #     enemies_zh = scraper.scrape_enemies("zh")
-            #     e_data, e_i18n, matched_enemies = process_enemies(
-            #         enemies_en, enemies_zh, scraper
-            #     )
-            #     enemy_data = e_data
-            #     i18n_data["enemies"] = e_i18n
-
-    # 2.5 Recompute Half Sets (if requested or if artifacts were updated)
-    if args.half_set or args.artifact:
-        print("=== [3/5] Computing Half Sets ===")
-        game_dir = os.path.join(project_root, "src", "generated", "catalog")
-
-        if args.artifact and args.details:
-            # Artifacts freshly scraped with full details — use scraped i18n data
-            artifact_ids = []
-            if artifact_data:
-                if isinstance(artifact_data[0], BaseModel):
-                    artifact_ids = [a.id for a in artifact_data]
-                else:
-                    artifact_ids = [a["id"] for a in artifact_data]  # type: ignore
-            model_i18n_artifacts = _load_artifact_i18n_models(
-                i18n_data.get("artifacts", {}),
-            )
-        else:
-            # Default: read artifact effect text from game JSON files
-            # Use existing resources list order for artifact IDs (not JSON key order)
-            _, model_i18n_artifacts = _load_artifact_data_from_json(game_dir)
-            if artifact_data:
-                if isinstance(artifact_data[0], BaseModel):
-                    artifact_ids = [a.id for a in artifact_data]
-                else:
-                    artifact_ids = [a["id"] for a in artifact_data]  # type: ignore
-            else:
-                artifact_ids = list(model_i18n_artifacts.keys())
-
-        if artifact_ids and model_i18n_artifacts:
-            half_sets, half_sets_i18n = process_artifact_effects(
-                artifact_ids,
-                model_i18n_artifacts,
-            )
-            i18n_data["artifactHalfSets"] = half_sets_i18n
-        else:
-            print("Warning: Skipping half set computation due to missing artifact data")
-
-    # 3. Save Data
-    updated_types: set[str] = set()
-    if args.character:
-        updated_types.add("character")
-    if args.weapon:
-        updated_types.add("weapon")
-    if args.artifact:
-        updated_types.add("artifact")
-    # if args.enemy:  # enemy disabled
-    #     updated_types.add("enemy")
-
-    if updated_types or args.half_set:
+    if not any(vars(args).values()):
+        parser.error("Select a local generation step or run npm run data:refresh")
+    project_root = str(Path(__file__).resolve().parent.parent)
+    if args.half_set:
+        resources, names = load_existing_data(project_root)
+        game = os.path.join(project_root, "src", "generated", "catalog")
+        _, effects = _load_artifact_data_from_json(game)
+        ids = [item["id"] for item in resources["artifacts"]]
+        if not effects or not ids:
+            raise ValueError("Missing artifact data for half sets")
+        half_sets, names["artifactHalfSets"] = process_artifact_effects(ids, effects)
         write_data(
-            character_data,
-            artifact_data,
-            weapon_data,
+            resources["characters"],
+            resources["artifacts"],
+            resources["weapons"],
             half_sets,
-            elements,
-            weapon_types,
-            i18n_data,
-            updated_types or None,
-            details=args.details,
-            # enemy_data=enemy_data,  # enemy disabled
+            resources["elementResources"],
+            resources["weaponTypeResources"],
+            names,
+            details=False,
         )
-
-        # 4. Download Images (only for updated items)
-        print("=== [4/5] Assets ===")
-        download_all_images(
-            matched_chars,
-            matched_arts,
-            matched_weaps,
-            new_elements,
-            new_weapon_types,
-            # enemies=matched_enemies or None,  # enemy disabled
-        )
-
-    # 5. Enka Map Generation
     if args.enka:
-        print("=== [5/5] Enka Map Generation ===")
         enka.run()
-
-    # 6. GOOD Keys JSON
     if args.good_keys:
-        print("=== GOOD Keys JSON ===")
         generate_scanner_mappings(project_root)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
