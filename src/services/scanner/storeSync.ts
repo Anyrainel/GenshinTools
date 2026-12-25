@@ -14,6 +14,18 @@ import type {
 
 const SYNC_STATUSES = new Set(["success", "already_correct"]);
 
+// Distinguish manager-confirmed writes from unrelated manual imports.
+// Object identity expires on replacement and is never persisted.
+const managerUpdates = new WeakSet<AccountData>();
+
+export function rememberManagerUpdate(data: AccountData) {
+  managerUpdates.add(data);
+}
+
+export function isManagerUpdate(data: AccountData) {
+  return managerUpdates.has(data);
+}
+
 function makeStubCharacter(key: string): CharacterData {
   return {
     key,

@@ -34,6 +34,24 @@ export interface SolveInput {
   totalRolls?: number;
 }
 
+/** A generous per-stat ceiling, independent of solver success and OCR rounding. */
+export function hasImpossibleSubstat(input: {
+  rarity: number;
+  substats: SolveInput["substats"];
+}): boolean {
+  const { rarity } = input;
+  if (rarity !== 4 && rarity !== 5) return false;
+  const count = rarity === 5 ? 6 : 5;
+  return SUBSTATS.some((stat) => {
+    const value = input.substats[stat];
+    if (value === undefined) return false;
+    const limit = getRawTiers(stat, rarity)[3] * count;
+    return (
+      !Number.isFinite(value) || value > limit + (isFlatStat(stat) ? 0.5 : 0.05)
+    );
+  });
+}
+
 // ─── Display conversion helpers ───
 
 /** Convert raw JSON decimal to display format (same logic as constants.ts toDisplay) */

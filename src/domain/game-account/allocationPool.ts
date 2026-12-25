@@ -8,6 +8,7 @@
  *
  * The upgrade pass (separate module) is what reasons about upgrade actions.
  */
+import { hasImpossibleSubstat } from "@/domain/build/artifact/solver";
 import { allSlots, type Slot, type Tier } from "@/domain/enums";
 import type {
   AccountData,
@@ -36,7 +37,7 @@ export function collectEligibleArtifacts(
         (artifact): artifact is ArtifactData => !!artifact
       );
     }),
-  ];
+  ].filter((art) => !hasImpossibleSubstat(art));
 }
 
 /**

@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CharacterResource } from "@/domain/models";
+import { useActiveAccountData } from "@/hooks/useActiveAccount";
 import { CharacterBuildView } from "@/pages/builds/CharacterBuildView";
 import { filterAndSortCharacters } from "@/services/catalog/characterFilters";
 import { useBuildsStore } from "@/stores/useBuildsStore";
@@ -84,7 +85,7 @@ vi.mock("@/components/builds/CharacterBuildCard", () => ({
 
 // Mock account hooks
 vi.mock("@/hooks/useActiveAccount", () => ({
-  useActiveAccountData: () => null,
+  useActiveAccountData: vi.fn(() => null),
   useActiveAccountScores: () => ({}),
 }));
 
@@ -196,6 +197,22 @@ describe("CharacterBuildView", () => {
     render(<CharacterBuildView />);
 
     expect(screen.getByText("configure.noChars")).toBeInTheDocument();
+  });
+
+  it("offers to remove the ownership filter when the imported account hides a character", () => {
+    vi.mocked(useActiveAccountData).mockReturnValueOnce({
+      characters: [],
+      extraArtifacts: [],
+      extraWeapons: [],
+    });
+    vi.mocked(filterAndSortCharacters).mockReturnValue([]);
+    render(<CharacterBuildView />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "configure.disableOwned" })
+    );
+    expect(
+      vi.mocked(filterAndSortCharacters).mock.lastCall?.[1].ownedOnly
+    ).toBe(false);
   });
 
   it("shows BuildsEmptyState and no sidebar when no builds exist", () => {

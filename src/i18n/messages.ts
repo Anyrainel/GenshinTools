@@ -229,8 +229,8 @@ export const i18nUiData = {
     },
     stepTwoTitle: { en: "Capture or scan your account", zh: "抓包或扫描账号" },
     stepTwoBody: {
-      en: "Choose Genshin Impact. Start capture before entering the game, or use OCR scanning with the Chinese game client at 16:9.",
-      zh: "选择原神。进入游戏前开始抓包；也可使用中文客户端，在 16:9 画面下扫图。",
+      en: "Choose Genshin Impact and start capture before login. Bilibili and cloud play do not support capture. Try Scanner → OCR with a detectable 16:9 Simplified Chinese game window. OCR takes longer.",
+      zh: "选择原神，登录前开始抓包。B 服、云原神不支持抓包，可尝试「扫描器」OCR 扫图，需能识别 16:9 简体中文游戏窗口，耗时较长。",
     },
     stepThreeTitle: {
       en: "Bring your data into GGArtifact",
@@ -1011,6 +1011,10 @@ export const i18nUiData = {
     weaponImportUnsupportedNote: {
       en: "(note: 1-2* weapons are not supported)",
       zh: "（注：暂不支持 1-2 星武器）",
+    },
+    invalidArtifactNote: {
+      en: "Skipped invalid artifacts. Check the slot, main stat and substat decimal points in the source file.",
+      zh: "已跳过异常圣遗物，请核对原文件中的部位、主词条和副词条小数点。",
     },
     artifactImportUnsupportedNote: {
       en: "(note: 1-3* and unpopular 4* artifacts are not supported)",
@@ -2438,6 +2442,11 @@ export const i18nUiData = {
   },
   configure: {
     noChars: { en: "No characters found", zh: "没有找到角色" },
+    ownedHint: {
+      en: "Only characters from the imported account are shown. Import updated data or turn off the ownership filter.",
+      zh: "当前只显示已导入账号中的角色。新获得的角色请重新导入账号数据，或关闭「仅已拥有」。",
+    },
+    disableOwned: { en: "Include unowned characters", zh: "关闭「仅已拥有」" },
     noCharsDesc: {
       en: "Try adjusting your filters to see more characters",
       zh: "尝试调整您的过滤条件以查看更多角色",
@@ -3440,7 +3449,23 @@ export const i18nUiData = {
       en: "{0} artifacts processed",
       zh: "已处理 {0} 个圣遗物",
     },
-    applied: { en: "Applied", zh: "已成功" },
+    incomplete: {
+      en: "Request incomplete · {0} of {1} confirmed",
+      zh: "请求未完成 · 已确认 {0} / {1} 件",
+    },
+    checkLog: {
+      en: "Check the scanner log and verify the inventory in game before retrying.",
+      zh: "请查看扫描器日志，核对游戏内背包后再重试。",
+    },
+    verifyLocks: {
+      en: "Check locks in game before dismantling. Unlocked artifacts may still be worth keeping.",
+      zh: "分解前请在游戏里逐件核对锁定状态，未锁定的圣遗物也可能需要保留。",
+    },
+    pollingFailed: {
+      en: "Lost contact with the scanner. The task may still be running. Check the scanner before retrying.",
+      zh: "与扫描器失去连接，任务可能仍在运行。请先在扫描器中确认结果，避免重复提交。",
+    },
+    applied: { en: "Applied", zh: "已更改" },
     alreadyCorrect: { en: "Already correct", zh: "已正确" },
     notFound: { en: "Not found", zh: "未找到" },
     errors: { en: "Errors", zh: "错误" },
@@ -3522,8 +3547,8 @@ export const i18nUiData = {
       zh: "{0}个已为正确状态 — 已更新本地数据",
     },
     errorInfo: {
-      en: "{0} failed — unchanged",
-      zh: "{0}个失败 — 未更改",
+      en: "{0} unconfirmed. Verify the result in game.",
+      zh: "{0} 件未确认，请在游戏内核对结果。",
     },
     errorCors: {
       en: "Server is running but the browser is blocking the connection.",

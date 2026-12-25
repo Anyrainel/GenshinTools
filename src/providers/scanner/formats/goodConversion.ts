@@ -7,7 +7,10 @@ import type {
   WeaponData,
 } from "@/domain/models";
 import { artifactsById } from "@/domain/reference/catalog";
-import { solveArtifact } from "../../../domain/build/artifact/solver";
+import {
+  hasImpossibleSubstat,
+  solveArtifact,
+} from "../../../domain/build/artifact/solver";
 import {
   artifactNameMap as artifactMap,
   charNameMap as charMap,
@@ -85,6 +88,7 @@ export interface GOODData {
 export interface ConversionWarning {
   type: "character" | "weapon" | "artifact";
   key: string;
+  reason?: "invalidArtifact";
 }
 
 export interface PresentSections {
@@ -207,6 +211,13 @@ export function convertSingleArtifact(
     }
   }
 
+  const rarity = art.rarity as 4 | 5;
+  if (
+    hasImpossibleSubstat({ rarity, substats }) ||
+    (unactivatedSubstats &&
+      hasImpossibleSubstat({ rarity, substats: unactivatedSubstats }))
+  )
+    return null;
   const solved = solveArtifact({
     rarity: art.rarity as 4 | 5,
     level: art.level,
@@ -426,6 +437,12 @@ export const convertGOODToAccountData = (
           if (!assigned) {
             extraArtifacts.push(artifactData);
           }
+        } else {
+          warnings.push({
+            type: "artifact",
+            key: `${art.setKey} #${artifactIndex + 1}`,
+            reason: "invalidArtifact",
+          });
         }
       } else if (!seenArtifactKeys.has(art.setKey)) {
         // Only add warning if not already seen (deduplicate)

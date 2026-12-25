@@ -134,6 +134,7 @@ export type InstructionStatus =
 export interface InstructionResult {
   id: string;
   status: InstructionStatus;
+  message?: string;
 }
 
 export interface ResultSummary {

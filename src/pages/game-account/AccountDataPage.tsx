@@ -665,7 +665,11 @@ export default function AccountDataPage() {
                           {t.ui("teamComp.artifact")}:
                         </span>{" "}
                         {artifactWarningKeys.join(", ")}{" "}
-                        {t.ui("accountData.artifactImportUnsupportedNote")}
+                        {conversionWarnings.some(
+                          (w) => w.reason === "invalidArtifact"
+                        )
+                          ? t.ui("accountData.invalidArtifactNote")
+                          : t.ui("accountData.artifactImportUnsupportedNote")}
                       </div>
                     )}
                   </div>

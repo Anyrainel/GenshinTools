@@ -11,6 +11,8 @@ import {
   stripIncompleteNewArtifacts,
   swapArtifactWithCharacter,
   updateArtifactStats,
+  updateCharacterStats,
+  updateWeaponStats,
 } from "@/domain/game-account/characterEditor";
 import { concentratedStatRule } from "@/domain/game-account/triage/concentrationValue";
 import type { AccountData, ArtifactData } from "@/domain/models";
@@ -56,6 +58,32 @@ function makeAccountData(overrides: Partial<AccountData> = {}): AccountData {
 }
 
 // ─── stripIncompleteNewArtifacts ─────────────────────────────────────────────
+
+it("steps through 90, 95 and 100 while weapons stop at 90", () => {
+  let data = makeAccountData();
+  data.characters[0].weapon = {
+    id: "w",
+    key: "staff_of_homa",
+    refinement: 1,
+    lock: false,
+    level: 90,
+  };
+  for (const [level, expected] of [
+    [91, 95],
+    [96, 100],
+    [101, 100],
+    [99, 95],
+    [94, 90],
+    [100, 100],
+  ]) {
+    data = updateCharacterStats(data, "hu_tao", { level });
+    expect(data.characters[0].level).toBe(expected);
+  }
+  expect(
+    updateWeaponStats(data, "hu_tao", { level: 100 }).characters[0].weapon
+      ?.level
+  ).toBe(90);
+});
 
 describe("stripIncompleteNewArtifacts", () => {
   it("returns data unchanged when newlyCreatedIds is empty", () => {

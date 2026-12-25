@@ -31,7 +31,15 @@ export function updateCharacterStats(
 
   if (updates.constellation !== undefined)
     char.constellation = updates.constellation;
-  if (updates.level !== undefined) char.level = updates.level;
+  if (updates.level !== undefined && Number.isFinite(updates.level)) {
+    const value = Math.max(1, Math.min(100, Math.trunc(updates.level)));
+    // Above 90 only 95 and 100 exist. Native input arrows move by one.
+    char.level =
+      value <= 90
+        ? value
+        : (value < char.level ? Math.floor(value / 5) : Math.ceil(value / 5)) *
+          5;
+  }
   if (updates.talent !== undefined) char.talent = updates.talent;
 
   return result;
@@ -48,7 +56,8 @@ export function updateWeaponStats(
   const char = findCharByKey(result, charKey);
   if (!char?.weapon) return result;
 
-  if (updates.level !== undefined) char.weapon.level = updates.level;
+  if (updates.level !== undefined && Number.isFinite(updates.level))
+    char.weapon.level = Math.max(1, Math.min(90, Math.trunc(updates.level)));
   if (updates.refinement !== undefined)
     char.weapon.refinement = updates.refinement;
 

@@ -531,7 +531,10 @@ export function WhatsNew({ children }: { children: React.ReactNode }) {
             </SheetTitle>
           </SheetHeader>
 
-          <ScrollArea className="flex-1">
+          <ScrollArea
+            className="min-h-0 flex-1 [&_[data-slot=scroll-area-viewport]]:overscroll-contain"
+            onWheel={(event) => event.stopPropagation()}
+          >
             <div className="px-5 py-4 space-y-6">
               {/* Roadmap — always at the top */}
               {news.roadmap.length > 0 && (

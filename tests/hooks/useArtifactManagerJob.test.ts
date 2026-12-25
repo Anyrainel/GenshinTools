@@ -149,6 +149,18 @@ it.each(["manage", "equip"] as const)(
   }
 );
 
+it("stops polling after repeated disconnects without resubmitting or updating locks", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  scannerFetch.mockReset().mockRejectedValue(new TypeError("offline"));
+  await act(async () => vi.advanceTimersByTimeAsync(6000));
+  expect(scannerFetch).toHaveBeenCalledTimes(3);
+  expect(job.result.current.phase.type).toBe("disconnected");
+  expect(useAccountStore.getState().accounts).toBe(before);
+  scannerFetch.mockReset();
+});
+
 it("stops without requesting results when the scanner switches jobs", async () => {
   const { job, submit } = startProfileJob("manage");
   await act(submit);
@@ -356,6 +368,11 @@ it("applies a partial equip job while an older continuous revision is in flight"
   const afterEquip = account();
   await act(async () => deliver(Response.json({ ...baseline, revision: 4 })));
   expect(sync.result.current.isRequesting).toBe(false);
+  expect(account()).toBe(afterEquip);
+
+  // Polls usually repeat the last revision until the next inventory event.
+  scannerFetch.mockResolvedValueOnce(Response.json(baseline));
+  await act(async () => vi.advanceTimersToNextTimerAsync());
   expect(account()).toBe(afterEquip);
 
   scannerFetch.mockResolvedValueOnce(

@@ -9,6 +9,31 @@ import goodMinimal from "../../fixtures/good-minimal.json";
 import goodSample from "../../fixtures/good-sample.json";
 
 describe("convertGOODToAccountData", () => {
+  it("isolates an impossible crit roll without rescaling the rest of the import", () => {
+    const cup = {
+      ...goodSample.artifacts[0],
+      setKey: "ObsidianCodex",
+      slotKey: "goblet",
+      mainStatKey: "hydro_dmg_",
+      location: "",
+      level: 16,
+    };
+    const result = convertGOODToAccountData({
+      ...goodSample,
+      artifacts: [113, 11.3].map((value) => ({
+        ...cup,
+        substats: [
+          { key: "critRate_", value },
+          { key: "critDMG_", value: 7 },
+        ],
+      })),
+    } as GOODData);
+    expect(result.warnings).toEqual([
+      { type: "artifact", key: "ObsidianCodex #1", reason: "invalidArtifact" },
+    ]);
+    expect(result.data.extraArtifacts).toHaveLength(1);
+    expect(result.data.extraArtifacts[0].substats.cr).toBeCloseTo(11.3, 1);
+  });
   describe("with sample GOOD data", () => {
     const result = convertGOODToAccountData(goodSample as GOODData);
     const data = result.data;
@@ -818,7 +843,7 @@ describe("convertGOODToAccountData", () => {
       expect(art.substats.cd).toBe(21.01);
     });
 
-    it("preserves display values when solver fails", () => {
+    it("preserves in-range display values when solver fails", () => {
       const data = makeGOOD([
         {
           setKey: "CrimsonWitchOfFlames",
@@ -828,7 +853,7 @@ describe("convertGOODToAccountData", () => {
           mainStatKey: "hp",
           location: "",
           lock: false,
-          substats: [{ key: "critRate_", value: 99.9 }],
+          substats: [{ key: "critRate_", value: 9.9 }],
         },
       ]);
 
@@ -836,7 +861,7 @@ describe("convertGOODToAccountData", () => {
       const art = result.data.extraArtifacts[0];
 
       // Should keep original display value
-      expect(art.substats.cr).toBe(99.9);
+      expect(art.substats.cr).toBe(9.9);
     });
   });
 

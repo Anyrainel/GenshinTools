@@ -491,7 +491,7 @@ function OverviewPanel({
               <NumberInput
                 value={char.level}
                 min={1}
-                max={90}
+                max={100}
                 onChange={(v) => onUpdateStats({ level: v })}
                 className="w-16 lg:w-20"
               />

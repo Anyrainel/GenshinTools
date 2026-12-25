@@ -18,6 +18,7 @@ import type { IGOODArtifact } from "@/providers/scanner/formats/goodConversion";
 import {
   applyEquipResults,
   applyJobResults,
+  rememberManagerUpdate,
 } from "@/services/scanner/storeSync";
 import { getActiveAccount, useAccountStore } from "@/stores/useAccountStore";
 
@@ -33,6 +34,7 @@ export type JobPhase =
       snapshot: { target: AccountState; artifacts: IGOODArtifact[] } | null;
     }
   | { type: "stale" }
+  | { type: "disconnected" }
   | { type: "error"; message: string };
 
 export type JobInput =
@@ -63,12 +65,16 @@ async function syncJobResult(
     input.type === "manage"
       ? applyJobResults(account.data, input.payload, result.results)
       : applyEquipResults(account.data, input.payload, result.results);
-  if (data !== account.data) store.addOrUpdateAccount(account.id, { data });
+  if (data !== account.data) {
+    store.addOrUpdateAccount(account.id, { data });
+    rememberManagerUpdate(useAccountStore.getState().accounts[account.id].data);
+  }
 
   // Full replacement still needs confirmation in the original profile.
   const target = getActiveAccount(useAccountStore.getState());
   if (
     input.type !== "manage" ||
+    result.summary.success + result.summary.already_correct === 0 ||
     result.summary.aborted !== 0 ||
     target?.id !== account.id
   )
@@ -110,6 +116,7 @@ export function useArtifactManagerJob(port = 8765) {
     (jobId: string, input: JobInput, account: AccountState | null) => {
       stopPolling();
       let polling = false;
+      let failures = 0;
       const timer = setInterval(async () => {
         if (polling || !mountedRef.current) return;
         polling = true;
@@ -122,6 +129,7 @@ export function useArtifactManagerJob(port = 8765) {
             return;
           }
           if (status.state === "running") {
+            failures = 0;
             setPhase({
               type: "running",
               jobId,
@@ -144,8 +152,12 @@ export function useArtifactManagerJob(port = 8765) {
           if (pollTimerRef.current === timer) {
             if (
               !(error instanceof ArtifactManagerError && error.status === 404)
-            )
+            ) {
+              if (++failures < 3) return;
+              stopPolling();
+              setPhase({ type: "disconnected" });
               return;
+            }
             stopPolling();
           } else if (pollTimerRef.current !== null) return;
           setPhase({ type: "stale" });

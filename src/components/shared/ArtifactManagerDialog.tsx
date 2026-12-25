@@ -110,7 +110,11 @@ export function ArtifactManagerDialog({
       if (phase.type === "stale") {
         toast.warning(t.ui("manager.syncSkipped"));
         reset();
-      } else if (phase.type === "completed" || phase.type === "error") {
+      } else if (
+        phase.type === "completed" ||
+        phase.type === "error" ||
+        phase.type === "disconnected"
+      ) {
         reset();
       }
     }
@@ -203,6 +207,7 @@ export function ArtifactManagerDialog({
     if (
       phase.type === "completed" ||
       phase.type === "error" ||
+      phase.type === "disconnected" ||
       phase.type === "stale"
     ) {
       reset();
@@ -346,7 +351,7 @@ export function ArtifactManagerDialog({
           {phase.type === "running" && (
             <div className="space-y-3">
               <Progress
-                value={(phase.completed / phase.total) * 100}
+                value={phase.total ? (phase.completed / phase.total) * 100 : 0}
                 className="h-2"
               />
               <p className="text-sm text-muted-foreground">
@@ -373,13 +378,17 @@ export function ArtifactManagerDialog({
             />
           )}
 
-          {(phase.type === "error" || phase.type === "stale") && (
+          {(phase.type === "error" ||
+            phase.type === "stale" ||
+            phase.type === "disconnected") && (
             <div className="flex items-start gap-3">
               <XCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
               <p className="text-sm">
                 {phase.type === "stale"
                   ? t.ui("manager.syncSkipped")
-                  : phase.message}
+                  : phase.type === "disconnected"
+                    ? t.ui("manager.pollingFailed")
+                    : phase.message}
               </p>
             </div>
           )}
@@ -418,7 +427,7 @@ export function ArtifactManagerDialog({
   );
 }
 
-function JobResultSummary({
+export function JobResultSummary({
   result,
   input,
   snapshot,
@@ -434,6 +443,19 @@ function JobResultSummary({
   onSkipSync: () => void;
 }) {
   const { summary } = result;
+  const failed = result.results.filter(
+    (r) => r.status !== "success" && r.status !== "already_correct"
+  );
+  const confirmed = summary.success + summary.already_correct;
+  const complete =
+    summary.total > 0 &&
+    confirmed === summary.total &&
+    result.results.length === summary.total &&
+    !failed.length &&
+    !summary.errors &&
+    !summary.not_found &&
+    !summary.aborted;
+  const reason = failed.find((r) => r.message?.trim())?.message?.split("\n")[0];
 
   // Compute analysis for manage jobs
   const analysis: JobAnalysis | null =
@@ -452,18 +474,34 @@ function JobResultSummary({
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <CheckCircle2 className="h-5 w-5 text-green-500" />
+        {complete ? (
+          <CheckCircle2 className="h-5 w-5 text-green-500" />
+        ) : (
+          <XCircle className="h-5 w-5 text-destructive" />
+        )}
         <span className="text-sm font-medium">
-          {t.ui("manager.completed").replace("{0}", String(summary.total))}
+          {complete
+            ? t.format("manager.completed", String(summary.total))
+            : t.format(
+                "manager.incomplete",
+                String(confirmed),
+                String(summary.total)
+              )}
         </span>
       </div>
+      {!complete && (
+        <div role="alert" className="space-y-1 text-sm break-words">
+          <p>{reason || t.ui("manager.checkLog")}</p>
+          {input.type === "manage" && <p>{t.ui("manager.verifyLocks")}</p>}
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-        {summary.success > 0 && (
+        {(summary.success > 0 || !complete) && (
           <SummaryRow
             label={t.ui("manager.applied")}
             count={summary.success}
-            color="text-green-500"
+            color={summary.success ? "text-green-500" : "text-muted-foreground"}
           />
         )}
         {summary.already_correct > 0 && (
@@ -523,24 +561,21 @@ function JobResultSummary({
         </div>
       )}
 
-      {result.results.some(
-        (r) => r.status !== "success" && r.status !== "already_correct"
-      ) && (
+      {failed.length > 0 && (
         <details className="text-xs">
           <summary className="cursor-pointer text-muted-foreground">
             {t.ui("manager.showDetails")}
           </summary>
           <ul className="mt-2 space-y-1 max-h-40 overflow-y-auto">
-            {result.results
-              .filter(
-                (r) => r.status !== "success" && r.status !== "already_correct"
-              )
-              .map((r) => (
-                <li key={r.id} className="text-muted-foreground">
-                  <span className="font-mono">{r.id}</span>:{" "}
-                  {STATUS_LABELS[r.status]}
-                </li>
-              ))}
+            {failed.map((r) => (
+              <li key={r.id} className="text-muted-foreground">
+                <span className="font-mono">{r.id}</span>:{" "}
+                {STATUS_LABELS[r.status]}
+                {r.message && (
+                  <p className="whitespace-pre-wrap break-words">{r.message}</p>
+                )}
+              </li>
+            ))}
           </ul>
         </details>
       )}

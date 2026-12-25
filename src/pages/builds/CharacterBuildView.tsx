@@ -14,6 +14,7 @@ import {
 } from "@/components/builds/CharacterBuildCard";
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import { CharacterFilterSidebar } from "@/components/shared/CharacterFilterSidebar";
+import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/components/ui/useMediaQuery";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { allCharacters, charactersById } from "@/domain/reference/catalog";
@@ -187,8 +188,24 @@ export function CharacterBuildView({
               {t.ui("configure.noChars")}
             </h3>
             <p className="text-muted-foreground">
-              {t.ui("configure.noCharsDesc")}
+              {filters.ownedOnly
+                ? t.ui("configure.ownedHint")
+                : t.ui("configure.noCharsDesc")}
             </p>
+            {filters.ownedOnly && (
+              <Button
+                variant="outline"
+                className="mt-3"
+                onClick={() =>
+                  setCheckboxFilters((current) => ({
+                    ...current,
+                    ownedOnly: false,
+                  }))
+                }
+              >
+                {t.ui("configure.disableOwned")}
+              </Button>
+            )}
           </div>
         </div>
       ) : (
