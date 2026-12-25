@@ -444,6 +444,37 @@ describe("Integration: Account Data Page Flow", () => {
       expect(inventoryHasCW).toBe(true);
     });
 
+    it("keeps non-showcased gear equipped exactly once across UID refreshes", () => {
+      const original = convertGOODToAccountData(goodDataA).data;
+      const before = structuredClone(original);
+      const incoming = convertGOODToAccountData(uidDataB).data;
+      const incomingBefore = structuredClone(incoming);
+      const first = mergeAccountData(original, incoming);
+      const second = mergeAccountData(
+        first.data,
+        convertGOODToAccountData(uidDataB).data
+      );
+
+      for (const { data } of [first, second]) {
+        const held = data.characters.find((c) => c.key === "xingqiu")?.artifacts
+          .flower;
+        expect(held).toMatchObject({
+          setKey: "emblem_of_severed_fate",
+          lock: true,
+        });
+        expect(data.extraArtifacts.map((a) => a.setKey)).toEqual([
+          "crimson_witch_of_flames",
+        ]);
+        const artifacts = [
+          ...data.characters.flatMap((c) => Object.values(c.artifacts)),
+          ...data.extraArtifacts,
+        ];
+        expect(new Set(artifacts.map((a) => a?.id)).size).toBe(3);
+      }
+      expect(original).toEqual(before);
+      expect(incoming).toEqual(incomingBefore);
+    });
+
     // ── 3. UID → GOOD: GOOD wipes everything ──
 
     it("UID → GOOD: GOOD completely replaces UID data", () => {

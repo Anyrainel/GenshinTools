@@ -329,7 +329,27 @@ describe("mergeEnkaImportWithInventory", () => {
     expect(merged).toHaveLength(0);
   });
 
-  it("when newData has no characters, all previously seen artifacts go to inventory", () => {
+  it("retains a displaced copy even when a non-showcased character owns an identical one", () => {
+    const flower = createArtifactData(MOCK_ARTIFACTS.crimsonFlower);
+    const previous = createAccountData({
+      characters: ["hu_tao", "xingqiu"].map((key) => ({
+        ...createCharacterData({ key }),
+        artifacts: { flower: { ...flower, id: key } },
+      })),
+      extraArtifacts: [],
+    });
+    const refreshed = createAccountData({
+      characters: [
+        { ...createCharacterData({ key: "xingqiu" }), artifacts: {} },
+      ],
+      extraArtifacts: [],
+    });
+    expect(mergeEnkaImportWithInventory(previous, refreshed)).toEqual([
+      { ...flower, id: "xingqiu" },
+    ]);
+  });
+
+  it("leaves equipped artifacts in place for an empty showcase", () => {
     const art = createArtifactData(MOCK_ARTIFACTS.crimsonFlower);
     const previous = createAccountData({
       characters: [
@@ -345,8 +365,7 @@ describe("mergeEnkaImportWithInventory", () => {
       extraArtifacts: [],
     });
     const merged = mergeEnkaImportWithInventory(previous, newData);
-    expect(merged).toHaveLength(1);
-    expect(artifactFingerprint(merged[0]!)).toBe(artifactFingerprint(art));
+    expect(merged).toHaveLength(0);
   });
 
   it("previous with only extraArtifacts and newData with different equips leaves inventory unchanged", () => {
