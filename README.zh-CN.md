@@ -1,118 +1,62 @@
-# GGArtifact
-
-[English](README.md) | **简体中文**
-
 <div align="center">
 
-### 用你的原神账号数据管理圣遗物、优化队伍伤害、追踪角色练度。
+<img src="public/apple-touch-icon.png" width="84" alt="">
 
-[打开 GGArtifact](https://ggartifact.com)
+# GGArtifact
+
+简体中文 · [English](README.md)
+
+**先翻翻背包，再决定今天的树脂花在哪。**
+
+[打开 GGArtifact](https://ggartifact.com) · [配圣遗物](https://ggartifact.com/artifact-filter/configure) · [比较队伍伤害](https://ggartifact.com/team-comp/analysis)
 
 </div>
 
----
+一只散件杯、一个替换下来的头，还有那朵差点被当成狗粮的花。GGArtifact 帮你看看《原神》里哪些圣遗物值得留，怎么分给常用角色更合适。
 
-## 它能做什么
+## 先试着换一件
 
-- **管理圣遗物**：根据仓库和配装目标生成自动锁定、解锁、保留、强化和合成候选。
-- **优化队伍伤害**：给定队伍和完整仓库，找出更适合该队伍伤害目标的圣遗物分配。
-- **评估角色练度**：给当前配装评分，查看配装缺口，并判断哪些角色还需要更好的部件。
-- **计算游戏内过滤器**：把角色配装目标转化为圣遗物套装和部位过滤规则。
-- **推演配装选择**：在明确假设下比较武器、圣遗物分配、命座和精炼变化。
-- **制作可分享榜单**：维护角色、武器和圣遗物榜单，并导出图片或 JSON。
-- **快速查资料**：在应用内浏览内置角色、武器、圣遗物套装和地脉首领资料。
+1. 打开[角色页](https://ggartifact.com/account-data/characters)，用 UID 从 Enka 导入公开展示的角色。想把没人穿的圣遗物也算进去，就用 [GGScanner](https://ggartifact.com/download-scanner) 导出的 GOOD 文件。
+2. 在[角色优先级](https://ggartifact.com/tier-list/characters)里把常用角色往前排，再去[配装设置](https://ggartifact.com/artifact-filter/configure)选好套装、主词条和副词条权重。
+3. 到[队伍分析](https://ggartifact.com/team-comp/analysis)比较当前配装和优化后的方案。记得看看敌人、增益和元素反应的设置，是不是和你平时的打法一致。
 
-## 从这里开始
+## 今天想解决哪件事？
 
-- **导入账号数据**：支持 GOOD JSON、GGScannerOCR / GGScanner、Enka UID，或 HoYoLAB / 米游社。
-- **设置角色优先级**：在榜单里排好角色优先级，让账号推荐知道哪些配装更重要。
-- **查看角色配装**：在账号数据里查看评分、配装缺口和提分建议。
-- **优化一个队伍**：在队伍伤害里从你的仓库中寻找更高伤害的圣遗物分配。
+| 你的问题 | 可以试试 |
+| --- | --- |
+| 背包又满了，哪些该留？ | [圣遗物整理](https://ggartifact.com/account-data/triage)会给出保留、加锁和解锁建议。用扫描器应用前，请先核对清单。 |
+| 定轨一个沙，还是给这个头用启圣之尘？ | 先看[配装评估](https://ggartifact.com/account-data/evaluation)里哪个部位最缺，再去[资源规划](https://ggartifact.com/account-data/resources)比较祝圣之霜和启圣之尘的用法。 |
+| 下次刷本要留意哪些词条？ | 从配装生成[套装和部位筛选规则](https://ggartifact.com/artifact-filter/filters)，也可以用[自动调权](https://ggartifact.com/artifact-filter/weights)估算副词条对这支队伍的收益。 |
+| 换武器还是补命座？ | 在[队伍分析](https://ggartifact.com/team-comp/analysis)里比较武器、精炼和命座的收益，把心仪的[配装方案](https://ggartifact.com/team-comp/loadouts)保存下来。 |
 
-## 工具
+**只想查资料？** 不导入账号也能查[角色天赋](https://ggartifact.com/archive/characters)、[套装效果](https://ggartifact.com/archive/artifacts)和[成就](https://ggartifact.com/archive/achievements)。
 
-### 账号数据
+**关于账号资料**　Enka 只能看到公开展示的角色和身上装备。米游社和 HoYoLAB 导入需要 Cookie，请勿在反馈中分享。资料主要保存在浏览器里，登录后可以为支持的内容开启云备份。
 
-用导入的账号数据管理圣遗物，并判断哪些角色配装值得优先提升。
+## 一起改进
 
-- 导入 GOOD JSON、Enka UID 数据，或 HoYoLAB / 米游社角色数据。
-- 查看已拥有角色、已装备圣遗物、武器、仓库记录和圣遗物评分。
-- 当来源数据需要修正时，手动编辑角色、武器和圣遗物记录。
-- 按角色优先级分配圣遗物，并估算提分、强化或合成价值。
-- 用当前账号数据评估已配置的圣遗物配装。
-- 规划祝圣精华、祝圣之霜和启圣之尘的使用方向。
-- 生成圣遗物锁定、解锁和保留建议，用于整理仓库。
+[告诉我们你遇到了什么](https://github.com/Anyrainel/GenshinTools/issues)。说说你做了什么、原本期待什么、实际看到了什么。方便的话，请附上平台和版本。截图请遮住 UID 和昵称，别上传账号文件、Cookie、密钥或原始日志。
 
-### 配装
+**想动手修一修？** 下面这段也可以直接交给编程助手。提交前，请自己看一遍改动。
 
-定义圣遗物配装目标，并转化为实际刷本或筛选规则。
+> 先读 [AGENTS.md](AGENTS.md)，核对最新主分支、本地改动、相关 Issue 和已有 PR，保留进行中的工作。一个 PR 可以解决多个问题。请逐项说明谁会受影响、有什么依据、修好后有什么变化。无关的整理留到下次。
+>
+> 补一个小型回归测试或虚构示例。若本机无法复现，请说明判断依据，并在同一环境下对比修改前后的启动、相关操作和一项相邻的常用功能。写清测试环境、结果和没能验证的部分。
+>
+> 用模拟数据检查旧存档和导入文件，在中英文界面核对改动。运行 `npm run check`。把验证结果、剩余风险和可能重叠的工作写进 PR 草稿，交给人复核。发布由维护者负责。
 
-- 配置圣遗物套装、主词条、副词条权重、武器假设和配装可见性。
-- 导入内置配装预设，或将自己的配装配置导出为 JSON。
-- 根据已配置配装计算圣遗物套装和部位过滤器。
-- 使用 AutoTune 从队伍伤害场景推导初始权重。
+<details>
+<summary>在本机运行 · Node.js 24</summary>
 
-### 队伍伤害
-
-建模队伍，并用你的仓库优化队伍伤害。
-
-- 导入队伍预设，或维护自己的队伍列表。
-- 在增益、反应、元素共鸣、敌人假设和公式细节下计算队伍伤害。
-- 从账号仓库里搜索更强的圣遗物分配。
-- 保存并查看冻结的优化结果。
-- 比较命座、精炼等投入变化。
-- 为指定队伍比较武器和圣遗物重分配方案。
-
-### 榜单
-
-维护用于规划和分享的个人排名表。
-
-- 制作角色、武器和圣遗物榜单。
-- 导入预设、编辑条目、筛选榜单，并导出 JSON。
-- 导出榜单图片，便于分享。
-- 将角色优先级作为账号提分推荐的输入之一。
-
-### 图鉴
-
-不用切到其他资料站，也能浏览内置游戏资料。
-
-- 角色技能组、属性、固有天赋、命座和词条说明。
-- 武器属性、特效、稀有度和类型筛选。
-- 圣遗物套装效果和半套过滤。
-- 地脉首领资料，并支持按开放日程默认选择。
-
-## 导入与数据说明
-
-- 完整仓库流程依赖 GOOD 格式导出，或 GGScannerOCR / GGScanner 等配套工具。
-- Enka UID 导入只包含公开展柜角色及其装备。
-- HoYoLAB / 米游社导入需要用户自行提供 Cookie。
-- 应用数据主要保存在浏览器本地；可选账号登录会为受支持的应用数据启用云端备份。
-
-## 本地开发
-
-```bash
-npm install
+~~~sh
+npm ci
 npm run dev
-npm run type-check
-npm run lint
-npm run test
-npm run build
-```
+~~~
 
-常用变体：
+用 `npm run dev:worker` 启动本地 Worker。完整检查还需要 uv 和 Python 3.13。详见[资料更新说明](docs/game-data-refresh.md)。
 
-- `npm run dev:worker` 启动本地 Worker 开发服务器。
-- `npm run depcheck` 检查依赖边界。
-- `npm run regtest` 运行圣遗物生成器回归测试。
-- `npm run check:worker` 运行 Worker 配置、构建、测试和 dry-run 检查。
-
-## 技术栈
-
-- React 19、TypeScript、Vite 7
-- Tailwind CSS、shadcn/ui、Radix primitives、Vaul、Lucide icons
-- Zustand、Immer、persist middleware
-- Cloudflare Workers
+</details>
 
 ---
 
-粉丝自制工具，与 HoYoverse 无关联。
+玩家自制工具，与 HoYoverse 无隶属关系。
