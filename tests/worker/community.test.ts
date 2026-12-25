@@ -10,6 +10,7 @@ import controlsMigration from "../../migrations/0009_feedback_controls.sql?raw";
 import threadMigration from "../../migrations/0010_comment_threads.sql?raw";
 import repliesMigration from "../../migrations/0011_feedback_replies.sql?raw";
 import ticketsMigration from "../../migrations/0012_feedback_tickets.sql?raw";
+import sourcesMigration from "../../migrations/0013_ticket_sources.sql?raw";
 import { handleCommunityRequest } from "../../worker/community";
 import { maskFeedbackEmail } from "../../worker/communityAuthor";
 import { handleFeedbackRequest } from "../../worker/feedback";
@@ -26,6 +27,7 @@ beforeAll(async () => {
     threadMigration,
     repliesMigration,
     ticketsMigration,
+    sourcesMigration.slice(0, sourcesMigration.indexOf("CREATE TRIGGER")),
   ]) {
     for (const sql of schema
       .replace(/^--.*$/gm, "")
@@ -41,6 +43,9 @@ beforeAll(async () => {
     .filter((sql) => sql.trim()))
     await env.BACKUP_DB.prepare(sql).run();
   await env.BACKUP_DB.prepare(controlsMigration.slice(triggerStart)).run();
+  await env.BACKUP_DB.prepare(
+    sourcesMigration.slice(sourcesMigration.indexOf("CREATE TRIGGER"))
+  ).run();
 });
 
 beforeEach(async () => {
@@ -94,11 +99,29 @@ describe("Public community API with migrated D1", () => {
       )
       .run();
     const url = new URL("https://example.com/api/feedback/v1/submissions");
+    const saved = await db
+      .prepare(
+        "INSERT INTO maintenance_plan (source_id, part, game, priority, topic, status, next_step, revision, updated_at) VALUES ('hidden', 1, 'GI', 2, 'Internal topic', 'resolved', 'Private assessment', 1, 180) RETURNING part,revision"
+      )
+      .first();
+    expect(saved).toEqual({ part: 1, revision: 1 });
     await db
       .prepare(
-        "INSERT INTO feedback_tickets (feedback_id, part, priority, topic, status, next_step, updated_at) VALUES ('hidden', 1, 2, 'Internal topic', 'resolved', 'Private assessment', 180)"
+        "INSERT INTO maintenance_origins VALUES ('origin_sample','discord','GI',181,'Private origin')"
       )
       .run();
+    await db
+      .prepare(
+        "INSERT INTO maintenance_links (origin_id,part,work_id) SELECT 'origin_sample',1,work_id FROM maintenance_plan WHERE source_id='hidden'"
+      )
+      .run();
+    expect(
+      await db
+        .prepare(
+          "SELECT count(*) AS n FROM maintenance_plan WHERE topic='Internal topic'"
+        )
+        .first("n")
+    ).toBe(2);
     await db
       .prepare(
         "INSERT INTO feedback_replies (feedback_id, body, created_at) VALUES ('hidden', 'Resolved', 200)"
@@ -157,6 +180,7 @@ describe("Public community API with migrated D1", () => {
     expect(JSON.stringify(own)).not.toContain("secret@example.com");
     expect(JSON.stringify(own)).not.toContain("social-user");
     expect(JSON.stringify(own)).not.toContain("Private assessment");
+    expect(JSON.stringify(own)).not.toContain("Private origin");
     expect(
       (await mutate("visibility", { public: true }, "other-token")).status
     ).toBe(404);
@@ -168,6 +192,7 @@ describe("Public community API with migrated D1", () => {
     expect((await read()).items).toHaveLength(1);
     expect((await read()).items[0].isOwner).toBe(false);
     expect(JSON.stringify(await read())).not.toContain("Internal topic");
+    expect(JSON.stringify(await read())).not.toContain("Private origin");
     expect((await read()).items[0].reply).toEqual({
       body: "Resolved",
       createdAt: 200,
