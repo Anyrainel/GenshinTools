@@ -1,118 +1,62 @@
-# GGArtifact
-
-**English** | [简体中文](README.zh-CN.md)
-
 <div align="center">
 
-### Manage artifacts, optimize team damage, and track build progress from your Genshin Impact account data.
+<img src="public/apple-touch-icon.png" width="84" alt="">
 
-[Open GGArtifact](https://ggartifact.com)
+# GGArtifact
+
+English · [简体中文](README.zh-CN.md)
+
+**Before you spend more Resin, see what’s already in your bag.**
+
+[Open GGArtifact](https://ggartifact.com) · [Plan a build](https://ggartifact.com/artifact-filter/configure) · [Compare a team](https://ggartifact.com/team-comp/analysis)
 
 </div>
 
----
+An off-set goblet, a spare circlet, a flower you almost fed away. GGArtifact helps you decide which artifacts to keep and how to share them across your **Genshin Impact** roster.
 
-## What You Can Do
+## Try one swap
 
-- **Manage artifacts**: auto lock, unlock, keep, upgrade, and craft candidates from your inventory and build targets.
-- **Optimize team damage**: give a team the full inventory and find stronger artifact assignments for its damage target.
-- **Assess build progress**: score current builds, compare gaps, and see which characters still need better pieces.
-- **Compute in-game filters**: convert character build goals into artifact set and slot filter rules.
-- **Theorycraft choices**: compare weapons, artifact assignments, constellations, and refinements with visible assumptions.
-- **Make shareable boards**: build character, weapon, and artifact tier lists, then export images or JSON.
-- **Look up game data fast**: browse bundled characters, weapons, artifact sets, and ley line bosses without leaving the app.
+1. Open [Characters](https://ggartifact.com/account-data/characters) and import a public Enka showcase by UID. To search unequipped pieces too, bring a GOOD JSON export from [GGScanner](https://ggartifact.com/download-scanner).
+2. Pick a favorite in [Character Priority](https://ggartifact.com/tier-list/characters). Set their preferred artifact sets, main stats and substats in [Builds](https://ggartifact.com/artifact-filter/configure).
+3. Take the team into [Team DMG](https://ggartifact.com/team-comp/analysis). Compare the current gear with an optimized assignment. Check the enemy, buffs and reactions before deciding whether the swap is worth it.
 
-## Start Here
+## What are you working on today?
 
-- **Import account data** with GOOD JSON, GGScannerOCR / GGScanner, Enka UID, or HoYoLAB / Miyoushe.
-- **Set character priorities** in Tier List so account recommendations know which builds matter most.
-- **Review character builds** in Account Data when you want scores, build gaps, and upgrade suggestions.
-- **Optimize a team** in Team DMG when you want the best artifact assignment from your inventory.
+| Your next decision | Try this |
+| --- | --- |
+| Which pieces can I safely let go of? | [Artifact Triage](https://ggartifact.com/account-data/triage) suggests what to keep, lock or unlock. Check the list before applying changes with the scanner. |
+| Should I craft a sands or reroll this circlet? | [Build Evaluation](https://ggartifact.com/account-data/evaluation) highlights weak slots. [Resources](https://ggartifact.com/account-data/resources) helps you weigh Sanctifying Elixir and Dust of Enlightenment options. |
+| What should I look for in a domain? | Turn your builds into [set and slot filters](https://ggartifact.com/artifact-filter/filters), or use [AutoTune](https://ggartifact.com/artifact-filter/weights) to estimate which substats help your team. |
+| Would a different weapon help more than a constellation? | Compare weapons, refinements and constellations in [Team DMG](https://ggartifact.com/team-comp/analysis). Save promising [loadouts](https://ggartifact.com/team-comp/loadouts) for later. |
 
-## Tools
+**Just browsing?** Look up [talents](https://ggartifact.com/archive/characters), [set bonuses](https://ggartifact.com/archive/artifacts) or [achievements](https://ggartifact.com/archive/achievements) without importing your account.
 
-### Account Data
+**Your account data** · Enka only sees public showcase gear. HoYoLAB and Miyoushe imports require a cookie. Never share it in a report. The site stores your work in your browser. Optional Cloud Backup covers supported data when signed in.
 
-Use imported account data to manage artifacts and decide which character builds are worth improving next.
+## Helping out
 
-- Import GOOD JSON, Enka UID data, or HoYoLAB / Miyoushe character data.
-- Browse owned characters, equipped artifacts, weapons, inventory records, and artifact scores.
-- Edit imported character, weapon, and artifact records when source data needs correction.
-- Allocate artifacts across character priorities and estimate score-up, upgrade, or craft value.
-- Evaluate configured artifact builds against your current account data.
-- Plan Sanctifying Essence, Sanctifying Elixir, and Dust of Enlightenment spending.
-- Generate artifact lock, unlock, and keep guidance for triage workflows.
+[Found something odd?](https://github.com/Anyrainel/GenshinTools/issues) Tell us what you tried, what you expected and what happened. Include your platform and version if you know them. Crop UIDs and names out of screenshots. Keep account files, cookies, keys and raw logs private.
 
-### Builds
+**Working on a fix?** You can paste this into a coding agent. Please read the changes yourself before submitting.
 
-Define artifact build targets and turn them into practical farming or filtering rules.
+> Read [AGENTS.md](AGENTS.md) first. Check current main, local changes, related issues and open PRs. Preserve work in progress. A PR can fix several problems. For each one, show who is affected, how you verified it and what changes for them. Keep unrelated cleanup separate.
+>
+> Add a small regression test or synthetic example. If you can’t reproduce the original report, explain the evidence and compare startup, the affected task and a nearby everyday task before and after on your system. Record your environment, results and anything you couldn’t check.
+>
+> Test existing saves and imports with synthetic data. Check changed screens in English and Simplified Chinese. Run `npm run check`. Summarize evidence, overlap and remaining risks in a PR draft for human review. Leave releases to the maintainer.
 
-- Configure artifact sets, main stats, substat weights, weapon assumptions, and build visibility.
-- Import curated build presets or export your own build configuration as JSON.
-- Compute artifact set and slot filters from configured builds.
-- Use AutoTune to derive starting weights from team damage context.
+<details>
+<summary>Run locally · Node.js 24</summary>
 
-### Team DMG
-
-Model teams, then optimize their damage against your available inventory.
-
-- Import team presets or maintain your own team list.
-- Calculate team damage with buffs, reactions, resonance, enemy assumptions, and formula detail.
-- Search for stronger artifact assignments from your account inventory.
-- Save and review frozen optimization results.
-- Compare constellation, refinement, and other investment changes.
-- Compare weapon and artifact reassignment options for a selected team.
-
-### Tier List
-
-Maintain personal ranking boards for planning and sharing.
-
-- Build character, weapon, and artifact tier lists.
-- Import presets, edit entries, filter the board, and export JSON.
-- Export tier-list images for sharing.
-- Use character priorities as one input for account-data recommendations.
-
-### Archive
-
-Browse bundled game data without opening another reference site.
-
-- Character kits, stats, passives, constellations, and glossary notes.
-- Weapon stats, passives, rarity, and type filters.
-- Artifact set effects and half-set filtering.
-- Ley line boss data with schedule-aware selection.
-
-## Import And Data Notes
-
-- Full inventory workflows depend on GOOD-format exports or companion tools such as GGScannerOCR / GGScanner.
-- Enka UID import is limited to public showcase characters and their equipment.
-- HoYoLAB / Miyoushe import requires a user-provided cookie.
-- App data is primarily stored in the browser. Optional account sign-in enables Cloud Backup for supported saved app data.
-
-## Local Development
-
-```bash
-npm install
+~~~sh
+npm ci
 npm run dev
-npm run type-check
-npm run lint
-npm run test
-npm run build
-```
+~~~
 
-Useful variants:
+Use `npm run dev:worker` for the local Worker. Full checks also use uv and Python 3.13. See [game data updates](docs/game-data-refresh.md).
 
-- `npm run dev:worker` starts the local Worker dev server.
-- `npm run depcheck` checks dependency boundaries.
-- `npm run regtest` runs artifact generator regression tests.
-- `npm run check:worker` runs Worker config, build, test, and dry-run checks.
-
-## Built With
-
-- React 19, TypeScript, Vite 7
-- Tailwind CSS, shadcn/ui, Radix primitives, Vaul, Lucide icons
-- Zustand with Immer and persist middleware
-- Cloudflare Workers
+</details>
 
 ---
 
-Fan-made tool. Not affiliated with HoYoverse.
+Made by fans. Unaffiliated with HoYoverse.

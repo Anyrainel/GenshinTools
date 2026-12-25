@@ -39,6 +39,38 @@ vi.mock("@/components/layout/AccountFeedbackDialog", () => ({
 }));
 
 describe("Public feedback route", () => {
+  it("shows a plain text team reply only under its original feedback", async () => {
+    const post = { rating: 5, createdAt: 1000, isPublic: true, upvotes: 1 };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({
+          items: [
+            { ...post, id: "one", suggestion: "Save filters" },
+            {
+              ...post,
+              id: "two",
+              bugReport: "Missing items",
+              reply: { body: "Fixed <b>items</b>", createdAt: 2000 },
+            },
+          ],
+          nextCursor: null,
+        })
+      )
+    );
+    render(
+      <MemoryRouter>
+        <FeedbackPage />
+      </MemoryRouter>
+    );
+    const reply = await screen.findByText("Fixed <b>items</b>");
+    expect(reply.closest("article")).toHaveTextContent("Missing items");
+    expect(screen.getByText("feedback.teamReply")).toBeVisible();
+    expect(
+      screen.getByText("Save filters").closest("article")
+    ).not.toHaveTextContent("feedback.teamReply");
+  });
+
   it("opens the dialog on request and returns to feedback after login", async () => {
     vi.stubGlobal(
       "fetch",

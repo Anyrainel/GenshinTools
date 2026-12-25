@@ -13,21 +13,27 @@ type FeedbackRow = {
   isOwner: number;
   upvotes: number;
   hasUpvoted: number;
+  replyBody: string | null;
+  repliedAt: number | null;
 };
 
 const SELECT_FEEDBACK = `SELECT f.id, f.rating, f.suggestion,
+  r.body AS replyBody, r.created_at AS repliedAt,
   f.bug_report AS bugReport, f.created_at AS createdAt, f.is_public AS isPublic,
   (SELECT email FROM auth_identities WHERE user_id = f.user_id AND email IS NOT NULL
     ORDER BY updated_at DESC, provider, provider_subject LIMIT 1) AS email,
   f.user_id = ? AS isOwner,
   (SELECT COUNT(*) FROM feedback_votes WHERE feedback_id = f.id) AS upvotes,
   EXISTS(SELECT 1 FROM feedback_votes WHERE feedback_id = f.id AND user_id = ?) AS hasUpvoted
-  FROM feedback_submissions f`;
+  FROM feedback_submissions f
+  LEFT JOIN feedback_replies r ON r.feedback_id = f.id`;
 
 function toFeedback(row: FeedbackRow) {
-  const { email, ...post } = row;
+  const { email, replyBody, repliedAt, ...post } = row;
   return {
     ...post,
+    reply:
+      replyBody === null ? null : { body: replyBody, createdAt: repliedAt },
     authorEmail: maskFeedbackEmail(email),
     isPublic: Boolean(row.isPublic),
     isOwner: Boolean(row.isOwner),

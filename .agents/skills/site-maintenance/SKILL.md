@@ -28,6 +28,8 @@ Read the target's AGENTS.md before editing. Check for both GGScanner and GOODSca
    Have an independent reviewer challenge the proposed outcome and try the existing
    UI first. Prefer making an existing control discoverable over adding another one.
    Defer ambiguous scoring changes or major product decisions with a recommendation.
+   Skip generic comments and unintelligible reports. Do not implement or reply
+   to requests that conflict with the owner's design. Hold unclear cases for the owner.
 
 ## Prove the change
 
@@ -60,7 +62,9 @@ least recently verified Star Rail task. Extend coverage where a test ends too ea
 
 Run each changed repo's required checks and relevant browser flows on the combined
 candidate. Use `npm run check` for sites. Verify that new specs are discovered.
-Commit locally with hooks. Do not push, publish, close feedback or message players.
+Commit locally with hooks. Follow the owner's current delivery permissions.
+Never close or edit feedback, change votes or visibility, or contact players
+outside the narrowly authorized team replies below.
 Keep one short private run note under `feedback-reports/maintenance/` with the
 task, revisions, checks, before/after evidence, reviewer outcome and next blocker.
 
@@ -70,3 +74,57 @@ For blocked or partially addressed IDs use `npm run maintenance -- record <id> d
 to resurface them in a week. Record only after checking the evidence. These receipts
 are local dispositions, separate from release status and the owner's closure list.
 Report only meaningful changes, blockers and decisions, including what remains untested.
+
+## Private tickets
+
+Run `npm run maintenance:tickets -- due` each day. Compare with `list` for
+all posts. New posts appear via a left join, including missed fetches. If a
+new ID lacks a local report, use `npm run maintenance:tickets -- recover <id>`
+to read just that post without changing the incremental cursor.
+Keep private ticket plans in `feedback-reports/maintenance/tickets/<id>.json`.
+Use the original id, game, created (milliseconds) and an items array. Each
+part has its own positive integer part number, topic, priority (1 highest,
+3 lowest), status, nextStep, reviewOn (YYYY-MM-DD, Pacific) and revision.
+Use the same topic for duplicates across posts. Never store identifying
+information or raw feedback in a ticket. Use revision 0 for new parts and
+the current list revision for updates. Run `npm run maintenance:tickets --
+preview <id>` then `npm run maintenance:tickets -- save <id>` and check list.
+An outdated revision must be reviewed, never force-overwritten.
+
+- ready: actionable now. investigate: reproduce or collect missing evidence.
+- planned: scoped next step for later. design: explore a compatible alternative
+  or request the owner's decision. Schedule all four for review.
+- resolved: verified on the released site. declined: explain why a compatible
+  outcome is not feasible or the owner has rejected it. ignored: no actionable
+  content. Use null reviewOn for these three and record the evidence or reason
+  in nextStep. A disposition never authorizes a player message.
+
+## Team replies, including historical feedback
+
+Review the backlog on every run, separately from the one-fix limit. Use
+`npm run maintenance:replies -- queue` after the shared API migration. This
+reads the live reply IDs and covers closed, verified and deferred reports too.
+`history` instead of `queue` is offline and includes already answered posts.
+If intake, live checks or authorization are unavailable, prepare private drafts only.
+
+For each fixed issue or implemented suggestion, verify
+the actual player outcome and that the fix has shipped on the affected site.
+A receipt, a similar symptom or a local commit alone is insufficient. Hold
+partial or ambiguous matches. For declined requests explain why instead.
+Check every concern in a multi-part post. Never reply to ignored posts.
+Never quote logs, private details or contact information, even on a hidden post.
+Write one short, specific plain-text reply in the player's language explaining
+the change. Save a private JSON object in the stable checkout under
+`feedback-reports/maintenance/replies/<id>.json` with the matching queue fields
+`id`, `game`, `created`, plus `body` and private `evidence` of release and verification.
+Inspect `npm run maintenance:replies -- preview <id>` against the original.
+Present each draft privately with its post reference and full text. Wait for
+explicit owner approval of that exact post and wording. Only after approval,
+record approved=true and the approved id, game, created and body plus a nonempty ownerDecision
+reference to the approval in `feedback-reports/maintenance/approvals/<id>.json`.
+Never infer approval from a ticket, draft, release, silence or earlier approval
+of other text. Re-approve any change. Only for individually approved posts use
+`npm run maintenance:replies -- publish <id>`. It checks the target and existing
+reply and verifies the saved text. Recheck the public feed for public posts.
+Never override an existing reply or publish a draft automatically merely because
+it exists. Keep reply evidence private and separate from fix receipts.

@@ -10,8 +10,11 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { pending, record, run } from "./inbox.mjs";
+import { replies } from "./replies.mjs";
+import { tickets } from "./tickets.mjs";
 
 const id = (n) => "feedback_" + n.toString(16).padStart(32, "0");
 const row = (n, game) => ({ id: id(n), createdAtMs: n, game });
@@ -44,6 +47,183 @@ test("preview includes unreviewed history after empty pulls, deduplicates by ID 
   );
   assert.equal(existsSync(join(dir, "maintenance")), false);
 });
+test("reply history includes closed and deferred posts, preview is offline, publish is scoped and idempotent", (t) => {
+  const dir = fixture(t, [row(1, "GI"), row(2, "HSR")]);
+  writeFileSync(
+    join(dir, "closed-feedback.json"),
+    JSON.stringify({ [id(1)]: true })
+  );
+  record(dir, id(2), "deferred");
+  assert.deepEqual(pending(dir), []);
+  const db = new DatabaseSync(":memory:");
+  t.after(() => db.close());
+  db.exec(
+    "CREATE TABLE feedback_submissions (id TEXT PRIMARY KEY, game TEXT, created_at INTEGER)"
+  );
+  db.exec(
+    readFileSync(
+      new URL(
+        "../../../../migrations/0011_feedback_replies.sql",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  );
+  db.prepare("INSERT INTO feedback_submissions VALUES (?, 'HSR', 2)").run(
+    id(2)
+  );
+  db.exec(
+    readFileSync(
+      new URL(
+        "../../../../migrations/0012_feedback_tickets.sql",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  );
+  const options = {
+    machine: "MainPC",
+    dir,
+    query: (sql) => db.prepare(sql).all(),
+  };
+  assert.equal(replies(["queue"], options).length, 2);
+  const folder = join(dir, "maintenance", "replies");
+  mkdirSync(folder);
+  const path = join(folder, id(2) + ".json");
+  const draft = {
+    id: id(2),
+    created: 2,
+    game: "HSR",
+    body: "已修复 'filters'。",
+    evidence: "Verified release",
+  };
+  const save = (changes) =>
+    writeFileSync(path, JSON.stringify({ ...draft, ...changes }));
+  const publish = () => replies(["publish", id(2)], options);
+  for (const invalid of [
+    { game: "GI" },
+    { created: 1 },
+    { body: " " },
+    { body: "a".repeat(281) },
+    { body: "123 456 789" },
+    { evidence: "" },
+  ]) {
+    save(invalid);
+    assert.throws(publish, /Check reply/);
+  }
+  save({});
+  assert.throws(
+    () => replies(["publish", id(2)], { ...options, machine: "other" }),
+    /MainPC/
+  );
+  assert.equal(
+    replies(["preview", id(2)], { ...options, query: assert.fail }).body,
+    draft.body
+  );
+  assert.throws(publish, /ENOENT/);
+  const approvals = join(dir, "maintenance", "approvals");
+  mkdirSync(approvals);
+  const approve = (body, approved = true) =>
+    writeFileSync(
+      join(approvals, id(2) + ".json"),
+      JSON.stringify({
+        ...draft,
+        body,
+        approved,
+        ownerDecision: "Test decision",
+      })
+    );
+  approve(draft.body, false);
+  assert.throws(publish, /approval/);
+  approve(draft.body);
+  assert.throws(publish, /could not be verified/);
+  const plans = join(dir, "maintenance", "tickets");
+  mkdirSync(plans);
+  const plan = (items) =>
+    writeFileSync(
+      join(plans, id(2) + ".json"),
+      JSON.stringify({ id: id(2), created: 2, game: "HSR", items })
+    );
+  const savePlan = () => tickets(["save", id(2)], options);
+  const due = (today) =>
+    tickets(["due"], { ...options, today }).map((t) => t.status);
+  assert.deepEqual(due("2026-01-01"), ["new"]);
+  const open = {
+    part: 1,
+    topic: "Filters",
+    status: "planned",
+    priority: 2,
+    nextStep: "Test persistence",
+    reviewOn: "2026-02-01",
+    revision: 0,
+  };
+  plan([{ ...open, reviewOn: null }]);
+  assert.throws(savePlan, /fields/);
+  plan([open, { ...open, part: 2, topic: "Sort", status: "design" }]);
+  assert.equal(savePlan().length, 2);
+  assert.deepEqual(due("2026-01-31"), []);
+  assert.deepEqual(due("2026-02-01"), ["planned", "design"]);
+  assert.throws(savePlan, /stale/);
+  const fixed = {
+    ...open,
+    revision: 1,
+    status: "resolved",
+    reviewOn: null,
+    nextStep: "Release tested",
+  };
+  plan([fixed]);
+  savePlan();
+  assert.throws(publish, /could not be verified/);
+  plan([
+    {
+      ...fixed,
+      part: 2,
+      topic: "Sort",
+      status: "declined",
+      nextStep: "Incompatible with manual ordering",
+    },
+  ]);
+  savePlan();
+  assert.deepEqual(due("2026-02-01"), ["resolved", "declined"]);
+  assert.equal(publish().alreadyPresent, false);
+  assert.deepEqual(due("2026-02-01"), []);
+  assert.equal(publish().alreadyPresent, true);
+  assert.deepEqual(
+    replies(["queue"], options).map((item) => item.id),
+    [id(1)]
+  );
+  save({ body: "Replacement" });
+  assert.throws(publish, /approval/);
+  approve("Replacement");
+  assert.throws(publish, /differs/);
+  assert.equal(
+    db.prepare("SELECT body FROM feedback_replies").get().body,
+    draft.body
+  );
+  assert.equal(
+    db.prepare("SELECT COUNT(*) AS n FROM feedback_submissions").get().n,
+    1
+  );
+});
+
+test("recover a missed post without copying contact fields or changing the cursor", (t) => {
+  const dir = fixture(t, []);
+  const options = {
+    dir,
+    machine: "MainPC",
+    query: (sql) => {
+      assert.match(sql, /^SELECT id, game/);
+      assert.doesNotMatch(sql, /user_id|email|metadata/);
+      return [{ ...row(3, "HSR"), suggestion: "Test" }];
+    },
+  };
+  assert.throws(() => tickets(["recover", "invalid"], options), /missing/);
+  tickets(["recover", id(3)], options);
+  assert.equal(pending(dir)[0].suggestion, "Test");
+  assert.throws(() => tickets(["recover", id(3)], options), /missing/);
+  assert.equal(existsSync(join(dir, "index.json")), false);
+});
+
 test("older safety reports stay visible on both sites when the inbox is busy", (t) => {
   const dir = fixture(t, [
     row(1, "HSR"),
@@ -124,7 +304,14 @@ test("only real commits for the target can mark a report verified, deferrals exp
   );
   assert.throws(() => record(dir, "../invalid", "deferred"), /pending ID/);
   assert.throws(() => record(dir, id(1), "closed"), /verified/);
-  record(dir, id(1), "verified", sha, 100);
+  const previousDir = process.env.GIT_DIR;
+  try {
+    process.env.GIT_DIR = join(dir, "unrelated-worktree");
+    record(dir, id(1), "verified", sha, 100);
+  } finally {
+    if (previousDir === undefined) delete process.env.GIT_DIR;
+    else process.env.GIT_DIR = previousDir;
+  }
   assert.equal(
     JSON.parse(readFileSync(join(dir, "maintenance", id(1) + ".json"), "utf8"))
       .repo,

@@ -72,6 +72,24 @@ export default function FeedbackPage() {
                   <p className="whitespace-pre-wrap">{item.bugReport}</p>
                 </div>
               )}
+              {item.reply && (
+                <section className="mt-3 space-y-1 rounded-md border-l-2 border-primary bg-muted/50 px-3 py-2">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h2 className="text-sm font-semibold text-primary">
+                      {t.ui("feedback.teamReply")}
+                    </h2>
+                    <time
+                      className="text-xs text-muted-foreground"
+                      dateTime={new Date(item.reply.createdAt).toISOString()}
+                    >
+                      {new Date(item.reply.createdAt).toLocaleString(language)}
+                    </time>
+                  </div>
+                  <p className="whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">
+                    {item.reply.body}
+                  </p>
+                </section>
+              )}
             </>
           )}
         />

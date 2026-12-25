@@ -28,6 +28,24 @@ authors their default vote, with existing authors backfilled by migration `0009`
 Authors may remove their own default vote. Private responses use `no-store` and
 each site's feed resets on login, logout or account changes.
 
+Migration `0011` adds one optional team reply per submission. The feedback
+feed and vote/visibility responses include `reply: { body, createdAt } | null`.
+The join uses the existing post access check. Hiding a post hides its reply
+from other readers, and deleting it cascades to its reply. Both sites render
+plain text. Browser clients have no team-write endpoint. The MainPC maintenance
+command uses the existing operator Wrangler session and only inserts reviewed
+replies. Drafts and verification evidence stay in ignored local reports.
+See the [maintenance workflow](../.agents/skills/site-maintenance/SKILL.md#team-replies-including-historical-feedback).
+
+Migration `0012` adds operator-only tickets in the same D1 database. Each
+submission can have multiple numbered parts. The public Worker never selects
+ticket fields. The operator list starts from submissions so even an unclassified
+post is visible, without inserting a row at submission time. Revision checks
+guard plan updates. Replies require separate per-post approval matching the
+exact text and all parts must be disposed of before insertion. A deletion
+cascades to both tables. The CLI uses the existing operator session, with no
+new public write route, browser credentials or GitHub issue export.
+
 Archive character details use GET/POST
 `/api/community/v1/characters/:characterId/comments?game=GI|HSR`, backed by
 `0007_character_comments.sql` in the same database. Reads are anonymous; writes
