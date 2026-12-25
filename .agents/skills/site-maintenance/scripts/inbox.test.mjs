@@ -81,6 +81,15 @@ test("reply history includes closed and deferred posts, preview is offline, publ
       "utf8"
     )
   );
+  db.exec(
+    readFileSync(
+      new URL(
+        "../../../../migrations/0013_ticket_sources.sql",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  );
   const options = {
     machine: "MainPC",
     dir,
