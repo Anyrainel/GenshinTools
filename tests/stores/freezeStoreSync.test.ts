@@ -12,6 +12,7 @@ import {
   mergePartialAccountData,
 } from "@/services/game-account/mergeAccountData";
 import { rebuildAccountFromSnapshot } from "@/services/scanner/storeSync";
+import { applyAccountImport } from "@/stores/applyAccountImport";
 import { useAccountStore } from "@/stores/useAccountStore";
 import {
   collectAllArtifactIds,
@@ -553,6 +554,51 @@ describe("end-to-end: import pipeline preserves freeze state", () => {
       accounts: {},
       activeAccountId: null,
     });
+  });
+
+  it("keeps reservations on the correct items when a partial showcase shifts IDs", () => {
+    const held = makeArt("artifact-1", "flower", "EmblemOfSeveredFate");
+    const displaced = makeArt("artifact-0");
+    const base = {
+      level: 90,
+      constellation: 0,
+      talent: { auto: 1, skill: 1, burst: 1 },
+    };
+    const existing: AccountData = {
+      characters: [
+        { ...base, key: "Amber", artifacts: { flower: displaced } },
+        { ...base, key: "Lisa", artifacts: { flower: held } },
+      ],
+      extraArtifacts: [],
+      extraWeapons: [],
+    };
+    applyAccountImport({ accountId: 1, data: existing, setAsActive: 1 });
+    setFrozenTeamsForTest(
+      {
+        team1: {
+          frozenCharIds: ["Lisa"],
+          artifactsByChar: { Lisa: makeSlotMap({ flower: held }) },
+        },
+      },
+      { frozenArtifactIds: [displaced.id] }
+    );
+
+    const stored = useAccountStore.getState().accounts[1]!.data;
+    const result = mergeAccountData(stored, {
+      characters: [{ ...base, key: "Amber", artifacts: {} }],
+      extraArtifacts: [],
+      extraWeapons: [],
+    });
+    applyAccountImport({ accountId: 1, ...result });
+    const frozen = useFreezeStore.getState();
+    expect(frozen.frozenTeams.team1.artifactsByChar.Lisa.flower).toEqual({
+      ...held,
+      id: "artifact-0",
+    });
+    expect(frozen.frozenArtifactIds).toEqual(["artifact-1"]);
+    expect(result.data.extraArtifacts).toEqual([
+      { ...displaced, id: "artifact-1" },
+    ]);
   });
 
   it("mergeAccountData + remap preserves frozen artifacts", () => {

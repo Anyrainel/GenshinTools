@@ -1,6 +1,7 @@
 import { artifactFingerprint } from "@/domain/build/artifact/artifactIdentity";
 import type { Slot } from "@/domain/enums";
 import type { AccountData, ArtifactData, CharacterData } from "@/domain/models";
+import { cloneData } from "@/lib/cloneData";
 import { getMaxIds } from "../../domain/game-account/idUtils";
 import { mergeEnkaImportWithInventory } from "../../domain/game-account/mergeEnkaImport";
 import type { PresentSections } from "../../providers/scanner/formats/goodConversion";
@@ -238,9 +239,12 @@ export function mergeRecentArtifactsIntoAccount(
 }
 
 export function mergeAccountData(
-  oldData: AccountData,
-  newData: AccountData
+  existing: AccountData,
+  incoming: AccountData
 ): MergeResult {
+  // Both ID passes write in place. Keep the incoming and stored snapshots intact.
+  const oldData = cloneData(existing);
+  const newData = cloneData(incoming);
   const { maxA, maxW } = getMaxIds(oldData);
   reassignIds(newData, maxA + 1, maxW + 1);
 

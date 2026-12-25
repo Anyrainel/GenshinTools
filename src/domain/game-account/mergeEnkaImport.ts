@@ -1,12 +1,9 @@
-import type { AccountData, ArtifactData } from "@/domain/models";
+import type { AccountData, ArtifactData, CharacterData } from "@/domain/models";
 import { artifactFingerprint } from "../build/artifact/artifactIdentity";
 
-/**
- * Collect all artifacts from an account (equipped on characters + extraArtifacts).
- */
-function collectArtifacts(data: AccountData): ArtifactData[] {
-  const out: ArtifactData[] = [...data.extraArtifacts];
-  for (const char of data.characters) {
+function equippedArtifacts(characters: CharacterData[]): ArtifactData[] {
+  const out: ArtifactData[] = [];
+  for (const char of characters) {
     for (const art of Object.values(char.artifacts)) {
       if (art) out.push(art);
     }
@@ -16,33 +13,33 @@ function collectArtifacts(data: AccountData): ArtifactData[] {
 
 /**
  * Merge inventory for a UID (Enka) import with existing account data.
- * Returns merged extraArtifacts: existing inventory plus any "seen-before" artifacts
- * (previously equipped or in inventory) that are not in the new import's equipped set,
- * without duplicating identical artifacts (by fingerprint).
+ * Keep existing inventory and add only gear displaced by the refreshed characters.
+ * Characters absent from the showcase retain their equipped items.
  * Caller is responsible for merging characters and reassigning ids.
  */
 export function mergeEnkaImportWithInventory(
   previous: AccountData,
   newData: AccountData
 ): ArtifactData[] {
-  const equippedFingerprints = new Set<string>();
-  for (const art of collectArtifacts(newData)) {
-    equippedFingerprints.add(artifactFingerprint(art));
-  }
-
-  const seenBefore = collectArtifacts(previous);
-  const inventoryFingerprints = new Set(
-    previous.extraArtifacts.map(artifactFingerprint)
+  const refreshed = new Set(newData.characters.map((char) => char.key));
+  const replaced = previous.characters.filter((char) =>
+    refreshed.has(char.key)
   );
-  const toAdd: ArtifactData[] = [];
+  const seen = new Set(
+    [
+      ...previous.extraArtifacts,
+      ...newData.extraArtifacts,
+      ...equippedArtifacts(newData.characters),
+    ].map(artifactFingerprint)
+  );
+  const inventory = [...previous.extraArtifacts];
 
-  for (const art of seenBefore) {
+  for (const art of equippedArtifacts(replaced)) {
     const fp = artifactFingerprint(art);
-    if (equippedFingerprints.has(fp)) continue;
-    if (inventoryFingerprints.has(fp)) continue;
-    inventoryFingerprints.add(fp);
-    toAdd.push(art);
+    if (seen.has(fp)) continue;
+    seen.add(fp);
+    inventory.push(art);
   }
 
-  return [...previous.extraArtifacts, ...toAdd];
+  return inventory;
 }
