@@ -44,9 +44,7 @@ function excerpt(value) {
     .slice(0, 600);
 }
 
-export function pending(dir, now = Date.now()) {
-  const closedPath = join(dir, "closed-feedback.json");
-  const closed = existsSync(closedPath) ? read(closedPath) : {};
+export function history(dir) {
   const runs = join(dir, "runs");
   const rows = new Map();
   // Replaying files rather than just the fetch cursor recovers interrupted runs.
@@ -60,11 +58,26 @@ export function pending(dir, now = Date.now()) {
       const game = row.game ?? "GI";
       if (game !== "HSR" && game !== "GI")
         throw new Error("Unknown game in " + name);
-      if (!closed[row.id]) rows.set(row.id, { ...row, game });
+      rows.set(row.id, {
+        id: row.id,
+        game,
+        created: row.createdAtMs,
+        suggestion: excerpt(row.suggestion),
+        bug: excerpt(row.bugReport),
+      });
     }
   }
+  return [...rows.values()].sort(
+    (a, b) => b.created - a.created || a.id.localeCompare(b.id)
+  );
+}
+
+export function pending(dir, now = Date.now()) {
+  const closedPath = join(dir, "closed-feedback.json");
+  const closed = existsSync(closedPath) ? read(closedPath) : {};
   const items = [];
-  for (const row of rows.values()) {
+  for (const row of history(dir)) {
+    if (closed[row.id]) continue;
     const path = join(dir, "maintenance", row.id + ".json");
     if (existsSync(path)) {
       const receipt = read(path);
@@ -75,20 +88,17 @@ export function pending(dir, now = Date.now()) {
       }
       if (now < receipt.at + week) continue;
     }
-    items.push({
-      id: row.id,
-      game: row.game,
-      created: row.createdAtMs,
-      suggestion: excerpt(row.suggestion),
-      bug: excerpt(row.bugReport),
-    });
+    items.push(row);
   }
-  return items.sort(
-    (a, b) => b.created - a.created || a.id.localeCompare(b.id)
-  );
+  return items;
 }
 
 function findCommit(dir, game, commit) {
+  // A linked worktree's hook exports GIT_DIR and index paths for its own
+  // checkout. Resolve each receipt against the target repository instead.
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_"))
+  );
   const site = game === "GI" ? "GenshinTools" : "GGStarRail";
   for (const repo of [site, "GGScanner", "GOODScanner", "HoyoData"]) {
     const cwd =
@@ -104,7 +114,7 @@ function findCommit(dir, game, commit) {
           cwd,
           encoding: "utf8",
           stdio: ["ignore", "pipe", "ignore"],
-          env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
+          env: { ...env, GIT_NO_LAZY_FETCH: "1" },
         }
       ).trim();
       if (sha === commit) return repo;

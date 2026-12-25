@@ -1,4 +1,5 @@
 export interface PublicFeedback {
+  reply?: { body: string; createdAt: number } | null;
   id: string;
   rating: number;
   suggestion: string | null;

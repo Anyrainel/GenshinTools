@@ -8,6 +8,8 @@ import commentSchema from "../../migrations/0007_character_comments.sql?raw";
 import publicMigration from "../../migrations/0008_public_feedback.sql?raw";
 import controlsMigration from "../../migrations/0009_feedback_controls.sql?raw";
 import threadMigration from "../../migrations/0010_comment_threads.sql?raw";
+import repliesMigration from "../../migrations/0011_feedback_replies.sql?raw";
+import ticketsMigration from "../../migrations/0012_feedback_tickets.sql?raw";
 import { handleCommunityRequest } from "../../worker/community";
 import { maskFeedbackEmail } from "../../worker/communityAuthor";
 import { handleFeedbackRequest } from "../../worker/feedback";
@@ -22,6 +24,8 @@ beforeAll(async () => {
     commentSchema,
     publicMigration,
     threadMigration,
+    repliesMigration,
+    ticketsMigration,
   ]) {
     for (const sql of schema
       .replace(/^--.*$/gm, "")
@@ -90,6 +94,23 @@ describe("Public community API with migrated D1", () => {
       )
       .run();
     const url = new URL("https://example.com/api/feedback/v1/submissions");
+    await db
+      .prepare(
+        "INSERT INTO feedback_tickets (feedback_id, part, priority, topic, status, next_step, updated_at) VALUES ('hidden', 1, 2, 'Internal topic', 'resolved', 'Private assessment', 180)"
+      )
+      .run();
+    await db
+      .prepare(
+        "INSERT INTO feedback_replies (feedback_id, body, created_at) VALUES ('hidden', 'Resolved', 200)"
+      )
+      .run();
+    await expect(
+      db
+        .prepare(
+          "INSERT INTO feedback_replies (feedback_id, body, created_at) VALUES ('hidden', 'Overwrite', 300)"
+        )
+        .run()
+    ).rejects.toThrow();
     const read = async (token?: string) =>
       (
         await handleFeedbackRequest(
@@ -121,6 +142,7 @@ describe("Public community API with migrated D1", () => {
     };
     expect((await read()).items).toEqual([]);
     expect((await read("other-token")).items).toEqual([]);
+    expect((await mutate("reply", { body: "Impersonation" })).status).toBe(404);
     const own = await read("social-token");
     expect(own.items[0]).toMatchObject({
       id: "hidden",
@@ -129,10 +151,12 @@ describe("Public community API with migrated D1", () => {
       upvotes: 1,
       hasUpvoted: true,
       authorEmail: "t***r@e***e.com",
+      reply: { body: "Resolved", createdAt: 200 },
     });
     expect(JSON.stringify(own)).not.toContain("traveler@example.com");
     expect(JSON.stringify(own)).not.toContain("secret@example.com");
     expect(JSON.stringify(own)).not.toContain("social-user");
+    expect(JSON.stringify(own)).not.toContain("Private assessment");
     expect(
       (await mutate("visibility", { public: true }, "other-token")).status
     ).toBe(404);
@@ -143,6 +167,11 @@ describe("Public community API with migrated D1", () => {
     expect((await mutate("visibility", { public: true })).status).toBe(200);
     expect((await read()).items).toHaveLength(1);
     expect((await read()).items[0].isOwner).toBe(false);
+    expect(JSON.stringify(await read())).not.toContain("Internal topic");
+    expect((await read()).items[0].reply).toEqual({
+      body: "Resolved",
+      createdAt: 200,
+    });
     await mutate("vote", { voted: true }, "other-token");
     await mutate("vote", { voted: true }, "other-token");
     expect((await read()).items[0].upvotes).toBe(2);
@@ -150,7 +179,14 @@ describe("Public community API with migrated D1", () => {
     expect((await read()).items[0].upvotes).toBe(1);
     await mutate("visibility", { public: false });
     expect((await read()).items).toEqual([]);
+    expect((await read("other-token")).items).toEqual([]);
     expect((await read("social-token")).items).toHaveLength(1);
+    await db
+      .prepare("DELETE FROM feedback_submissions WHERE id = 'hidden'")
+      .run();
+    expect(
+      await db.prepare("SELECT * FROM feedback_replies").first()
+    ).toBeNull();
   });
   it("keeps old and old-client feedback private and omits identity/contact fields", async () => {
     const db = env.BACKUP_DB;
@@ -171,6 +207,7 @@ describe("Public community API with migrated D1", () => {
           public: true,
           rating: 4,
           suggestion: "Public text",
+          reply: { body: "Impersonation", createdAt: 1 },
           contactMethod: "secret@example.test",
         }),
       }),
@@ -184,6 +221,7 @@ describe("Public community API with migrated D1", () => {
     expect(payload.items[0]).toMatchObject({
       rating: 4,
       suggestion: "Public text",
+      reply: null,
     });
     expect(Object.keys(payload.items[0] as object).sort()).toEqual([
       "authorEmail",
@@ -194,6 +232,7 @@ describe("Public community API with migrated D1", () => {
       "isOwner",
       "isPublic",
       "rating",
+      "reply",
       "suggestion",
       "upvotes",
     ]);

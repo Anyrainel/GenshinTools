@@ -664,6 +664,7 @@ export const i18nUiData = {
       zh: "你希望 GGArtifact 怎样改进？或者有什么使用体验想要分享？",
     },
     bugReportLabel: { en: "Bug report", zh: "问题反馈" },
+    teamReply: { en: "Team reply", zh: "站方回复" },
     bugReportPlaceholder: {
       en: "What went wrong? Include steps if you can.",
       zh: "哪里出了问题？如果方便，可以写下复现步骤。",

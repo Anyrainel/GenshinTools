@@ -27,6 +27,8 @@
     "feedback:fetch": "node scripts/dev/fetch-feedback-report.js",
     "maintenance": "node .agents/skills/site-maintenance/scripts/inbox.mjs",
     "maintenance:preview": "node .agents/skills/site-maintenance/scripts/inbox.mjs preview",
+    "maintenance:replies": "node .agents/skills/site-maintenance/scripts/replies.mjs",
+    "maintenance:tickets": "node .agents/skills/site-maintenance/scripts/tickets.mjs",
     "maintenance:e2e": "node .agents/skills/site-maintenance/scripts/browser.mjs",
     "data:refresh": "uv run --project scripts python scripts/refresh_game_data.py",
     "data:preview": "uv run --project scripts python scripts/refresh_game_data.py --target preview",
