@@ -129,6 +129,7 @@ export function ArtifactManagerDialog({
   const isJobActive =
     phase.type === "submitting" ||
     phase.type === "submitted" ||
+    phase.type === "syncing" ||
     phase.type === "running";
 
   const buildManagePayload = job.type === "manage" ? job.build : undefined;
@@ -345,6 +346,13 @@ export function ArtifactManagerDialog({
                   ? t.ui("manager.submitting")
                   : t.ui("manager.waitingForGame")}
               </span>
+            </div>
+          )}
+
+          {phase.type === "syncing" && (
+            <div className="flex items-center gap-3">
+              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+              <span className="text-sm">{t.ui("manager.verifyingLocks")}</span>
             </div>
           )}
 

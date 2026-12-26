@@ -3446,6 +3446,10 @@ export const i18nUiData = {
       en: "Waiting for game interaction...",
       zh: "等待游戏交互...",
     },
+    verifyingLocks: {
+      en: "Waiting for continuous sync to confirm artifact locks...",
+      zh: "等待持续同步确认圣遗物锁定状态…",
+    },
     completed: {
       en: "{0} artifacts processed",
       zh: "已处理 {0} 个圣遗物",

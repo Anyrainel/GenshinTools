@@ -8,7 +8,10 @@ import {
 import { readGOODIdentity } from "@/providers/scanner/formats/goodIdentity";
 import { prepareContinuousImport } from "@/services/game-account/continuousImport";
 import { identifiedAccountName } from "@/services/game-account/goodIdentity";
-import { isManagerUpdate } from "@/services/scanner/storeSync";
+import {
+  isManagerUpdate,
+  rememberContinuousImport,
+} from "@/services/scanner/storeSync";
 import { applyAccountImport } from "@/stores/applyAccountImport";
 import { useAccountStore } from "@/stores/useAccountStore";
 
@@ -110,12 +113,14 @@ export function useContinuousInventorySync(enabled: boolean, port: number) {
               ? identifiedAccountName(account, identity)
               : (account?.name ?? "Default Account"),
           });
+          const current = useAccountStore.getState().accounts[profileId];
+          rememberContinuousImport(account, current, port, snapshot);
           imported = {
             sessionId: snapshot.sessionId,
             revision: snapshot.revision,
             profileId,
             content,
-            data: useAccountStore.getState().accounts[profileId]?.data,
+            data: current.data,
           };
           setState((previous) => ({
             ...previous,

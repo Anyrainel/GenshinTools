@@ -1,15 +1,23 @@
 import type { Slot } from "@/domain/enums";
+import type { AccountState } from "@/domain/game-account/types";
 import type { AccountData, ArtifactData, CharacterData } from "@/domain/models";
+import type { ContinuousSnapshot } from "@/providers/scanner/companion/client";
 import {
   convertSingleArtifact,
   type IGOODArtifact,
 } from "@/providers/scanner/formats/goodConversion";
+import {
+  collectInventoryArtifacts,
+  continuousArtifactIdentity,
+  groupInventoryArtifacts,
+} from "@/services/game-account/continuousImport";
 import type { MergeResult } from "@/services/game-account/mergeAccountData";
 import { goodKeyToCharId } from "../../providers/scanner/companion/keys";
 import type {
   EquipPayload,
   InstructionResult,
   ManagePayload,
+  ResultResponse,
 } from "../../providers/scanner/companion/types";
 
 const SYNC_STATUSES = new Set(["success", "already_correct"]);
@@ -18,8 +26,41 @@ const SYNC_STATUSES = new Set(["success", "already_correct"]);
 // Object identity expires on replacement and is never persisted.
 const managerUpdates = new WeakSet<AccountData>();
 
-export function rememberManagerUpdate(data: AccountData) {
-  managerUpdates.add(data);
+// A manual replacement breaks the chain even when the next poll restores
+// identical content. Keep only a token, never a history of old inventories.
+const continuousImports = new WeakMap<
+  AccountState,
+  { port: number; sessionId: string; chain: symbol; artifactRevision?: number }
+>();
+
+export function rememberContinuousImport(
+  previous: AccountState | undefined,
+  current: AccountState,
+  port: number,
+  snapshot: ContinuousSnapshot
+) {
+  const prior = previous && continuousImports.get(previous);
+  const sameSession =
+    prior?.port === port && prior.sessionId === snapshot.sessionId;
+  continuousImports.set(current, {
+    port,
+    sessionId: snapshot.sessionId,
+    chain: sameSession ? prior.chain : Symbol(),
+    artifactRevision: snapshot.data.artifacts
+      ? snapshot.revision
+      : sameSession
+        ? prior.artifactRevision
+        : undefined,
+  });
+}
+
+export function rememberManagerUpdate(
+  previous: AccountState,
+  current: AccountState
+) {
+  managerUpdates.add(current.data);
+  const source = continuousImports.get(previous);
+  if (source) continuousImports.set(current, { ...source, chain: Symbol() });
 }
 
 export function isManagerUpdate(data: AccountData) {
@@ -36,22 +77,13 @@ function makeStubCharacter(key: string): CharacterData {
   };
 }
 
-/**
- * Apply job results to account data, returning a new AccountData.
- * Only applies changes for results with success/already_correct status.
- * Maps positional result IDs (lock:0, unlock:1) back to internal artifact IDs.
- * Pure function — does not mutate inputs.
- */
-export function applyJobResults(
-  account: AccountData,
-  payload: ManagePayload,
-  results: InstructionResult[]
-): AccountData {
-  // Build map: internal artifact ID → desired lock state
+function confirmedLocks(payload: ManagePayload, results: InstructionResult[]) {
   const changes = new Map<string, boolean>();
   for (const result of results) {
     if (!SYNC_STATUSES.has(result.status)) continue;
-    const [list, indexStr] = result.id.split(":");
+    const match = /^(lock|unlock):(\d+)$/.exec(result.id);
+    if (!match) continue;
+    const [, list, indexStr] = match;
     const index = Number(indexStr);
     if (list === "lock" && index < payload.lockIds.length) {
       changes.set(payload.lockIds[index], true);
@@ -60,6 +92,64 @@ export function applyJobResults(
     }
   }
 
+  return changes;
+}
+
+/** Verify an intervening continuous import without writing through old IDs. */
+export function verifySyncedLocks(
+  original: AccountState,
+  current: AccountState,
+  port: number,
+  payload: ManagePayload,
+  result: ResultResponse
+): "verified" | "pending" | "conflict" {
+  const before = continuousImports.get(original);
+  const after = continuousImports.get(current);
+  if (!before || before.port !== port || after?.chain !== before.chain)
+    return "conflict";
+
+  const changes = confirmedLocks(payload, result.results);
+  const confirmed = result.summary.success + result.summary.already_correct;
+  if (
+    changes.size !== confirmed ||
+    confirmed !==
+      result.results.filter((r) => SYNC_STATUSES.has(r.status)).length
+  )
+    return "conflict";
+  if (!changes.size) return "verified";
+  if (
+    after.artifactRevision === undefined ||
+    after.artifactRevision === before.artifactRevision
+  )
+    return "pending";
+
+  const originalArtifacts = collectInventoryArtifacts(original.data);
+  const byId = new Map(originalArtifacts.map((a) => [a.id, a]));
+  if (byId.size !== originalArtifacts.length) return "conflict";
+  const originalGroups = groupInventoryArtifacts(originalArtifacts);
+  const latestGroups = groupInventoryArtifacts(
+    collectInventoryArtifacts(current.data)
+  );
+  let pending = false;
+  for (const [id, lock] of changes) {
+    const artifact = byId.get(id);
+    if (!artifact) return "conflict";
+    const key = continuousArtifactIdentity(artifact);
+    const matches = latestGroups.get(key);
+    if (originalGroups.get(key)?.length !== 1 || matches?.length !== 1)
+      return "conflict";
+    if (matches[0].lock !== lock) pending = true;
+  }
+  return pending ? "pending" : "verified";
+}
+
+/** Apply confirmed positional results to the inventory that submitted them. */
+export function applyJobResults(
+  account: AccountData,
+  payload: ManagePayload,
+  results: InstructionResult[]
+): AccountData {
+  const changes = confirmedLocks(payload, results);
   if (changes.size === 0) return account;
 
   // Deep clone the parts we need to mutate

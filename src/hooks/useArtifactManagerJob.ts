@@ -19,6 +19,7 @@ import {
   applyEquipResults,
   applyJobResults,
   rememberManagerUpdate,
+  verifySyncedLocks,
 } from "@/services/scanner/storeSync";
 import { getActiveAccount, useAccountStore } from "@/stores/useAccountStore";
 
@@ -27,6 +28,7 @@ export type JobPhase =
   | { type: "submitting" }
   | { type: "submitted"; jobId: string }
   | { type: "running"; jobId: string; completed: number; total: number }
+  | { type: "syncing" }
   | {
       type: "completed";
       result: ResultResponse;
@@ -42,6 +44,8 @@ export type JobInput =
   | { type: "equip"; payload: EquipPayload };
 
 const POLL_INTERVAL = 1000;
+// Allow two more continuous inventory polls (three seconds each).
+const SYNC_WAIT_MS = 6000;
 
 async function syncJobResult(
   account: AccountState | null,
@@ -60,14 +64,29 @@ async function syncJobResult(
 
   // Artifact IDs are local to one inventory and may be reused on import.
   const store = useAccountStore.getState();
-  if (store.accounts[account.id] !== account) return { type: "stale" };
+  const current = store.accounts[account.id];
+  if (current !== account) {
+    if (!current || input.type !== "manage") return { type: "stale" };
+    const verification = verifySyncedLocks(
+      account,
+      current,
+      port,
+      input.payload,
+      result
+    );
+    if (verification === "verified") return completed;
+    return { type: verification === "pending" ? "syncing" : "stale" };
+  }
   const data =
     input.type === "manage"
       ? applyJobResults(account.data, input.payload, result.results)
       : applyEquipResults(account.data, input.payload, result.results);
   if (data !== account.data) {
     store.addOrUpdateAccount(account.id, { data });
-    rememberManagerUpdate(useAccountStore.getState().accounts[account.id].data);
+    rememberManagerUpdate(
+      account,
+      useAccountStore.getState().accounts[account.id]
+    );
   }
 
   // Full replacement still needs confirmation in the original profile.
@@ -117,13 +136,18 @@ export function useArtifactManagerJob(port = 8765) {
       stopPolling();
       let polling = false;
       let failures = 0;
+      let pending: { result: ResultResponse; deadline: number } | undefined;
       const timer = setInterval(async () => {
         if (polling || !mountedRef.current) return;
         polling = true;
         try {
           const status = await pollStatus(port);
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
-          if (status.state === "idle" || status.jobId !== jobId) {
+          if (
+            status.state === "idle" ||
+            status.jobId !== jobId ||
+            (pending && status.state !== "completed")
+          ) {
             stopPolling();
             setPhase({ type: "stale" });
             return;
@@ -139,12 +163,20 @@ export function useArtifactManagerJob(port = 8765) {
             return;
           }
 
-          const result = await getResult(jobId, port);
+          const result = pending?.result ?? (await getResult(jobId, port));
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
-          stopPolling();
-
+          failures = 0;
           const next = await syncJobResult(account, input, result, jobId, port);
-          if (mountedRef.current) setPhase(next);
+          if (!mountedRef.current || pollTimerRef.current !== timer) return;
+          if (next.type === "syncing") {
+            pending ??= { result, deadline: Date.now() + SYNC_WAIT_MS };
+            if (Date.now() < pending.deadline) {
+              setPhase(next);
+              return;
+            }
+          }
+          stopPolling();
+          setPhase(next.type === "syncing" ? { type: "stale" } : next);
         } catch (error) {
           if (!mountedRef.current) return;
           // Another job can replace the result between /status and /result.
