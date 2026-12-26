@@ -39,6 +39,22 @@ const tick = async () => {
     await vi.advanceTimersByTimeAsync(3000);
   });
 };
+const advance = async (ms: number) => {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+};
+/** Queues responses for the next requests; any request after them stays open. */
+const respond = (...responses: (ContinuousSnapshot | null | Error)[]) => {
+  const mock = vi
+    .mocked(fetchContinuous)
+    .mockImplementation(() => new Promise(() => {}));
+  for (const response of responses)
+    if (response instanceof Error) mock.mockRejectedValueOnce(response);
+    else mock.mockResolvedValueOnce(response);
+};
+const cursorOfCall = (call: number) =>
+  vi.mocked(fetchContinuous).mock.calls[call - 1]?.[2];
 beforeEach(() => {
   vi.useFakeTimers();
   vi.clearAllMocks();
@@ -57,7 +73,7 @@ beforeEach(() => {
       return {};
     }
   );
-  vi.mocked(fetchContinuous).mockResolvedValue(snapshot);
+  vi.mocked(fetchContinuous).mockReset().mockResolvedValue(snapshot);
 });
 afterEach(() => vi.useRealTimers());
 describe("hands-off continuous inventory", () => {
@@ -434,5 +450,190 @@ describe("hands-off continuous inventory", () => {
     view.unmount();
     await tick();
     expect(fetchContinuous).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("long polling", () => {
+  const changed = (revision: number): ContinuousSnapshot => ({
+    ...snapshot,
+    revision,
+    data: { ...snapshot.data, achievements: [81006] },
+  });
+
+  it("sends the cursor of the last processed snapshot after a plain first request", async () => {
+    respond(snapshot, snapshot);
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    expect(fetchContinuous).toHaveBeenNthCalledWith(
+      1,
+      8765,
+      expect.any(AbortSignal)
+    );
+    await tick();
+    expect(fetchContinuous).toHaveBeenNthCalledWith(
+      2,
+      8765,
+      expect.any(AbortSignal),
+      { sessionId: "server-1", revision: 1 }
+    );
+    view.unmount();
+  });
+
+  it("imports nothing on 204, reports synced and asks again at once", async () => {
+    const startedAt = Date.UTC(2026, 11, 21, 12);
+    vi.setSystemTime(startedAt);
+    respond(snapshot, new TypeError("Failed to fetch"), null);
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    expect(view.result.current.lastSyncedAt).toBe(startedAt);
+    await tick();
+    expect(view.result.current.status).toBe("disconnected");
+    await tick();
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    expect(view.result.current.status).toBe("synced");
+    expect(view.result.current.details).toBeUndefined();
+    expect(view.result.current.lastSyncedAt).toBe(startedAt);
+    expect(view.result.current.updatedAt).toBe(snapshot.updatedAt);
+    expect(applyAccountImport).toHaveBeenCalledTimes(1);
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    expect(cursorOfCall(4)).toEqual({ sessionId: "server-1", revision: 1 });
+    expect(view.result.current.isRequesting).toBe(true);
+    view.unmount();
+  });
+
+  it("asks again at once after a new revision once the scanner has answered 204", async () => {
+    respond(snapshot, null, changed(2));
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    expect(fetchContinuous).toHaveBeenCalledTimes(2);
+    await advance(10);
+    expect(applyAccountImport).toHaveBeenCalledTimes(2);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    expect(cursorOfCall(4)).toEqual({ sessionId: "server-1", revision: 2 });
+    view.unmount();
+  });
+
+  it("waits three seconds after a new revision before the scanner has answered 204", async () => {
+    respond(snapshot, changed(2));
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    expect(applyAccountImport).toHaveBeenCalledTimes(2);
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(2);
+    await advance(2990);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    expect(cursorOfCall(3)).toEqual({ sessionId: "server-1", revision: 2 });
+    view.unmount();
+  });
+
+  it("falls back to three-second polling when the scanner returns the sent revision", async () => {
+    respond(snapshot, snapshot);
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    expect(cursorOfCall(2)).toEqual({ sessionId: "server-1", revision: 1 });
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(2);
+    await advance(2990);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    expect(cursorOfCall(3)).toEqual({ sessionId: "server-1", revision: 1 });
+    view.unmount();
+  });
+
+  it("keeps three-second polling for the sent revision after the scanner has answered 204", async () => {
+    respond(snapshot, null, snapshot);
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    expect(cursorOfCall(3)).toEqual({ sessionId: "server-1", revision: 1 });
+    await advance(2980);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    await advance(30);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    expect(cursorOfCall(4)).toEqual({ sessionId: "server-1", revision: 1 });
+    view.unmount();
+  });
+
+  it("asks again at once after a new session once the scanner has answered 204", async () => {
+    respond(snapshot, null, { ...changed(1), sessionId: "server-2" });
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    await advance(10);
+    expect(applyAccountImport).toHaveBeenCalledTimes(2);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    expect(cursorOfCall(4)).toEqual({ sessionId: "server-2", revision: 1 });
+    view.unmount();
+  });
+
+  it("stays requesting across an immediate re-request", async () => {
+    respond(snapshot, null);
+    const requesting: boolean[] = [];
+    const view = renderHook(() => {
+      const state = useContinuousInventorySync(true, 8765);
+      requesting.push(state.isRequesting);
+      return state;
+    });
+    await flush();
+    requesting.length = 0;
+    await tick();
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    expect(requesting).not.toContain(false);
+    view.unmount();
+  });
+
+  it("waits three seconds after a new revision once an error followed the 204", async () => {
+    respond(snapshot, null, new TypeError("Failed to fetch"), changed(2));
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    await advance(3000);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    expect(applyAccountImport).toHaveBeenCalledTimes(2);
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    await advance(3000);
+    expect(fetchContinuous).toHaveBeenCalledTimes(5);
+    view.unmount();
+  });
+
+  it("waits three seconds after a new revision once the scanner returned the sent revision", async () => {
+    respond(snapshot, null, snapshot, changed(2));
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    await tick();
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    await advance(3000);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    expect(applyAccountImport).toHaveBeenCalledTimes(2);
+    await advance(10);
+    expect(fetchContinuous).toHaveBeenCalledTimes(4);
+    await advance(3000);
+    expect(fetchContinuous).toHaveBeenCalledTimes(5);
+    view.unmount();
+  });
+
+  it("keeps the cursor on the previous snapshot when an import fails", async () => {
+    respond(snapshot, changed(2));
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    vi.mocked(applyAccountImport).mockImplementationOnce(() => {
+      throw new Error("Import failed");
+    });
+    await tick();
+    expect(view.result.current.status).toBe("invalid");
+    await tick();
+    expect(fetchContinuous).toHaveBeenCalledTimes(3);
+    expect(cursorOfCall(3)).toEqual({ sessionId: "server-1", revision: 1 });
+    view.unmount();
   });
 });
