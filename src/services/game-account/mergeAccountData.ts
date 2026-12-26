@@ -1,6 +1,11 @@
 import { artifactFingerprint } from "@/domain/build/artifact/artifactIdentity";
 import type { Slot } from "@/domain/enums";
-import type { AccountData, ArtifactData, CharacterData } from "@/domain/models";
+import type {
+  AccountData,
+  ArtifactData,
+  CharacterData,
+  WeaponData,
+} from "@/domain/models";
 import { cloneData } from "@/lib/cloneData";
 import { getMaxIds } from "../../domain/game-account/idUtils";
 import { mergeEnkaImportWithInventory } from "../../domain/game-account/mergeEnkaImport";
@@ -238,6 +243,57 @@ export function mergeRecentArtifactsIntoAccount(
   };
 }
 
+/**
+ * UID providers report equipped weapons without instance IDs or lock state.
+ * Match one stored copy per slot, carrying its lock to the cloned import.
+ * Omitted characters keep their equipment outside this pool.
+ */
+function mergeUidWeapons(
+  previous: AccountData,
+  refreshed: CharacterData[]
+): WeaponData[] {
+  const owners = new Set(refreshed.map((c) => c.key));
+  const displaced = new Map<string, WeaponData>();
+  for (const { key, weapon } of previous.characters) {
+    if (weapon && owners.has(key)) displaced.set(key, weapon);
+  }
+  const available = [...displaced.values(), ...previous.extraWeapons];
+  const used = new Set<WeaponData>();
+  const pending = refreshed.flatMap(({ key, weapon }) =>
+    weapon ? [{ weapon, prior: displaced.get(key) }] : []
+  );
+
+  const same = (a: WeaponData, b: WeaponData) =>
+    a.key === b.key && a.level === b.level && a.refinement === b.refinement;
+  // Reserve unchanged owners before swaps, and match exact copies before
+  // interpreting a higher level/refinement on the same owner as an upgrade.
+  const match = (
+    find: (weapon: WeaponData, prior?: WeaponData) => WeaponData | undefined
+  ) => {
+    for (const { weapon, prior } of pending) {
+      if (used.has(weapon)) continue;
+      const stored = find(weapon, prior);
+      if (!stored || used.has(stored)) continue;
+      weapon.lock ||= stored.lock;
+      used.add(stored);
+      used.add(weapon);
+    }
+  };
+  match((weapon, prior) => (prior && same(weapon, prior) ? prior : undefined));
+  match((weapon) => available.find((w) => !used.has(w) && same(weapon, w)));
+  match((weapon, prior) =>
+    prior &&
+    weapon.key === prior.key &&
+    weapon.level >= prior.level &&
+    weapon.refinement >= prior.refinement
+      ? prior
+      : undefined
+  );
+  return [...previous.extraWeapons, ...displaced.values()].filter(
+    (w) => !used.has(w)
+  );
+}
+
 export function mergeAccountData(
   existing: AccountData,
   incoming: AccountData
@@ -262,7 +318,7 @@ export function mergeAccountData(
   const mergedData: AccountData = {
     characters: mergedCharacters,
     extraArtifacts: mergedExtraArtifacts,
-    extraWeapons: oldData.extraWeapons,
+    extraWeapons: mergeUidWeapons(oldData, newData.characters),
   };
   const artifactIdMap = reassignIds(mergedData, 0, 0);
   return { data: mergedData, artifactIdMap };
