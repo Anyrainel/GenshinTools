@@ -15,7 +15,10 @@ import { useTour } from "@/components/ui/tour";
 import { getTabsForRoute } from "@/config/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { buildPresetModules as presetModules } from "@/domain/build/buildPresetRegistry";
-import { createBuildExportPayloadV5 } from "@/domain/build/buildUtils";
+import {
+  createBuildExportPayloadV5,
+  DuplicateBuildError,
+} from "@/domain/build/buildUtils";
 import { getResolvedBuildValidationIssues } from "@/domain/build/buildValidation";
 import type { BuildPayloadV5, PresetOption } from "@/domain/models";
 import { useCanonicalTabRoute } from "@/hooks/useCanonicalTabRoute";
@@ -84,28 +87,45 @@ export default function ArtifactBuildsPage() {
   }, []);
 
   const handleExport = useCallback(
-    async (exportAuthor: string, exportDescription: string) => {
-      const payload = createBuildExportPayloadV5(
-        getResolvedBuildGroupsSnapshot(),
-        computeOptions,
-        exportAuthor,
-        exportDescription
-      );
+    (exportAuthor: string, exportDescription: string) => {
+      try {
+        const payload = createBuildExportPayloadV5(
+          getResolvedBuildGroupsSnapshot(),
+          computeOptions,
+          exportAuthor,
+          exportDescription
+        );
 
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {
-        type: "application/json",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `[${exportAuthor}] ${exportDescription || "genshin-builds"}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        try {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `[${exportAuthor}] ${exportDescription || "genshin-builds"}.json`;
+          a.click();
+        } finally {
+          // Give the browser time to start reading the blob after the click.
+          window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+        }
+      } catch (error) {
+        if (error instanceof DuplicateBuildError) {
+          return {
+            error: t
+              .ui("export.duplicateBuild")
+              .replace("{0}", () => t.character(error.characterId))
+              .replace("{1}", () => error.buildName || t.ui("common.unnamed")),
+          };
+        }
+        return { error: t.ui("export.buildDownloadFailed") };
+      }
 
       // Save metadata
       useBuildsStore.getState().setMetadata(exportAuthor, exportDescription);
+      return undefined;
     },
-    [computeOptions]
+    [computeOptions, t]
   );
 
   const handleDownloadImage = useCallback(() => {

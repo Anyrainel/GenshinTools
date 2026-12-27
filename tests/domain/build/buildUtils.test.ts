@@ -82,6 +82,54 @@ describe("createBuildExportPayloadV5", () => {
     expect(newId).not.toBe("temp-2");
   });
 
+  it("keeps distinct unnamed builds in character order even when their ID prefixes match", () => {
+    const first: Build = {
+      id: "custom-a",
+      characterId: "varka",
+      visible: true,
+      name: "",
+      composition: "4pc",
+      artifactSet: "crimson_witch_of_flames",
+      sandsWeights: [{ stat: "atk%", weight: 100 }],
+      gobletWeights: [],
+      circletWeights: [],
+      normalizer: 0,
+      substats: [],
+    };
+    const second: Build = {
+      ...first,
+      id: "custom-b",
+      sandsWeights: [{ stat: "er", weight: 100 }],
+    };
+    const group = { characterId: "varka", builds: [second, first] };
+    const payload = createBuildExportPayloadV5(
+      [group],
+      mockComputeOptions,
+      "Test",
+      "Test"
+    );
+    const ids = payload.characterBuilds.varka;
+    expect(new Set(ids).size).toBe(2);
+    expect(ids.map((id) => payload.builds[id].sandsWeights)).toEqual([
+      second.sandsWeights,
+      first.sandsWeights,
+    ]);
+    expect(ids.map((id) => payload.builds[id].name)).toEqual(["", ""]);
+    expect(() =>
+      createBuildExportPayloadV5(
+        [
+          {
+            ...group,
+            builds: [first, second, { ...first, id: "copy", name: " " }],
+          },
+        ],
+        mockComputeOptions,
+        "Test",
+        "Test"
+      )
+    ).toThrow(/Duplicate build definition detected/);
+  });
+
   it("throws on duplicate build definitions", () => {
     const build1: Build = {
       id: "temp-1",

@@ -878,6 +878,14 @@ export const i18nUiData = {
       zh: "需要填写描述",
     },
     titleBuilds: { en: "Export builds", zh: "导出配装" },
+    duplicateBuild: {
+      en: "Two builds for {0} named “{1}” have identical settings. Rename one of them, then export again.",
+      zh: "{0} 的两份「{1}」配装名称和配置都相同。请修改其中一份的名称后重新导出。",
+    },
+    buildDownloadFailed: {
+      en: "Couldn’t start the download. Check that your browser allows downloads and try again.",
+      zh: "未能启动下载。请检查浏览器是否允许下载，然后重试。",
+    },
     descBuilds: {
       en: "Fill in the information below to export your builds.",
       zh: "填写以下信息以导出您的配装。",

@@ -17,7 +17,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 type ExportVariant = "default" | "tier-list" | "team-comp";
 
 interface ExportControlProps {
-  onExport: (author: string, description: string) => void;
+  // biome-ignore lint/suspicious/noConfusingVoidType: Existing team and tier exports return void on completion.
+  onExport: (author: string, description: string) => void | { error: string };
   variant?: ExportVariant;
   defaultAuthor?: string;
   defaultDescription?: string;
@@ -59,6 +60,7 @@ export const ExportControl = forwardRef<ControlHandle, ExportControlProps>(
     const [errors, setErrors] = useState<{
       author?: string;
       description?: string;
+      submit?: string;
     }>({});
 
     // Expose open() method via ref
@@ -130,8 +132,11 @@ export const ExportControl = forwardRef<ControlHandle, ExportControlProps>(
         return;
       }
 
-      // Valid - call onExport
-      onExport(author.trim(), description.trim());
+      const result = onExport(author.trim(), description.trim());
+      if (result) {
+        setErrors({ submit: result.error });
+        return;
+      }
       handleClose();
     };
 
@@ -200,6 +205,11 @@ export const ExportControl = forwardRef<ControlHandle, ExportControlProps>(
             </div>
           </div>
 
+          {errors.submit && (
+            <p role="alert" className="text-sm text-destructive break-words">
+              {errors.submit}
+            </p>
+          )}
           <DialogFooter>
             <Button variant="outline" onClick={handleClose}>
               {t.ui("common.cancel")}
