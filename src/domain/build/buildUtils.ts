@@ -132,6 +132,17 @@ const getMetadataCode = (build: Build): number => {
   return styles * 100 + roles * 10 + cons;
 };
 
+export class DuplicateBuildError extends Error {
+  readonly characterId: string;
+  readonly buildName: string;
+
+  constructor(characterId: string, buildName: string) {
+    super("Duplicate build definition detected");
+    this.characterId = characterId;
+    this.buildName = buildName;
+  }
+}
+
 export const createBuildExportPayloadV5 = (
   groups: BuildGroup[],
   computeOptions: ComputeOptions,
@@ -209,14 +220,23 @@ export const createBuildExportPayloadV5 = (
     // Sort by name for deterministic ID assignment + collision detection
     list.sort((a, b) => a.name.localeCompare(b.name));
 
-    // Check duplicates
-    for (let i = 0; i < list.length - 1; i++) {
-      if (list[i].name === list[i + 1].name) {
-        const buildName = list[i].name ? `"${list[i].name}"` : "(unnamed)";
-        throw new Error(
-          `Export failed: Duplicate build definition detected. Build ${buildName} for character "${list[i].groupId}" conflicts with another build with identical settings. Please rename one of them to distinguish.`
-        );
+    // The prefix omits stat weights. A shared name (including an empty one)
+    // can cover multiple distinct builds, with true duplicates anywhere in it.
+    const variants = new Map<string, Build[]>();
+    for (const { name, originalBuild, groupId } of list) {
+      const named = variants.get(name) ?? [];
+      const candidate = { ...originalBuild, name };
+      if (
+        named.some(
+          (other) =>
+            other.normalizer === candidate.normalizer &&
+            areBuildsEqual(other, candidate)
+        )
+      ) {
+        throw new DuplicateBuildError(groupId, name);
       }
+      named.push(candidate);
+      variants.set(name, named);
     }
 
     // Assign index and generate ID
@@ -224,6 +244,8 @@ export const createBuildExportPayloadV5 = (
       // Step 4: Index 2 digits
       const fullNum = prefix * 100n + BigInt(index);
       const newId = toBase64(fullNum);
+      if (Object.hasOwn(payload.builds, newId))
+        throw new Error("Build export ID collision");
 
       const newBuild: Build = {
         ...info.originalBuild,

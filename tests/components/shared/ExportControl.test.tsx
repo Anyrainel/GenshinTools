@@ -3,13 +3,40 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import type { ControlHandle } from "@/components/shared/controlHandle";
 import { ExportControl } from "@/components/shared/ExportControl";
-import { render, screen } from "../../utils/render";
+import { render, screen, within } from "../../utils/render";
 
 describe("ExportControl", () => {
   const defaultOnExport = vi.fn();
 
   beforeEach(() => {
     defaultOnExport.mockClear();
+  });
+
+  it("keeps the export dialog and edited metadata on failure and closes after a successful retry", async () => {
+    const user = userEvent.setup({ delay: null });
+    const ref = createRef<ControlHandle>();
+    const onExport = vi
+      .fn()
+      .mockReturnValueOnce({ error: "Cannot start download" })
+      .mockReturnValueOnce(undefined);
+    render(<ExportControl ref={ref} onExport={onExport} />);
+    act(() => ref.current?.open());
+    const dialog = await screen.findByRole("dialog");
+    const [author, description] = within(dialog).getAllByRole("textbox");
+    await user.type(author, "Test author");
+    await user.type(description, "My builds");
+    const button = within(dialog).getByRole("button", {
+      name: /^export$|^导出$/i,
+    });
+    await user.click(button);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Cannot start download"
+    );
+    expect(author).toHaveValue("Test author");
+    expect(description).toHaveValue("My builds");
+    await user.click(button);
+    expect(onExport).toHaveBeenLastCalledWith("Test author", "My builds");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("opens dialog via ref.open()", async () => {
