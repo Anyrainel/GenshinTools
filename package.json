@@ -98,7 +98,7 @@
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "html-to-image": "1.11.13",
-    "immer": "11.2.15",
+    "immer": "11.2.26",
     "jose": "6.3.1",
     "lucide-react": "1.94.0",
     "next-themes": "0.4.6",
@@ -111,7 +111,7 @@
     "tailwind-merge": "3.7.3",
     "vaul": "1.1.2",
     "zod": "4.6.7",
-    "zustand": "5.1.0"
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@babel/parser": "8.1.9",
@@ -142,7 +142,7 @@
     "tsx": "4.23.16",
     "tw-animate-css": "1.5.0",
     "typescript": "7.1.2",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vitest": "5.1.2",
     "wrangler": "4.175.0"
   },
