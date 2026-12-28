@@ -1,4 +1,5 @@
 import type { AccountData, ArtifactData } from "@/domain/models";
+import { cloneData } from "@/lib/cloneData";
 import {
   convertGOODToAccountData,
   type GOODData,
@@ -44,7 +45,7 @@ export function prepareContinuousImport(
   );
   // Work on a clone: the partial-import helper reassigns preserved item IDs.
   const merged = mergePartialAccountData(
-    structuredClone(existing),
+    cloneData(existing),
     converted.data,
     sections
   );

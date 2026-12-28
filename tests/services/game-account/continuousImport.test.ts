@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { AccountData } from "@/domain/models";
 import {
   convertGOODToAccountData,
@@ -48,6 +48,27 @@ const good: GOODData = {
 };
 
 describe("continuous snapshot import", () => {
+  it("remaps retained gear without mutating the account when structuredClone is unavailable", () => {
+    const existing = convertGOODToAccountData(good).data;
+    const flower = existing.characters[0].artifacts.flower!;
+    flower.id = "artifact-42";
+    vi.stubGlobal("structuredClone", undefined);
+    try {
+      const result = prepareContinuousImport(
+        { ...good, artifacts: undefined, weapons: [] },
+        existing
+      );
+      const updated = result.data.characters[0];
+      expect(updated.weapon).toBeUndefined();
+      expect(updated.artifacts.flower).toEqual({ ...flower, id: "artifact-0" });
+      expect(result.artifactIdMap.get("artifact-42")).toBe("artifact-0");
+      expect(flower.id).toBe("artifact-42");
+      expect(existing.characters[0].weapon?.lock).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("replaces inventory repeatedly without duplicates and preserves missing talents and sections", () => {
     const existing = convertGOODToAccountData(good).data;
     const packet = {
