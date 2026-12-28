@@ -22,7 +22,8 @@ class Qingping extends CharacterBase {
     // White pieces grant random stacks, but each kind is excluded at its cap.
     // Sustained on/off-field attacks can therefore fill all three kinds.
     const stacks = this.teamMeta.hasAccord() ? 6 : 4;
-    const value = stacks * 0.04 * (this.constellation >= 6 ? 1.5 : 1);
+    // The Chinese preview updates P1, P2 and P4 ahead of the English text.
+    const value = stacks * 0.05 * (this.constellation >= 6 ? 1.5 : 1);
     const entries = [
       { key: "dmg%" as const, value },
       { key: "cr" as const, value },
@@ -48,7 +49,7 @@ class Qingping extends CharacterBase {
             { receiver: "other", charId },
             entries.map(({ key, value: amount }) => ({
               key,
-              value: amount * 0.75,
+              value: amount * 0.6,
             }))
           )
         );
@@ -124,7 +125,7 @@ class Qingping extends CharacterBase {
               "baseDmg",
               this.param("E", 3)
             ),
-            // P2 adds 444% ATK to the next Capture after Q, independently
+            // P2 adds 600% ATK to the next Capture after Q, independently
             // of the Black Stone consumed by the same hit.
             new ScalingBuff(
               { ...cbs(this, "P2", ["Q"]), maxStacks: 1 },
@@ -132,7 +133,7 @@ class Qingping extends CharacterBase {
               [],
               "atk",
               "baseDmg",
-              4.44
+              6
             ),
           ],
         },
@@ -964,7 +965,7 @@ class Yanfei extends CharacterBase {
           { receiver: "selfOnField", filter: { abilities: ["charge"] } },
           [
             { key: "baseDmg%", value: 1.4 },
-            { key: "pyro%", value: 0.2 },
+            { key: "dmg%", value: 0.2 },
           ]
         )
       );

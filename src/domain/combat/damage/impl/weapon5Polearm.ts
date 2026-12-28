@@ -4,10 +4,50 @@ import { ScalingBuff, StatBuff } from "../core/statBuff";
 import type { OptionDef } from "../types";
 import { ALL_ELEMENTAL_FILTER, r, wbs } from "./helpers";
 
-@RegisterWeapon("weapon_polearm")
-class WeaponPolearm extends WeaponBase {
+@RegisterWeapon("goldbound_pact")
+class GoldboundPact extends WeaponBase {
   get buffs() {
-    // The current 13518 source has a provisional name but a complete passive.
+    const hp = new StatBuff(wbs(this), { receiver: "self" }, [
+      { key: "hp%", value: r(this.refinement, [0.16, 0.2, 0.24, 0.28, 0.32]) },
+    ]);
+    // Candace's Hold Skill creates a shield only while charging. This still
+    // triggers the 20s buff without making her a persistent team shielder.
+    if (!this.teamMeta.isShielder[this.charId] && this.charId !== "candace")
+      return [hp];
+
+    // Both the rate and cap scale up for Liyue, so all refinements cap at 40k HP.
+    const region = this.teamMeta.regions[this.charId] === "Liyue" ? 1.5 : 1;
+    const scale =
+      (region * r(this.refinement, [0.007, 0.009, 0.011, 0.013, 0.015])) / 1000;
+    const source = wbs(this, ["shield"], "goldbound-pact-dmg");
+    return [
+      hp,
+      new ScalingBuff(
+        source,
+        { receiver: "self" },
+        [],
+        "hp",
+        "dmg%",
+        scale,
+        40000 * scale
+      ),
+      new ScalingBuff(
+        source,
+        { receiver: "otherOnField" },
+        [],
+        "hp",
+        "dmg%",
+        scale,
+        40000 * scale
+      ),
+    ];
+  }
+}
+
+@RegisterWeapon("weapon_polearm")
+class AReedToSingTheSeasons extends WeaponBase {
+  get buffs() {
+    // Keep the original preview ID for saved builds using A Reed to Sing the Seasons.
     // A Liyue wielder shares both effects at their full value, including self.
     const receiver =
       this.teamMeta.regions[this.charId] === "Liyue" ? "team" : "self";

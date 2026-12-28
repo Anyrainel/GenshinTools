@@ -67,12 +67,12 @@ describe("TeamMeta", () => {
 });
 
 describe("TeamMeta — Enlightened Accord", () => {
-  it("allows a dual-trait character to supply Accord but not Grand Accord alone", () => {
+  it("requires a second Enlightened character even with a dual-trait character", () => {
     const meta = new TeamMeta(["pingmo", "bennett"]);
     expect(meta.isEnlightened("pingmo")).toBe(true);
     expect(meta.isEnlightened("bennett")).toBe(false);
     expect(meta.isEnlightened("qingping")).toBe(false);
-    expect(meta.hasAccord()).toBe(true);
+    expect(meta.hasAccord()).toBe(false);
     expect(meta.hasGrandAccord()).toBe(false);
   });
 

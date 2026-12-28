@@ -631,8 +631,8 @@ export function migrateTeamStore(
       state.configsByTeamId ?? {}
     );
   }
-  if (version < 29) {
-    // v29 also canonicalizes the preview Xiao C2 HP-loss trigger.
+  if (version < 30) {
+    // v29 canonicalized Xiao's HP-loss label. v30 migrates 7.3.52 buff keys.
     state.configsByTeamId = migrateCharacterBuffTriggerConfigs(
       state.configsByTeamId ?? {}
     );

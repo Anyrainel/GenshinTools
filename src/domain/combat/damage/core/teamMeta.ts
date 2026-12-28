@@ -117,20 +117,9 @@ export class TeamMeta {
     );
   }
 
-  /** Accord only requires both traits; one dual-trait character suffices. */
+  /** Both traits must be represented by at least two Enlightened characters. */
   hasAccord(): boolean {
-    return (
-      this.characters.some(
-        (id) =>
-          this.isEnlightened(id) &&
-          charInfo[id]?.enlightenedAspects?.includes("RadiantYang")
-      ) &&
-      this.characters.some(
-        (id) =>
-          this.isEnlightened(id) &&
-          charInfo[id]?.enlightenedAspects?.includes("ProfoundYin")
-      )
-    );
+    return this.hasGrandAccord();
   }
 
   /** Peak E/Q availability; Grand Accord requires two distinct characters. */

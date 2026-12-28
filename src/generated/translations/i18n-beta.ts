@@ -7,8 +7,9 @@ export const i18nBetaData = {
     "qingping": { en: "Qingping", zh: "青枰" },
   },
   weapons: {
+    "goldbound_pact": { en: "Goldbound Pact", zh: "金滕之镗" },
     "prized_isshin_blade": { en: "Prized Isshin Blade", zh: "「一心传」名刀" },
-    "weapon_polearm": { en: "Weapon: Polearm", zh: "武器-长柄" },
+    "weapon_polearm": { en: "A Reed to Sing the Seasons", zh: "吹葭" },
   },
   artifacts: {
     "artifact_15050": { en: "Empyrean Sojourn", zh: "遥天奉翠华引" },

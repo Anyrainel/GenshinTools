@@ -930,6 +930,14 @@ function collectFlatEventsAt(
         (source.healAction === "E" && isSkill));
     const reactionFires =
       trig === "reaction" && act.reactionProc === true && (isBurst || isSkill);
+    // Liyue polearm shield casts. Both tap Skills deal damage without a shield.
+    const shieldFires =
+      trig === "liyueShield" &&
+      ((act.action === "holdE" &&
+        (source.id === "zhongli" || source.id === "yun_jin")) ||
+        (source.id === "zhongli" &&
+          act.action === "Q" &&
+          (source.constellation ?? 0) >= 2));
     let sequenceFires = false;
     if (trig === "thirdSkillOrBurst" && (isBurst || isSkill)) {
       const wearerState = state?.get(source.id);
@@ -949,6 +957,7 @@ function collectFlatEventsAt(
       (trig === "skill" && isSkill) ||
       healFires ||
       reactionFires ||
+      shieldFires ||
       sequenceFires;
     if (fires) {
       // Most energy weapons pay their wearer; Frostbreath pays the wearer's
@@ -1767,7 +1776,9 @@ export function getAvailableActions(charId: string): ActionType[] {
     (allSelfEnergy[charId] ?? []).map((e) => e.action)
   );
   const out: ActionType[] = ["E"];
-  if (data?.holdE || selfEnergyActions.has("holdE")) out.push("holdE");
+  // Zhongli's two casts share periodic Stele particles, but only Hold shields.
+  if (data?.holdE || selfEnergyActions.has("holdE") || charId === "zhongli")
+    out.push("holdE");
   if (data?.specialE || selfEnergyActions.has("specialE")) out.push("specialE");
   out.push("Q");
   // specialQ is available when the char has alternate-burst cost data or

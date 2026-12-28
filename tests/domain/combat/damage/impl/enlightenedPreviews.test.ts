@@ -87,6 +87,53 @@ function evaluateBoth(
 }
 
 describe("released characters' opt-in Enlightened previews", () => {
+  it.each([false, true])(
+    "scales Ganyu's Bloom with a second Cryo character: %s",
+    (dualCryo) => {
+      const members = [
+        ["ganyu", "favonius_warbow"],
+        ["zhongli", "black_tassel"],
+        ...(dualCryo ? [["chongyun", "favonius_greatsword"]] : []),
+      ];
+      const build = new TeamBuild(
+        members.map(([charId, weaponId]) => ({
+          charId,
+          weaponId,
+          charLevel: 90,
+          constellation: 0,
+          refinement: 1,
+          artifactSet: null,
+        }))
+      );
+      const ctx: CalcContext = {
+        enemyLevel: 100,
+        enemyRes: 0.1,
+        rollMultiplier: 1,
+        substatBudget: "8_6",
+      };
+      const sheets = Object.fromEntries(
+        members.map(([id]) => [id, new StatSheet([])])
+      );
+      const base = build.getTeamStats(sheets, "ganyu", ctx).ganyu;
+      const [arrow, bloom] =
+        build.catalog.formulaIndex.get("ganyu-frostflake")!.parts;
+      const action = dualCryo ? "ganyu-enlightened-bloom" : "ganyu-frostflake";
+      const result = evaluateBoth(
+        build,
+        singleFormulaCombo("ganyu", action),
+        sheets,
+        ctx,
+        "ganyu"
+      );
+      const plain = bloom.formula.calc(base, 90, ctx);
+      expect(plain).toBeGreaterThan(0);
+      expect(result).toBeCloseTo(
+        dualCryo ? 3 * plain : arrow.formula.calc(base, 90, ctx) + 4 * plain,
+        6
+      );
+    }
+  );
+
   it("keeps Ganyu's Q timer independent of her saved C4 choice", () => {
     const ctx: CalcContext = {
       enemyLevel: 100,
@@ -144,7 +191,7 @@ describe("released characters' opt-in Enlightened previews", () => {
     ).toContainEqual({ key: "dmg%", value: 0.15 });
   });
 
-  it("keeps Ganyu's field-bound Cryo clause separate from her Enlightened clause", () => {
+  it("limits both Ganyu field bonuses to the active character", () => {
     const ids = ["ganyu", "kaeya", "shenhe", "zhongli"];
     const weapons = [
       "favonius_warbow",
@@ -189,14 +236,14 @@ describe("released characters' opt-in Enlightened previews", () => {
     };
     expect(delta("kaeya", "zhongli")).toBeCloseTo(0);
     expect(delta("kaeya", "kaeya")).toBeCloseTo(0.2);
-    expect(delta("shenhe", "zhongli")).toBeCloseTo(0.2);
+    expect(delta("shenhe", "zhongli")).toBeCloseTo(0);
     expect(delta("shenhe", "shenhe")).toBeCloseTo(0.4);
   });
 
-  it("adds Zhongli's C1 cast without changing one Hold action or formal defaults", () => {
+  it("keeps one Zhongli Hold cast at C1 in both modes", () => {
     expect(character("zhongli", 0).combo["zhongli-hold"]).toBe(1);
     const c1 = character("zhongli", 1);
-    expect(c1.combo["zhongli-hold"]).toBe(2);
+    expect(c1.combo["zhongli-hold"]).toBe(1);
     expect(c1.getFormulaEntry("zhongli-hold")!.parts).toHaveLength(2);
     const previous = process.env.__BETA_ENABLED_OVERRIDE__;
     process.env.__BETA_ENABLED_OVERRIDE__ = "false";
@@ -282,7 +329,7 @@ describe("released characters' opt-in Enlightened previews", () => {
   it("uses current preview HP thresholds while retaining formal labels and high-state meaning", () => {
     const def = getOptionDef("hu_tao")!;
     expect(def.choices.find((choice) => choice.value === "low")!.label.en).toBe(
-      "HP < 50%"
+      "HP ≤ 50%"
     );
     expect(
       def.choices.find((choice) => choice.value === "high")!.label.en
@@ -508,13 +555,13 @@ describe("released characters' opt-in Enlightened previews", () => {
       (buff) => buff.target.charId === "yelan" && buff.source.maxStacks
     )!;
     expect(capped.source.maxStacks).toBe(7);
-    expect(capped.staticBuffs).toContainEqual({ key: "cd", value: 0.7 });
+    expect(capped.staticBuffs).toContainEqual({ key: "cd", value: 0.8 });
     const both = character("shenhe", 6, "both", ["zhongli", "yelan"]);
     const unlimited = both.buffs.filter(
       (buff) => buff.target.charId === "yelan" && buff.source.maxStacks == null
     );
     expect(unlimited).toHaveLength(1);
-    expect(unlimited[0].staticBuffs).toEqual([{ key: "cd", value: 0.7 }]);
+    expect(unlimited[0].staticBuffs).toEqual([{ key: "cd", value: 0.8 }]);
     expect(
       c6.buffs.find((buff) => buff.source.origin === "C4")!.staticBuffs
     ).toContainEqual({ key: "cr", value: 1 });
@@ -530,7 +577,7 @@ describe("released characters' opt-in Enlightened previews", () => {
         .filter((buff) => buff.source.origin === "P4")
         .flatMap((buff) => buff.staticBuffs)
     ).toEqual([
-      { key: "baseDmg%", value: 0.15 },
+      { key: "baseDmg%", value: 0.5 },
       { key: "baseDmg%", value: 0.25 },
     ]);
     expect(
@@ -559,11 +606,11 @@ describe("released characters' opt-in Enlightened previews", () => {
     expect(
       shred.dynamicBuffs(new StatSheet([{ key: "hp", value: 20000 }]), [])[0]
         .value
-    ).toBeCloseTo(0.05);
+    ).toBeCloseTo(0.1);
     expect(
       shred.dynamicBuffs(new StatSheet([{ key: "hp", value: 50000 }]), [])[0]
         .value
-    ).toBeCloseTo(0.1);
+    ).toBeCloseTo(0.175);
     expect(shred.target.receiver).toBe("team");
   });
 
@@ -662,7 +709,7 @@ describe("released characters' opt-in Enlightened previews", () => {
         n4.getFormulaEntry("hutao-charged")!.parts[0]
           .bespokeBuffs![0] as ScalingBuff
       ).scale
-    ).toBe(5);
+    ).toBeCloseTo(4);
   });
 
   it("validates all new static buff/filter combinations", () => {

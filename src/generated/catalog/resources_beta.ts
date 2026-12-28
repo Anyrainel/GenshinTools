@@ -14,6 +14,7 @@ export const betaCharacters: CharacterResource[] = [
 export const betaWeapons: WeaponResource[] = [
   {"id":"prized_isshin_blade","rarity":4,"imagePath":"/weapon/prized_isshin_blade.webp"},
   {"id":"weapon_polearm","rarity":5,"imagePath":"/weapon/weapon_polearm.webp"},
+  {"id":"goldbound_pact","rarity":5,"imagePath":"/weapon/goldbound_pact.webp"},
 ];
 export const betaArtifacts: ArtifactSetResource[] = [
   {"id":"glacier_and_snowfield","rarity":5,"imagePaths":{"flower":"/artifact/glacier_and_snowfield.webp","plume":"/artifact/glacier_and_snowfield2.webp","sands":"/artifact/glacier_and_snowfield3.webp","goblet":"/artifact/glacier_and_snowfield4.webp","circlet":"/artifact/glacier_and_snowfield5.webp"}},

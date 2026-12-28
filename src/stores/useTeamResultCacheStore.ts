@@ -276,7 +276,7 @@ export const useTeamResultCacheStore = create<TeamResultCacheState>()(
           useTeamResultsMemoryOnly.setState(false);
         },
       })),
-      version: 13,
+      version: 14,
       migrate: migrateTeamResultCacheStore,
       partialize: (state) => ({ resultsByTeamId: state.resultsByTeamId }),
       merge: (persistedState, currentState) => {

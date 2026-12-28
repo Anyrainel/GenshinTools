@@ -96,7 +96,7 @@ export function teamFromCloud(
   if (partition && partition.schemaVersion < 5) {
     configsByTeamId = migrateTeamAnalysisConfigs(configsByTeamId);
   }
-  // Canonicalize legacy activation keys, including pre-v11 Xiao C2.
+  // Canonicalize trigger labels and pre-v12 preview buff identities on import.
   configsByTeamId = migrateValeriySupportConfigs(
     migrateCharacterBuffTriggerConfigs(configsByTeamId)
   );

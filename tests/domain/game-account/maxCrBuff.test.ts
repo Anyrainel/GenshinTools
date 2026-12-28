@@ -340,9 +340,9 @@ describe("getCrBudget", () => {
   );
 
   it.each([
-    [0, 0.24],
-    [5, 0.24],
-    [6, 0.36],
+    [0, 0.3],
+    [5, 0.3],
+    [6, 0.45],
   ])("includes Qingping's C%i Accord CR ceiling", (constellation, expected) => {
     expect(
       getCrBudget({
@@ -350,7 +350,7 @@ describe("getCrBudget", () => {
         characterLevel: 90,
         constellation,
       }).characterBuffCr
-    ).toBe(expected);
+    ).toBeCloseTo(expected);
   });
 
   it.each([

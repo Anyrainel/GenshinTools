@@ -64,7 +64,7 @@ describe("Xiao's preview C2", () => {
     ] as const) {
       const team = build(2, option);
       expect(damage(team)).toBeCloseTo(
-        beforeCrit * (1 + cr * (cd + 0.25 * stacks)),
+        beforeCrit * (1 + cr * (cd + 0.4 * stacks)),
         6
       );
       expect(

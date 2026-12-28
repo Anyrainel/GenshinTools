@@ -51,10 +51,10 @@ describe("7.4 character and equipment previews", () => {
       const cap = constellation >= 1 ? 3000 : 2500;
       for (const atk of [cap - 1, cap, cap + 1]) {
         const stats = new StatSheet([{ key: "baseAtk", value: atk }]);
-        const usable = Math.min(atk, cap) * (constellation >= 2 ? 1.5 : 1);
+        const usable = Math.min(atk, cap) * (constellation >= 2 ? 1.6 : 1);
         for (const [ability, scale] of [
           ["normal", 1.3133],
-          ["skill", 0.5832],
+          ["skill", 0.8755],
         ] as const) {
           const buff = buffs.find((entry) =>
             entry.target.filter?.abilities?.includes(ability)
@@ -70,7 +70,22 @@ describe("7.4 character and equipment previews", () => {
           (buff) => buff.source.stackGroup === "pingmo-cleansing:fischl"
         )
       ).toBe(constellation >= 2);
+      expect(
+        character.buffs.some(
+          (buff) =>
+            buff.source.origin === "P4" && buff.target.charId === "fischl"
+        )
+      ).toBe(constellation >= 2);
     }
+    const alone = createCharacter(
+      "pingmo",
+      90,
+      2,
+      new TeamMeta(["pingmo", "fischl"], { pingmo: 2 })
+    );
+    expect(alone.buffs.some((buff) => buff.target.charId === "fischl")).toBe(
+      false
+    );
     expect(pingmo(0, "0").combo["pingmo-qin"]).toBe(0);
     expect(
       pingmo(0, "0").buffs.find(
@@ -104,18 +119,52 @@ describe("7.4 character and equipment previews", () => {
     ).toBeCloseTo(3.1564);
   });
 
+  it("adds 500% uncapped ATK only to C6 normals alongside capped Cleansing", () => {
+    const build = new TeamBuild([
+      {
+        charId: "pingmo",
+        weaponId: "favonius_lance",
+        charLevel: 90,
+        constellation: 6,
+        refinement: 1,
+        artifactSet: null,
+      },
+    ]);
+    const sheets = { pingmo: new StatSheet([{ key: "atk", value: 3500 }]) };
+    const stats = build.getTeamStats(sheets, "pingmo").pingmo;
+    const atk = stats.get("atk", null);
+    const normal = build.catalog.formulaIndex.get("pingmo-normal")!;
+    const charged = build.catalog.formulaIndex.get("pingmo-charge")!;
+    const cleansing = 3000 * 1.5504 * 1.6;
+    expect(atk).toBeGreaterThan(3000);
+    expect(stats.get("baseDmg", normal.parts[0].formula.tag)).toBeCloseTo(
+      cleansing + 5 * atk
+    );
+    expect(stats.get("baseDmg", charged.parts[0].formula.tag)).toBeCloseTo(
+      cleansing
+    );
+  });
+
   it("shares Qingping's peak P1 buffs with other Enlightened characters only", () => {
     const meta = new TeamMeta(["pingmo", "qingping", "fischl"], {
       qingping: 6,
     });
     const character = createCharacter("qingping", 90, 6, meta);
-    expect(
-      character.buffs.find((buff) => buff.source.origin === "P1")!.staticBuffs
-    ).toContainEqual({ key: "cr", value: 0.36 });
-    expect(
-      character.buffs.find((buff) => buff.target.charId === "pingmo")!
-        .staticBuffs
-    ).toContainEqual({ key: "cr", value: 0.27 });
+    const solo = createCharacter("qingping", 90, 0, new TeamMeta(["qingping"]));
+    const c0 = createCharacter("qingping", 90, 0, meta);
+    for (const [source, expected] of [
+      [solo.buffs.find((buff) => buff.source.origin === "P1")!, 0.2],
+      [c0.buffs.find((buff) => buff.source.origin === "P1")!, 0.3],
+      [c0.buffs.find((buff) => buff.target.charId === "pingmo")!, 0.18],
+      [character.buffs.find((buff) => buff.source.origin === "P1")!, 0.45],
+      [character.buffs.find((buff) => buff.target.charId === "pingmo")!, 0.27],
+    ] as const) {
+      for (const key of ["cr", "er", "dmg%"]) {
+        expect(
+          source.staticBuffs.find((buff) => buff.key === key)?.value
+        ).toBeCloseTo(expected);
+      }
+    }
     expect(
       character.buffs.some((buff) => buff.target.charId === "fischl")
     ).toBe(false);
@@ -190,7 +239,7 @@ describe("7.4 character and equipment previews", () => {
     const plainHit = entry.parts[0].formula.calc(base, 90, context);
     const firstHit = evaluate(1);
     // E10 Capture, one Black Piece and the next-Capture bonus from Q.
-    expect(firstHit).toBeCloseTo((plainHit / 2.16) * (2.16 + 4.032 + 4.44), 6);
+    expect(firstHit).toBeCloseTo((plainHit / 2.16) * (2.16 + 4.032 + 6), 6);
     expect(evaluate(7) - firstHit).toBeCloseTo(6 * plainHit, 6);
   });
 

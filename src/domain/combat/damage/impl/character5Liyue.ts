@@ -64,7 +64,7 @@ class Pingmo extends CharacterBase {
       for (const onField of [true, false]) {
         const scale =
           this.param("E", onField ? 2 : 3) *
-          (this.constellation >= 2 ? 1.5 : 1);
+          (this.constellation >= 2 ? 1.6 : 1);
         buffs.push(
           new ScalingBuff(
             {
@@ -102,9 +102,8 @@ class Pingmo extends CharacterBase {
       }
     }
     if (this.teamMeta.hasGrandAccord()) {
-      for (const charId of this.teamMeta.characters.filter((id) =>
-        this.teamMeta.isEnlightened(id)
-      )) {
+      // C2 extends both Accord effects to every teammate after activation.
+      for (const charId of recipients) {
         buffs.push(
           new StatBuff(
             cbs(this, "P4", ["E", "Q"]),
@@ -136,7 +135,8 @@ class Pingmo extends CharacterBase {
           [],
           "atk",
           "baseDmg",
-          3.6
+          // The Chinese preview raises the bonus to 500% while EN still says 360%.
+          5
         )
       );
     }
@@ -1156,8 +1156,16 @@ class Xiao extends CharacterBase {
           new StatBuff(
             cbs(this, "P2", ["E"]),
             { receiver: "self", filter: { abilities: ["skill"] } },
-            [{ key: "baseDmg%", value: 0.5 }]
+            [{ key: "baseDmg%", value: 0.8 }]
           ),
+        ]
+      : []),
+    // Preview ZH: gaining a Feather (Accord E/Q) grants 50% ATK for 10s.
+    ...(this.accord && this.constellation >= 1
+      ? [
+          new StatBuff(cbs(this, "C1", ["E", "Q"]), { receiver: "self" }, [
+            { key: "atk%", value: 0.5 },
+          ]),
         ]
       : []),
     ...(this.enlightened && this.constellation >= 2 && this.hpLossStacks > 0
@@ -1165,7 +1173,7 @@ class Xiao extends CharacterBase {
           new StatBuff(
             cbs(this, "C2", ["hp-loss"]),
             { receiver: "selfOnField" },
-            [{ key: "cd", value: 0.25 * this.hpLossStacks }]
+            [{ key: "cd", value: 0.4 * this.hpLossStacks }]
           ),
         ]
       : []),
@@ -1213,7 +1221,7 @@ class Xiao extends CharacterBase {
         when: this.accord,
         parts: [
           {
-            formula: new DirectFormula(this.constellation >= 6 ? 1.8 : 4.5, {
+            formula: new DirectFormula(this.constellation >= 6 ? 2.5 : 4.5, {
               element: "Anemo",
               ability: "plunge",
               reaction: "none",
@@ -1254,7 +1262,7 @@ const zhongliOption = {
 class Zhongli extends CharacterBase {
   private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
   private readonly accord = this.enlightened && this.teamMeta.hasAccord();
-  // At C1+, two steles can coexist and resonate with each other (always active)
+  // At C1+ assume two nearby steles at peak (E + Accord Q or successive E).
   private readonly hasResonance =
     this.constellation >= 1 ||
     resolveOption(zhongliOption, this.option) === "yes";
@@ -1285,10 +1293,23 @@ class Zhongli extends CharacterBase {
             [],
             "hp",
             "resReduction%",
-            0.0025 / 1000,
-            0.1
+            // Preview ZH supersedes the older EN shred and cap.
+            0.005 / 1000,
+            0.175
           ),
         ]
+      : []),
+    ...(this.enlightened && this.teamMeta.hasGrandAccord()
+      ? this.teamMeta.characters
+          .filter((id) => this.teamMeta.isEnlightened(id))
+          .map(
+            (charId) =>
+              new StatBuff(
+                cbs(this, "P4", ["E", "Q"]),
+                { receiver: "team", charId },
+                [{ key: "hp%", value: 0.25 }]
+              )
+          )
       : []),
     ...(this.enlightened && this.constellation >= 4
       ? [
@@ -1304,16 +1325,34 @@ class Zhongli extends CharacterBase {
       : []),
     ...(this.accord && this.constellation >= 2
       ? [
+          // Lithic Unity affects the active character and Zhongli himself.
+          // Preserve the existing on-field activation and add his off-field hits.
           new StatBuff(cbs(this, "C2", ["E"]), { receiver: "teamOnField" }, [
             { key: "dmg%", value: 0.5 },
           ]),
+          new StatBuff(cbs(this, "C2", ["E"]), { receiver: "selfOffField" }, [
+            { key: "dmg%", value: 0.5 },
+          ]),
         ]
+      : []),
+    // C6 retains C2's single 50% bonus and adds CRIT DMG.
+    ...(this.accord && this.constellation >= 6
+      ? (["self", "otherOnField"] as const).map(
+          (receiver) =>
+            new StatBuff(cbs(this, "C6", ["E"]), { receiver }, [
+              { key: "cd", value: 0.8 },
+            ])
+        )
       : []),
   ];
 
   protected readonly formulaMap = (() => {
     // P2: Dominance of Earth — E-type (Hold/Stele/Resonance) extra HP term (1.9% Max HP)
     const eHpExtra = { key: "hp" as const, multiplier: 0.019 };
+    // Preview ZH: additional HP scaling by other Liyue members, not EN's
+    // 110/120/130%. P2's 33% term still applies to the meteor itself.
+    const others = this.teamMeta.countByRegion("Liyue") - 1;
+    const accordHp = this.accord ? ([0, 0.49, 0.59, 0.69][others] ?? 0) : 0;
 
     const geoSkillTag = {
       element: "Geo" as const,
@@ -1385,7 +1424,8 @@ class Zhongli extends CharacterBase {
                       new StatBuff(
                         cbs(this, "C1", ["E"]),
                         { receiver: "self" },
-                        [{ key: "baseDmg%", value: 0.3 }]
+                        // ZH specifies 139% of the original, EN still says 130%.
+                        [{ key: "baseDmg%", value: 0.39 }]
                       ),
                     ],
                   }),
@@ -1413,9 +1453,23 @@ class Zhongli extends CharacterBase {
               this.param("Q", 1),
               { element: "Geo", ability: "burst", reaction: "none" },
               "atk",
-              { key: "hp" as const, multiplier: 0.33 }
+              { key: "hp" as const, multiplier: 0.33 + accordHp }
             ),
           },
+          // Each Stele created by Q deals its own Dominus Lapidis hit.
+          ...(this.accord
+            ? [
+                {
+                  formula: new DirectFormula(
+                    this.param("E", 1),
+                    geoSkillTag,
+                    "atk",
+                    eHpExtra
+                  ),
+                  hits: this.constellation >= 2 ? 2 : 1,
+                },
+              ]
+            : []),
         ],
       },
     };
@@ -1424,11 +1478,7 @@ class Zhongli extends CharacterBase {
   // Rotation: hE > Q > ~10 resonance ticks (shield support, 20s rotation)
   protected override get comboDescriptor(): ComboTemplate {
     return [
-      {
-        id: "zhongli-hold",
-        count: 1,
-        ...(this.enlightened ? { bonus: [{ minC: 1, delta: 1 }] } : {}),
-      },
+      { id: "zhongli-hold", count: 1 },
       { id: "zhongli-resonance", count: 10 },
       { id: "zhongli-burst", count: 1 },
     ];
@@ -1442,11 +1492,7 @@ const huTaoOption = {
   choices: [
     {
       value: "low",
-      get label() {
-        return isPreviewEnhancedCharacter("hu_tao")
-          ? { zh: "生命值 < 50%", en: "HP < 50%" }
-          : { zh: "生命值 ≤ 50%", en: "HP ≤ 50%" };
-      },
+      label: { zh: "生命值 ≤ 50%", en: "HP ≤ 50%" },
     },
     {
       value: "high",
@@ -1463,7 +1509,7 @@ const huTaoOption = {
     },
     {
       value: "medium",
-      label: { zh: "50% ≤ HP ≤ 75%", en: "50% ≤ HP ≤ 75%" },
+      label: { zh: "50% < HP ≤ 75%", en: "50% < HP ≤ 75%" },
       when: (tm) => tm.isPreviewEnhanced("hu_tao"),
     },
     {
@@ -1489,7 +1535,7 @@ const huTaoOption = {
     },
     {
       value: "medium-n4",
-      label: { zh: "50% ≤ HP ≤ 75%，N4重击", en: "50% ≤ HP ≤ 75%, N4C" },
+      label: { zh: "50% < HP ≤ 75%，N4重击", en: "50% < HP ≤ 75%, N4C" },
       when: (tm) =>
         tm.isPreviewEnhanced("hu_tao") &&
         tm.hasAccord() &&
@@ -1519,7 +1565,7 @@ class HuTao extends CharacterBase {
   private readonly hpState = this.selectedState.replace(/-n4$/, "");
   private readonly enlightened = this.teamMeta.isEnlightened(this.charId);
   private readonly accord = this.enlightened && this.teamMeta.hasAccord();
-  private readonly butterflyStacks = this.selectedState.endsWith("-n4") ? 4 : 1;
+  private readonly fourNormals = this.selectedState.endsWith("-n4");
 
   readonly buffs = (() => {
     const isLowHP = this.hpState === "low" || this.hpState === "1";
@@ -1581,12 +1627,12 @@ class HuTao extends CharacterBase {
         new StatBuff(
           cbs(this, "P4", ["E"]),
           { receiver: "selfOnField", filter: { abilities: ["normal"] } },
-          [{ key: "baseDmg%", value: 0.75 }]
+          [{ key: "baseDmg%", value: 0.5 }]
         ),
         new StatBuff(
           cbs(this, "P4", ["E"]),
           { receiver: "selfOnField", filter: { abilities: ["charge"] } },
-          [{ key: "baseDmg%", value: 0.1 }]
+          [{ key: "baseDmg%", value: 0.05 }]
         )
       );
       if (this.constellation >= 1) {
@@ -1597,7 +1643,7 @@ class HuTao extends CharacterBase {
               receiver: "selfOnField",
               filter: { abilities: ["normal", "charge"] },
             },
-            [{ key: "dmg%", value: 0.33 }]
+            [{ key: "dmg%", value: 0.2 }]
           )
         );
       }
@@ -1700,8 +1746,8 @@ class HuTao extends CharacterBase {
                     [],
                     "atk",
                     "baseDmg",
-                    this.butterflyStacks * 0.3 +
-                      (this.butterflyStacks === 4 ? 3.8 : 0)
+                    // A saved N4C still performs four attacks but caps at three stacks.
+                    this.fourNormals ? 3 * 0.3 + 3.1 : 0.3
                   ),
                 ],
               }),
@@ -1711,15 +1757,13 @@ class HuTao extends CharacterBase {
       "hutao-normal": {
         label: { zh: "E普攻", en: "E Normals" },
         when: this.enlightened,
-        parts: (this.butterflyStacks === 4 ? [1, 2, 3, 4] : [1]).map(
-          (index) => ({
-            formula: new DirectFormula(this.param("A", index), {
-              element: "Pyro",
-              ability: "normal",
-              reaction: "none",
-            }),
-          })
-        ),
+        parts: (this.fourNormals ? [1, 2, 3, 4] : [1]).map((index) => ({
+          formula: new DirectFormula(this.param("A", index), {
+            element: "Pyro",
+            ability: "normal",
+            reaction: "none",
+          }),
+        })),
       },
       "hutao-blood-blossom": {
         label: { zh: "E血梅香(单次)", en: "E Blood Blossom (x1)" },
@@ -1753,7 +1797,7 @@ class HuTao extends CharacterBase {
 
   // Rotation: E > 9×N1C > Q (Pyro vape carry, 9s E window)
   protected override get comboDescriptor(): ComboTemplate {
-    const charges = this.butterflyStacks === 4 ? 3 : 9;
+    const charges = this.fourNormals ? 3 : 9;
     return [
       // N1C retains the established nine-charge assumption. The optional N4C
       // sequence estimates three four-normal strings in the nine-second E.
@@ -1872,7 +1916,7 @@ class Shenhe extends CharacterBase {
             charId,
             filter: { elements: [...elements], abilities: [...abilities] },
           },
-          this.accord && isC6 ? [{ key: "cd", value: 0.7 }] : [],
+          this.accord && isC6 ? [{ key: "cd", value: 0.8 }] : [],
           "atk",
           "baseDmg",
           scale
@@ -1941,7 +1985,7 @@ class Shenhe extends CharacterBase {
             [
               {
                 key: "dmg%",
-                value: this.accord && this.constellation >= 2 ? 0.6 : 0.15,
+                value: this.accord && this.constellation >= 2 ? 0.8 : 0.35,
               },
             ]
           ),
@@ -1999,7 +2043,7 @@ class Shenhe extends CharacterBase {
     ...(this.enlightened && this.teamMeta.hasGrandAccord()
       ? [
           new StatBuff(cbs(this, "P4", ["E", "Q"]), { receiver: "self" }, [
-            { key: "atk%", value: 0.3 },
+            { key: "atk%", value: 0.5 },
           ]),
         ]
       : []),
@@ -2161,7 +2205,11 @@ class Ganyu extends CharacterBase {
             (charId) =>
               new StatBuff(
                 cbs(this, "P2", ["Q"]),
-                { receiver: "team", charId, filter: ALL_ELEMENTAL_FILTER },
+                {
+                  receiver: "teamOnField",
+                  charId,
+                  filter: ALL_ELEMENTAL_FILTER,
+                },
                 [{ key: "dmg%", value: 0.2 }]
               )
           )
@@ -2217,7 +2265,7 @@ class Ganyu extends CharacterBase {
         new StatBuff(
           { ...cbs(this, "P4", ["E", "charge"]), maxStacks: this.lotusQuota },
           { receiver: "self" },
-          [{ key: "baseDmg%", value: 2 }]
+          [{ key: "baseDmg%", value: 3 }]
         )
       );
     }
@@ -2231,7 +2279,7 @@ class Ganyu extends CharacterBase {
                 maxStacks: this.lotusQuota,
               },
               { receiver: "self" },
-              [{ key: "cd", value: 0.6 }]
+              [{ key: "cd", value: 1 }]
             ),
           ]
         : [];
@@ -2276,7 +2324,7 @@ class Ganyu extends CharacterBase {
               new StatBuff(
                 cbs(this, "P4", ["E", "charge"]),
                 { receiver: "self" },
-                [{ key: "baseDmg%", value: 1 }]
+                [{ key: "baseDmg%", value: 2 }]
               ),
               ...bloomBuffs,
               ...(this.constellation >= 6
@@ -2284,7 +2332,7 @@ class Ganyu extends CharacterBase {
                     new StatBuff(
                       cbs(this, "C6", ["E", "charge"]),
                       { receiver: "self" },
-                      [{ key: "cd", value: 0.6 }]
+                      [{ key: "cd", value: 1 }]
                     ),
                   ]
                 : []),
@@ -2407,7 +2455,7 @@ class Keqing extends CharacterBase {
           { receiver: "selfOnField" },
           [
             { key: "electro%", value: 0.24 },
-            ...(this.enlightened ? [{ key: "cd" as const, value: 0.24 }] : []),
+            ...(this.enlightened ? [{ key: "cd" as const, value: 0.48 }] : []),
           ]
         )
       );
@@ -2416,7 +2464,7 @@ class Keqing extends CharacterBase {
     if (this.accord && this.constellation >= 1) {
       buffs.push(
         new StatBuff(cbs(this, "C1", ["E"]), { receiver: "self" }, [
-          { key: "electro%", value: 0.15 },
+          { key: "electro%", value: 0.3 },
         ])
       );
     }
@@ -2455,7 +2503,7 @@ class Keqing extends CharacterBase {
         new StatBuff(
           cbs(this, "P4", ["E", "Q"]),
           { receiver: "self", filter: { abilities: ["normal", "charge"] } },
-          [{ key: "baseDmg%", value: 0.15 }]
+          [{ key: "baseDmg%", value: 0.5 }]
         ),
         new StatBuff(
           cbs(this, "P4", ["E", "Q"]),

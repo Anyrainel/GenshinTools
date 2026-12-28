@@ -409,14 +409,14 @@
     "rarity": 5,
     "events": [
       {
-        "source": "P3_Shoot_1IceAvatarHasSelected",
+        "source": "Ball",
         "particles": 2,
         "chance": 1.0,
         "cd": "Instant"
       },
       {
         "source": "Ball",
-        "particles": 2,
+        "particles": 4,
         "chance": 1.0,
         "cd": "Instant"
       },

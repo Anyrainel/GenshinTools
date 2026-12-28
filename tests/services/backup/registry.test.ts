@@ -30,7 +30,7 @@ describe("cloud backup registry", () => {
     ).toMatchObject({ currentVersion: 4 });
     expect(
       included.find((descriptor) => descriptor.id === "teams")
-    ).toMatchObject({ currentVersion: 11 });
+    ).toMatchObject({ currentVersion: 12 });
   });
 
   it("explicitly classifies cache, session, and device-local stores as excluded", () => {

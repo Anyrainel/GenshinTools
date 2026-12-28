@@ -76,7 +76,7 @@ const STATIC_CHARACTER_CR_BUDGET: Record<string, CharacterBuffEntry> = {
   navia: { constellations: [{ min: 2, cr: 0.36 }] },
   nilou: { constellations: [{ min: 6, cr: 0.3 }] },
   // Team-independent ceiling: Accord raises the P1 stack cap to six.
-  qingping: { base: 0.24, constellations: [{ min: 6, cr: 0.12 }] },
+  qingping: { base: 0.3, constellations: [{ min: 6, cr: 0.15 }] },
   razor: {
     constellations: [
       { min: 2, cr: 0.1 },

@@ -95,7 +95,7 @@ describe("investment result input scope", () => {
     localStorage.setItem(
       "team-result-cache",
       JSON.stringify({
-        version: 13,
+        version: 14,
         state: {
           resultsByTeamId: {
             team: {

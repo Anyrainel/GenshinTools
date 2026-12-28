@@ -1,5 +1,6 @@
 import type { BuffActivationMap } from "@/domain/combat/damage/types";
 import type { TeamSetupConfig } from "@/domain/team/types";
+import { migratePreview7352Activations } from "./preview7352";
 
 // Before team v25 / cloud v7, these activation labels were missing or used
 // passive provenance as an activation condition. Labels participate in the
@@ -86,7 +87,8 @@ const CHANGES: readonly (readonly [
 ];
 
 export function migrateCharacterBuffActivationMap(
-  buffs: BuffActivationMap
+  buffs: BuffActivationMap,
+  pingmoConstellation?: number
 ): BuffActivationMap {
   const next = { ...buffs };
   for (const [key, value] of Object.entries(buffs)) {
@@ -120,7 +122,8 @@ export function migrateCharacterBuffActivationMap(
     if (!(migratedKey in buffs)) next[migratedKey] = value;
     delete next[key];
   }
-  return next;
+  // Upgrade numeric identities after older trigger renames (notably Xiao C2).
+  return migratePreview7352Activations(next, pingmoConstellation);
 }
 
 export function migrateCharacterBuffTriggerConfigs(
@@ -141,7 +144,10 @@ export function migrateCharacterBuffTriggerConfigs(
               buffOverrides: Object.fromEntries(
                 Object.entries(combo.buffOverrides).map(([line, buffs]) => [
                   line,
-                  migrateCharacterBuffActivationMap(buffs),
+                  migrateCharacterBuffActivationMap(
+                    buffs,
+                    config.charConfigs?.pingmo?.constellation
+                  ),
                 ])
               ),
             },

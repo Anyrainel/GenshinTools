@@ -26,6 +26,7 @@ export type WeaponEnergyEffect =
       trigger:
         | "burst" // Elemental Burst (wearer)
         | "skill" // Elemental Skill (wearer)
+        | "liyueShield" // The Liyue wielder creates a shield
         | "thirdSkillOrBurst" // Every third E/Q cast; sequence resets on swap-out
         | "heal" // Wearer is a healer (approximated: fires at wearer's Q)
         | "reaction" // Wearer participates in a reaction (fires at wearer's Q)
@@ -88,6 +89,16 @@ const otherWeapons: WeaponEnergyEntry[] = [
         en: "Triggers a Stellar Glimmer reaction or deals Stellar Glimmer DMG",
         zh: "触发星烁反应或造成星烁反应伤害",
       },
+    },
+  },
+  {
+    id: "goldbound_pact",
+    type: "Polearm",
+    energy: {
+      effect: "flatEnergy",
+      totalEnergy: [14, 15, 16, 17, 18],
+      trigger: "liyueShield",
+      cooldown: 18,
     },
   },
   {

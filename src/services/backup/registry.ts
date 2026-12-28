@@ -3,7 +3,7 @@ import type {
   CloudNamespace,
 } from "@/domain/backup/types";
 
-export const TEAM_CLOUD_VERSION = 11;
+export const TEAM_CLOUD_VERSION = 12;
 
 export const CLOUD_BACKUP_DESCRIPTORS: CloudBackupDescriptor[] = [
   {
