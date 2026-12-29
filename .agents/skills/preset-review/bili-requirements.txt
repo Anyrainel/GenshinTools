@@ -1,0 +1,6 @@
+qrcode==8.2
+pillow==13.0.0
+protobuf==7.37.1
+pywin32==312
+bilibili-api-python==17.4.2
+httpx==0.29.0

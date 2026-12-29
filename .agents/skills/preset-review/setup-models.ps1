@@ -31,5 +31,5 @@ if (!(Test-Path -LiteralPath $python)) {
     & $Uv venv --python 3.13 "$runtime/py"
     if ($LASTEXITCODE) { throw "Cannot create local Python environment" }
 }
-& $Uv pip install --python $python numpy==2.6.0 opencv-python-headless==5.1.0.95 sherpa-onnx==2.0.4 imageio-ffmpeg==0.8.2
+& $Uv pip install --python $python numpy==2.6.0 opencv-python-headless==5.1.0.95 sherpa-onnx==2.0.4 imageio-ffmpeg==0.8.2 -r "$PSScriptRoot/bili-requirements.txt"
 if ($LASTEXITCODE) { throw "Cannot install guide dependencies" }

@@ -273,6 +273,7 @@ def main():
     cli.add_argument("--subs", type=Path, help="带时间戳的本地字幕")
     cli.add_argument("--title")
     cli.add_argument("--interval", type=float, default=2)
+    cli.add_argument("--online", action="store_true", help="读取新版 B 站字幕，可复用本机扫码登录")
     cli.add_argument("--refresh", action="store_true")
     cli.add_argument("--no-frames", action="store_true")
     cli.add_argument("--cards", action="store_true", help="单独放大分析持续多帧的配装卡")
@@ -282,7 +283,9 @@ def main():
         cli.error("请提供 BV 号、本地视频或字幕，采样间隔 0.25 至 60 秒")
     data = {}
     if args.video:
-        folder, source, data = bili(args.video, args.refresh)
+        folder, source, data = bili(
+            args.video, args.refresh, args.online and not (args.subs or args.media)
+        )
     else:
         file = args.media or args.subs
         key = "local-" + file_id(file)[:20]

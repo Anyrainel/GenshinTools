@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 export const authors = new Map([
@@ -261,6 +261,7 @@ async function main() {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
+      online: { type: "boolean" },
       refresh: { type: "boolean" },
       subs: { type: "string" },
       keyword: { type: "string" },
@@ -297,6 +298,30 @@ async function main() {
   const cached = existsSync(file) && !values.refresh;
   const data = cached ? JSON.parse(readFileSync(file, "utf8")) : collect(video);
   if (!cached) writeFileSync(file, JSON.stringify(data));
+  const subtitleFile = `.preset-review/captions/${video.bv}-${data.cid}.json`;
+  if (values.online && !values.subs) {
+    const python = ".preset-review/runtime/py/Scripts/python.exe";
+    const script = new URL("./bili_tracks.py", import.meta.url);
+    execFileSync(
+      python,
+      [
+        fileURLToPath(script),
+        video.bv,
+        String(video.part),
+        String(data.cid),
+        ...(values.refresh ? ["--refresh"] : []),
+      ],
+      { stdio: "inherit" }
+    );
+  }
+  if (!values.subs && existsSync(subtitleFile)) {
+    const raw = readFileSync(subtitleFile, "utf8");
+    const saved = JSON.parse(raw);
+    if (saved.bv !== video.bv || saved.cid !== data.cid)
+      throw Error("字幕缓存不匹配");
+    data.lines = captions(raw);
+    data.track = saved.track;
+  }
   const lines = values.subs
     ? captions(readFileSync(values.subs, "utf8"))
     : data.lines;

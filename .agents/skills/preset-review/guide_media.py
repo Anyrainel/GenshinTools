@@ -28,11 +28,19 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def bili(video, refresh):
+def bili(video, refresh, online=False):
     """Reuse the same author, CID, part and public-host checks as the indexer."""
     script = Path(__file__).with_name("bili.mjs")
     result = subprocess.run(
-        ["node", str(script), video, "--budget", "0", *(["--refresh"] if refresh else [])],
+        [
+            "node",
+            str(script),
+            video,
+            "--budget",
+            "0",
+            *(["--online"] if online else []),
+            *(["--refresh"] if refresh else []),
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,
@@ -51,6 +59,13 @@ def bili(video, refresh):
         k: data[k] for k in ("title", "partTitle", "author", "mid", "cid", "duration", "published")
     }
     source.update(id=key[1], url=f"https://www.bilibili.com/video/{bv}/?p={part}")
+    cached = CACHE / "captions" / f"{bv}-{data['cid']}.json"
+    if cached.exists():
+        transcript = read(cached)
+        if transcript["bv"] != bv or transcript["cid"] != data["cid"]:
+            raise ValueError("字幕缓存不匹配")
+        data.update(lines=subtitles(cached), track=transcript["track"])
+        source["subtitleSha256"] = digest(cached.read_bytes())
     return folder, source, data
 
 
