@@ -411,3 +411,44 @@ function fakeAssetEnv(): Env {
     },
   } as Env;
 }
+
+it("rejects cross-origin session and game credential requests before processing", async () => {
+  for (const path of [
+    "auth/session",
+    "auth/logout",
+    "backup/v1/commit",
+    "hoyolab/os/character/list",
+    "feedback/v1/submissions",
+  ]) {
+    const res = await exports.default.fetch(`https://example.com/api/${path}`, {
+      method: "POST",
+      headers: { Origin: "https://other.test" },
+    });
+    expect(res.status).toBe(403);
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+  }
+});
+
+it("suppresses upstream error details and never caches game-account data", async () => {
+  network.use(
+    http.post(
+      "https://sg-public-api.hoyolab.com/event/game_record/genshin/api/character/list",
+      () =>
+        HttpResponse.json({
+          retcode: 10035,
+          message: "private upstream detail",
+          data: { sensitive: true },
+        })
+    )
+  );
+  const response = await exports.default.fetch(
+    "https://example.com/api/hoyolab/os/character/list",
+    {
+      method: "POST",
+      headers: hoyolabCredentialHeaders,
+      body: JSON.stringify({ role_id: "800000000", server: "os_asia" }),
+    }
+  );
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(await response.json()).toEqual({ retcode: 10035, data: null });
+});

@@ -826,8 +826,8 @@ export const i18nUiData = {
       zh: "请先填写 HoYoLAB / 米游社 Cookie 字段。",
     },
     hoyolabPrivacyNote: {
-      en: "Cookie values are stored locally in your browser and only sent to our proxy to sign the request. Never persisted server-side.",
-      zh: "Cookie 值仅保存在你的浏览器本地，仅在签名请求时发送到我们的代理服务，服务端不会存储。",
+      en: "Cookie values are used only for this import and are never saved by the site.",
+      zh: "Cookie 仅用于本次导入，网站不会保存。",
     },
     hoyolabGuideTitle: {
       en: "How to get HoYoLAB / 米游社 cookie values",
@@ -2450,6 +2450,12 @@ export const i18nUiData = {
     passChance: { en: "Pass chance", zh: "达标概率" },
   },
   configure: {
+    minBuilds: { en: "Minimum enabled builds", zh: "最少开启配装数" },
+    clearMinBuilds: { en: "Remove build count filter", zh: "取消配装数量筛选" },
+    noBuildMatches: {
+      en: "Try lowering the minimum number of enabled builds in Filters.",
+      zh: "试试在筛选中调低最少开启配装数。",
+    },
     noChars: { en: "No characters found", zh: "没有找到角色" },
     ownedHint: {
       en: "Only characters from the imported account are shown. Import updated data or turn off the ownership filter.",
@@ -3027,6 +3033,11 @@ export const i18nUiData = {
     title: { en: "Calculation Limitations", zh: "计算限制" },
   },
   triage: {
+    capacityWarning: {
+      en: "Enabled builds for owned characters would need {target} artifacts including reserves, over the {limit} limit. Disable builds you rarely use.",
+      zh: "已拥有角色当前开启的配装加上需求余量，预计需保留 {target} 件圣遗物，超过背包上限 {limit} 件。建议关闭不常用的配装。",
+    },
+    reviewBuilds: { en: "Review builds", zh: "检查配装" },
     tabLabel: { en: "Artifact Triage", zh: "锁定助手" },
     title: { en: "Artifact Triage Helper", zh: "圣遗物锁定助手" },
     subtitle: {

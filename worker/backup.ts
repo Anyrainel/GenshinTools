@@ -1,3 +1,4 @@
+import { downloadLimits } from "../contracts/backup";
 import {
   type AppEnv,
   type AuthenticatedUser,
@@ -10,6 +11,7 @@ const BACKUP_API_PREFIX = "/api/backup/v1";
 
 const BACKUP_CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
+  "Cache-Control": "no-store",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Authorization, Content-Type",
   "Access-Control-Max-Age": "86400",
@@ -23,8 +25,7 @@ const BACKUP_LIMITS = {
   maxCompressedBytesPerCommit: 5 * 1024 * 1024,
   maxCommitRequestBytes: 5 * 1024 * 1024 + MAX_COMMIT_REQUEST_OVERHEAD_BYTES,
   maxCompressedBytesPerObject: 2 * 1024 * 1024,
-  maxObjectDownloads: 10,
-  maxCompressedBytesPerDownload: 5 * 1024 * 1024,
+  ...downloadLimits,
 };
 
 const BACKUP_CLEANUP_LIMITS = {
@@ -33,6 +34,7 @@ const BACKUP_CLEANUP_LIMITS = {
 };
 
 const BACKUP_CAPABILITIES = {
+  ...downloadLimits,
   apiVersion: 1,
   commitContentTypes: ["multipart/form-data"],
   maxObjectsPerCommit: BACKUP_LIMITS.maxObjectsPerCommit,

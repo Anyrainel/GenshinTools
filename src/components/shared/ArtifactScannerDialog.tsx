@@ -201,9 +201,6 @@ export function ArtifactScannerDialog({
 
       const converted = convertGOODToAccountData(good, account.data.characters);
       const sections = converted.presentSections;
-      const allPresent =
-        sections.characters && sections.weapons && sections.artifacts;
-
       let finalData = converted.data;
       let artifactIdMap: Map<string, string> | undefined;
       if (mode === "recentArtifacts") {
@@ -213,7 +210,7 @@ export function ArtifactScannerDialog({
         );
         finalData = merged.data;
         artifactIdMap = merged.artifactIdMap;
-      } else if (!allPresent) {
+      } else {
         const merged = mergePartialAccountData(
           account.data,
           converted.data,

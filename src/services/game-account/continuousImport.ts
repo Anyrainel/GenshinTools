@@ -1,42 +1,11 @@
+import { collectLocatedArtifacts } from "@/domain/build/artifact/matching";
 import type { AccountData, ArtifactData } from "@/domain/models";
-import { cloneData } from "@/lib/cloneData";
 import {
   convertGOODToAccountData,
   type GOODData,
   type GOODImportOptions,
 } from "@/providers/scanner/formats/goodConversion";
 import { mergePartialAccountData } from "./mergeAccountData";
-
-export function collectInventoryArtifacts(data: AccountData) {
-  return [
-    ...data.characters.flatMap((c) =>
-      Object.values(c.artifacts).filter((a): a is ArtifactData => !!a)
-    ),
-    ...data.extraArtifacts,
-  ];
-}
-
-export function continuousArtifactIdentity(a: ArtifactData) {
-  return JSON.stringify([
-    a.setKey,
-    a.slotKey,
-    a.level,
-    a.rarity,
-    a.mainStatKey,
-    Object.entries(a.substats).sort(),
-  ]);
-}
-
-export function groupInventoryArtifacts(artifacts: ArtifactData[]) {
-  const groups = new Map<string, ArtifactData[]>();
-  for (const artifact of artifacts) {
-    const key = continuousArtifactIdentity(artifact);
-    const group = groups.get(key);
-    if (group) group.push(artifact);
-    else groups.set(key, [artifact]);
-  }
-  return groups;
-}
 
 /** A continuous snapshot replaces supplied sections; it never appends a second inventory. */
 export function prepareContinuousImport(
@@ -66,32 +35,27 @@ export function prepareContinuousImport(
     weapons: Array.isArray(good.weapons),
     artifacts: Array.isArray(good.artifacts),
   };
-  const rawByArtifact = new Map(
-    collectInventoryArtifacts(converted.data).map((a) => [
-      a,
-      good.artifacts?.[Number(a.id.replace("artifact-", ""))],
-    ])
-  );
-  // Work on a clone: the partial-import helper reassigns preserved item IDs.
-  const merged = mergePartialAccountData(
-    cloneData(existing),
-    converted.data,
-    sections
-  );
-  const previousArtifacts = collectInventoryArtifacts(existing);
-  const oldByIdentity = groupInventoryArtifacts(previousArtifacts);
-  // Unmatched old IDs must be removed before sequential IDs can be reused.
-  const artifactIdMap = new Map(
-    previousArtifacts.map((artifact) => [artifact.id, ""])
-  );
-  for (const artifact of collectInventoryArtifacts(merged.data)) {
-    const previous = oldByIdentity
-      .get(continuousArtifactIdentity(artifact))
-      ?.shift();
-    if (!previous) continue;
-    artifactIdMap.set(previous.id, artifact.id);
+  const merged = mergePartialAccountData(existing, converted.data, sections);
+  // A missing artifact section retains every instance. Use the exact
+  // renumbering produced by the merge, even for ambiguous duplicates.
+  if (!sections.artifacts) return { ...converted, ...merged };
+  const previousByCurrentId = new Map<string, ArtifactData>();
+  for (const { artifact } of collectLocatedArtifacts(existing)) {
+    const id = merged.artifactIdMap.get(artifact.id);
+    if (id) previousByCurrentId.set(id, artifact);
+  }
+  const chars = new Map(converted.data.characters.map((c) => [c.key, c]));
+  let index = 0;
+  for (const { artifact, characterKey } of collectLocatedArtifacts(
+    merged.data
+  )) {
+    const source = characterKey
+      ? chars.get(characterKey)?.artifacts[artifact.slotKey]
+      : converted.data.extraArtifacts[index++];
+    const previous = previousByCurrentId.get(artifact.id);
+    if (!source || !previous) continue;
     // Packet exports may omit locally known optional artifact metadata.
-    const raw = rawByArtifact.get(artifact);
+    const raw = good.artifacts?.[Number(source.id.replace("artifact-", ""))];
     if (raw) {
       if (raw.astralMark === undefined)
         artifact.astralMark = previous.astralMark;
@@ -115,5 +79,5 @@ export function prepareContinuousImport(
         artifact.initialValues = initialValues;
     }
   }
-  return { ...converted, data: merged.data, artifactIdMap };
+  return { ...converted, ...merged };
 }

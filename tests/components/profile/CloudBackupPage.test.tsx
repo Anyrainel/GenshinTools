@@ -110,6 +110,8 @@ describe("CloudBackupPage", () => {
     expect(screen.queryByText("Sign in required")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Upload" })).toBeEnabled();
     expect(fetchImpl).toHaveBeenCalledWith("/api/auth/me", {
+      redirect: "error",
+      cache: "no-store",
       method: "GET",
       credentials: "same-origin",
     });
@@ -164,12 +166,14 @@ describe("CloudBackupPage", () => {
     expect(screen.getByRole("button", { name: "Download" })).toBeEnabled();
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(fetchImpl).toHaveBeenCalledWith("/api/auth/me", {
+      redirect: "error",
+      cache: "no-store",
       method: "GET",
       credentials: "same-origin",
     });
     expect(fetchImpl).toHaveBeenCalledWith("/api/backup/v1/head", {
       method: "GET",
-      headers: {},
+      headers: { "X-Expected-User": "usr_1" },
       credentials: "same-origin",
     });
 
@@ -313,10 +317,46 @@ describe("CloudBackupPage", () => {
     ).not.toBeInTheDocument();
     expect(fetchImpl).toHaveBeenCalledTimes(5);
     expect(fetchImpl).toHaveBeenNthCalledWith(4, "/api/auth/session", {
+      redirect: "error",
+      cache: "no-store",
       method: "POST",
       headers: { Authorization: "Bearer id-token" },
       credentials: "same-origin",
     });
+  });
+
+  it("discards the old request when another tab switches accounts during a retry", async () => {
+    logtoState = { isAuthenticated: true, isLoading: false };
+    let current = "first";
+    const requested: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (String(input) === "/api/auth/me")
+          return Response.json({
+            id: current,
+            authMode: "logto",
+            entitlements: ["cloud_sync"],
+          });
+        requested.push(new Headers(init?.headers).get("X-Expected-User") ?? "");
+        if (current === "first") {
+          current = "second";
+          return Response.json({ error: "unauthenticated" }, { status: 401 });
+        }
+        return Response.json({
+          serverTime: 1,
+          changed: true,
+          headSetRev: "second",
+          heads: [],
+          quota: { limit: 10, used: 4, remaining: 6 },
+        });
+      })
+    );
+    renderCloudBackupPage();
+    expect(
+      await screen.findByText("Uploads this month: 4/10")
+    ).toBeInTheDocument();
+    expect(requested).toEqual(["first", "second"]);
   });
 
   it("turns backup 401 metadata failures into a sign-in prompt", async () => {
@@ -358,6 +398,8 @@ describe("CloudBackupPage", () => {
     expect(screen.getByRole("button", { name: "Download" })).toBeDisabled();
     expect(fetchImpl).toHaveBeenCalledTimes(4);
     expect(fetchImpl).toHaveBeenNthCalledWith(4, "/api/auth/session", {
+      redirect: "error",
+      cache: "no-store",
       method: "POST",
       headers: { Authorization: "Bearer id-token" },
       credentials: "same-origin",

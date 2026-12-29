@@ -611,6 +611,48 @@ describe("cloud sync client multi-device flows", () => {
     ).rejects.toThrow("hash mismatch");
   });
 
+  it("does not construct a restore plan when a later batch fails", async () => {
+    const remote = new StatefulBackupApi();
+    const source = createMemoryMetadataStore("source");
+    const target = createMemoryMetadataStore("target");
+    await runCloudSyncOnce({
+      apiClient: remote,
+      metadataStore: source.store,
+      buildPartitions: () => profilePartitions("600000001", "original"),
+      createIdempotencyKey: () => "multi_batch_restore",
+    });
+    const result = await runCloudSyncOnce({
+      apiClient: remote,
+      metadataStore: target.store,
+      buildPartitions: () => [],
+    });
+    const before = structuredClone(target.getState());
+    const buildRestorePlan = vi.fn();
+    const syncResult = {
+      ...result,
+      downloadCapabilities: { maxObjectDownloads: 1 },
+    };
+    let calls = 0;
+    await expect(
+      downloadCloudSyncRestorePlan({
+        syncResult,
+        buildRestorePlan,
+        apiClient: {
+          downloadObjects: async (ids) => {
+            if (++calls === 2) throw new Error("offline");
+            return remote.downloadObjects(ids);
+          },
+        },
+      })
+    ).rejects.toThrow("offline");
+    expect(buildRestorePlan).not.toHaveBeenCalled();
+    expect(target.getState()).toEqual(before);
+    const complete = await downloadCloudSyncRestorePlan({
+      syncResult,
+      apiClient: remote,
+    });
+    expect(complete.partitions).toHaveLength(2);
+  });
   it("rejects hash-valid downloaded objects with invalid payload shape", async () => {
     const invalidPartition = buildsPartition({
       activePresetId: null,

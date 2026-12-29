@@ -149,13 +149,20 @@ export function AccountFeedbackDialog({
     setFormError(null);
     setRequiresSignIn(false);
     try {
-      const response = await submitFeedback({
-        hidden: form.hidden,
-        rating: form.rating,
-        suggestion: form.suggestion,
-        bugReport: form.bugReport,
-        contactMethod: form.contactMethod,
-      });
+      if (!accountId) {
+        setRequiresSignIn(true);
+        return;
+      }
+      const response = await submitFeedback(
+        {
+          hidden: form.hidden,
+          rating: form.rating,
+          suggestion: form.suggestion,
+          bugReport: form.bugReport,
+          contactMethod: form.contactMethod,
+        },
+        accountId
+      );
       saveCooldown(response.nextAllowedAt);
       skipDraftFlushOnClose.current = true;
       clearFeedbackDraft();

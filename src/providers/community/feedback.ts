@@ -1,8 +1,9 @@
 import type { PublicFeedback } from "@/providers/community/community";
+import { feedbackBody, feedbackLimits } from "../../../contracts/feedback";
 
-export const FEEDBACK_BODY_MAX_LENGTH = 1000;
-export const FEEDBACK_CONTACT_METHOD_MAX_LENGTH = 200;
-export const FEEDBACK_SUBMISSION_COOLDOWN_MS = 5 * 60 * 1000;
+export const FEEDBACK_BODY_MAX_LENGTH = feedbackLimits.body;
+export const FEEDBACK_CONTACT_METHOD_MAX_LENGTH = feedbackLimits.contact;
+export const FEEDBACK_SUBMISSION_COOLDOWN_MS = feedbackLimits.cooldownMs;
 
 export type SubmitFeedbackInput = {
   rating: number;
@@ -37,20 +38,19 @@ export class FeedbackApiError extends Error {
 
 export async function submitFeedback(
   input: SubmitFeedbackInput,
+  expectedUser: string,
   fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)
 ): Promise<SubmitFeedbackResponse> {
   const response = await fetchImpl("/api/feedback/v1/submissions", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-Expected-User": expectedUser,
+    },
+    redirect: "error",
+    cache: "no-store",
     credentials: "same-origin",
-    body: JSON.stringify({
-      game: "GI",
-      public: !input.hidden,
-      rating: input.rating,
-      suggestion: input.suggestion?.trim() || undefined,
-      bugReport: input.bugReport?.trim() || undefined,
-      contactMethod: input.contactMethod?.trim() || undefined,
-    }),
+    body: feedbackBody("GI", input),
   });
 
   if (!response.ok) {
@@ -68,14 +68,20 @@ export async function submitFeedback(
 export async function updateFeedbackPost(
   id: string,
   action: "visibility" | "vote",
-  enabled: boolean
+  enabled: boolean,
+  expectedUser: string
 ): Promise<PublicFeedback> {
   const response = await fetch(
     `/api/feedback/v1/submissions/${encodeURIComponent(id)}/${action}`,
     {
       method: "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Expected-User": expectedUser,
+      },
+      redirect: "error",
+      cache: "no-store",
       body: JSON.stringify(
         action === "visibility" ? { public: enabled } : { voted: enabled }
       ),

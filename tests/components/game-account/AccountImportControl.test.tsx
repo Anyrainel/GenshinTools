@@ -242,6 +242,48 @@ describe("AccountImportControl", () => {
     );
   });
 
+  it("clears one-use credentials even after a failed import", async () => {
+    const onHoyolabImport = vi.fn().mockRejectedValue(new Error("offline"));
+    render(<TestWrapper onHoyolabImport={onHoyolabImport} />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /import.hoyolabTitle/ })
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getAllByPlaceholderText("import.uidPlaceholder").length
+      ).toBeGreaterThan(0);
+    });
+
+    fireEvent.change(screen.getByPlaceholderText("import.uidPlaceholder"), {
+      target: { value: "338699543" },
+    });
+
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText("ltuid_v2")).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByPlaceholderText("ltuid_v2"), {
+      target: { value: "123456789" },
+    });
+    fireEvent.change(screen.getByPlaceholderText("ltmid_v2"), {
+      target: { value: "mid-value" },
+    });
+    fireEvent.change(screen.getByPlaceholderText("ltoken_v2"), {
+      target: { value: "token-value" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "import.action" }));
+
+    await waitFor(() =>
+      expect(screen.getByPlaceholderText("ltoken_v2")).toHaveValue("")
+    );
+    for (const key of ["ltuid_v2", "ltmid_v2", "ltoken_v2"]) {
+      expect(screen.getByPlaceholderText(key)).toHaveValue("");
+      expect(localStorage.getItem(`gg_hoyolab_${key}`)).toBeNull();
+    }
+  });
   it.each([
     ["800000000", "800000000"],
     [" 1800000000 ", "1800000000"],

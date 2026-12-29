@@ -36,7 +36,7 @@ export default function FeedbackPage() {
               ? (session.account?.id ?? "signed-in")
               : "anonymous"
           }
-          includeOwn={session.isAuthenticated}
+          expectedUser={session.account?.id}
           path="/api/feedback/v1/submissions"
           revision={revision}
           renderItem={(item) => (

@@ -25,6 +25,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import {
   DEFAULT_ACCOUNT_PROFILE_ID,
   isDefaultAccountProfile,
+  isValidImportUid,
   uidToAccountProfileId,
 } from "@/domain/game-account/accountProfile";
 import type { AccountProfileId } from "@/domain/game-account/types";
@@ -67,7 +68,7 @@ export function AccountManagerDialog({
     null
   );
 
-  const isValidUid = (uid: string) => /^\d{9,10}$/.test(uid.trim());
+  const isValidUid = (uid: string) => isValidImportUid(uid.trim());
 
   // For "create new profile" in JSON import mode — UID is required
   const [newProfileUid, setNewProfileUid] = useState("");

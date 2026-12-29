@@ -25,13 +25,19 @@ describe("feedback client", () => {
         bugReport: "",
         contactMethod: " QQ 1093957900 ",
       },
+      "fixture",
       fetchImpl
     );
 
     expect(response).toMatchObject({ id: "feedback_1", nextAllowedAt: 2 });
     expect(fetchImpl).toHaveBeenCalledWith("/api/feedback/v1/submissions", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Expected-User": "fixture",
+      },
+      redirect: "error",
+      cache: "no-store",
       credentials: "same-origin",
       body: JSON.stringify({
         game: "GI",
@@ -56,7 +62,7 @@ describe("feedback client", () => {
     ) as typeof fetch;
 
     await expect(
-      submitFeedback({ rating: 1, bugReport: "Broken" }, fetchImpl)
+      submitFeedback({ rating: 1, bugReport: "Broken" }, "fixture", fetchImpl)
     ).rejects.toMatchObject({
       name: "FeedbackApiError",
       status: 429,
@@ -67,7 +73,11 @@ describe("feedback client", () => {
     } satisfies Partial<FeedbackApiError>);
 
     try {
-      await submitFeedback({ rating: 1, bugReport: "Broken" }, fetchImpl);
+      await submitFeedback(
+        { rating: 1, bugReport: "Broken" },
+        "fixture",
+        fetchImpl
+      );
     } catch (error) {
       expect(isFeedbackRateLimitedError(error)).toBe(true);
     }

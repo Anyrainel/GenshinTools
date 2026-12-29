@@ -536,3 +536,37 @@ it("applies a partial equip job while an older continuous revision is in flight"
   await act(async () => vi.advanceTimersToNextTimerAsync());
   expect(account().characters.map((ch) => ch.artifacts)).toEqual([{}, {}, {}]);
 });
+
+it("never retries a failed local application as a scanner read", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  const apply = vi
+    .spyOn(useAccountStore.getState(), "addOrUpdateAccount")
+    .mockImplementation(() => {
+      throw new Error("local failure");
+    });
+  try {
+    await act(async () => vi.advanceTimersByTimeAsync(10000));
+    expect(apply).toHaveBeenCalledTimes(1);
+  } finally {
+    apply.mockRestore();
+  }
+  expect(job.result.current.phase.type).toBe("stale");
+  expect(useAccountStore.getState().accounts).toBe(before);
+});
+
+it("rejects an explicitly mismatched result before touching the account", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  scannerFetch
+    .mockReset()
+    .mockResolvedValueOnce(Response.json({ state: "completed", jobId: "job" }))
+    .mockResolvedValueOnce(
+      Response.json({ jobId: "other", results: [], summary: {} })
+    );
+  await act(async () => vi.advanceTimersByTimeAsync(3000));
+  expect(job.result.current.phase.type).toBe("stale");
+  expect(useAccountStore.getState().accounts).toBe(before);
+});

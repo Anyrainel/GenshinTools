@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CharacterComments } from "@/components/archive/CharacterComments";
 
 const session = vi.hoisted(() => ({
+  account: { id: "fixture" },
   isAuthenticated: true,
   isLoading: false,
   signIn: vi.fn(async () => {}),
@@ -61,6 +62,8 @@ describe("Character comment submission", () => {
     expect(input).toHaveValue("");
     expect(document.querySelector("script")).toBeNull();
     await waitFor(() => expect(gets).toBe(2));
+    for (const [, init] of fetcher.mock.calls)
+      expect(new Headers(init.headers).get("X-Expected-User")).toBe("fixture");
     expect(
       fetcher.mock.calls.find((call) => call[1].method === "POST")?.[1]
     ).toMatchObject({

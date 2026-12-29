@@ -20,7 +20,7 @@
 
 import type { SubStat } from "@/domain/enums";
 import type { BuildConfig } from "../models";
-import { computeSlotChances } from "./artifactChance";
+import { worstSlotPassChance } from "./artifactChance";
 import { bruteForcePartition } from "./bruteForcePartition";
 import {
   bestKPartition,
@@ -65,11 +65,6 @@ const CONFIG_BUDGET = 3;
 const BRUTE_PREFERENCE_THRESHOLD = 0.005;
 
 // ── Quality scoring ─────────────────────────────────────────────────────
-
-function worstSlotPassChance(config: BuildConfig): number {
-  const chances = computeSlotChances(config);
-  return Math.max(...SLOT_KEYS.map((s) => chances[s]));
-}
 
 /** Max worst-slot pass chance across all groups (lower = tighter filter). */
 function scoreCandidate(groups: BuildConfig[]): number {

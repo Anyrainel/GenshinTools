@@ -1,4 +1,5 @@
 import { statPools } from "@/config/gameConstants";
+import { getAllArtifacts } from "@/domain/build/artifact/inventory";
 import type { MainStat, Slot, SubStat } from "@/domain/enums";
 import { allSlots } from "@/domain/enums";
 import type {
@@ -343,25 +344,6 @@ export function collectEvalBuilds(
   }
 
   return Array.from(map.values());
-}
-
-// 2. Gather all artifacts from account
-
-function getAllArtifacts(accountData: AccountData): ArtifactData[] {
-  const artifacts: ArtifactData[] = [];
-
-  for (const char of accountData.characters) {
-    for (const slot of allSlots) {
-      const art = char.artifacts[slot];
-      if (art) artifacts.push(art);
-    }
-  }
-
-  for (const art of accountData.extraArtifacts) {
-    artifacts.push(art);
-  }
-
-  return artifacts;
 }
 
 // 3. Find best artifact for a slot

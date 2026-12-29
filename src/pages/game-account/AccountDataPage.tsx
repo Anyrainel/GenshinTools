@@ -76,6 +76,7 @@ import {
 import {
   mergeAccountData,
   mergePartialAccountData,
+  snapshotArtifactIdMap,
 } from "@/services/game-account/mergeAccountData";
 import { applyAccountImport } from "@/stores/applyAccountImport";
 import { useAccountStore } from "@/stores/useAccountStore";
@@ -320,7 +321,7 @@ export default function AccountDataPage() {
       // Merge with existing data for absent sections
       let importData = result.data;
       let partialMergeMap: Map<string, string> | undefined;
-      if (isPartial && existingData) {
+      if (existingData) {
         const mergeResult = mergePartialAccountData(
           existingData,
           result.data,
@@ -459,7 +460,6 @@ export default function AccountDataPage() {
         setIsAccountManagerOpen(true);
       }
     } catch (error: unknown) {
-      console.error("HoYoLAB Import failed", error);
       const message =
         error instanceof Error ? error.message : t.ui("import.fileLoadError");
       toast.error(message);
@@ -533,7 +533,11 @@ export default function AccountDataPage() {
       name: result.name || undefined,
       setAsActive: result.activeId,
       promoteToId: result.promoteToId,
-      artifactIdMap: resolveArtifactIdMap,
+      artifactIdMap:
+        resolveArtifactIdMap ??
+        (currentAccounts[result.id]
+          ? snapshotArtifactIdMap(currentAccounts[result.id].data, result.data)
+          : undefined),
       earnedAchievementIds: effectivePending.earnedAchievementIds,
     });
 

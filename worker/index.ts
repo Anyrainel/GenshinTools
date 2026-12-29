@@ -1,3 +1,4 @@
+import { isUid, routeUid } from "../contracts/uidRouting";
 import { type AppEnv, handleAuthRequest } from "./auth";
 import {
   type BackupEnv,
@@ -31,18 +32,6 @@ const HOYOLAB_APP_VERSION = {
   cn: "2.117.0",
 } as const;
 
-const HOYOLAB_SERVER_BY_UID_PREFIX = {
-  "1": "cn_gf01",
-  "2": "cn_gf01",
-  "3": "cn_gf01",
-  "5": "cn_qd01",
-  "6": "os_usa",
-  "7": "os_euro",
-  "8": "os_asia",
-  "18": "os_asia",
-  "9": "os_cht",
-} as const;
-
 const ENKA_CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -51,6 +40,7 @@ const ENKA_CORS_HEADERS = {
 };
 
 const HOYOLAB_CORS_HEADERS = {
+  "Cache-Control": "no-store",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers":
@@ -76,6 +66,28 @@ type HoyolabEndpoint = "character/list" | "character/detail";
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const origin = request.headers.get("Origin");
+    const shared =
+      url.pathname.startsWith("/api/community/") ||
+      url.pathname.startsWith("/api/feedback/");
+    // Legacy HSR clients send a bearer directly. Never accept ambient cookies
+    // on this compatibility route. New clients use same-origin sessions.
+    const legacy =
+      shared &&
+      origin === "https://hsr.ggartifact.com" &&
+      !request.headers.has("Cookie");
+    if (
+      url.pathname.startsWith("/api/") &&
+      !url.pathname.startsWith("/api/enka") &&
+      origin &&
+      origin !== url.origin &&
+      !legacy
+    ) {
+      return Response.json(
+        { error: "ORIGIN_NOT_ALLOWED" },
+        { status: 403, headers: { "Cache-Control": "no-store" } }
+      );
+    }
 
     if (url.pathname.startsWith("/api/backup/v1")) {
       return handleBackupRequest(request, url, env as BackupEnv);
@@ -294,6 +306,7 @@ async function handleHoyolabProxy(
 
   try {
     const upstream = await fetch(targetUrl, {
+      redirect: "manual",
       method: "POST",
       headers: {
         Accept: "application/json, text/plain, */*",
@@ -325,21 +338,25 @@ async function handleHoyolabProxy(
       body: bodyText,
     });
 
-    const text = await upstream.text();
+    if (!upstream.ok)
+      return json({ error: "upstream_failed" }, 502, HOYOLAB_CORS_HEADERS);
+    const payload: unknown = await upstream.json();
+    if (!isRecord(payload) || !Number.isSafeInteger(payload.retcode))
+      return json({ error: "invalid_response" }, 502, HOYOLAB_CORS_HEADERS);
+    const text = JSON.stringify({
+      retcode: payload.retcode,
+      data: payload.retcode === 0 ? payload.data : null,
+    });
     return new Response(text, {
       status: upstream.status,
       headers: {
         ...HOYOLAB_CORS_HEADERS,
-        "Content-Type":
-          upstream.headers.get("Content-Type") || "application/json",
+        "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
       },
     });
-  } catch (error) {
-    return json(
-      { error: "upstream_fetch_failed", detail: String(error) },
-      502,
-      HOYOLAB_CORS_HEADERS
-    );
+  } catch {
+    return json({ error: "upstream_fetch_failed" }, 502, HOYOLAB_CORS_HEADERS);
   }
 }
 
@@ -369,7 +386,17 @@ function buildHoyolabCookie(request: Request):
   }
 
   const invalid = entries
-    .filter((entry) => /[\r\n;]/.test(entry.value))
+    .filter(
+      (entry) =>
+        entry.value.length > 4096 ||
+        [...entry.value].some(
+          (c) =>
+            c.charCodeAt(0) <= 32 ||
+            c.charCodeAt(0) === 127 ||
+            c === ";" ||
+            c === ","
+        )
+    )
     .map((entry) => entry.cookie);
   if (invalid.length > 0) {
     return {
@@ -417,7 +444,8 @@ function isValidHoyolabRequestBody(
   if (
     !isUid(body.role_id) ||
     typeof body.server !== "string" ||
-    !isExpectedHoyolabServer(region, body.role_id, body.server)
+    routeUid(body.role_id)?.region !== region ||
+    routeUid(body.role_id)?.server !== body.server
   ) {
     return false;
   }
@@ -432,28 +460,6 @@ function isValidHoyolabRequestBody(
       (id) => Number.isInteger(id) && id > 0 && id < 1_000_000_000
     )
   );
-}
-
-function isUid(value: unknown): value is string {
-  return typeof value === "string" && /^\d{9,10}$/.test(value);
-}
-
-function isExpectedHoyolabServer(
-  region: HoyolabRegion,
-  uid: string,
-  server: string
-): boolean {
-  const expectedServer =
-    HOYOLAB_SERVER_BY_UID_PREFIX[
-      uid.slice(0, -8) as keyof typeof HOYOLAB_SERVER_BY_UID_PREFIX
-    ];
-  if (!expectedServer || server !== expectedServer) return false;
-  return region === "cn"
-    ? server === "cn_gf01" || server === "cn_qd01"
-    : server === "os_usa" ||
-        server === "os_euro" ||
-        server === "os_asia" ||
-        server === "os_cht";
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

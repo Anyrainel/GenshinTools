@@ -13,11 +13,13 @@ export function FeedbackControls({ post }: { post: PublicFeedback }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   async function update(action: "visibility" | "vote", enabled: boolean) {
-    if (busy) return;
+    if (busy || !session.account) return;
     setBusy(true);
     setFailed(false);
     try {
-      setCurrent(await updateFeedbackPost(post.id, action, enabled));
+      setCurrent(
+        await updateFeedbackPost(post.id, action, enabled, session.account.id)
+      );
     } catch {
       setFailed(true);
     } finally {

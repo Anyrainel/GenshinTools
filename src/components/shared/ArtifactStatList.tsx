@@ -1,20 +1,11 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import {
-  getMainStatValueAtLevel,
-  getSubstatAvgRoll,
-} from "@/domain/build/artifact/scoring/utils";
-import type { Rarity, SubStat } from "@/domain/enums";
+import { getRollCount } from "@/domain/build/artifact/inventory";
+import { getMainStatValueAtLevel } from "@/domain/build/artifact/scoring/utils";
+import type { SubStat } from "@/domain/enums";
 import type { ArtifactData } from "@/domain/models";
 import { fmtStat } from "@/domain/team/displayFormatter";
 import { cn } from "@/lib/utils";
 import { getRarityColor } from "./colors";
-
-function getRollCount(statKey: SubStat, value: number, rarity: Rarity): number {
-  const r = rarity === 4 || rarity === 5 ? rarity : 5;
-  const avgRollValue = getSubstatAvgRoll(statKey, r as 4 | 5);
-  if (!avgRollValue) return 0;
-  return value / avgRollValue;
-}
 
 interface ArtifactStatListProps {
   artifact: ArtifactData;

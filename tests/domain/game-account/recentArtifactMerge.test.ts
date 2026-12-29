@@ -150,3 +150,14 @@ describe("mergeRecentArtifactsIntoAccount", () => {
     expect(result.extraArtifacts[0]).toBe(oldEquipped);
   });
 });
+
+it("does not grow identical inventory on repeated recent scans", () => {
+  const packet = makeAccount({
+    extraArtifacts: [makeArtifact(), makeArtifact({ id: "artifact-1" })],
+  });
+  const initial = mergeRecentArtifactsIntoAccount(makeAccount(), packet).data;
+  expect(initial.extraArtifacts).toHaveLength(2);
+  expect(mergeRecentArtifactsIntoAccount(initial, packet).data).toEqual(
+    initial
+  );
+});

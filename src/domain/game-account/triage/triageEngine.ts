@@ -69,6 +69,7 @@ export function runTriage(
   decisions: TriageDecision[];
   flexPatterns: FlexPattern[];
   statistics: TriageStatistics;
+  ownedKeepTarget: number;
 } {
   // 1. Extract rules
   const rules = extractRules(buildGroups, accountData, settings, globalConfig);
@@ -93,6 +94,18 @@ export function runTriage(
 
   // 3. Sum fractional, character-deduplicated demand and round per embryo key.
   const demandCounts = countDemand(rules);
+  // Filter before deduplication and rounding when planning for unowned characters.
+  let ownedDemand = demandCounts;
+  if (!settings.ownedOnly) {
+    const owned = new Set(accountData.characters.map((c) => c.key));
+    ownedDemand = countDemand(
+      rules.filter((rule) => owned.has(rule.characterId))
+    );
+  }
+  let ownedKeepTarget = 0;
+  for (const { demand } of ownedDemand.values()) {
+    ownedKeepTarget += keepTarget(demand, settings.qualityMargin);
+  }
   const statWeightsByEmbryoKey = new Map<string, StatWeightMap>();
   for (const rule of rules) {
     const key = makeEmbryoKey(
@@ -445,7 +458,7 @@ export function runTriage(
     if (edge.tier !== "solid" && edge.tier !== "filler") continue;
 
     const demand = demandCounts.get(edge.embryoKey)?.demand ?? 0;
-    const capacity = Math.min(demand * 3, demand + settings.qualityMargin);
+    const capacity = keepTarget(demand, settings.qualityMargin);
     const used = usedCapacity.get(edge.embryoKey) ?? 0;
     if (used >= capacity) continue;
 
@@ -625,6 +638,7 @@ export function runTriage(
   return {
     decisions: [...decisions, ...excludedFourStarDecisions],
     flexPatterns: allFlex,
+    ownedKeepTarget,
     statistics: buildTriageStatistics({
       activeGroups: selectActiveBuildGroups(buildGroups, accountData, settings),
       buildGroups: allBuildGroups,
@@ -638,6 +652,10 @@ export function runTriage(
       decisions,
     }),
   };
+}
+
+function keepTarget(demand: number, margin: number) {
+  return Math.min(demand * 3, demand + margin);
 }
 
 // Helpers

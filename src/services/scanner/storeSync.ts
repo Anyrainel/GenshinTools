@@ -1,3 +1,5 @@
+import { artifactFingerprint } from "@/domain/build/artifact/artifactIdentity";
+import { collectLocatedArtifacts } from "@/domain/build/artifact/matching";
 import type { Slot } from "@/domain/enums";
 import type { AccountState } from "@/domain/game-account/types";
 import type { AccountData, ArtifactData, CharacterData } from "@/domain/models";
@@ -6,11 +8,6 @@ import {
   convertSingleArtifact,
   type IGOODArtifact,
 } from "@/providers/scanner/formats/goodConversion";
-import {
-  collectInventoryArtifacts,
-  continuousArtifactIdentity,
-  groupInventoryArtifacts,
-} from "@/services/game-account/continuousImport";
 import type { MergeResult } from "@/services/game-account/mergeAccountData";
 import { goodKeyToCharId } from "../../providers/scanner/companion/keys";
 import type {
@@ -19,6 +16,22 @@ import type {
   ManagePayload,
   ResultResponse,
 } from "../../providers/scanner/companion/types";
+
+// Lock verification must reject ambiguous duplicates instead of pairing by position.
+function collectInventoryArtifacts(data: AccountData) {
+  return collectLocatedArtifacts(data).map(({ artifact }) => artifact);
+}
+
+function groupInventoryArtifacts(artifacts: ArtifactData[]) {
+  const groups = new Map<string, ArtifactData[]>();
+  for (const artifact of artifacts) {
+    const key = artifactFingerprint(artifact);
+    const group = groups.get(key);
+    if (group) group.push(artifact);
+    else groups.set(key, [artifact]);
+  }
+  return groups;
+}
 
 const SYNC_STATUSES = new Set(["success", "already_correct"]);
 
@@ -134,7 +147,7 @@ export function verifySyncedLocks(
   for (const [id, lock] of changes) {
     const artifact = byId.get(id);
     if (!artifact) return "conflict";
-    const key = continuousArtifactIdentity(artifact);
+    const key = artifactFingerprint(artifact);
     const matches = latestGroups.get(key);
     if (originalGroups.get(key)?.length !== 1 || matches?.length !== 1)
       return "conflict";

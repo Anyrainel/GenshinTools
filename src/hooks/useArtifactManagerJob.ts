@@ -22,6 +22,7 @@ import {
   verifySyncedLocks,
 } from "@/services/scanner/storeSync";
 import { getActiveAccount, useAccountStore } from "@/stores/useAccountStore";
+import { retryScannerRead, sameJob } from "../../contracts/scannerJob";
 
 export type JobPhase =
   | { type: "idle" }
@@ -140,12 +141,13 @@ export function useArtifactManagerJob(port = 8765) {
       const timer = setInterval(async () => {
         if (polling || !mountedRef.current) return;
         polling = true;
+        let applying = false;
         try {
           const status = await pollStatus(port);
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
           if (
             status.state === "idle" ||
-            status.jobId !== jobId ||
+            !sameJob(jobId, status.jobId) ||
             (pending && status.state !== "completed")
           ) {
             stopPolling();
@@ -166,6 +168,17 @@ export function useArtifactManagerJob(port = 8765) {
           const result = pending?.result ?? (await getResult(jobId, port));
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
           failures = 0;
+          // Legacy GI responses are bound by the /result?jobId request. If
+          // the companion also returns an ID, require both to agree.
+          if (
+            "jobId" in result &&
+            (typeof result.jobId !== "string" || !sameJob(jobId, result.jobId))
+          ) {
+            stopPolling();
+            setPhase({ type: "stale" });
+            return;
+          }
+          applying = true;
           const next = await syncJobResult(account, input, result, jobId, port);
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
           if (next.type === "syncing") {
@@ -183,9 +196,10 @@ export function useArtifactManagerJob(port = 8765) {
           // Retry transient polling errors, but never replay a local write.
           if (pollTimerRef.current === timer) {
             if (
+              !applying &&
               !(error instanceof ArtifactManagerError && error.status === 404)
             ) {
-              if (++failures < 3) return;
+              if (retryScannerRead(++failures)) return;
               stopPolling();
               setPhase({ type: "disconnected" });
               return;

@@ -34,7 +34,8 @@ export function CharacterComments({ characterId }: { characterId: string }) {
     setBusy(true);
     setError(null);
     try {
-      await postCharacterComment(characterId, body.trim());
+      if (!session.account) throw new CommunityApiError(401);
+      await postCharacterComment(characterId, body.trim(), session.account.id);
       setBody("");
       setRevision((value) => value + 1);
       setRequiresSignIn(false);
@@ -91,7 +92,7 @@ export function CharacterComments({ characterId }: { characterId: string }) {
       <CommunityFeed<CharacterComment>
         path={`/api/community/v1/characters/${encodeURIComponent(characterId)}/comments`}
         revision={revision}
-        includeOwn={session.isAuthenticated}
+        expectedUser={session.account?.id}
         renderItem={(comment) => (
           <CharacterCommentThread
             comment={comment}

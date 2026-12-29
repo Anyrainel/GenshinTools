@@ -119,8 +119,10 @@ const mockDecisions = vi.hoisted(() => {
   ];
 });
 
+const capacity = vi.hoisted(() => ({ target: 0 }));
 vi.mock("@/domain/game-account/triage/triageEngine", () => ({
   runTriage: () => ({
+    ownedKeepTarget: capacity.target,
     decisions: mockDecisions,
     flexPatterns: [],
     statistics: {
@@ -170,6 +172,7 @@ const allArtifactIds = new Set(
 
 describe("TriageView filters", () => {
   beforeEach(() => {
+    capacity.target = 0;
     useAccountStore.getState().clearAccounts();
     useAccountStore.getState().addOrUpdateAccount(0, {
       data: { characters: [], extraArtifacts: [], extraWeapons: [] },
@@ -180,6 +183,19 @@ describe("TriageView filters", () => {
         { characterId: "hu_tao", builds: [], weapons: [] },
       ],
     });
+  });
+
+  it("links to review only above the artifact limit", () => {
+    capacity.target = 2700;
+    const view = render(<TriageView />);
+    expect(screen.queryByRole("link", { name: /review builds/i })).toBeNull();
+    view.unmount();
+    capacity.target = 2701;
+    render(<TriageView />);
+    expect(screen.getByText(/2701.*2700/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /review builds/i })
+    ).toHaveAttribute("href", "/artifact-filter/configure?minBuilds=3");
   });
 
   it("shows icon-and-name chips and filters by the exact artifact set", () => {

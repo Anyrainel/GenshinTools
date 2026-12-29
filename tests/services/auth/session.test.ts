@@ -31,13 +31,13 @@ describe("cloud backup auth headers", () => {
     ) as typeof fetch;
     vi.stubGlobal("fetch", fetchImpl);
 
-    const client = createCloudBackupApiClient();
+    const client = createCloudBackupApiClient("usr_1");
 
     await client.getHead();
 
     expect(fetchImpl).toHaveBeenCalledWith("/api/backup/v1/head", {
       method: "GET",
-      headers: {},
+      headers: { "X-Expected-User": "usr_1" },
       credentials: "same-origin",
     });
     vi.unstubAllGlobals();
@@ -61,6 +61,8 @@ describe("cloud backup auth headers", () => {
     );
 
     expect(fetchImpl).toHaveBeenCalledWith("/api/auth/session", {
+      redirect: "error",
+      cache: "no-store",
       method: "POST",
       headers: { Authorization: "Bearer logto-id-token" },
       credentials: "same-origin",
@@ -80,6 +82,8 @@ describe("cloud backup auth headers", () => {
 
     expect(user.id).toBe("usr_1");
     expect(fetchImpl).toHaveBeenCalledWith("/api/auth/me", {
+      redirect: "error",
+      cache: "no-store",
       method: "GET",
       credentials: "same-origin",
     });

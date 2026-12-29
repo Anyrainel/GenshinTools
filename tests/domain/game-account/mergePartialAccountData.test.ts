@@ -234,3 +234,38 @@ describe("mergePartialAccountData", () => {
     expect(result.extraWeapons).toHaveLength(0);
   });
 });
+
+it("never renumbers either input, even when retained gear has sparse IDs", () => {
+  const original = structuredClone(existing);
+  const incoming = structuredClone(existing);
+  original.characters[0].artifacts.flower!.id = "artifact-17";
+  incoming.characters[0].weapon!.id = "weapon-32";
+  Object.freeze(original.characters[0].artifacts.flower);
+  Object.freeze(incoming.characters[0].weapon);
+  const result = mergePartialAccountData(original, incoming, {
+    characters: false,
+    weapons: true,
+    artifacts: false,
+  });
+  expect(result.artifactIdMap.get("artifact-17")).toBe("artifact-0");
+  expect(incoming.characters[0].weapon!.id).toBe("weapon-32");
+});
+
+it.each([true, false])(
+  "invalidates reused IDs on full=%s artifact replacements",
+  (full) => {
+    const old: AccountData = {
+      characters: [],
+      extraWeapons: [],
+      extraArtifacts: [makeArtifact("a")],
+    };
+    const next = { ...old, extraArtifacts: [makeArtifact("b")] };
+    expect(
+      mergePartialAccountData(old, next, {
+        characters: full,
+        weapons: full,
+        artifacts: true,
+      }).artifactIdMap.get("artifact-0")
+    ).toBe("");
+  }
+);

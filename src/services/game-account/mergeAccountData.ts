@@ -1,4 +1,7 @@
-import { artifactFingerprint } from "@/domain/build/artifact/artifactIdentity";
+import {
+  collectLocatedArtifacts,
+  matchArtifacts,
+} from "@/domain/build/artifact/matching";
 import type { Slot } from "@/domain/enums";
 import type {
   AccountData,
@@ -8,13 +11,13 @@ import type {
 } from "@/domain/models";
 import { cloneData } from "@/lib/cloneData";
 import { getMaxIds } from "../../domain/game-account/idUtils";
-import { mergeEnkaImportWithInventory } from "../../domain/game-account/mergeEnkaImport";
+import { planUidArtifacts } from "../../domain/game-account/mergeEnkaImport";
 import type { PresentSections } from "../../providers/scanner/formats/goodConversion";
 
 /** Result of any data operation that reassigns artifact IDs. */
 export interface MergeResult {
   data: AccountData;
-  /** Maps old artifact IDs → new artifact IDs. Empty when no reassignment occurred. */
+  /** Maps old IDs to surviving IDs. An empty value invalidates a removed reference. */
   artifactIdMap: Map<string, string>;
 }
 
@@ -73,7 +76,10 @@ export function mergePartialAccountData(
   sections: PresentSections
 ): MergeResult {
   if (sections.characters && sections.weapons && sections.artifacts) {
-    return { data: incoming, artifactIdMap: new Map() };
+    return {
+      data: incoming,
+      artifactIdMap: snapshotArtifactIdMap(existing, incoming),
+    };
   }
 
   const incomingCharMap = new Map(incoming.characters.map((c) => [c.key, c]));
@@ -110,32 +116,14 @@ export function mergePartialAccountData(
       ? incoming.extraWeapons
       : existing.extraWeapons,
   };
-  const artifactIdMap = reassignIds(result, 0, 0);
-  return { data: result, artifactIdMap };
-}
-
-interface LocatedArtifact {
-  artifact: ArtifactData;
-  characterKey?: string;
-}
-
-interface ExistingArtifactLocation extends LocatedArtifact {
-  kind: "character" | "extra";
-}
-
-function collectLocatedArtifacts(data: AccountData): LocatedArtifact[] {
-  const located: LocatedArtifact[] = [];
-  for (const character of data.characters) {
-    for (const artifact of Object.values(character.artifacts)) {
-      if (artifact) {
-        located.push({ artifact, characterKey: character.key });
-      }
-    }
-  }
-  for (const artifact of data.extraArtifacts) {
-    located.push({ artifact });
-  }
-  return located;
+  const data = cloneData(result);
+  const retained = reassignIds(data, 0, 0);
+  return {
+    data,
+    artifactIdMap: sections.artifacts
+      ? snapshotArtifactIdMap(existing, data)
+      : retained,
+  };
 }
 
 /**
@@ -157,24 +145,6 @@ export function mergeRecentArtifactsIntoAccount(
     characters.map((character) => [character.key, character])
   );
   let nextArtifactId = getMaxIds(existing).maxA + 1;
-
-  const findExistingByFingerprint = (
-    fingerprint: string
-  ): ExistingArtifactLocation | null => {
-    for (const character of characters) {
-      for (const artifact of Object.values(character.artifacts)) {
-        if (artifact && artifactFingerprint(artifact) === fingerprint) {
-          return { kind: "character", characterKey: character.key, artifact };
-        }
-      }
-    }
-    for (const artifact of extraArtifacts) {
-      if (artifactFingerprint(artifact) === fingerprint) {
-        return { kind: "extra", artifact };
-      }
-    }
-    return null;
-  };
 
   const removeById = (artifactId: string): void => {
     for (const character of characters) {
@@ -208,13 +178,16 @@ export function mergeRecentArtifactsIntoAccount(
     character.artifacts[artifact.slotKey] = artifact;
   };
 
-  const seenIncoming = new Set<string>();
-  for (const incomingArtifact of collectLocatedArtifacts(incoming)) {
-    const fingerprint = artifactFingerprint(incomingArtifact.artifact);
-    if (seenIncoming.has(fingerprint)) continue;
-    seenIncoming.add(fingerprint);
-
-    const existingLocation = findExistingByFingerprint(fingerprint);
+  const additions = collectLocatedArtifacts(incoming);
+  const { matches, ambiguous } = matchArtifacts(
+    collectLocatedArtifacts(existing),
+    additions,
+    "recent"
+  );
+  for (const incomingArtifact of additions) {
+    // A recent scan has no authority to delete or rewrite indistinguishable copies.
+    if (ambiguous.has(incomingArtifact.artifact)) continue;
+    const existingLocation = matches.get(incomingArtifact.artifact);
     const artifact = {
       ...incomingArtifact.artifact,
       id: existingLocation?.artifact.id ?? `artifact-${nextArtifactId++}`,
@@ -314,12 +287,41 @@ export function mergeAccountData(
     }
   }
 
-  const mergedExtraArtifacts = mergeEnkaImportWithInventory(oldData, newData);
+  const plan = planUidArtifacts(oldData, newData);
+  for (const [fresh, prior] of plan.matches) {
+    const stored = prior.artifact;
+    fresh.id = stored.id;
+    fresh.lock ||= stored.lock;
+    fresh.astralMark ??= stored.astralMark;
+    fresh.elixirCrafted ??= stored.elixirCrafted;
+    fresh.totalRolls ??= stored.totalRolls;
+    fresh.substatRollCounts ??= stored.substatRollCounts;
+    fresh.initialValues ??= stored.initialValues;
+    fresh.unactivatedSubstats ??= stored.unactivatedSubstats;
+  }
   const mergedData: AccountData = {
     characters: mergedCharacters,
-    extraArtifacts: mergedExtraArtifacts,
+    extraArtifacts: plan.inventory,
     extraWeapons: mergeUidWeapons(oldData, newData.characters),
   };
   const artifactIdMap = reassignIds(mergedData, 0, 0);
   return { data: mergedData, artifactIdMap };
+}
+
+/** Incoming sequential IDs are not previous instance IDs. Invalidate unmatched
+ * references before a different item can reuse the old number. */
+export function snapshotArtifactIdMap(
+  existing: AccountData,
+  snapshot: AccountData
+) {
+  const old = collectLocatedArtifacts(existing);
+  const { matches } = matchArtifacts(
+    old,
+    collectLocatedArtifacts(snapshot),
+    "snapshot"
+  );
+  const mapping = new Map(old.map(({ artifact }) => [artifact.id, ""]));
+  for (const [fresh, previous] of matches)
+    mapping.set(previous.artifact.id, fresh.id);
+  return mapping;
 }
