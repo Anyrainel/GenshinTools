@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { profileName } from "@/domain/game-account/accountProfile";
 // AccountState shape lives in @/domain/game-account/types so pure account-data
 // logic across src/lib/ can depend on it without reaching into stores.
 import type {
@@ -44,7 +45,10 @@ export const useAccountStore = create<AccountStore>()(
           const existing = state.accounts[id];
           const updated: AccountState = {
             id,
-            name: payload.name ?? existing?.name ?? `Account ${id}`,
+            name: profileName(
+              id,
+              payload.name ?? existing?.name ?? `Account ${id}`
+            ),
             data: migrateReleasedAccountWeapons(payload.data),
             lastUpdate: payload.lastUpdate ?? Date.now(),
           };
@@ -72,7 +76,11 @@ export const useAccountStore = create<AccountStore>()(
           if (state.accounts[newId])
             throw new Error("The destination UID profile already exists");
 
-          const promoted: AccountState = { ...acc, id: newId };
+          const promoted: AccountState = {
+            ...acc,
+            id: newId,
+            name: profileName(newId, acc.name),
+          };
           const newAccounts = { ...state.accounts, [newId]: promoted };
           delete newAccounts[currentId];
           useAccountScoreCacheStore
@@ -113,7 +121,7 @@ export const useAccountStore = create<AccountStore>()(
     }),
     {
       name: "genshin-account-storage",
-      version: 9,
+      version: 10,
       migrate: migrateAccountStore,
       partialize: (state) => ({
         accounts: state.accounts,

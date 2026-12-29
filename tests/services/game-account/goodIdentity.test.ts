@@ -13,6 +13,25 @@ const profile = (id: number, name = `Account ${id}`) => ({
 });
 
 describe("GOOD account identity", () => {
+  it.each(["默认账号", "Default Account", " <默认账号> ", "Account 0"])(
+    "never uses %s as a UID label",
+    (name) => {
+      const uid = "800000001";
+      expect(identifiedAccountName(profile(Number(uid), name), { uid })).toBe(
+        uid
+      );
+      expect(identifiedAccountName(profile(0, name), { uid })).toBe(uid);
+      expect(identifiedAccountName(undefined, { uid, nickname: name })).toBe(
+        uid
+      );
+      expect(
+        identifiedAccountName(profile(Number(uid), name), {
+          uid,
+          nickname: "Alice",
+        })
+      ).toBe("Alice");
+    }
+  );
   it("supports legacy exports without inventing an identity", () => {
     expect(readGOODIdentity(good)).toBeNull();
     expect(readGOODIdentity({ ...good, metadata: {} })).toBeNull();

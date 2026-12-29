@@ -42,10 +42,12 @@ this is not an append-only inventory merge. Optional achievements use the existi
 profile-scoped achievement import and never gate inventory readiness.
 
 Successful packet captures include verified account identity in GOOD `metadata.uid`.
-Identified snapshots always update the matching UID profile, creating it if necessary.
+Identified snapshots update the matching UID profile first. If none exists, they
+link the unbound Default profile to that UID, preserving its settings and custom
+name. Only create a profile if neither exists. Generated UID profile labels use
+the supplied nickname or the UID. Existing distinct inventories stay separate.
 Anonymous data always updates the unbound Default profile (ID 0), creating Default
 if necessary. The currently viewed profile never chooses the import destination.
-Identified captures do not promote or merge an anonymous Default automatically.
 Malformed supplied identity is rejected rather than treated as absent. New scanner
 sessions, login gaps and lost connections recover automatically without approval.
 The scanner clears identity and inventory together on login changes; both its
