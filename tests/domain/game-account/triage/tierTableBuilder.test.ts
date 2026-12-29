@@ -60,6 +60,23 @@ describe("structuralKey", () => {
 });
 
 describe("lookupTierEntry", () => {
+  it("weights four-line starts at 20% for the same three-hit flower condition", () => {
+    const { conditions } = lookupTierEntry(
+      "flower",
+      "hp",
+      ["cr", "cd", "atk%", "em", "er"],
+      ["atk"]
+    );
+    const rows = conditions.filter(
+      (c) => c.requiredDesiredHits === 3 && !c.requiresCritPair
+    );
+    const base = rows.find((c) => !c.requiresFourInitialSubstats)!;
+    const four = rows.find((c) => c.requiresFourInitialSubstats)!;
+    expect(four.rarity).toBeCloseTo(base.rarity * 0.2, 10);
+    expect(getTier(four.rarity, "flower", "strict")).toBe("solid");
+    expect(getTier(four.rarity, "flower", "loose")).toBe("solid");
+  });
+
   it("returns conditions for cr+cd+atk% on flower", () => {
     const entry = lookupTierEntry(
       "flower",

@@ -21,7 +21,8 @@ export const SUB_WEIGHTS: Record<SubStat, number> = {
   cd: 3,
 };
 
-export const FOUR_INITIAL_SUBSTAT_EFFECTIVE_PROBABILITY = 0.3;
+// Use the artifact domain rate for all sources when grading four-line starts.
+export const FOUR_INITIAL_SUBSTAT_EFFECTIVE_PROBABILITY = 0.2;
 
 export type TriageMode = "strict" | "loose";
 
