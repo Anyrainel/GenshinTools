@@ -71,9 +71,11 @@ vi.mock("@/components/layout/SidebarLayout", () => ({
 }));
 
 vi.mock("@/components/shared/CharacterFilterSidebar", () => ({
-  CharacterFilterSidebar: () => (
-    <div data-testid="filter-sidebar">Filter Sidebar</div>
-  ),
+  CharacterFilterSidebar: ({
+    extraFilter,
+  }: {
+    extraFilter?: React.ReactNode;
+  }) => <div data-testid="filter-sidebar">{extraFilter}</div>,
 }));
 
 vi.mock("@/components/builds/CharacterBuildCard", () => ({
@@ -89,7 +91,15 @@ vi.mock("@/hooks/useActiveAccount", () => ({
 }));
 
 vi.mock("@/stores/useBuildsStore", () => ({
-  useBuildsStore: vi.fn((selector) => selector({ hasBuildData: () => true })),
+  useBuildsStore: vi.fn((selector) =>
+    selector({
+      hasBuildData: () => true,
+      enabledResolvedBuildGroups: [
+        { characterId: "char1", builds: [{}, {}, {}] },
+        { characterId: "char2", builds: [{}, {}] },
+      ],
+    })
+  ),
 }));
 
 vi.mock("@/components/builds/BuildsEmptyState", () => ({
@@ -183,11 +193,41 @@ describe("CharacterBuildView", () => {
 
   it("renders list of characters", () => {
     render(<CharacterBuildView />);
+    expect(screen.queryByRole("combobox")).toBeNull();
 
     expect(screen.getByTestId("sidebar-layout")).toBeInTheDocument();
     // Check virtualized items
     expect(screen.getByTestId("char-card-char1")).toBeInTheDocument();
     expect(screen.getByTestId("char-card-char2")).toBeInTheDocument();
+  });
+
+  it("reviews enabled builds and replaces only the temporary filter in history", () => {
+    window.history.replaceState(null, "", "/account-data/triage");
+    window.history.pushState(
+      null,
+      "",
+      "/artifact-filter/configure?other=1&minBuilds=3"
+    );
+    render(
+      <>
+        <CharacterBuildView />
+        <NavigationBackProbe />
+      </>
+    );
+    expect(screen.getByTestId("char-card-char1")).toBeInTheDocument();
+    expect(screen.queryByTestId("char-card-char2")).toBeNull();
+    const select = screen.getByRole("combobox");
+    fireEvent.change(select, { target: { value: "2" } });
+    expect(screen.getByTestId("char-card-char2")).toBeInTheDocument();
+    expect(window.location.search).toBe("?other=1&minBuilds=2");
+    fireEvent.change(select, { target: { value: "1" } });
+    expect(window.location.search).toBe("?other=1&minBuilds=1");
+    fireEvent.click(
+      screen.getByRole("button", { name: "configure.clearMinBuilds" })
+    );
+    expect(window.location.search).toBe("?other=1");
+    expect(screen.queryByRole("combobox")).toBeNull();
+    window.history.replaceState(null, "", "/");
   });
 
   it("displays no characters found when empty", () => {

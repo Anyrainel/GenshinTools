@@ -31,6 +31,8 @@ import { getAssetUrl } from "@/lib/assets/urls.ts";
 import { cn } from "@/lib/utils";
 
 interface CharacterFilterSidebarProps {
+  extraFilter?: React.ReactNode;
+  onClearExtraFilter?: () => void;
   filters: CharacterFilters;
   onFiltersChange: (filters: CharacterFilters) => void;
   isInSidePanel?: boolean;
@@ -39,6 +41,8 @@ interface CharacterFilterSidebarProps {
 }
 
 export function CharacterFilterSidebar({
+  extraFilter,
+  onClearExtraFilter,
   filters,
   onFiltersChange,
   isInSidePanel = true,
@@ -73,6 +77,7 @@ export function CharacterFilterSidebar({
   };
 
   const hasAnyActiveFilters =
+    !!extraFilter ||
     filters.elements.length > 0 ||
     filters.weaponTypes.length > 0 ||
     filters.regions.length > 0 ||
@@ -82,6 +87,7 @@ export function CharacterFilterSidebar({
     filters.ownedOnly;
 
   const handleClearAll = () => {
+    onClearExtraFilter?.();
     onFiltersChange({
       ...filters,
       elements: [],
@@ -96,6 +102,7 @@ export function CharacterFilterSidebar({
 
   const content = (
     <div>
+      {extraFilter}
       {/* Search Input */}
       <div className="relative mb-3">
         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />

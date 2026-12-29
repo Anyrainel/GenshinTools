@@ -1,4 +1,5 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { X } from "lucide-react";
 import {
   useCallback,
   useDeferredValue,
@@ -14,6 +15,7 @@ import {
 } from "@/components/builds/CharacterBuildCard";
 import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import { CharacterFilterSidebar } from "@/components/shared/CharacterFilterSidebar";
+import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/components/ui/useMediaQuery";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { allCharacters, charactersById } from "@/domain/reference/catalog";
@@ -88,6 +90,33 @@ export function CharacterBuildView({
 
   const [searchParams, setSearchParams] = useSearchParams();
   const targetCharacterId = searchParams.get("char") ?? undefined;
+  const rawMin = searchParams.get("minBuilds") ?? "";
+  const minBuilds =
+    !targetCharacterId &&
+    /^[1-9]\d*$/.test(rawMin) &&
+    Number.isSafeInteger(Number(rawMin))
+      ? Number(rawMin)
+      : null;
+  const enabledGroups = useBuildsStore((s) =>
+    minBuilds ? s.enabledResolvedBuildGroups : null
+  );
+  const counts = useMemo(
+    () =>
+      new Map(
+        enabledGroups?.map(({ characterId, builds }) => [
+          characterId,
+          builds.length,
+        ])
+      ),
+    [enabledGroups]
+  );
+  const maxOption = Math.max(3, ...counts.values());
+  const setMinimum = (value: number | null) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === null) next.delete("minBuilds");
+    else next.set("minBuilds", String(value));
+    setSearchParams(next, { replace: true });
+  };
 
   useEffect(() => {
     if (!targetCharacterId) return;
@@ -97,6 +126,7 @@ export function CharacterBuildView({
       (prev) => {
         const next = new URLSearchParams(prev);
         next.delete("char");
+        next.delete("minBuilds");
         return next;
       },
       { replace: true }
@@ -130,26 +160,29 @@ export function CharacterBuildView({
   );
 
   // Compute filtered characters
-  const filteredAndSortedCharacters = useMemo(
-    () =>
-      filterAndSortCharacters(allCharacters, filters, {
-        tierAssignments,
-        isOwned: isCharacterOwned,
-        characterStatsMap: characterStats ?? undefined,
-        scores,
-        nameResolver,
-        searchableProperties,
-      }),
-    [
-      filters,
+  const filteredAndSortedCharacters = useMemo(() => {
+    const characters = filterAndSortCharacters(allCharacters, filters, {
       tierAssignments,
-      isCharacterOwned,
-      characterStats,
+      isOwned: isCharacterOwned,
+      characterStatsMap: characterStats ?? undefined,
       scores,
       nameResolver,
       searchableProperties,
-    ]
-  );
+    });
+    return minBuilds
+      ? characters.filter(({ id }) => (counts.get(id) ?? 0) >= minBuilds)
+      : characters;
+  }, [
+    counts,
+    minBuilds,
+    filters,
+    tierAssignments,
+    isCharacterOwned,
+    characterStats,
+    scores,
+    nameResolver,
+    searchableProperties,
+  ]);
 
   // Defer the list to allow UI to stay responsive
   const deferredCharacters = useDeferredValue(filteredAndSortedCharacters);
@@ -164,14 +197,51 @@ export function CharacterBuildView({
     <SidebarLayout
       sidebar={
         <CharacterFilterSidebar
+          extraFilter={
+            minBuilds && (
+              <div className="mb-3 flex items-center gap-1 rounded-lg bg-primary/10 p-2 text-sm">
+                <label className="flex flex-1 items-center justify-between gap-1 font-medium">
+                  {t.ui("configure.minBuilds")}
+                  <select
+                    className="h-8 max-w-16 rounded-md border border-border bg-background px-1"
+                    value={minBuilds}
+                    onChange={(event) => setMinimum(Number(event.target.value))}
+                  >
+                    {Array.from({ length: maxOption }, (_, i) => (
+                      <option key={i + 1} value={i + 1}>
+                        {i + 1}
+                      </option>
+                    ))}
+                    {minBuilds > maxOption && (
+                      <option value={minBuilds}>{minBuilds}</option>
+                    )}
+                  </select>
+                </label>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-8"
+                  aria-label={t.ui("configure.clearMinBuilds")}
+                  onClick={() => setMinimum(null)}
+                >
+                  <X className="size-4" />
+                </Button>
+              </div>
+            )
+          }
+          onClearExtraFilter={minBuilds ? () => setMinimum(null) : undefined}
           filters={filters}
           onFiltersChange={handleFiltersChange}
           hasTierData={hasTierData}
           hasScoreData={hasScoreData}
         />
       }
-      triggerLabel={t.ui("filters.title")}
-      activeFilterCount={activeFilterCount}
+      triggerLabel={
+        minBuilds
+          ? `${t.ui("configure.minBuilds")} ≥ ${minBuilds}`
+          : t.ui("filters.title")
+      }
+      activeFilterCount={activeFilterCount + (minBuilds ? 1 : 0)}
       contentScrollRef={mainScrollRef}
       contentScrollsInternally
     >
@@ -187,7 +257,9 @@ export function CharacterBuildView({
               {t.ui("configure.noChars")}
             </h3>
             <p className="text-muted-foreground">
-              {t.ui("configure.noCharsDesc")}
+              {minBuilds
+                ? t.ui("configure.noBuildMatches")
+                : t.ui("configure.noCharsDesc")}
             </p>
           </div>
         </div>

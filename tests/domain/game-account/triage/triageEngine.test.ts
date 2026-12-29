@@ -121,6 +121,26 @@ const SETTINGS: TriageSettings = {
 // Tests
 
 describe("runTriage", () => {
+  it("budgets owned demand only, with capped reserves even before acquiring artifacts", () => {
+    const account = makeAccount([{ key: "char_a" }]);
+    const groups = [
+      {
+        characterId: "char_a",
+        builds: [makeBuild(), makeBuild({ id: "duplicate" })],
+      },
+      { characterId: "char_b", builds: [makeBuild({ artifactSet: "other" })] },
+    ];
+    // Four single-stat slots and two alternative circlet stats round to six groups.
+    for (const ownedOnly of [true, false]) {
+      for (const qualityMargin of [0, 1, 10]) {
+        expect(
+          runTriage(account, groups, { ...SETTINGS, ownedOnly, qualityMargin })
+            .ownedKeepTarget
+        ).toBe(6 * Math.min(3, 1 + qualityMargin));
+      }
+    }
+  });
+
   it("returns decisions for all artifacts", () => {
     const art1 = makeArt({});
     const art2 = makeArt({ slotKey: "plume", mainStatKey: "atk" });

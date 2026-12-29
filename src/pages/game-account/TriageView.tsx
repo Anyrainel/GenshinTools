@@ -1,3 +1,4 @@
+import { TriangleAlert } from "lucide-react";
 import {
   useCallback,
   useDeferredValue,
@@ -5,6 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Link } from "react-router-dom";
 import { AccountDataNeedsBothState } from "@/components/game-account/AccountDataNeedsBothState";
 import { AccountDataSourceAgeBadge } from "@/components/game-account/AccountDataSourceAge";
 import {
@@ -62,6 +64,8 @@ function getDecisionStatus(decision: TriageDecision): TriageStatusFilter {
     return "flexRuleLocked";
   return "otherLocked";
 }
+
+const ARTIFACT_LIMIT = 2700;
 
 export function TriageView({ onOpenImport, onShowTour }: TriageViewProps) {
   const { t } = useLanguage();
@@ -122,36 +126,38 @@ export function TriageView({ onOpenImport, onShowTour }: TriageViewProps) {
     deferredBuildGroups !== buildGroups ||
     deferredAllBuildGroups !== allBuildGroups;
 
-  const { decisions, flexPatterns, statistics } = useMemo(() => {
-    if (!accountData)
-      return {
-        decisions: [] as TriageDecision[],
-        flexPatterns: [] as FlexPattern[],
-        statistics: {
-          sets: [],
-          characters: [],
-          totalDemand: 0,
-          totalSupply: 0,
-          totalBuilds: 0,
-          totalActiveBuilds: 0,
-          totalGap: 0,
-          keepReasons: { prime: 0, solid: 0, filler: 0, flex: 0, other: 0 },
-        },
-      };
-    return runTriage(
+  const { decisions, flexPatterns, statistics, ownedKeepTarget } =
+    useMemo(() => {
+      if (!accountData)
+        return {
+          decisions: [] as TriageDecision[],
+          ownedKeepTarget: 0,
+          flexPatterns: [] as FlexPattern[],
+          statistics: {
+            sets: [],
+            characters: [],
+            totalDemand: 0,
+            totalSupply: 0,
+            totalBuilds: 0,
+            totalActiveBuilds: 0,
+            totalGap: 0,
+            keepReasons: { prime: 0, solid: 0, filler: 0, flex: 0, other: 0 },
+          },
+        };
+      return runTriage(
+        accountData,
+        deferredBuildGroups,
+        deferredSettings,
+        deferredAllBuildGroups,
+        globalConfig
+      );
+    }, [
       accountData,
       deferredBuildGroups,
       deferredSettings,
       deferredAllBuildGroups,
-      globalConfig
-    );
-  }, [
-    accountData,
-    deferredBuildGroups,
-    deferredSettings,
-    deferredAllBuildGroups,
-    globalConfig,
-  ]);
+      globalConfig,
+    ]);
 
   const hasSP = useCallback(
     (d: TriageDecision) =>
@@ -299,31 +305,58 @@ export function TriageView({ onOpenImport, onShowTour }: TriageViewProps) {
   return (
     <ScrollLayout
       header={
-        <TriageHeader
-          t={t}
-          isStale={isStale}
-          settings={settings}
-          onSettingsChange={setSettings}
-          flexPatterns={flexPatterns}
-          decisions={decisions}
-          statistics={statistics}
-          tierFilter={tierFilter}
-          onToggleTier={toggleTier}
-          artifactSetFilter={artifactSetFilter}
-          onArtifactSetFilterChange={setArtifactSetFilter}
-          slotFilter={slotFilter}
-          onSlotFilterChange={setSlotFilter}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          activeSortDim={activeSortDim}
-          activeSortDir={activeSortDir}
-          onToggleSort={toggleSort}
-          buildManagerInstructions={buildManagerInstructions}
-          tabContentRef={tabContentRef}
-          sourceAgeBadge={
-            <AccountDataSourceAgeBadge lastUpdate={activeAccount?.lastUpdate} />
-          }
-        />
+        <>
+          {ownedKeepTarget > ARTIFACT_LIMIT && (
+            <div
+              role="status"
+              className="mb-2 flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2 text-sm"
+            >
+              <TriangleAlert
+                aria-hidden
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              <span>
+                {t
+                  .ui("triage.capacityWarning")
+                  .replace("{target}", String(ownedKeepTarget))
+                  .replace("{limit}", String(ARTIFACT_LIMIT))}{" "}
+                <Link
+                  className="font-semibold text-primary underline underline-offset-2"
+                  to="/artifact-filter/configure?minBuilds=3"
+                >
+                  {t.ui("triage.reviewBuilds")}
+                </Link>
+              </span>
+            </div>
+          )}
+          <TriageHeader
+            t={t}
+            isStale={isStale}
+            settings={settings}
+            onSettingsChange={setSettings}
+            flexPatterns={flexPatterns}
+            decisions={decisions}
+            statistics={statistics}
+            tierFilter={tierFilter}
+            onToggleTier={toggleTier}
+            artifactSetFilter={artifactSetFilter}
+            onArtifactSetFilterChange={setArtifactSetFilter}
+            slotFilter={slotFilter}
+            onSlotFilterChange={setSlotFilter}
+            statusFilter={statusFilter}
+            onStatusFilterChange={setStatusFilter}
+            activeSortDim={activeSortDim}
+            activeSortDir={activeSortDir}
+            onToggleSort={toggleSort}
+            buildManagerInstructions={buildManagerInstructions}
+            tabContentRef={tabContentRef}
+            sourceAgeBadge={
+              <AccountDataSourceAgeBadge
+                lastUpdate={activeAccount?.lastUpdate}
+              />
+            }
+          />
+        </>
       }
     >
       <TriageTabContent
