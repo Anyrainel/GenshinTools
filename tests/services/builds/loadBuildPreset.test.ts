@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
 import preset from "@/config/presets/builds/[GGArtifact] 全角色配装 AllCharacterBuilds.json";
 import { BUILTIN_BUILD_PRESET_ID } from "@/config/presets/ids";
+import { selectActiveBuildsForAccount } from "@/domain/game-account/buildEvaluation";
 import { loadBuildPreset } from "@/services/builds/loadBuildPreset";
 
 vi.mock("@/domain/build/buildPresetRegistry", async () => {
@@ -30,6 +31,43 @@ it("loads concurrent presets from frozen JSON without mutating bundled inputs", 
   expect(second).not.toBe(first);
   expect(second).toEqual(first);
   expect(JSON.stringify(preset)).toBe(before);
+});
+
+it("prioritizes Tenacity for Danica and reserves on-field DPS for C6", async () => {
+  const { builds, characterBuilds } = await loadBuildPreset(
+    BUILTIN_BUILD_PRESET_ID
+  );
+  const group = {
+    characterId: "danica",
+    builds: characterBuilds.danica.map((id) => builds[id]),
+  };
+  expect(group.builds[0]).toMatchObject({
+    visible: true,
+    artifactSet: "tenacity_of_the_millelith",
+    styles: ["off-field"],
+    roles: ["support", "sustain"],
+  });
+  const support = ["tenacity_of_the_millelith", "heart_of_the_furnace"];
+  for (const constellation of [0, 5, 6]) {
+    const [active] = selectActiveBuildsForAccount([group], {
+      characters: [
+        {
+          key: "danica",
+          constellation,
+          level: 90,
+          talent: { auto: 1, skill: 10, burst: 10 },
+          artifacts: {},
+        },
+      ],
+      extraWeapons: [],
+      extraArtifacts: [],
+    });
+    expect(active.builds.map((b) => b.artifactSet)).toEqual(
+      constellation === 6
+        ? [...support, "disenchantment_in_deep_shadow"]
+        : support
+    );
+  }
 });
 
 it("loads visible Empyrean Sojourn alternatives through the character index", async () => {

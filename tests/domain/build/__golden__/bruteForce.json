@@ -6639,6 +6639,7 @@
         },
         "sands": {
           "mainStats": [
+            "atk%",
             "er"
           ],
           "substats": [
@@ -6683,6 +6684,11 @@
           "minStatCount": 3
         },
         "servedCharacters": [
+          {
+            "characterId": "danica",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
           {
             "characterId": "qiqi",
             "hasPerfectMerge": true,

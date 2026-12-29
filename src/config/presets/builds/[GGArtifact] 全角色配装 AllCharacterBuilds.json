@@ -9444,6 +9444,58 @@
       "roles": ["dps", "support"],
       "source": "preset"
     },
+    "gt73Da3": {
+      "id": "gt73Da3",
+      "characterId": "danica",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 50
+        },
+        {
+          "stat": "cd",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.696079909973665,
+      "artifactSet": "tenacity_of_the_millelith",
+      "styles": ["off-field"],
+      "roles": ["support", "sustain"],
+      "source": "preset"
+    },
     "gt73Da1": {
       "id": "gt73Da1",
       "characterId": "danica",
@@ -9501,6 +9553,7 @@
       "characterId": "danica",
       "name": "",
       "visible": true,
+      "minCons": 6,
       "composition": "4pc",
       "substats": [
         {
@@ -10221,7 +10274,7 @@
     "mitya": ["KkDLdxO", "KikVIyu"],
     "valeriy": ["KtXPLoG", "KsUEZjm"],
     "anastasya": ["gt73An1", "gt73An2"],
-    "danica": ["gt73Da1", "gt73Da2"]
+    "danica": ["gt73Da3", "gt73Da1", "gt73Da2"]
   },
   "characterWeapons": {
     "ineffa": ["fractured_halo"],
