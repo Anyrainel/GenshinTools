@@ -30,7 +30,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import {
   DEFAULT_ACCOUNT_PROFILE_ID,
   isDefaultAccountProfile,
-  uidToAccountProfileId,
 } from "@/domain/game-account/accountProfile";
 import {
   deleteInventoryArtifact,
@@ -67,7 +66,6 @@ import {
 } from "@/providers/scanner/formats/goodConversion";
 import { readGOODIdentity } from "@/providers/scanner/formats/goodIdentity";
 import { prepareContinuousImport } from "@/services/game-account/continuousImport";
-import { identifiedAccountName } from "@/services/game-account/goodIdentity";
 import {
   type PendingImport,
   resolveIdentifiedImportTarget,
@@ -269,15 +267,16 @@ export default function AccountDataPage() {
       // Read fresh state to avoid stale closure
       const currentAccounts = useAccountStore.getState().accounts;
       const identity = readGOODIdentity(data);
-      const identifiedTarget = identity
-        ? resolveIdentifiedImportTarget(currentAccounts, identity.uid)
+      const supplied =
+        identity ?? (optionalUid.trim() ? { uid: optionalUid.trim() } : null);
+      const identifiedTarget = supplied
+        ? resolveIdentifiedImportTarget(currentAccounts, supplied)
         : null;
 
       // For the direct path, determine the target account so we can seed
       // existing characters for partial imports (location resolution).
       const directTargetId =
         identifiedTarget?.accountId ??
-        uidToAccountProfileId(optionalUid) ??
         (Object.keys(currentAccounts).length === 0
           ? DEFAULT_ACCOUNT_PROFILE_ID
           : null);
@@ -297,10 +296,6 @@ export default function AccountDataPage() {
         applyAccountImport({
           ...identifiedTarget,
           data: result.data,
-          name: identifiedAccountName(
-            currentAccounts[identifiedTarget.accountId],
-            identity
-          ),
           setAsActive:
             identifiedTarget.promoteToId ?? identifiedTarget.accountId,
           artifactIdMap: result.artifactIdMap,
@@ -338,13 +333,14 @@ export default function AccountDataPage() {
       const routing = routeLocalImport(
         currentAccounts,
         importData,
-        optionalUid,
+        identifiedTarget,
         t.ui("accountData.defaultAccount")
       );
 
       if (routing.kind === "direct") {
         applyAccountImport({
           accountId: routing.id,
+          promoteToId: routing.promoteToId,
           data: routing.data,
           name: routing.name,
           setAsActive: routing.activeId,

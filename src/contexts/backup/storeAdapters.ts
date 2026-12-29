@@ -2,6 +2,7 @@ import type {
   CloudExportPartition,
   CloudRestorePlan,
 } from "@/domain/backup/types";
+import { profileName } from "@/domain/game-account/accountProfile";
 import type {
   AccountProfileId,
   AccountState,
@@ -360,10 +361,14 @@ function mergeAccountRestore(
     const profileId = Number(profileIdText) as AccountProfileId;
     const existing = currentAccounts[profileId];
     const shardPresence = shardPresenceByProfileId?.[profileId];
-    accounts[profileId] =
+    const merged =
       existing && shardPresence
         ? mergeAccountByShard(existing, restored, shardPresence)
         : restored;
+    accounts[profileId] = {
+      ...merged,
+      name: profileName(profileId, merged.name),
+    };
   }
   return accounts;
 }

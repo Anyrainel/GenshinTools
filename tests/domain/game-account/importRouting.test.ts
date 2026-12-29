@@ -15,6 +15,7 @@ import {
   type OpenDialog,
   type PendingImport,
   type ResolveResult,
+  resolveIdentifiedImportTarget,
   routeLocalImport,
   routeResolveImport,
   routeUidImport,
@@ -115,11 +116,29 @@ function applyResolve(
 // ─── routeLocalImport ─────────────────────────────────────────────────────────
 
 describe("routeLocalImport", () => {
+  it("binds an explicitly supplied UID to an existing Default and carries its custom label", () => {
+    const accounts = { 0: makeAccount(0, { name: "Main" }) };
+    const target = resolveIdentifiedImportTarget(accounts, {
+      uid: "800000001",
+    });
+    expect(routeLocalImport(accounts, dataA, target, "Default")).toMatchObject({
+      kind: "direct",
+      id: 0,
+      promoteToId: 800000001,
+      activeId: 800000001,
+      name: "Main",
+    });
+  });
   it("routes directly to UID profile when optional UID is provided", () => {
     const accounts = {
       800000000: makeAccount(800000000, { name: "Main" }),
     };
-    const result = routeLocalImport(accounts, dataA, "800000000", "Default");
+    const result = routeLocalImport(
+      accounts,
+      dataA,
+      resolveIdentifiedImportTarget(accounts, { uid: "800000000" }),
+      "Default"
+    );
 
     expect(result.kind).toBe("direct");
     const direct = result as DirectImport;
@@ -134,7 +153,7 @@ describe("routeLocalImport", () => {
     const result = routeLocalImport(
       accounts,
       dataA,
-      "800000000",
+      resolveIdentifiedImportTarget(accounts, { uid: "800000000" }),
       "Default"
     ) as DirectImport;
 
@@ -147,7 +166,7 @@ describe("routeLocalImport", () => {
     const result = routeLocalImport(
       {},
       dataA,
-      "",
+      null,
       "Default Account"
     ) as DirectImport;
 
@@ -162,7 +181,7 @@ describe("routeLocalImport", () => {
     const result = routeLocalImport(
       accounts,
       dataA,
-      "",
+      null,
       "Default"
     ) as OpenDialog;
 
@@ -177,7 +196,7 @@ describe("routeLocalImport", () => {
       700000001: makeAccount(700000001),
       800000002: makeAccount(800000002),
     };
-    const result = routeLocalImport(accounts, dataA, "", "Default");
+    const result = routeLocalImport(accounts, dataA, null, "Default");
 
     expect(result.kind).toBe("dialog");
   });
@@ -244,7 +263,7 @@ describe("routeUidImport", () => {
     expect(mergeCalled).toBe(false);
   });
 
-  it("uses nickname as name when provided", () => {
+  it("preserves the local custom name when a provider supplies a nickname", () => {
     const accounts = {
       800000000: makeAccount(800000000, { name: "Old Name" }),
     };
@@ -257,7 +276,7 @@ describe("routeUidImport", () => {
       identityMerge
     ) as DirectImport;
 
-    expect(result.name).toBe("NewNickname");
+    expect(result.name).toBe("Old Name");
   });
 
   it("preserves existing name when nickname is empty", () => {
@@ -480,7 +499,7 @@ describe("user journeys", () => {
     let accounts: Record<number, AccountState> = {};
 
     // Step 1: First JSON import, no UID — creates "default"
-    const s1 = routeLocalImport(accounts, dataA, "", "Default Account");
+    const s1 = routeLocalImport(accounts, dataA, null, "Default Account");
     expect(s1.kind).toBe("direct");
     expect((s1 as DirectImport).id).toBe(0);
     accounts = applyDirect(accounts, s1 as DirectImport);
@@ -536,14 +555,14 @@ describe("user journeys", () => {
     const s1 = routeLocalImport(
       accounts,
       dataA,
-      "800000001",
+      resolveIdentifiedImportTarget(accounts, { uid: "800000001" }),
       "Default Account"
     ) as DirectImport;
     expect(s1.kind).toBe("direct");
     accounts = applyDirect(accounts, s1);
 
     // Step 2: JSON without UID — existing profiles present → dialog
-    const s2 = routeLocalImport(accounts, dataB, "", "Default Account");
+    const s2 = routeLocalImport(accounts, dataB, null, "Default Account");
     expect(s2.kind).toBe("dialog");
     expect((s2 as OpenDialog).pendingImport.type).toBe("json");
   });
@@ -587,7 +606,7 @@ describe("user journeys", () => {
     const s1 = routeLocalImport(
       accounts,
       dataA,
-      "",
+      null,
       "Default Account"
     ) as DirectImport;
     accounts = applyDirect(accounts, s1);

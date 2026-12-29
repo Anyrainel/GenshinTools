@@ -745,38 +745,47 @@ describe("migrateAccountStore", () => {
     expect(useAccountStore.getState().accounts[0].data).toEqual(data);
   });
 
-  it("repairs v9 UID labels without combining inventories or changing selection", async () => {
-    const uid = 800000001;
-    const unbound = {
-      id: 0,
-      name: "默认账号",
-      lastUpdate: 100,
-      data: sampleAccountData,
-    };
-    const bound = {
-      id: uid,
-      name: "默认账号",
-      lastUpdate: 200,
-      data: createSampleAccountData(),
-    };
-    window.localStorage.setItem(
-      "genshin-account-storage",
-      JSON.stringify({
-        version: 9,
-        state: { accounts: { 0: unbound, [uid]: bound }, activeAccountId: uid },
-      })
-    );
-    await useAccountStore.persist.rehydrate();
-    expect(useAccountStore.getState().accounts).toEqual({
-      0: unbound,
-      [uid]: { ...bound, name: String(uid) },
-    });
-    expect(useAccountStore.getState().activeAccountId).toBe(uid);
-    useAccountStore
-      .getState()
-      .addOrUpdateAccount(uid, { ...bound, name: "Default Account" });
-    expect(useAccountStore.getState().accounts[uid].name).toBe(String(uid));
-  });
+  it.each([
+    [9, "默认账号"],
+    [10, "默认档案"],
+  ] as const)(
+    "repairs v%i UID labels without combining inventories or changing selection",
+    async (version, name) => {
+      const uid = 800000001;
+      const unbound = {
+        id: 0,
+        name: "默认账号",
+        lastUpdate: 100,
+        data: sampleAccountData,
+      };
+      const bound = {
+        id: uid,
+        name,
+        lastUpdate: 200,
+        data: createSampleAccountData(),
+      };
+      window.localStorage.setItem(
+        "genshin-account-storage",
+        JSON.stringify({
+          version,
+          state: {
+            accounts: { 0: unbound, [uid]: bound },
+            activeAccountId: uid,
+          },
+        })
+      );
+      await useAccountStore.persist.rehydrate();
+      expect(useAccountStore.getState().accounts).toEqual({
+        0: unbound,
+        [uid]: { ...bound, name: String(uid) },
+      });
+      expect(useAccountStore.getState().activeAccountId).toBe(uid);
+      useAccountStore
+        .getState()
+        .addOrUpdateAccount(uid, { ...bound, name: "Default Account" });
+      expect(useAccountStore.getState().accounts[uid].name).toBe(String(uid));
+    }
+  );
 
   describe("v0 / v1 → current (old single-account format)", () => {
     it("migrates v1 data with a UID to a UID-keyed account", () => {

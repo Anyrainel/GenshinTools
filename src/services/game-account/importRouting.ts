@@ -11,6 +11,11 @@ import {
   DEFAULT_ACCOUNT_PROFILE_ID,
   uidToAccountProfileId,
 } from "@/domain/game-account/accountProfile";
+import {
+  type ProfileIdentity,
+  planProfile,
+  profileLabel,
+} from "@/domain/game-account/profilePolicy";
 import type {
   AccountProfileId,
   AccountState,
@@ -42,6 +47,7 @@ export type PendingImport = {
 export type DirectImport = {
   kind: "direct";
   id: AccountProfileId;
+  promoteToId?: AccountProfileId;
   data: AccountData;
   name: string;
   activeId: AccountProfileId;
@@ -79,18 +85,30 @@ export type ResolveResult =
 
 // ─── Routing functions ────────────────────────────────────────────────────────
 
-/** Identified scanner data always chooses the matching UID before an unbound default. */
+/** Resolve the write key, optional promotion and label as one decision. */
 export function resolveIdentifiedImportTarget(
   accounts: Record<AccountProfileId, AccountState>,
-  uid: string
-): { accountId: AccountProfileId; promoteToId?: AccountProfileId } {
+  identity: ProfileIdentity,
+  binding: "bind" | "separate" = "bind"
+): {
+  accountId: AccountProfileId;
+  promoteToId?: AccountProfileId;
+  name: string;
+} {
+  const { uid } = identity;
   if (!/^[1-9]\d{8,9}$/.test(uid)) throw new Error("Invalid account UID");
   const id = uidToAccountProfileId(uid);
   if (id === null) throw new Error("Invalid account UID");
-  if (accounts[id]) return { accountId: id };
-  return accounts[DEFAULT_ACCOUNT_PROFILE_ID]
-    ? { accountId: DEFAULT_ACCOUNT_PROFILE_ID, promoteToId: id }
-    : { accountId: id };
+  const target = planProfile(
+    accounts[id]?.id,
+    binding === "bind" ? accounts[DEFAULT_ACCOUNT_PROFILE_ID]?.id : undefined,
+    () => id
+  );
+  return {
+    accountId: target.key,
+    ...(target.kind === "bind" ? { promoteToId: id } : {}),
+    name: profileLabel(identity, { customName: accounts[target.key]?.name }),
+  };
 }
 
 /**
@@ -104,17 +122,17 @@ export function resolveIdentifiedImportTarget(
 export function routeLocalImport(
   accounts: Record<AccountProfileId, AccountState>,
   data: AccountData,
-  optionalUid: string,
+  target: ReturnType<typeof resolveIdentifiedImportTarget> | null,
   defaultAccountName: string
 ): DirectImport | OpenDialog {
-  const uidProfileId = uidToAccountProfileId(optionalUid);
-  if (uidProfileId !== null) {
+  if (target) {
     return {
       kind: "direct",
-      id: uidProfileId,
+      id: target.accountId,
+      promoteToId: target.promoteToId,
       data,
-      name: accounts[uidProfileId]?.name || optionalUid,
-      activeId: uidProfileId,
+      name: target.name,
+      activeId: target.promoteToId ?? target.accountId,
     };
   }
 
@@ -150,43 +168,24 @@ export function routeUidImport(
   clearBeforeImport: boolean,
   mergeData: (old: AccountData, incoming: AccountData) => AccountData
 ): DirectImport | OpenDialog {
-  const uidProfileId = uidToAccountProfileId(uid);
-  if (uidProfileId === null) {
+  const target = resolveIdentifiedImportTarget(accounts, { uid, nickname });
+  if (target.promoteToId !== undefined) {
     return {
       kind: "dialog",
       pendingImport: { type: "uid", uid, data, nickname, clearBeforeImport },
     };
   }
 
-  const existingAccount = accounts[uidProfileId] ?? null;
-
-  if (existingAccount) {
-    const profileData = clearBeforeImport
-      ? data
-      : mergeData({ ...existingAccount.data }, data);
-    return {
-      kind: "direct",
-      id: uidProfileId,
-      data: profileData,
-      name: nickname || existingAccount.name || uid,
-      activeId: uidProfileId,
-    };
-  }
-
-  if (accounts[DEFAULT_ACCOUNT_PROFILE_ID]) {
-    return {
-      kind: "dialog",
-      pendingImport: { type: "uid", uid, data, nickname, clearBeforeImport },
-    };
-  }
-
-  // No matching profile and no default → create the UID profile directly
+  const existingAccount = accounts[target.accountId];
   return {
     kind: "direct",
-    id: uidProfileId,
-    data,
-    name: nickname || uid,
-    activeId: uidProfileId,
+    id: target.accountId,
+    data:
+      existingAccount && !clearBeforeImport
+        ? mergeData({ ...existingAccount.data }, data)
+        : data,
+    name: target.name,
+    activeId: target.accountId,
   };
 }
 
@@ -205,66 +204,37 @@ export function routeResolveImport(
   renamedName: string | undefined,
   mergeData: (old: AccountData, incoming: AccountData) => AccountData
 ): ResolveResult {
-  const { data: newData, uid, nickname } = pendingImport;
-  const uidProfileId = uidToAccountProfileId(uid);
-  if (
-    pendingImport.type === "uid" &&
-    uidProfileId !== null &&
-    targetId !== DEFAULT_ACCOUNT_PROFILE_ID &&
-    targetId !== uidProfileId
-  ) {
-    targetId = uidProfileId;
-    action = accounts[uidProfileId] ? action : "create";
-  }
-  if (
-    pendingImport.type === "uid" &&
-    uidProfileId !== null &&
-    targetId === DEFAULT_ACCOUNT_PROFILE_ID &&
-    accounts[uidProfileId]
-  ) {
-    targetId = uidProfileId;
-  }
-  if (action === "create" && accounts[targetId]) action = "overwrite";
-
-  if (action === "create") {
-    const createName =
-      renamedName ||
-      nickname ||
-      (targetId === DEFAULT_ACCOUNT_PROFILE_ID
+  // Only an explicit "create separate" selection may skip binding Default.
+  // Re-resolve against current state in case sync ran while the dialog was open.
+  const identified =
+    pendingImport.type === "uid"
+      ? resolveIdentifiedImportTarget(
+          accounts,
+          pendingImport,
+          action === "create" ? "separate" : "bind"
+        )
+      : undefined;
+  const id = identified?.accountId ?? targetId;
+  const existing = accounts[id];
+  if (!existing && action !== "create") return { kind: "account_not_found" };
+  const data =
+    action === "merge" && existing
+      ? mergeData({ ...existing.data }, pendingImport.data)
+      : pendingImport.data;
+  const name =
+    identified?.name ??
+    renamedName ??
+    (action === "create"
+      ? id === DEFAULT_ACCOUNT_PROFILE_ID
         ? "Default Account"
-        : `${targetId}`);
-    return {
-      kind: "apply",
-      id: targetId,
-      data: newData,
-      name: createName,
-      activeId: targetId,
-    };
-  }
-
-  const existingAccount = accounts[targetId];
-  if (!existingAccount) {
-    return { kind: "account_not_found" };
-  }
-
-  const finalData =
-    action === "merge"
-      ? mergeData({ ...existingAccount.data }, newData)
-      : newData;
-
-  // UID imports targeting a non-UID-keyed profile need key promotion so that
-  // subsequent imports for the same UID route directly without a dialog.
-  const needsPromotion =
-    pendingImport.type === "uid" &&
-    uidProfileId !== null &&
-    targetId !== uidProfileId;
-
+        : String(id)
+      : undefined);
   return {
     kind: "apply",
-    id: targetId,
-    data: finalData,
-    ...(renamedName ? { name: renamedName } : {}),
-    ...(needsPromotion ? { promoteToId: uidProfileId } : {}),
-    activeId: needsPromotion ? uidProfileId : targetId,
+    id,
+    data,
+    ...(name ? { name } : {}),
+    promoteToId: identified?.promoteToId,
+    activeId: identified?.promoteToId ?? id,
   };
 }

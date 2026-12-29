@@ -143,6 +143,11 @@ Do not introduce a repo-wide generic `Result<T>` abstraction. Prefer domain-spec
 
 ## Store And Data Migrations
 
+- Route all UID-bearing imports through `resolveIdentifiedImportTarget` and
+  apply the resulting name, write key and promotion together. Match UID first,
+  then bind unbound Default, then create. Never display Default for a UID.
+  Change shared rules at their source as described in `docs/scanner-data.md`.
+
 When changing persisted data shape **or meaning**:
 0. If smooth migration is not possible, discuss options before implementing.
 1. Document the old shape at the migration site as comments.

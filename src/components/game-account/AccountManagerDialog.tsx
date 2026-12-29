@@ -29,7 +29,10 @@ import {
 } from "@/domain/game-account/accountProfile";
 import type { AccountProfileId } from "@/domain/game-account/types";
 import { cn } from "@/lib/utils";
-import type { PendingImport } from "@/services/game-account/importRouting";
+import {
+  type PendingImport,
+  resolveIdentifiedImportTarget,
+} from "@/services/game-account/importRouting";
 import { applyAccountImport } from "@/stores/applyAccountImport";
 import { useAccountStore } from "@/stores/useAccountStore";
 
@@ -89,17 +92,20 @@ export function AccountManagerDialog({
 
   const handleUidSave = (id: AccountProfileId) => {
     const trimmed = editUid.trim();
-    const nextId = uidToAccountProfileId(trimmed);
-    if (nextId !== null && isDefaultAccountProfile(id)) {
-      const current =
-        useAccountStore.getState().accounts[DEFAULT_ACCOUNT_PROFILE_ID];
+    if (isDefaultAccountProfile(id)) {
+      const accounts = useAccountStore.getState().accounts;
+      const current = accounts[DEFAULT_ACCOUNT_PROFILE_ID];
       if (!current) return;
       try {
-        applyAccountImport({
-          accountId: DEFAULT_ACCOUNT_PROFILE_ID,
-          data: current.data,
-          promoteToId: nextId,
+        const target = resolveIdentifiedImportTarget(accounts, {
+          uid: trimmed,
         });
+        // Linking an existing profile must never overwrite a matching UID.
+        if (target.promoteToId === undefined) {
+          toast.error(t.ui("common.error"));
+          return;
+        }
+        applyAccountImport({ ...target, data: current.data });
       } catch {
         toast.error(t.ui("common.error"));
         return;
@@ -116,11 +122,7 @@ export function AccountManagerDialog({
         const uidProfileId = uidToAccountProfileId(pendingImport.uid);
         if (uidProfileId === null) return;
         // UID is already known from the import
-        onResolveImport(
-          "create",
-          uidProfileId,
-          pendingImport.nickname || pendingImport.uid
-        );
+        onResolveImport("create", uidProfileId);
       } else {
         // JSON import — user must have provided a UID
         const finalUid = newProfileUid.trim();
@@ -134,13 +136,7 @@ export function AccountManagerDialog({
     // Targeting an existing profile
     if (pendingImport.type === "uid") {
       const action = pendingImport.clearBeforeImport ? "overwrite" : "merge";
-      // Pass nickname so the profile name is updated; promotion of the key
-      // to the UID is handled automatically in handleResolveImport.
-      onResolveImport(
-        action,
-        selectedTarget,
-        pendingImport.nickname || undefined
-      );
+      onResolveImport(action, selectedTarget);
     } else {
       // JSON import into an existing profile: overwrite data only
       onResolveImport("overwrite", selectedTarget);
