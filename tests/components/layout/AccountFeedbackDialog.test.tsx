@@ -99,13 +99,16 @@ describe("AccountFeedbackDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "feedback.submit" }));
 
     await waitFor(() => {
-      expect(feedbackApi.submitFeedback).toHaveBeenCalledWith({
-        hidden: false,
-        rating: 5,
-        suggestion: "Add artifact notes",
-        bugReport: "Import preview is blank",
-        contactMethod: "Discord traveler",
-      });
+      expect(feedbackApi.submitFeedback).toHaveBeenCalledWith(
+        {
+          hidden: false,
+          rating: 5,
+          suggestion: "Add artifact notes",
+          bugReport: "Import preview is blank",
+          contactMethod: "Discord traveler",
+        },
+        "usr_feedback"
+      );
     });
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(window.sessionStorage.getItem(FEEDBACK_DRAFT_KEY)).toBeNull();
@@ -185,7 +188,8 @@ describe("AccountFeedbackDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "feedback.submit" }));
     await waitFor(() =>
       expect(feedbackApi.submitFeedback).toHaveBeenCalledWith(
-        expect.objectContaining({ hidden: true, suggestion: "Private draft" })
+        expect.objectContaining({ hidden: true, suggestion: "Private draft" }),
+        "usr_feedback"
       )
     );
   });

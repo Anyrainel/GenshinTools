@@ -3,7 +3,11 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { CharacterCommentThread } from "@/components/archive/CharacterCommentThread";
 import type { CharacterComment } from "@/providers/community/community";
 
-const session = vi.hoisted(() => ({ isAuthenticated: true, isLoading: false }));
+const session = vi.hoisted(() => ({
+  account: { id: "fixture" },
+  isAuthenticated: true,
+  isLoading: false,
+}));
 vi.mock("@/contexts/AppSessionContext", () => ({
   useAppSession: () => session,
 }));

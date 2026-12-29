@@ -41,8 +41,14 @@ export function CharacterCommentThread({
     setError(null);
     setExpired(false);
     try {
+      if (!session.account) throw new CommunityApiError(401);
       if (mode === "reply") {
-        await postCharacterComment(characterId, draft.trim(), current.id);
+        await postCharacterComment(
+          characterId,
+          draft.trim(),
+          session.account.id,
+          current.id
+        );
         setCurrent((value) => ({ ...value, replyCount: value.replyCount + 1 }));
         setShowReplies(true);
         setRevision((value) => value + 1);
@@ -50,7 +56,8 @@ export function CharacterCommentThread({
         await updateCharacterComment(
           characterId,
           current.id,
-          mode === "delete" ? null : draft.trim()
+          mode === "delete" ? null : draft.trim(),
+          session.account.id
         );
         setCurrent((value) =>
           mode === "delete"
@@ -224,7 +231,7 @@ export function CharacterCommentThread({
         <div className="ml-2 min-w-0 border-l-2 border-border pl-3 sm:ml-4 sm:pl-4">
           <CommunityFeed<CharacterComment>
             path={`/api/community/v1/characters/${encodeURIComponent(characterId)}/comments/${encodeURIComponent(current.id)}/replies`}
-            includeOwn={session.isAuthenticated}
+            expectedUser={session.account?.id}
             compact
             revision={revision}
             renderItem={(reply) => (

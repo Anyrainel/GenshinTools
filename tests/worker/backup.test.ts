@@ -129,6 +129,34 @@ describe("Worker backup API", () => {
     });
   });
 
+  it("rejects a stale account before a bearer-authorized backup can write or consume quota", async () => {
+    const { env, bucket, db } = createBackupTestEnv();
+    const body = new TextEncoder().encode("backup-body");
+    const response = await backupFetch(env, "/commits", {
+      method: "POST",
+      headers: { "X-Expected-User": "previous-account" },
+      body: makeCommitForm({
+        idempotencyKey: "commit_switched",
+        body,
+        puts: [
+          {
+            commitObjectKey: "builds",
+            partitionKey: "builds/all",
+            schemaVersion: 1,
+            contentHash: await sha256(body),
+            compressedHash: await sha256(body),
+            compressedBytes: body.byteLength,
+            writeMode: { kind: "ifAbsent" },
+          },
+        ],
+      }),
+    });
+    expect(response.status).toBe(401);
+    expect(bucket.objects.size).toBe(0);
+    expect(db.heads.size).toBe(0);
+    expect(db.userStates.size).toBe(0);
+  });
+
   it("rejects oversized commit requests before parsing multipart bodies", async () => {
     const { env } = createBackupTestEnv();
     const response = await backupFetch(env, "/commits", {

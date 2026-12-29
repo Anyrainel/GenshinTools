@@ -58,13 +58,13 @@ export async function requireUser(
     };
   }
 
+  const expected = request.headers.get("X-Expected-User");
   if (appSessionToken) {
     const appSessionUser = await lookupAppSessionUser(
       env.BACKUP_DB,
       appSessionToken
     );
     if (appSessionUser) {
-      const expected = request.headers.get("X-Expected-User");
       if (expected && expected !== appSessionUser.userId)
         return { status: 401, payload: { error: "unauthenticated" } };
       return appSessionUser;
@@ -80,7 +80,7 @@ export async function requireUser(
 
   const logtoConfig = getLogtoConfig(env);
   if (logtoConfig) {
-    return lookupLogtoUser(env.BACKUP_DB, bearerToken, logtoConfig);
+    return lookupLogtoUser(env.BACKUP_DB, bearerToken, logtoConfig, expected);
   }
 
   return { status: 401, payload: { error: "unauthenticated" } };
@@ -162,10 +162,11 @@ const jwksCache = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
 async function lookupLogtoUser(
   db: D1Database,
   token: string,
-  config: LogtoConfig
+  config: LogtoConfig,
+  expected: string | null
 ): Promise<AuthenticatedUser | AuthFailure> {
   const verified = await verifyLogtoIdentity(token, config);
-  if (!verified) {
+  if (!verified || (expected && verified.identity.userId !== expected)) {
     return { status: 401, payload: { error: "unauthenticated" } };
   }
 

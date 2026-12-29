@@ -38,11 +38,17 @@ export class FeedbackApiError extends Error {
 
 export async function submitFeedback(
   input: SubmitFeedbackInput,
+  expectedUser: string,
   fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)
 ): Promise<SubmitFeedbackResponse> {
   const response = await fetchImpl("/api/feedback/v1/submissions", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-Expected-User": expectedUser,
+    },
+    redirect: "error",
+    cache: "no-store",
     credentials: "same-origin",
     body: feedbackBody("GI", input),
   });
@@ -62,14 +68,20 @@ export async function submitFeedback(
 export async function updateFeedbackPost(
   id: string,
   action: "visibility" | "vote",
-  enabled: boolean
+  enabled: boolean,
+  expectedUser: string
 ): Promise<PublicFeedback> {
   const response = await fetch(
     `/api/feedback/v1/submissions/${encodeURIComponent(id)}/${action}`,
     {
       method: "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Expected-User": expectedUser,
+      },
+      redirect: "error",
+      cache: "no-store",
       body: JSON.stringify(
         action === "visibility" ? { public: enabled } : { voted: enabled }
       ),

@@ -38,13 +38,16 @@ export async function loadCommunityPage<T>(
   path: string,
   cursor: string | null,
   signal: AbortSignal,
-  includeOwn = false
+  expectedUser?: string
 ): Promise<CommunityPage<T>> {
   const params = new URLSearchParams({ game: "GI" });
   if (cursor) params.set("cursor", cursor);
   const response = await fetch(`${path}?${params}`, {
     signal,
-    credentials: includeOwn ? "same-origin" : "omit",
+    credentials: expectedUser ? "same-origin" : "omit",
+    ...(expectedUser ? { headers: { "X-Expected-User": expectedUser } } : {}),
+    cache: "no-store",
+    redirect: "error",
   });
   if (!response.ok) throw new CommunityApiError(response.status);
   return response.json();
@@ -53,6 +56,7 @@ export async function loadCommunityPage<T>(
 export async function postCharacterComment(
   characterId: string,
   body: string,
+  expectedUser: string,
   parentId?: string
 ): Promise<void> {
   const response = await fetch(
@@ -60,7 +64,12 @@ export async function postCharacterComment(
     {
       method: "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Expected-User": expectedUser,
+      },
+      redirect: "error",
+      cache: "no-store",
       body: JSON.stringify({ body }),
     }
   );
@@ -70,14 +79,20 @@ export async function postCharacterComment(
 export async function updateCharacterComment(
   characterId: string,
   id: string,
-  body: string | null
+  body: string | null,
+  expectedUser: string
 ): Promise<void> {
   const response = await fetch(
     `/api/community/v1/characters/${encodeURIComponent(characterId)}/comments/${encodeURIComponent(id)}?game=GI`,
     {
       method: body === null ? "DELETE" : "PATCH",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Expected-User": expectedUser,
+      },
+      redirect: "error",
+      cache: "no-store",
       ...(body === null ? {} : { body: JSON.stringify({ body }) }),
     }
   );

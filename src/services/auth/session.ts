@@ -30,9 +30,16 @@ export class AppSessionError extends Error {
   }
 }
 
-export function createCloudBackupApiClient(): BackupApiClient {
+export function createCloudBackupApiClient(
+  expectedUser: string | null
+): BackupApiClient {
   return new BackupApiClient({
     credentials: "same-origin",
+    getHeaders: () => {
+      if (!expectedUser)
+        throw new AppSessionError("Missing backup account", 401, null);
+      return { "X-Expected-User": expectedUser };
+    },
   });
 }
 

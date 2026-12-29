@@ -57,6 +57,31 @@ type Notice = {
 const METADATA_REFRESH_COOLDOWN_MS = 3000;
 
 export default function CloudBackupPage() {
+  const { account } = useAppSession();
+  const [expiredUser, setExpiredUser] = useState<string | null>(null);
+  const setBackupAuthExpired = useCallback(
+    (expired: boolean) =>
+      setExpiredUser(expired ? (account?.id ?? null) : null),
+    [account?.id]
+  );
+  // A preview or confirmation may only be used by the account that opened it.
+  return (
+    <AccountBackup
+      key={account?.id ?? "signed-out"}
+      backupAuthExpired={
+        expiredUser !== null && (!account || expiredUser === account.id)
+      }
+      setBackupAuthExpired={setBackupAuthExpired}
+    />
+  );
+}
+function AccountBackup({
+  backupAuthExpired,
+  setBackupAuthExpired,
+}: {
+  backupAuthExpired: boolean;
+  setBackupAuthExpired: (expired: boolean) => void;
+}) {
   const { t } = useLanguage();
   const {
     isAuthenticated,
@@ -84,15 +109,17 @@ export default function CloudBackupPage() {
   const [uploadQuota, setUploadQuota] = useState<BackupUploadQuota | null>(
     null
   );
-  const [backupAuthExpired, setBackupAuthExpired] = useState(false);
   const [isMetadataRefreshCoolingDown, setIsMetadataRefreshCoolingDown] =
     useState(false);
   const metadataRefreshCooldownTimer = useRef<number | null>(null);
   const partitionsById = useCloudSyncMetadataStore(
     (state) => state.partitionsById
   );
-  const apiClient = useMemo(() => createCloudBackupApiClient(), []);
   const sessionUserId = account?.id ?? null;
+  const apiClient = useMemo(
+    () => createCloudBackupApiClient(sessionUserId),
+    [sessionUserId]
+  );
 
   const partitionMeta = useMemo(
     () => Object.values(partitionsById),
@@ -111,12 +138,12 @@ export default function CloudBackupPage() {
       } catch (error) {
         if (!isBackupUnauthenticatedError(error)) throw error;
         const session = await ensureSession();
-        if (!session) throw error;
+        if (!session || session.id !== sessionUserId) throw error;
         setBackupAuthExpired(false);
         return run();
       }
     },
-    [ensureSession]
+    [ensureSession, sessionUserId, setBackupAuthExpired]
   );
 
   const refreshCloudMetadata = useCallback(
@@ -146,7 +173,7 @@ export default function CloudBackupPage() {
         setMetadataStatus("idle");
       }
     },
-    [apiClient, sessionUserId, t, withAppSessionRetry]
+    [apiClient, sessionUserId, t, withAppSessionRetry, setBackupAuthExpired]
   );
 
   const beginManualMetadataRefresh = useCallback(() => {

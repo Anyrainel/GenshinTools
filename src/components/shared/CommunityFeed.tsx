@@ -9,21 +9,21 @@ import {
 export function CommunityFeed<T extends { id: string }>({
   path,
   revision = 0,
-  includeOwn = false,
+  expectedUser,
   compact = false,
   renderItem,
 }: {
   path: string;
   revision?: number;
-  includeOwn?: boolean;
+  expectedUser?: string;
   compact?: boolean;
   renderItem: (item: T) => React.ReactNode;
 }) {
   return (
     <FeedPage<T>
-      key={`${path}:${revision}:${includeOwn}`}
+      key={`${path}:${revision}:${expectedUser}`}
       path={path}
-      includeOwn={includeOwn}
+      expectedUser={expectedUser}
       compact={compact}
       renderItem={renderItem}
     />
@@ -33,12 +33,12 @@ export function CommunityFeed<T extends { id: string }>({
 function FeedPage<T extends { id: string }>({
   path,
   renderItem,
-  includeOwn,
+  expectedUser,
   compact,
 }: {
   path: string;
   renderItem: (item: T) => React.ReactNode;
-  includeOwn: boolean;
+  expectedUser: string | undefined;
   compact: boolean;
 }) {
   const { t } = useLanguage();
@@ -55,7 +55,7 @@ function FeedPage<T extends { id: string }>({
     setData(null);
     setError(false);
     const signal = controller.signal;
-    loadCommunityPage<T>(path, request.cursor, signal, includeOwn).then(
+    loadCommunityPage<T>(path, request.cursor, signal, expectedUser).then(
       (result) => {
         if (!controller.signal.aborted) setData(result);
       },
@@ -64,7 +64,7 @@ function FeedPage<T extends { id: string }>({
       }
     );
     return () => controller.abort();
-  }, [path, request, includeOwn]);
+  }, [path, request, expectedUser]);
   return (
     <div className="space-y-3" aria-live="polite">
       {error ? (

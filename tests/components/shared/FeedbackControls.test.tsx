@@ -7,7 +7,7 @@ vi.mock("@/contexts/LanguageContext", () => ({
   useLanguage: () => ({ t: { ui: (key: string) => key } }),
 }));
 vi.mock("@/contexts/AppSessionContext", () => ({
-  useAppSession: () => ({ isAuthenticated: true }),
+  useAppSession: () => ({ account: { id: "fixture" }, isAuthenticated: true }),
 }));
 const post: PublicFeedback = {
   id: "mine",
