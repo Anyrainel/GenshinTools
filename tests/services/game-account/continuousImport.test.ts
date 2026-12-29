@@ -159,3 +159,31 @@ describe("continuous snapshot import", () => {
     expect(result.data.characters[0].artifacts.flower).toBeDefined();
   });
 });
+
+it("does not transfer freezes between reordered physical copies", () => {
+  const a = {
+    ...good.artifacts![0],
+    location: "",
+    substats: [
+      { key: "critRate_", value: 3.9 },
+      { key: "critDMG_", value: 7.8 },
+    ],
+  };
+  const b = { ...a, substats: [...a.substats].reverse() };
+  const old = convertGOODToAccountData({ ...good, artifacts: [a, b] }).data;
+  old.extraArtifacts[0].astralMark = true;
+  const result = prepareContinuousImport({ ...good, artifacts: [b, a] }, old);
+  expect(result.artifactIdMap.get("artifact-0")).toBe("artifact-1");
+  expect(result.data.extraArtifacts[1].astralMark).toBe(true);
+});
+
+it("retains both loose occurrences and their frozen references across repeated snapshots", () => {
+  const a = { ...good.artifacts![0], location: "" };
+  const snapshot = { ...good, artifacts: [a, { ...a }] };
+  const old = convertGOODToAccountData(snapshot).data;
+  old.extraArtifacts[1].astralMark = true;
+  const result = prepareContinuousImport(snapshot, old);
+  expect(result.artifactIdMap.get("artifact-1")).toBe("artifact-1");
+  expect(result.data.extraArtifacts[1].astralMark).toBe(true);
+  expect(result.data.extraArtifacts[0].astralMark).not.toBe(true);
+});

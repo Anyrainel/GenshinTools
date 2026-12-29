@@ -110,6 +110,8 @@ describe("CloudBackupPage", () => {
     expect(screen.queryByText("Sign in required")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Upload" })).toBeEnabled();
     expect(fetchImpl).toHaveBeenCalledWith("/api/auth/me", {
+      redirect: "error",
+      cache: "no-store",
       method: "GET",
       credentials: "same-origin",
     });
@@ -164,6 +166,8 @@ describe("CloudBackupPage", () => {
     expect(screen.getByRole("button", { name: "Download" })).toBeEnabled();
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(fetchImpl).toHaveBeenCalledWith("/api/auth/me", {
+      redirect: "error",
+      cache: "no-store",
       method: "GET",
       credentials: "same-origin",
     });
@@ -313,6 +317,8 @@ describe("CloudBackupPage", () => {
     ).not.toBeInTheDocument();
     expect(fetchImpl).toHaveBeenCalledTimes(5);
     expect(fetchImpl).toHaveBeenNthCalledWith(4, "/api/auth/session", {
+      redirect: "error",
+      cache: "no-store",
       method: "POST",
       headers: { Authorization: "Bearer id-token" },
       credentials: "same-origin",
@@ -358,6 +364,8 @@ describe("CloudBackupPage", () => {
     expect(screen.getByRole("button", { name: "Download" })).toBeDisabled();
     expect(fetchImpl).toHaveBeenCalledTimes(4);
     expect(fetchImpl).toHaveBeenNthCalledWith(4, "/api/auth/session", {
+      redirect: "error",
+      cache: "no-store",
       method: "POST",
       headers: { Authorization: "Bearer id-token" },
       credentials: "same-origin",

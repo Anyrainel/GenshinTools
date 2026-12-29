@@ -7,7 +7,13 @@ import {
   Loader2,
   Smartphone,
 } from "lucide-react";
-import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useState,
+} from "react";
 
 import type { ControlHandle } from "@/components/shared/controlHandle";
 import { ImportMethodItem } from "@/components/shared/ImportMethodItem";
@@ -74,30 +80,17 @@ export const AccountImportControl = forwardRef<
   const [clearData, setClearData] = useState(false);
   const [keepFourStarOfFiveStarSets, setKeepFourStarOfFiveStarSets] =
     useState(false);
-  // HoYoLAB cookie parts — stored per field so users don't need to assemble
-  // the "k=v; k=v" string themselves.
-  const [hoyolabLtuidV2, setHoyolabLtuidV2] = useState(
-    () =>
-      localStorage.getItem("gg_hoyolab_ltuid_v2") ||
-      localStorage.getItem("gg_hoyolab_ltuid") ||
-      localStorage.getItem("gg_hoyolab_cn_ltuid") ||
-      localStorage.getItem("gg_hoyolab_os_ltuid") ||
-      ""
-  );
-  const [hoyolabLtmidV2, setHoyolabLtmidV2] = useState(
-    () =>
-      localStorage.getItem("gg_hoyolab_ltmid_v2") ||
-      localStorage.getItem("gg_hoyolab_ltmid") ||
-      ""
-  );
-  const [hoyolabLtokenV2, setHoyolabLtokenV2] = useState(
-    () =>
-      localStorage.getItem("gg_hoyolab_ltoken_v2") ||
-      localStorage.getItem("gg_hoyolab_ltoken") ||
-      localStorage.getItem("gg_hoyolab_cn_ltoken") ||
-      localStorage.getItem("gg_hoyolab_os_ltoken") ||
-      ""
-  );
+  const [hoyolabLtuidV2, setHoyolabLtuidV2] = useState("");
+  const [hoyolabLtmidV2, setHoyolabLtmidV2] = useState("");
+  const [hoyolabLtokenV2, setHoyolabLtokenV2] = useState("");
+  const clearCredentials = useCallback(() => {
+    setHoyolabLtuidV2("");
+    setHoyolabLtmidV2("");
+    setHoyolabLtokenV2("");
+  }, []);
+  useEffect(() => {
+    if (!isOpen) clearCredentials();
+  }, [isOpen, clearCredentials]);
   const [hoyolabClear, setHoyolabClear] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
@@ -188,13 +181,11 @@ export const AccountImportControl = forwardRef<
     setIsBusy(true);
     setErrorMessage(null);
     try {
-      localStorage.setItem("gg_hoyolab_ltuid_v2", hoyolabLtuidV2.trim());
-      localStorage.setItem("gg_hoyolab_ltmid_v2", hoyolabLtmidV2.trim());
-      localStorage.setItem("gg_hoyolab_ltoken_v2", hoyolabLtokenV2.trim());
-      await onHoyolabImport(uid, hoyolabCredentials(), hoyolabClear);
+      const credentials = hoyolabCredentials();
+      clearCredentials();
+      await onHoyolabImport(uid, credentials, hoyolabClear);
       setIsOpen(false);
     } catch (error: unknown) {
-      console.error("HoYoLAB Import failed", error);
       let message = t.ui("import.fileLoadError");
       if (error instanceof Error) {
         message = error.message;
@@ -407,6 +398,8 @@ export const AccountImportControl = forwardRef<
               <div className="flex flex-col gap-1.5">
                 <input
                   type="text"
+                  autoComplete="off"
+                  spellCheck={false}
                   placeholder="ltuid_v2"
                   value={hoyolabLtuidV2}
                   onChange={(e) => setHoyolabLtuidV2(e.target.value)}
@@ -415,6 +408,8 @@ export const AccountImportControl = forwardRef<
                 />
                 <input
                   type="text"
+                  autoComplete="off"
+                  spellCheck={false}
                   placeholder="ltmid_v2"
                   value={hoyolabLtmidV2}
                   onChange={(e) => setHoyolabLtmidV2(e.target.value)}
@@ -423,6 +418,8 @@ export const AccountImportControl = forwardRef<
                 />
                 <input
                   type="password"
+                  autoComplete="off"
+                  spellCheck={false}
                   placeholder="ltoken_v2"
                   value={hoyolabLtokenV2}
                   onChange={(e) => setHoyolabLtokenV2(e.target.value)}

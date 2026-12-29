@@ -826,8 +826,8 @@ export const i18nUiData = {
       zh: "请先填写 HoYoLAB / 米游社 Cookie 字段。",
     },
     hoyolabPrivacyNote: {
-      en: "Cookie values are stored locally in your browser and only sent to our proxy to sign the request. Never persisted server-side.",
-      zh: "Cookie 值仅保存在你的浏览器本地，仅在签名请求时发送到我们的代理服务，服务端不会存储。",
+      en: "Cookie values are used only for this import and are never saved by the site.",
+      zh: "Cookie 仅用于本次导入，网站不会保存。",
     },
     hoyolabGuideTitle: {
       en: "How to get HoYoLAB / 米游社 cookie values",

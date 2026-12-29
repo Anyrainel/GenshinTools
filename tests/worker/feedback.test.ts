@@ -67,6 +67,45 @@ describe("Worker feedback API", () => {
     expect(db.feedbackSubmissions[0]).not.toHaveProperty("user_email");
   });
 
+  it("accepts both advertised Chinese field lengths and bounds unlabelled bodies", async () => {
+    const { db, cookie } = await createFeedbackEnv();
+    for (const [size, status] of [
+      [6000, 413],
+      [1000, 201],
+    ] as const) {
+      const request = feedbackRequest(
+        {
+          game: "HSR",
+          rating: 5,
+          suggestion: "甲".repeat(size),
+          bugReport: "乙".repeat(size),
+          contactMethod: "丙".repeat(200),
+        },
+        cookie
+      );
+      request.headers.delete("Content-Length");
+      expect(
+        (
+          await handleFeedbackRequest(request, new URL(request.url), {
+            BACKUP_DB: db as unknown as D1Database,
+          } as FeedbackEnv)
+        ).status
+      ).toBe(status);
+    }
+  });
+  it("rejects a session that changed identity before a write", async () => {
+    const { db, cookie } = await createFeedbackEnv();
+    const request = feedbackRequest(
+      { rating: 5, suggestion: "fixture" },
+      cookie
+    );
+    request.headers.set("X-Expected-User", "other");
+    const res = await handleFeedbackRequest(request, new URL(request.url), {
+      BACKUP_DB: db as unknown as D1Database,
+    } as FeedbackEnv);
+    expect(res.status).toBe(401);
+    expect(db.feedbackSubmissions).toHaveLength(0);
+  });
   it("rejects empty content and over-limit fields", async () => {
     const { db, cookie } = await createFeedbackEnv();
 

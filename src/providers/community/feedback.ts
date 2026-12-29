@@ -1,8 +1,9 @@
 import type { PublicFeedback } from "@/providers/community/community";
+import { feedbackBody, feedbackLimits } from "../../../contracts/feedback";
 
-export const FEEDBACK_BODY_MAX_LENGTH = 1000;
-export const FEEDBACK_CONTACT_METHOD_MAX_LENGTH = 200;
-export const FEEDBACK_SUBMISSION_COOLDOWN_MS = 5 * 60 * 1000;
+export const FEEDBACK_BODY_MAX_LENGTH = feedbackLimits.body;
+export const FEEDBACK_CONTACT_METHOD_MAX_LENGTH = feedbackLimits.contact;
+export const FEEDBACK_SUBMISSION_COOLDOWN_MS = feedbackLimits.cooldownMs;
 
 export type SubmitFeedbackInput = {
   rating: number;
@@ -43,14 +44,7 @@ export async function submitFeedback(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "same-origin",
-    body: JSON.stringify({
-      game: "GI",
-      public: !input.hidden,
-      rating: input.rating,
-      suggestion: input.suggestion?.trim() || undefined,
-      bugReport: input.bugReport?.trim() || undefined,
-      contactMethod: input.contactMethod?.trim() || undefined,
-    }),
+    body: feedbackBody("GI", input),
   });
 
   if (!response.ok) {

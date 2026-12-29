@@ -4,7 +4,15 @@ import {
   artifactStatFingerprint,
   findEquivalentArtifactGroups,
 } from "@/domain/build/artifact/artifactIdentity";
-import { mergeEnkaImportWithInventory } from "@/domain/game-account/mergeEnkaImport";
+import { planUidArtifacts } from "@/domain/game-account/mergeEnkaImport";
+import { mergeAccountData } from "@/services/game-account/mergeAccountData";
+
+function mergeEnkaImportWithInventory(
+  ...args: Parameters<typeof planUidArtifacts>
+) {
+  return planUidArtifacts(...args).inventory;
+}
+
 import type { CharacterData } from "@/domain/models";
 import {
   createAccountData,
@@ -218,7 +226,7 @@ describe("mergeEnkaImportWithInventory", () => {
     expect(artifactFingerprint(merged[1]!)).toBe(artifactFingerprint(oldEquip));
   });
 
-  it("does not add artifact already in inventory (same fingerprint)", () => {
+  it("preserves a distinct inventory copy when an identical equip is displaced", () => {
     const sameArt = createArtifactData({
       id: "a",
       setKey: "gladiators_finale",
@@ -252,11 +260,11 @@ describe("mergeEnkaImportWithInventory", () => {
       extraArtifacts: [],
     });
     const merged = mergeEnkaImportWithInventory(previous, newData);
-    expect(merged).toHaveLength(1);
+    expect(merged).toHaveLength(2);
     expect(artifactFingerprint(merged[0]!)).toBe(artifactFingerprint(sameArt));
   });
 
-  it("dedupes when same artifact was on two characters (identical fingerprint)", () => {
+  it("preserves two displaced physical copies with identical fingerprints", () => {
     const sharedArt = createArtifactData({
       id: "art-1",
       setKey: "noblesse_oblige",
@@ -302,10 +310,10 @@ describe("mergeEnkaImportWithInventory", () => {
       extraArtifacts: [],
     });
     const merged = mergeEnkaImportWithInventory(previous, newData);
-    expect(merged).toHaveLength(1);
+    expect(merged).toHaveLength(2);
   });
 
-  it("treats newData extraArtifacts as part of equipped set (same fingerprint not re-added)", () => {
+  it("retains a supplied inventory occurrence exactly once", () => {
     const art = createArtifactData(MOCK_ARTIFACTS.emblemSands);
     const previous = createAccountData({
       characters: [
@@ -326,7 +334,7 @@ describe("mergeEnkaImportWithInventory", () => {
       extraArtifacts: [art],
     });
     const merged = mergeEnkaImportWithInventory(previous, newData);
-    expect(merged).toHaveLength(0);
+    expect(merged).toEqual([art]);
   });
 
   it("retains a displaced copy even when a non-showcased character owns an identical one", () => {
@@ -468,4 +476,39 @@ describe("mergeEnkaImportWithInventory", () => {
     const merged = mergeEnkaImportWithInventory(previous, newData);
     expect(merged).toHaveLength(0);
   });
+});
+
+it("moves an inventory occurrence to its UID owner with its freeze ID and marks", () => {
+  const art = createArtifactData({
+    id: "artifact-17",
+    slotKey: "flower",
+    lock: true,
+    astralMark: true,
+  });
+  const old = createAccountData({ characters: [], extraArtifacts: [art] });
+  const fresh = createAccountData({
+    characters: [
+      {
+        ...createCharacterData({ key: "hu_tao" }),
+        artifacts: {
+          flower: {
+            ...art,
+            id: "incoming",
+            lock: false,
+            astralMark: undefined,
+          },
+        },
+      },
+    ],
+    extraArtifacts: [],
+  });
+  const first = mergeAccountData(old, fresh);
+  expect(first.data.extraArtifacts).toEqual([]);
+  expect(first.artifactIdMap.get("artifact-17")).toBe("artifact-0");
+  expect(first.data.characters[0].artifacts.flower).toMatchObject({
+    lock: true,
+    astralMark: true,
+  });
+  expect(mergeAccountData(first.data, fresh).data).toEqual(first.data);
+  expect(art.id).toBe("artifact-17");
 });

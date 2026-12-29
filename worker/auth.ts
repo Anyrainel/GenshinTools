@@ -35,6 +35,7 @@ const APP_SESSION_TTL_MS = 45 * 24 * 60 * 60 * 1000;
 const APP_SESSION_RENEW_WITHIN_MS = 7 * 24 * 60 * 60 * 1000;
 const AUTH_CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
+  "Cache-Control": "no-store",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Authorization, Content-Type",
   "Access-Control-Max-Age": "86400",
@@ -62,7 +63,12 @@ export async function requireUser(
       env.BACKUP_DB,
       appSessionToken
     );
-    if (appSessionUser) return appSessionUser;
+    if (appSessionUser) {
+      const expected = request.headers.get("X-Expected-User");
+      if (expected && expected !== appSessionUser.userId)
+        return { status: 401, payload: { error: "unauthenticated" } };
+      return appSessionUser;
+    }
     if (!bearerToken) {
       return { status: 401, payload: { error: "unauthenticated" } };
     }

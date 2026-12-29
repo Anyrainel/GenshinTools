@@ -1,3 +1,4 @@
+import { isUid, routeUid } from "../../../contracts/uidRouting";
 import {
   artifactNameMap,
   charNameMap,
@@ -32,43 +33,11 @@ import {
 
 export type HoyolabRegion = "os" | "cn";
 
-export function uidToRegion(uid: string): HoyolabRegion | null {
-  const prefix = uid.slice(0, -8);
-  if (prefix === "1" || prefix === "2" || prefix === "3" || prefix === "5") {
-    return "cn";
-  }
-  if (
-    prefix === "6" ||
-    prefix === "7" ||
-    prefix === "8" ||
-    prefix === "18" ||
-    prefix === "9"
-  ) {
-    return "os";
-  }
-  return null;
+export function uidToRegion(uid: string) {
+  return routeUid(uid)?.region ?? null;
 }
-
-export function uidToServer(uid: string): string | null {
-  switch (uid.slice(0, -8)) {
-    case "1":
-    case "2":
-    case "3":
-      return "cn_gf01";
-    case "5":
-      return "cn_qd01";
-    case "6":
-      return "os_usa";
-    case "7":
-      return "os_euro";
-    case "8":
-    case "18":
-      return "os_asia";
-    case "9":
-      return "os_cht";
-    default:
-      return null;
-  }
+export function uidToServer(uid: string) {
+  return routeUid(uid)?.server ?? null;
 }
 
 // Response types (only the fields we consume)
@@ -201,6 +170,9 @@ async function callProxy<T>(
 ): Promise<T> {
   const res = await fetch(`${PROXY_BASE}/${region}/${path}`, {
     method: "POST",
+    credentials: "omit",
+    cache: "no-store",
+    redirect: "error",
     headers: {
       "Content-Type": "application/json",
       "x-hoyolab-ltuid-v2": credentials.ltuidV2,
@@ -227,7 +199,7 @@ async function callProxy<T>(
       );
     }
     throw new Error(
-      `${label} returned an error (${envelope.retcode}): ${envelope.message || "unknown"}`
+      `${label} returned an error (${Number.isSafeInteger(envelope.retcode) ? envelope.retcode : "unknown"})`
     );
   }
   return envelope.data;
@@ -248,7 +220,7 @@ export async function fetchHoyolabData(
   uid: string,
   credentials: HoyolabCredentials
 ): Promise<HoyolabFetchResult> {
-  if (!/^\d{9,10}$/.test(uid)) {
+  if (!isUid(uid)) {
     throw new Error("Invalid UID format");
   }
   const region = uidToRegion(uid);

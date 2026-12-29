@@ -368,3 +368,29 @@ it("applies a partial equip job while an older continuous revision is in flight"
   await act(async () => vi.advanceTimersToNextTimerAsync());
   expect(account().characters.map((ch) => ch.artifacts)).toEqual([{}, {}, {}]);
 });
+
+it("bounds disconnected polling without applying a result", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  scannerFetch.mockReset().mockRejectedValue(new Error("offline"));
+  await act(async () => vi.advanceTimersByTimeAsync(10000));
+  expect(scannerFetch).toHaveBeenCalledTimes(3);
+  expect(job.result.current.phase.type).toBe("stale");
+  expect(useAccountStore.getState().accounts).toBe(before);
+});
+
+it("rejects an explicitly mismatched result before touching the account", async () => {
+  const { job, submit } = startProfileJob("manage");
+  await act(submit);
+  const before = useAccountStore.getState().accounts;
+  scannerFetch
+    .mockReset()
+    .mockResolvedValueOnce(Response.json({ state: "completed", jobId: "job" }))
+    .mockResolvedValueOnce(
+      Response.json({ jobId: "other", results: [], summary: {} })
+    );
+  await act(async () => vi.advanceTimersByTimeAsync(3000));
+  expect(job.result.current.phase.type).toBe("stale");
+  expect(useAccountStore.getState().accounts).toBe(before);
+});

@@ -45,6 +45,7 @@ import {
   type CloudSyncMetadataState,
   useCloudSyncMetadataStore,
 } from "@/stores/useCloudSyncMetadataStore";
+import { downloadLimits } from "../../../contracts/backup";
 
 export type CloudSyncStatus =
   | "synced"
@@ -57,6 +58,7 @@ export type CloudSyncRunResult = {
   status: CloudSyncStatus;
   plan: CloudSyncPlan;
   remoteHeads: BackupHead[];
+  downloadCapabilities?: Partial<typeof downloadLimits>;
   uploaded: BackupHead[];
   headSetRev: string;
   quota?: BackupUploadQuota;
@@ -208,6 +210,7 @@ export async function runCloudSyncOnce(
       status: getPlanStatus(plan, [], unresolvedConflicts.length),
       plan,
       remoteHeads: head.heads,
+      downloadCapabilities: head.capabilities,
       uploaded: [],
       headSetRev: head.headSetRev,
       quota: head.quota,
@@ -250,6 +253,7 @@ export async function runCloudSyncOnce(
     status: getPlanStatus(plan, commit.heads, unresolvedConflicts.length),
     plan,
     remoteHeads: head.heads,
+    downloadCapabilities: head.capabilities,
     uploaded: commit.heads,
     headSetRev: commit.headSetRev,
     quota: commit.quota,
@@ -276,6 +280,7 @@ export async function previewCloudSync(
     status: getPlanStatus(plan, [], plan.conflicts.length),
     plan,
     remoteHeads: head.heads,
+    downloadCapabilities: head.capabilities,
     uploaded: [],
     headSetRev: head.headSetRev,
     quota: head.quota,
@@ -298,10 +303,17 @@ export async function downloadCloudSyncRestorePlan(
   }
 
   const apiClient = options.apiClient ?? new BackupApiClient();
-  const response = await apiClient.downloadObjects(
-    heads.map((head) => head.objectId)
-  );
-  const partitions = await readDownloadedPartitions(heads, response);
+  const partitions: CloudExportPartition[] = [];
+  // No restore plan or metadata writes until every batch passes verification.
+  for (const batch of downloadBatches(
+    heads,
+    options.syncResult.downloadCapabilities
+  )) {
+    const response = await apiClient.downloadObjects(
+      batch.map((h) => h.objectId)
+    );
+    partitions.push(...(await readDownloadedPartitions(batch, response)));
+  }
   return {
     heads,
     partitions,
@@ -765,4 +777,37 @@ function getPlanStatus(
   if (plan.downloads.length > 0) return "needs-download";
   if (uploaded.length > 0) return "uploaded";
   return "synced";
+}
+
+export function downloadBatches(
+  heads: BackupHead[],
+  caps: Partial<typeof downloadLimits> = {}
+) {
+  const count = caps.maxObjectDownloads ?? downloadLimits.maxObjectDownloads;
+  const budget =
+    caps.maxCompressedBytesPerDownload ??
+    downloadLimits.maxCompressedBytesPerDownload;
+  if (
+    !Number.isSafeInteger(count) ||
+    count < 1 ||
+    !Number.isSafeInteger(budget) ||
+    budget < 1
+  )
+    throw new Error("Invalid backup download limits");
+  const batches: BackupHead[][] = [];
+  let bytes = 0;
+  for (const head of heads) {
+    const size = head.compressedBytes;
+    if (!Number.isSafeInteger(size) || size < 0 || size > budget)
+      throw new Error("Invalid backup object size");
+    let batch = batches.at(-1);
+    if (!batch || batch.length >= count || bytes + size > budget) {
+      batch = [];
+      batches.push(batch);
+      bytes = 0;
+    }
+    batch.push(head);
+    bytes += size;
+  }
+  return batches;
 }

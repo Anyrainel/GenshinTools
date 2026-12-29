@@ -279,3 +279,7 @@ function resolveMainStatChoices(
   }
   return choices;
 }
+
+export function worstSlotPassChance(config: BuildConfig): number {
+  return Math.max(...Object.values(computeSlotChances(config)));
+}

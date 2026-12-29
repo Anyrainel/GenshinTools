@@ -247,3 +247,27 @@ npx vitest run tests/services/auth/session.test.ts tests/components/account/Acco
 - Add cloud payload migrations when a partition schema changes.
 - Add browser E2E coverage if the manual flow becomes business critical.
 - If a dev JWT issuer is needed later, keep it JWT-shaped and route it through the same identity mapping instead of adding dev-only persistence tables.
+
+## Shared website boundary
+
+Both games exchange Logto ID tokens at their own /api/auth/session endpoint.
+GGArtifact validates the Logto identity and owns the app session. Star Rail
+reaches this Worker via its SITE_API binding and exposes only session creation,
+logout and community operations. It uses its own host-only cookie and supplies
+X-Expected-User to reject an identity change between exchange and write.
+An older Star Rail client can continue to send a bearer without cookies from
+its production origin. Public community reads omit credentials.
+
+Deploy the central Worker before the Star Rail client. Test session identity,
+private feed reads and logout separately on each origin. HoYoLAB imports use
+one-use input fields and omit website credentials. Startup retires only the
+named cookie fields from the former browser storage implementation.
+
+Backup downloads use the object count and compressed byte limits in the
+head response. Older servers use the local contract defaults. The client
+verifies every batch before constructing a single restore plan.
+
+GenshinTools owns the shared session, scanner lifecycle and feedback contracts.
+After editing these files under contracts/, run
+`node scripts/sync-site-contracts.mjs` and validate both sites. UID routing
+and backup limits remain game-specific. Each build uses only its local files.

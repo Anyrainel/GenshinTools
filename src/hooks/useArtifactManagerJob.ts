@@ -20,6 +20,7 @@ import {
   applyJobResults,
 } from "@/services/scanner/storeSync";
 import { getActiveAccount, useAccountStore } from "@/stores/useAccountStore";
+import { retryScannerRead, sameJob } from "../../contracts/scannerJob";
 
 export type JobPhase =
   | { type: "idle" }
@@ -69,6 +70,7 @@ async function syncJobResult(
   const target = getActiveAccount(useAccountStore.getState());
   if (
     input.type !== "manage" ||
+    result.summary.success + result.summary.already_correct === 0 ||
     result.summary.aborted !== 0 ||
     target?.id !== account.id
   )
@@ -110,18 +112,20 @@ export function useArtifactManagerJob(port = 8765) {
     (jobId: string, input: JobInput, account: AccountState | null) => {
       stopPolling();
       let polling = false;
+      let failures = 0;
       const timer = setInterval(async () => {
         if (polling || !mountedRef.current) return;
         polling = true;
         try {
           const status = await pollStatus(port);
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
-          if (status.state === "idle" || status.jobId !== jobId) {
+          if (status.state === "idle" || !sameJob(jobId, status.jobId)) {
             stopPolling();
             setPhase({ type: "stale" });
             return;
           }
           if (status.state === "running") {
+            failures = 0;
             setPhase({
               type: "running",
               jobId,
@@ -134,7 +138,15 @@ export function useArtifactManagerJob(port = 8765) {
           const result = await getResult(jobId, port);
           if (!mountedRef.current || pollTimerRef.current !== timer) return;
           stopPolling();
-
+          // Legacy GI responses are bound by the /result?jobId request. If
+          // the companion also returns an ID, require both to agree.
+          if (
+            "jobId" in result &&
+            (typeof result.jobId !== "string" || !sameJob(jobId, result.jobId))
+          ) {
+            setPhase({ type: "stale" });
+            return;
+          }
           const next = await syncJobResult(account, input, result, jobId, port);
           if (mountedRef.current) setPhase(next);
         } catch (error) {
@@ -143,7 +155,10 @@ export function useArtifactManagerJob(port = 8765) {
           // Retry transient polling errors, but never replay a local write.
           if (pollTimerRef.current === timer) {
             if (
-              !(error instanceof ArtifactManagerError && error.status === 404)
+              !(
+                error instanceof ArtifactManagerError && error.status === 404
+              ) &&
+              retryScannerRead(++failures)
             )
               return;
             stopPolling();

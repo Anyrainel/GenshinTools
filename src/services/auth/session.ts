@@ -1,4 +1,5 @@
 import { BackupApiClient } from "@/providers/backup/apiClient";
+import { endSession, exchangeSession } from "../../../contracts/siteSession";
 
 export type CloudBackupAuth = {
   getIdToken: () => Promise<string | null | undefined>;
@@ -46,11 +47,7 @@ export async function createAppSession(
     });
   }
 
-  const response = await fetchImpl("/api/auth/session", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-    credentials: "same-origin",
-  });
+  const response = await exchangeSession(token, fetchImpl);
   if (!response.ok) {
     const payload = await readSessionErrorPayload(response);
     throw new AppSessionError(
@@ -68,6 +65,8 @@ export async function getAppSessionUser(
   const response = await fetchImpl("/api/auth/me", {
     method: "GET",
     credentials: "same-origin",
+    redirect: "error",
+    cache: "no-store",
   });
   if (!response.ok) {
     const payload = await readSessionErrorPayload(response);
@@ -83,10 +82,7 @@ export async function getAppSessionUser(
 export async function clearAppSession(
   fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)
 ): Promise<void> {
-  await fetchImpl("/api/auth/logout", {
-    method: "POST",
-    credentials: "same-origin",
-  });
+  await endSession(fetchImpl);
 }
 
 async function readSessionErrorPayload(response: Response): Promise<unknown> {

@@ -110,3 +110,13 @@ describe("bruteForcePartitionAsync", () => {
     expect(result).toHaveLength(1);
   });
 });
+
+it("keeps synchronous and cancellable searches equivalent", async () => {
+  const configs = [
+    makeConfig(["cr", "cd", "atk%"], ["cr"], 2, "a"),
+    makeConfig(["er", "cd", "hp%"], ["er"], 2, "b"),
+  ];
+  expect(
+    await bruteForcePartitionAsync(configs, new AbortController().signal)
+  ).toEqual(bruteForcePartition(configs));
+});

@@ -34,6 +34,8 @@ export type BackupHeadResponse = {
   headSetRev: string;
   capabilities: {
     apiVersion: 1;
+    maxObjectDownloads?: number;
+    maxCompressedBytesPerDownload?: number;
     commitContentTypes: ["multipart/form-data"];
     maxObjectsPerCommit: number;
     maxCompressedBytesPerCommit: number;

@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { clearLegacyHoyolabCredentials } from "@/services/game-account/credentialCleanup";
 import "./index.css";
 import { LogtoProvider } from "@logto/react";
 import { BrowserRouter } from "react-router-dom";
@@ -26,6 +27,7 @@ if (new URLSearchParams(window.location.search).has("_r")) {
 // render an error boundary, so recover with one data-preserving fresh reload.
 window.addEventListener("vite:preloadError", handleVitePreloadError);
 
+clearLegacyHoyolabCredentials();
 createRoot(document.getElementById("root")!).render(
   // <StrictMode>
   <ErrorBoundary>

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   applyCloudRestoreAndMarkSynced,
+  downloadBatches,
   runCloudSyncOnce,
 } from "@/contexts/backup/syncClient";
 import type {
@@ -383,3 +384,25 @@ function remoteHead(
     metadata,
   };
 }
+
+it("preserves restore order across both Worker download limits", () => {
+  const heads = Array.from({ length: 12 }, (_, i) => ({
+    ...remoteHead("teams/all", "1", "hash"),
+    objectId: String(i),
+  }));
+  for (const n of [10, 11, 12]) {
+    const batches = downloadBatches(heads.slice(0, n));
+    expect(batches.map((b) => b.length)).toEqual(
+      n === 10 ? [10] : [10, n - 10]
+    );
+    expect(batches.flat()).toEqual(heads.slice(0, n));
+  }
+  expect(
+    downloadBatches(heads, { maxCompressedBytesPerDownload: 30 }).map(
+      (b) => b.length
+    )
+  ).toEqual([3, 3, 3, 3]);
+  expect(() =>
+    downloadBatches(heads, { maxCompressedBytesPerDownload: 9 })
+  ).toThrow();
+});

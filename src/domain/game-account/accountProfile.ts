@@ -1,3 +1,4 @@
+import { isUid } from "../../../contracts/uidRouting";
 import { profileLabel } from "./profilePolicy";
 import type { AccountProfileId } from "./types";
 
@@ -16,7 +17,7 @@ export function isDefaultAccountProfile(id: AccountProfileId): boolean {
 
 /** User-entered import UIDs have a stricter format than legacy profile IDs. */
 export function isValidImportUid(uid: string): boolean {
-  return /^\d{9,10}$/.test(uid);
+  return isUid(uid);
 }
 
 export function uidToAccountProfileId(uid: string): AccountProfileId | null {

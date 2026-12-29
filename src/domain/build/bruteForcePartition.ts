@@ -18,12 +18,8 @@
  */
 
 import type { BuildConfig } from "../models";
-import { computeSlotChances } from "./artifactChance";
-import {
-  coalesceByFingerprint,
-  mergeConfigGroup,
-  SLOT_KEYS,
-} from "./mergeUtils";
+import { worstSlotPassChance } from "./artifactChance";
+import { coalesceByFingerprint, mergeConfigGroup } from "./mergeUtils";
 
 /**
  * Only prefer K+1 configs over K configs if the max pass chance is
@@ -36,11 +32,6 @@ const MAX_GROUPS = 3;
 
 /** Yield to the event loop every this many partition evaluations. */
 const YIELD_INTERVAL = 64;
-
-function worstSlotPassChance(config: BuildConfig): number {
-  const chances = computeSlotChances(config);
-  return Math.max(...SLOT_KEYS.map((s) => chances[s]));
-}
 
 interface Best {
   /** Best result per exact group count, indexed by groups-1. */
@@ -130,21 +121,9 @@ function chooseBest(best: Best): BuildConfig[] {
  * Used by the sync `computeArtifactFilters` wrapper (tests, export, etc.).
  */
 export function bruteForcePartition(rawConfigs: BuildConfig[]): BuildConfig[] {
-  if (rawConfigs.length <= 1) return rawConfigs;
-
-  const configs = coalesceByFingerprint(rawConfigs);
-  if (configs.length <= 1) return configs;
-
-  const maxGroups = Math.min(MAX_GROUPS, configs.length);
-  const best: Best = { perCount: new Array(maxGroups).fill(null) };
-
-  // Seed count=1 with mergeAll (always valid).
-  const mergedAll = mergeConfigGroup(configs);
-  best.perCount[0] = {
-    result: [mergedAll],
-    maxPass: worstSlotPassChance(mergedAll),
-  };
-
+  const seed = initializePartition(rawConfigs);
+  if (Array.isArray(seed)) return seed;
+  const { configs, maxGroups, best } = seed;
   if (maxGroups >= 2) {
     enumerate(configs, maxGroups, best);
   }
@@ -160,20 +139,9 @@ export async function bruteForcePartitionAsync(
   rawConfigs: BuildConfig[],
   signal: AbortSignal
 ): Promise<BuildConfig[]> {
-  if (rawConfigs.length <= 1) return rawConfigs;
-
-  const configs = coalesceByFingerprint(rawConfigs);
-  if (configs.length <= 1) return configs;
-
-  const maxGroups = Math.min(MAX_GROUPS, configs.length);
-  const best: Best = { perCount: new Array(maxGroups).fill(null) };
-
-  const mergedAll = mergeConfigGroup(configs);
-  best.perCount[0] = {
-    result: [mergedAll],
-    maxPass: worstSlotPassChance(mergedAll),
-  };
-
+  const seed = initializePartition(rawConfigs);
+  if (Array.isArray(seed)) return seed;
+  const { configs, maxGroups, best } = seed;
   if (maxGroups >= 2) {
     if (signal.aborted) throw new DOMException("Aborted", "AbortError");
 
@@ -198,4 +166,23 @@ export async function bruteForcePartitionAsync(
   }
 
   return chooseBest(best);
+}
+
+function initializePartition(rawConfigs: BuildConfig[]) {
+  if (rawConfigs.length <= 1) return rawConfigs;
+
+  const configs = coalesceByFingerprint(rawConfigs);
+  if (configs.length <= 1) return configs;
+
+  const maxGroups = Math.min(MAX_GROUPS, configs.length);
+  const best: Best = { perCount: new Array(maxGroups).fill(null) };
+
+  // Seed count=1 with mergeAll (always valid).
+  const mergedAll = mergeConfigGroup(configs);
+  best.perCount[0] = {
+    result: [mergedAll],
+    maxPass: worstSlotPassChance(mergedAll),
+  };
+
+  return { configs, maxGroups, best };
 }

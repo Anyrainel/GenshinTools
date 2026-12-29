@@ -61,11 +61,14 @@ The production build applies both migrations before deployment; publish the
 Genshin API first, then the Star Rail client. Local validation does not migrate
 production data.
 
-Genshin uses its existing same-origin app-session cookie. Star Rail sends its
-shared-Logto ID token as a Bearer header to the GGArtifact feedback endpoint,
-with cookies omitted. The same existing JWT issuer/audience validation verifies
-the identity. This adds no Star Rail account backup or synchronization access.
-The endpoint already permits Authorization and JSON CORS preflight.
+Both websites exchange their Logto token at their own session endpoint.
+The Star Rail Worker uses the SITE_API binding and a separate host-only
+cookie. The central Worker verifies identity and enforces a shared cooldown.
+Only older Star Rail clients still use cross-origin bearer requests.
+
+The shared feedback contract allows 1,000 UTF-16 units per body field
+and 200 for contact information. The 16 KiB request budget includes JSON
+escaping. The Worker checks actual bytes even without Content-Length.
 
 ## Publication order
 

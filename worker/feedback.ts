@@ -1,11 +1,12 @@
+import { feedbackLimits } from "../contracts/feedback";
 import { type AppEnv, isAuthFailure, requireUser } from "./auth";
 import { listFeedback, updateFeedback } from "./feedbackFeed";
 
 const FEEDBACK_API_PREFIX = "/api/feedback/v1";
-const FEEDBACK_COOLDOWN_MS = 5 * 60 * 1000;
-const MAX_FEEDBACK_FIELD_LENGTH = 1000;
-const MAX_CONTACT_METHOD_LENGTH = 200;
-const MAX_FEEDBACK_REQUEST_BYTES = 4096;
+const FEEDBACK_COOLDOWN_MS = feedbackLimits.cooldownMs;
+const MAX_FEEDBACK_FIELD_LENGTH = feedbackLimits.body;
+const MAX_CONTACT_METHOD_LENGTH = feedbackLimits.contact;
+const MAX_FEEDBACK_REQUEST_BYTES = feedbackLimits.requestBytes;
 
 const FEEDBACK_CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -180,7 +181,25 @@ async function readJson<T>(request: Request): Promise<T | Response> {
   }
 
   try {
-    return (await request.json()) as T;
+    const reader = request.body?.getReader();
+    if (!reader) return feedbackJson({ error: "invalid_json" }, 422);
+    const decoder = new TextDecoder();
+    let bytes = 0;
+    let text = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > MAX_FEEDBACK_REQUEST_BYTES) {
+        await reader.cancel();
+        return feedbackJson(
+          { error: "payload_too_large", maxBytes: MAX_FEEDBACK_REQUEST_BYTES },
+          413
+        );
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode()) as T;
   } catch {
     return feedbackJson({ error: "invalid_json" }, 422);
   }
