@@ -31,3 +31,71 @@ it("loads concurrent presets from frozen JSON without mutating bundled inputs", 
   expect(second).toEqual(first);
   expect(JSON.stringify(preset)).toBe(before);
 });
+
+it("loads visible Empyrean Sojourn alternatives through the character index", async () => {
+  const { builds, characterBuilds } = await loadBuildPreset(
+    BUILTIN_BUILD_PRESET_ID
+  );
+  for (const [characterId, element] of Object.entries({
+    chongyun: "cryo%",
+    ganyu: "cryo%",
+    xingqiu: "hydro%",
+    yelan: "hydro%",
+    yae_miko: "electro%",
+  })) {
+    const options = characterBuilds[characterId].map((id) => builds[id]);
+    expect(options[0].artifactSet).not.toBe("artifact_15050");
+    expect(options).toContainEqual(
+      expect.objectContaining({
+        characterId,
+        visible: true,
+        composition: "4pc",
+        artifactSet: "artifact_15050",
+        gobletWeights: [{ stat: element, weight: 100 }],
+      })
+    );
+  }
+});
+
+it("indexes visible Epochal Advent builds for Cryo Stellar damage dealers", async () => {
+  const { builds, characterBuilds } = await loadBuildPreset(
+    BUILTIN_BUILD_PRESET_ID
+  );
+  for (const characterId of [
+    "anastasya",
+    "sandrone",
+    "odette",
+    "wriothesley",
+    "traveler_cryo",
+  ]) {
+    const options = characterBuilds[characterId]
+      .map((id) => builds[id])
+      .filter(
+        (b) =>
+          b.artifactSet === "artifact_15049" &&
+          b.visible &&
+          b.composition === "4pc" &&
+          b.characterId === characterId
+      );
+    expect(options.length, characterId).toBeGreaterThan(0);
+    for (const build of options) {
+      expect(build.circletWeights?.map((w) => w.stat)).not.toContain("cr");
+    }
+    if (characterId === "anastasya") {
+      const mainStats = [
+        { stat: "atk%", weight: 100 },
+        { stat: "em", weight: 100 },
+      ];
+      expect(options[0]).toMatchObject({
+        sandsWeights: mainStats,
+        gobletWeights: mainStats,
+        circletWeights: [{ stat: "cd", weight: 100 }],
+      });
+    }
+    if (characterId === "odette") {
+      expect(
+        options.flatMap((b) => b.sandsWeights?.map((w) => w.stat))
+      ).toEqual(expect.arrayContaining(["atk%", "er"]));
+    }
+  }
+});

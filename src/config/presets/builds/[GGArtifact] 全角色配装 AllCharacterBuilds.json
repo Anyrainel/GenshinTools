@@ -9360,21 +9360,25 @@
         {
           "stat": "atk%",
           "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 100
         }
       ],
       "gobletWeights": [
         {
           "stat": "atk%",
           "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 100
         }
       ],
       "circletWeights": [
         {
           "stat": "cd",
-          "weight": 100
-        },
-        {
-          "stat": "cr",
           "weight": 100
         }
       ],
@@ -9547,6 +9551,548 @@
       "styles": ["on-field"],
       "roles": ["dps"],
       "source": "preset"
+    },
+    "gt73Cy1": {
+      "id": "gt73Cy1",
+      "characterId": "chongyun",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "cryo%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Gy1": {
+      "id": "gt73Gy1",
+      "characterId": "ganyu",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "cryo%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Xq1": {
+      "id": "gt73Xq1",
+      "characterId": "xingqiu",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "hydro%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Yl1": {
+      "id": "gt73Yl1",
+      "characterId": "yelan",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "hp%",
+          "weight": 80
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "hp%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "hydro%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6783886573416492,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Ym1": {
+      "id": "gt73Ym1",
+      "characterId": "yae_miko",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "electro%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Sa1": {
+      "id": "gt73Sa1",
+      "characterId": "sandrone",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 75
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 90
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 90
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 90
+        }
+      ],
+      "normalizer": 0.6582502063888668,
+      "artifactSet": "artifact_15049",
+      "styles": ["on-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Od1": {
+      "id": "gt73Od1",
+      "characterId": "odette",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6703948066748976,
+      "artifactSet": "artifact_15049",
+      "styles": ["off-field"],
+      "roles": ["dps", "support"],
+      "source": "preset"
+    },
+    "gt73Od2": {
+      "id": "gt73Od2",
+      "characterId": "odette",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 50
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6465377901338333,
+      "artifactSet": "artifact_15049",
+      "styles": ["off-field"],
+      "roles": ["dps", "support"],
+      "minCons": 4,
+      "source": "preset"
+    },
+    "gt73Wr1": {
+      "id": "gt73Wr1",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 90
+        },
+        {
+          "stat": "em",
+          "weight": 50
+        }
+      ],
+      "artifactSet": "artifact_15049",
+      "characterId": "wriothesley",
+      "kOverride": 3,
+      "styles": ["on-field"],
+      "roles": ["dps"],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.675379056495458,
+      "source": "preset"
+    },
+    "gt73Tr1": {
+      "id": "gt73Tr1",
+      "characterId": "traveler_cryo",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 75
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6465377901338333,
+      "artifactSet": "artifact_15049",
+      "styles": ["on-field"],
+      "roles": ["dps"],
+      "source": "preset"
     }
   },
   "characterBuilds": {
@@ -9588,7 +10134,7 @@
     "ororon": ["DlB3U0G"],
     "iansan": ["EvhRG0G"],
     "skirk": ["FLdbHJu"],
-    "wriothesley": ["B7YBeLO", "B7YHMYu"],
+    "wriothesley": ["B7YBeLO", "B7YHMYu", "gt73Wr1"],
     "neuvillette": ["BGsEcbO"],
     "lyney": ["Ahc2jbO"],
     "shenhe": ["48Vp4GG", "47Suh_G"],
@@ -9596,7 +10142,7 @@
     "baizhu": ["AFftZXW", "AFftZ2G", "AEh3Fk0"],
     "hu_tao": ["4t45KYu"],
     "zhongli": ["6cqYBmG"],
-    "yelan": ["7UixGOu", "7TUW-dG"],
+    "yelan": ["7UixGOu", "7TUW-dG", "gt73Yl1"],
     "cyno": ["8fDNC0u", "8fDUqIu"],
     "wanderer": ["9Nncq5u", "9NnUR8G"],
     "alhaitham": ["9gPh_mu"],
@@ -9617,7 +10163,7 @@
     "shikanoin_heizou": ["7nL1YdW"],
     "kuki_shinobu": ["7e12q68"],
     "kamisato_ayato": ["4R7vMUu"],
-    "yae_miko": ["14w-xy8", "14x4IEO", "14x533O"],
+    "yae_miko": ["14w-xy8", "14x4IEO", "14x533O", "gt73Ym1"],
     "thoma": ["2NFAU-m", "2OlNo7e"],
     "gorou": ["oIhfCG", "oIkK5m"],
     "arataki_itto": ["59i4o0O"],
@@ -9634,7 +10180,7 @@
     "yanfei": ["3Pxdc2u"],
     "rosaria": ["4jl-zGG", "4jmBAWG"],
     "xiao": ["7LOww6u", "7LO-LrO"],
-    "ganyu": ["3_BoLpO", "3_Bpvve", "3zhLqYm"],
+    "ganyu": ["3_BoLpO", "3_Bpvve", "3zhLqYm", "gt73Gy1"],
     "albedo": ["6m8bXCe", "6m8oti8"],
     "xinyan": ["5t31BI0"],
     "tartaglia": ["61aYqmO", "61aPjcW"],
@@ -9655,21 +10201,21 @@
     "fischl": ["5SKO7S8", "5SKSiQ8"],
     "beidou": ["1gB4N7m"],
     "amber": ["2679SmG"],
-    "xingqiu": ["5beKcfe"],
+    "xingqiu": ["5beKcfe", "gt73Xq1"],
     "noelle": ["5kyGh0O", "5kyTf5O"],
     "lisa": ["MMfbfe"],
     "diluc": ["6AuW4ou"],
     "razor": ["6vSwOTu"],
-    "chongyun": ["6TWYeGG"],
+    "chongyun": ["6TWYeGG", "gt73Cy1"],
     "varka": ["J7mq5Tu", "J7mq5X0"],
     "linnea": ["JH4slDO", "JH4bCBy"],
     "prune": ["Jj0rLZm", "Jj10PaG"],
     "nicole": ["JQOwU2m"],
     "lohen": ["JZiz0Du"],
-    "sandrone": ["JsL3jYu"],
-    "odette": ["J_f7VZO", "J_f7Vfe"],
+    "sandrone": ["JsL3jYu", "gt73Sa1"],
+    "odette": ["J_f7VZO", "J_f7Vfe", "gt73Od1", "gt73Od2"],
     "alyosha": ["K8yw4km"],
-    "traveler_cryo": ["KIHCeIu"],
+    "traveler_cryo": ["KIHCeIu", "gt73Tr1"],
     "vodyanitsa": ["Kau_ZmG"],
     "vesna": ["KRbF-zO"],
     "mitya": ["KkDLdxO", "KikVIyu"],
