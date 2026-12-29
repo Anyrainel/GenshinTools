@@ -1919,6 +1919,84 @@
         }
       ],
       "reactions": ["stellarConduct"]
+    },
+    {
+      "id": "qQVse8OtMfjeOBPx4f",
+      "name": "",
+      "characters": ["anastasya", "danica", "odette", "mitya"],
+      "weapons": [
+        "silverdawn",
+        "torrents_of_spring",
+        "whitelake_frostfeather",
+        "starsealed_edict"
+      ],
+      "artifacts": [
+        {
+          "setId": "artifact_15049"
+        },
+        {
+          "setId": "tenacity_of_the_millelith"
+        },
+        {
+          "setId": "heart_of_the_furnace"
+        },
+        {
+          "setId": "disenchantment_in_deep_shadow"
+        }
+      ],
+      "reactions": ["stellarConduct"]
+    },
+    {
+      "id": "CNDYyoRfNZr6Yk8eia",
+      "name": "",
+      "characters": ["sandrone", "anastasya", "odette", "danica"],
+      "weapons": [
+        "a_teaspoon_of_transcendence",
+        "silverdawn",
+        "whitelake_frostfeather",
+        "torrents_of_spring"
+      ],
+      "artifacts": [
+        {
+          "setId": "disenchantment_in_deep_shadow"
+        },
+        {
+          "setId": "heart_of_the_furnace"
+        },
+        {
+          "setId": "artifact_15049"
+        },
+        {
+          "setId": "tenacity_of_the_millelith"
+        }
+      ],
+      "reactions": ["stellarConduct"]
+    },
+    {
+      "id": "LItGnum5flA2DT3cli",
+      "name": "",
+      "characters": ["vesna", "vodyanitsa", "anastasya", "odette"],
+      "weapons": [
+        "beyond_the_chrysalis",
+        "hymn_of_the_maelstrom",
+        "silverdawn",
+        "whitelake_frostfeather"
+      ],
+      "artifacts": [
+        {
+          "setId": "scarlet_proof"
+        },
+        {
+          "setId": "tenacity_of_the_millelith"
+        },
+        {
+          "setId": "heart_of_the_furnace"
+        },
+        {
+          "setId": "artifact_15049"
+        }
+      ],
+      "reactions": ["stellarSwirl"]
     }
   ],
   "author": "GGArtifact",

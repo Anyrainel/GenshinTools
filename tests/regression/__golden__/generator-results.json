@@ -93490,6 +93490,5605 @@
           "totalAllocated": 0
         }
       }
+    },
+    "qQVse8OtMfjeOBPx4f": {
+      "teamName": "anastasya / danica / odette / mitya",
+      "characters": [
+        "anastasya",
+        "danica",
+        "odette",
+        "mitya"
+      ],
+      "carryCharId": "anastasya",
+      "perChar": {
+        "anastasya": {
+          "minEr": 1.2439,
+          "minCr": 0.27
+        },
+        "danica": {
+          "minEr": 2.2421,
+          "minCr": 0.14
+        },
+        "odette": {
+          "minEr": 1.8172,
+          "minCr": 0.3
+        },
+        "mitya": {
+          "minEr": 1.9003,
+          "minCr": 0.44
+        }
+      },
+      "failReasons": {},
+      "damage": 52058528.6685,
+      "comboResult": {
+        "lineDamages": [
+          {
+            "perHit": 41131.2153,
+            "total": 82262.4306
+          },
+          {
+            "perHit": 29274.288,
+            "total": 58548.576
+          },
+          {
+            "perHit": 23251.8086,
+            "total": 46503.6172
+          },
+          {
+            "perHit": 32943.4108,
+            "total": 65886.8216
+          },
+          {
+            "perHit": 455962.5224,
+            "total": 911925.0448
+          },
+          {
+            "perHit": 55853.2955,
+            "total": 111706.591
+          },
+          {
+            "perHit": 3008754.8409,
+            "total": 6017509.6817
+          },
+          {
+            "perHit": 3739591.6756,
+            "total": 7479183.3512
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          },
+          {
+            "perHit": 33406.2631,
+            "total": 66812.5262
+          },
+          {
+            "perHit": 7197.6187,
+            "total": 14395.2374
+          },
+          {
+            "perHit": 13019.0765,
+            "total": 26038.153
+          },
+          {
+            "perHit": 21445.8346,
+            "total": 42891.6693
+          },
+          {
+            "perHit": 8373.257,
+            "total": 16746.5141
+          },
+          {
+            "perHit": 2664849.7468,
+            "total": 5329699.4937
+          },
+          {
+            "perHit": 2664849.7468,
+            "total": 5329699.4937
+          },
+          {
+            "perHit": 6477.8083,
+            "total": 12955.6167
+          },
+          {
+            "perHit": 14429.14,
+            "total": 28858.28
+          },
+          {
+            "perHit": 13199.6312,
+            "total": 26399.2625
+          },
+          {
+            "perHit": 17215.4637,
+            "total": 34430.9273
+          },
+          {
+            "perHit": 21093.4316,
+            "total": 42186.8631
+          },
+          {
+            "perHit": 1180677.7202,
+            "total": 2361355.4404
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          },
+          {
+            "perHit": 47840.7418,
+            "total": 95681.4835
+          },
+          {
+            "perHit": 15156.6794,
+            "total": 30313.3587
+          },
+          {
+            "perHit": 22531.1502,
+            "total": 45062.3004
+          },
+          {
+            "perHit": 25946.0064,
+            "total": 51892.0129
+          },
+          {
+            "perHit": 23007.6356,
+            "total": 46015.2712
+          },
+          {
+            "perHit": 5708452.4354,
+            "total": 11416904.8708
+          },
+          {
+            "perHit": 361481.6439,
+            "total": 722963.2879
+          },
+          {
+            "perHit": 424884.5635,
+            "total": 849769.1271
+          },
+          {
+            "perHit": 120223.5384,
+            "total": 240447.0767
+          },
+          {
+            "perHit": 2657728.3952,
+            "total": 5315456.7904
+          },
+          {
+            "perHit": 399471.0646,
+            "total": 798942.1291
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          },
+          {
+            "perHit": 25215.9729,
+            "total": 50431.9458
+          },
+          {
+            "perHit": 19597.6097,
+            "total": 39195.2193
+          },
+          {
+            "perHit": 22906.5987,
+            "total": 45813.1974
+          },
+          {
+            "perHit": 24053.1738,
+            "total": 48106.3475
+          },
+          {
+            "perHit": 1190003.4342,
+            "total": 2380006.8683
+          },
+          {
+            "perHit": 12988.7138,
+            "total": 25977.4277
+          },
+          {
+            "perHit": 18555.3055,
+            "total": 37110.6109
+          },
+          {
+            "perHit": 91316.6449,
+            "total": 182633.2898
+          },
+          {
+            "perHit": 764905.2308,
+            "total": 1529810.4615
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          }
+        ],
+        "totalDamage": 52058528.6685
+      },
+      "artifacts": {
+        "anastasya": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "em": 19.82,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "cr": 16.53,
+              "cd": 6.6,
+              "em": 19.82,
+              "atk%": 4.96
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "cr": 16.53,
+              "cd": 6.6,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "cr": 16.53,
+              "em": 19.82,
+              "cd": 6.6,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "em": 39.63,
+              "cd": 26.42,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          }
+        },
+        "danica": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 16.53,
+              "cd": 6.6,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "er": 22.02,
+              "cr": 6.61,
+              "cd": 6.6,
+              "em": 19.82
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "atk%": 4.96,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          }
+        },
+        "odette": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "em": 19.82
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "cr": 16.53,
+              "cd": 6.6,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "atk%": 4.96,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          }
+        },
+        "mitya": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "em": 19.82,
+              "cd": 6.6
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "em": 19.82,
+              "cd": 6.6
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "em",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "em",
+            "substats": {
+              "er": 11.01,
+              "cr": 13.22,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "em": 99.08,
+              "cd": 6.6,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          }
+        }
+      },
+      "stats": {
+        "anastasya": {
+          "hp": 4780,
+          "er": 0.2753,
+          "em": 119,
+          "cd": 0.5282,
+          "atk": 361,
+          "cr": 0.8069
+        },
+        "danica": {
+          "hp": 4780,
+          "er": 1.2888,
+          "cr": 0.6086,
+          "cd": 0.5942,
+          "atk": 328,
+          "em": 59
+        },
+        "odette": {
+          "hp": 4780,
+          "er": 0.8259,
+          "cr": 0.5756,
+          "cd": 0.5942,
+          "atk": 344,
+          "em": 59
+        },
+        "mitya": {
+          "hp": 4780,
+          "er": 0.936,
+          "cr": 0.5425,
+          "em": 512,
+          "cd": 0.33,
+          "atk": 328
+        }
+      },
+      "display": {
+        "totalDamage": 52058528.6685,
+        "partsByFormula": {
+          "anastasya.anastasya-normal": [
+            {
+              "damage": 6490.4724,
+              "template": "direct"
+            },
+            {
+              "damage": 6600.927,
+              "template": "direct"
+            },
+            {
+              "damage": 4135.9873,
+              "template": "direct",
+              "hits": 2
+            },
+            {
+              "damage": 3000.8696,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 10765.2324,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-charge": [
+            {
+              "damage": 29274.288,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-plunge-high": [
+            {
+              "damage": 23251.8086,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-e-tap": [
+            {
+              "damage": 32943.4108,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-crown": [
+            {
+              "damage": 15744.5275,
+              "template": "direct"
+            },
+            {
+              "damage": 313310.9278,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 126907.0671,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.anastasya-q-love": [
+            {
+              "damage": 55853.2955,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-triumph": [
+            {
+              "damage": 3008754.8409,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.anastasya-c6-triumph": [
+            {
+              "damage": 3739591.6756,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.rx-stellarConduct-anastasya": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ],
+          "danica.danica-normal": [
+            {
+              "damage": 7310.2857,
+              "template": "direct"
+            },
+            {
+              "damage": 6687.3501,
+              "template": "direct"
+            },
+            {
+              "damage": 4360.9975,
+              "template": "direct",
+              "hits": 2
+            },
+            {
+              "damage": 10686.6322,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-charge": [
+            {
+              "damage": 7197.6187,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-charge-final": [
+            {
+              "damage": 13019.0765,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-plunge-high": [
+            {
+              "damage": 21445.8346,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-skill": [
+            {
+              "damage": 8373.257,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-e2-first": [
+            {
+              "damage": 2664849.7468,
+              "template": "stellarDirect"
+            }
+          ],
+          "danica.danica-e2-battle": [
+            {
+              "damage": 2664849.7468,
+              "template": "stellarDirect"
+            }
+          ],
+          "danica.danica-coordinated": [
+            {
+              "damage": 6477.8083,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-anchor-n1": [
+            {
+              "damage": 14429.14,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-anchor-n2": [
+            {
+              "damage": 13199.6312,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-anchor-n3": [
+            {
+              "damage": 8607.7318,
+              "template": "direct",
+              "hits": 2
+            }
+          ],
+          "danica.danica-anchor-n4": [
+            {
+              "damage": 21093.4316,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-burst": [
+            {
+              "damage": 14646.9324,
+              "template": "direct"
+            },
+            {
+              "damage": 2312.6735,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 16959.6059,
+              "template": "direct"
+            },
+            {
+              "damage": 484439.9649,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 657693.1964,
+              "template": "stellarDirect"
+            }
+          ],
+          "danica.rx-stellarConduct-danica": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ],
+          "odette.odette-normal": [
+            {
+              "damage": 7317.3147,
+              "template": "direct"
+            },
+            {
+              "damage": 7268.4105,
+              "template": "direct"
+            },
+            {
+              "damage": 4601.6115,
+              "template": "direct"
+            },
+            {
+              "damage": 5401.3114,
+              "template": "direct"
+            },
+            {
+              "damage": 10522.6672,
+              "template": "direct"
+            },
+            {
+              "damage": 12729.4264,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-charge": [
+            {
+              "damage": 15156.6794,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-plunge-high": [
+            {
+              "damage": 22531.1502,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-skill-initial": [
+            {
+              "damage": 25946.0064,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-coda-dot": [
+            {
+              "damage": 23007.6356,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-coda-end": [
+            {
+              "damage": 5708452.4354,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-plume-move": [
+            {
+              "damage": 9038.1881,
+              "template": "direct"
+            },
+            {
+              "damage": 352443.4558,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-wing-move": [
+            {
+              "damage": 10807.1867,
+              "template": "direct"
+            },
+            {
+              "damage": 414077.3769,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-burst": [
+            {
+              "damage": 26449.1784,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 40876.003,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-c1-extra": [
+            {
+              "damage": 2657728.3952,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-c4-coord": [
+            {
+              "damage": 399471.0646,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.rx-stellarConduct-odette": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ],
+          "mitya.mitya-normal": [
+            {
+              "damage": 8418.3817,
+              "template": "direct"
+            },
+            {
+              "damage": 6915.402,
+              "template": "direct"
+            },
+            {
+              "damage": 9882.1892,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-charge": [
+            {
+              "damage": 19597.6097,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-plunge-high": [
+            {
+              "damage": 22906.5987,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-prism-detonation": [
+            {
+              "damage": 24053.1738,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-prism-consume": [
+            {
+              "damage": 1190003.4342,
+              "template": "stellarDirect"
+            }
+          ],
+          "mitya.mitya-e-tap": [
+            {
+              "damage": 12988.7138,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-e-hold": [
+            {
+              "damage": 18555.3055,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-burst": [
+            {
+              "damage": 91316.6449,
+              "template": "direct"
+            }
+          ],
+          "mitya.mitya-c4": [
+            {
+              "damage": 764905.2308,
+              "template": "stellarDirect"
+            }
+          ],
+          "mitya.rx-stellarConduct-mitya": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ]
+        },
+        "activeBuffs": [
+          {
+            "source": {
+              "type": "teamResonance",
+              "id": "cryo"
+            },
+            "entries": [
+              {
+                "key": "cr",
+                "value": 0.15
+              }
+            ],
+            "providerCharId": "resonance"
+          },
+          {
+            "source": {
+              "type": "teamResonance",
+              "id": "stellarConduct"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.4
+              }
+            ],
+            "providerCharId": "resonance"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "polestarExtraStack",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.156
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              },
+              {
+                "key": "em",
+                "value": 78
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.39
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              },
+              {
+                "key": "em",
+                "value": 78
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.354
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.05
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.5
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "silverdawn",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.88
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "silverdawn",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.88
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 3375.4317
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 21096.448
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 3375.4317
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 3375.4317
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.15
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "torrents_of_spring",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.32
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "torrents_of_spring",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.8
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "torrents_of_spring",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.32
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.9
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.62
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.42
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C4"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.31
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.25
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "whitelake_frostfeather",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.48
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "whitelake_frostfeather",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 1.1
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "cr",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "Q/P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "C1"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.4
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "em",
+                "value": 234
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "mitya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "starsealed_edict",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.48
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "starsealed_edict",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "em",
+                "value": 96
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "starsealed_edict",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "em",
+                "value": 144
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "starsealed_edict",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.72
+              }
+            ],
+            "providerCharId": "mitya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 1.8251
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "reactionCr",
+                "value": 0.1
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 1
+              }
+            ],
+            "providerCharId": "danica"
+          }
+        ],
+        "detailStats": {
+          "anastasya": {
+            "onField": {
+              "cd": 2.4092,
+              "cr": 1.0069,
+              "er": 1.2753,
+              "em": 353,
+              "hp": 18421,
+              "atk": 4333,
+              "def": 834
+            },
+            "offField": {
+              "cd": 2.0092,
+              "cr": 1.0069,
+              "er": 1.2753,
+              "hp": 18421,
+              "em": 119,
+              "atk": 4333,
+              "def": 834
+            }
+          },
+          "danica": {
+            "onField": {
+              "cr": 0.8086,
+              "cd": 1.8062,
+              "er": 2.2888,
+              "em": 371,
+              "atkSpd%": 0.6,
+              "hp": 18749,
+              "atk": 4219,
+              "def": 831
+            },
+            "offField": {
+              "cr": 0.8086,
+              "cd": 1.4062,
+              "er": 2.2888,
+              "em": 137,
+              "atkSpd%": 0.6,
+              "hp": 18749,
+              "atk": 4219,
+              "def": 831
+            }
+          },
+          "odette": {
+            "onField": {
+              "cd": 2.1902,
+              "cr": 0.9966,
+              "er": 1.8259,
+              "em": 293,
+              "hp": 18683,
+              "atk": 3998,
+              "def": 843
+            },
+            "offField": {
+              "cd": 1.7902,
+              "cr": 0.9966,
+              "er": 1.8259,
+              "hp": 18683,
+              "atk": 3998,
+              "em": 59,
+              "def": 843
+            }
+          },
+          "mitya": {
+            "onField": {
+              "em": 1164,
+              "cd": 3.288,
+              "cr": 0.9425,
+              "er": 1.936,
+              "hp": 17240,
+              "atk": 1851,
+              "def": 848
+            },
+            "offField": {
+              "em": 930,
+              "cd": 2.888,
+              "cr": 0.9425,
+              "er": 1.936,
+              "hp": 17240,
+              "atk": 1851,
+              "def": 848
+            }
+          }
+        },
+        "maxStats": {
+          "anastasya": {
+            "onField": {
+              "atk": 4333,
+              "hp": 18421,
+              "def": 834,
+              "em": 353,
+              "cr": 1.0069,
+              "cd": 2.4092,
+              "er": 1.2753,
+              "baseDmg": 3375.4317,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 2.364,
+              "reactionCd": 1.38,
+              "resReduction%": 0.7,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 4333,
+              "hp": 18421,
+              "def": 834,
+              "em": 119,
+              "cr": 1.0069,
+              "cd": 2.0092,
+              "er": 1.2753,
+              "baseDmg": 3375.4317,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 1.564,
+              "reactionCd": 1.38,
+              "resReduction%": 0.7,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          },
+          "danica": {
+            "onField": {
+              "atk": 4219,
+              "hp": 18749,
+              "def": 831,
+              "em": 371,
+              "cr": 0.8086,
+              "cd": 1.8062,
+              "er": 2.2888,
+              "baseDmg": 21096.448,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 2.364,
+              "reactionCd": 0.5,
+              "resReduction%": 0.7,
+              "atkSpd%": 0.6,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 4219,
+              "hp": 18749,
+              "def": 831,
+              "em": 137,
+              "cr": 0.8086,
+              "cd": 1.4062,
+              "er": 2.2888,
+              "baseDmg": 21096.448,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 1.564,
+              "reactionCd": 0.5,
+              "resReduction%": 0.7,
+              "atkSpd%": 0.6,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          },
+          "odette": {
+            "onField": {
+              "atk": 3998,
+              "hp": 18683,
+              "def": 843,
+              "em": 293,
+              "cr": 0.9966,
+              "cd": 2.1902,
+              "er": 1.8259,
+              "baseDmg": 3375.4317,
+              "baseDmg%": 0.3,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.95,
+              "reactionDmg%": 2.674,
+              "reactionCd": 1.6,
+              "resReduction%": 0.7,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 3998,
+              "hp": 18683,
+              "def": 843,
+              "em": 59,
+              "cr": 0.9966,
+              "cd": 1.7902,
+              "er": 1.8259,
+              "baseDmg": 3375.4317,
+              "baseDmg%": 0.3,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.95,
+              "reactionDmg%": 1.874,
+              "reactionCd": 1.6,
+              "resReduction%": 0.7,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          },
+          "mitya": {
+            "onField": {
+              "atk": 1851,
+              "hp": 17240,
+              "def": 848,
+              "em": 1164,
+              "cr": 0.9425,
+              "cd": 3.288,
+              "er": 1.936,
+              "baseDmg": 3375.4317,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 2.364,
+              "reactionCd": 1.22,
+              "resReduction%": 0.7,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 1851,
+              "hp": 17240,
+              "def": 848,
+              "em": 930,
+              "cr": 0.9425,
+              "cd": 2.888,
+              "er": 1.936,
+              "baseDmg": 3375.4317,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 1.564,
+              "reactionCd": 1.22,
+              "resReduction%": 0.7,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          }
+        },
+        "marginalGains": {
+          "anastasya": {
+            "atk": 0.0011,
+            "atk%": 0.0035,
+            "em": 0.004,
+            "cd": 0.0042
+          },
+          "danica": {
+            "atk": 0.0011,
+            "atk%": 0.0037,
+            "em": 0.0022,
+            "cr": 0.0069,
+            "cd": 0.004
+          },
+          "odette": {
+            "atk": 0.0015,
+            "atk%": 0.005,
+            "em": 0.0039,
+            "cr": 0.001,
+            "cd": 0.0053
+          },
+          "mitya": {
+            "atk": 0.0001,
+            "atk%": 0.0001,
+            "em": 0.0016,
+            "cr": 0.0024,
+            "cd": 0.001
+          }
+        },
+        "levelUpGains": {}
+      },
+      "stackAllocation": {
+        "character:danica:C2": {
+          "maxStacks": 10,
+          "totalAllocated": 0
+        }
+      }
+    },
+    "CNDYyoRfNZr6Yk8eia": {
+      "teamName": "sandrone / anastasya / odette / danica",
+      "characters": [
+        "sandrone",
+        "anastasya",
+        "odette",
+        "danica"
+      ],
+      "carryCharId": "sandrone",
+      "perChar": {
+        "sandrone": {
+          "minEr": 2.4132,
+          "minCr": 0.45
+        },
+        "anastasya": {
+          "minEr": 1.6276,
+          "minCr": 0.46
+        },
+        "odette": {
+          "minEr": 2.1421,
+          "minCr": 0.44
+        },
+        "danica": {
+          "minEr": 1.5936,
+          "minCr": 0.41
+        }
+      },
+      "failReasons": {},
+      "damage": 51361869.124,
+      "comboResult": {
+        "lineDamages": [
+          {
+            "perHit": 32696.3163,
+            "total": 65392.6327
+          },
+          {
+            "perHit": 24731.1703,
+            "total": 49462.3407
+          },
+          {
+            "perHit": 8339.4534,
+            "total": 16678.9068
+          },
+          {
+            "perHit": 1042857.7046,
+            "total": 2085715.4091
+          },
+          {
+            "perHit": 8339.4534,
+            "total": 16678.9068
+          },
+          {
+            "perHit": 414127.6315,
+            "total": 828255.263
+          },
+          {
+            "perHit": 3796036.1212,
+            "total": 7592072.2425
+          },
+          {
+            "perHit": 519971.3616,
+            "total": 1039942.7233
+          },
+          {
+            "perHit": 1775492.7882,
+            "total": 3550985.5764
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          },
+          {
+            "perHit": 33926.6225,
+            "total": 67853.2451
+          },
+          {
+            "perHit": 22289.1404,
+            "total": 44578.2808
+          },
+          {
+            "perHit": 19178.9941,
+            "total": 38357.9881
+          },
+          {
+            "perHit": 25082.7726,
+            "total": 50165.5452
+          },
+          {
+            "perHit": 384640.9148,
+            "total": 769281.8296
+          },
+          {
+            "perHit": 42526.1221,
+            "total": 85052.2442
+          },
+          {
+            "perHit": 1968591.4065,
+            "total": 3937182.813
+          },
+          {
+            "perHit": 3142574.949,
+            "total": 6285149.8981
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          },
+          {
+            "perHit": 37822.6715,
+            "total": 75645.3431
+          },
+          {
+            "perHit": 11982.8014,
+            "total": 23965.6027
+          },
+          {
+            "perHit": 17813.0242,
+            "total": 35626.0485
+          },
+          {
+            "perHit": 18934.8868,
+            "total": 37869.7735
+          },
+          {
+            "perHit": 16790.5213,
+            "total": 33581.0427
+          },
+          {
+            "perHit": 3727945.5026,
+            "total": 7455891.0051
+          },
+          {
+            "perHit": 304468.0854,
+            "total": 608936.1709
+          },
+          {
+            "perHit": 357857.6478,
+            "total": 715715.2955
+          },
+          {
+            "perHit": 87736.781,
+            "total": 175473.5619
+          },
+          {
+            "perHit": 1738302.1844,
+            "total": 3476604.3687
+          },
+          {
+            "perHit": 336538.7279,
+            "total": 673077.4559
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          },
+          {
+            "perHit": 36748.9889,
+            "total": 73497.9778
+          },
+          {
+            "perHit": 7917.8329,
+            "total": 15835.6659
+          },
+          {
+            "perHit": 14321.8024,
+            "total": 28643.6047
+          },
+          {
+            "perHit": 23591.7659,
+            "total": 47183.5319
+          },
+          {
+            "perHit": 8502.5621,
+            "total": 17005.1243
+          },
+          {
+            "perHit": 2282309.1296,
+            "total": 4564618.2592
+          },
+          {
+            "perHit": 2282309.1296,
+            "total": 4564618.2592
+          },
+          {
+            "perHit": 7573.3899,
+            "total": 15146.7799
+          },
+          {
+            "perHit": 14651.9638,
+            "total": 29303.9277
+          },
+          {
+            "perHit": 13403.4682,
+            "total": 26806.9365
+          },
+          {
+            "perHit": 17481.3157,
+            "total": 34962.6314
+          },
+          {
+            "perHit": 21419.1696,
+            "total": 42838.3392
+          },
+          {
+            "perHit": 1033108.2862,
+            "total": 2066216.5725
+          },
+          {
+            "perHit": 0,
+            "total": 0
+          }
+        ],
+        "totalDamage": 51361869.124
+      },
+      "artifacts": {
+        "sandrone": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 16.53,
+              "cd": 6.6,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "cd": 6.6,
+              "em": 19.82
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "er": 11.01,
+              "cd": 26.42,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          }
+        },
+        "anastasya": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 11.01,
+              "cr": 9.92,
+              "em": 19.82,
+              "cd": 13.21
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "cr": 13.22,
+              "cd": 13.21,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 13.22,
+              "em": 39.63,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "cr": 13.22,
+              "cd": 13.21,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "em": 39.63,
+              "cd": 26.42,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          }
+        },
+        "odette": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cd": 6.6,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "er": 27.53,
+              "cd": 6.6,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 16.53,
+              "atk%": 4.96,
+              "cd": 6.6,
+              "em": 19.82
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "er": 11.01,
+              "cr": 9.92,
+              "cd": 13.21,
+              "em": 19.82
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "atk%": 4.96,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          }
+        },
+        "danica": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 11.01,
+              "cr": 6.61,
+              "cd": 19.81,
+              "atk%": 4.96
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "cr": 13.22,
+              "cd": 13.21,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "atk%": 4.96,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          }
+        }
+      },
+      "stats": {
+        "sandrone": {
+          "hp": 4780,
+          "er": 1.454,
+          "cr": 0.5756,
+          "cd": 0.5282,
+          "atk": 311,
+          "em": 59
+        },
+        "anastasya": {
+          "hp": 4780,
+          "er": 0.6281,
+          "cr": 0.8068,
+          "em": 139,
+          "cd": 0.7265,
+          "atk": 344
+        },
+        "odette": {
+          "hp": 4780,
+          "er": 1.1787,
+          "cd": 0.6603,
+          "em": 99,
+          "atk": 328,
+          "cr": 0.5755
+        },
+        "danica": {
+          "hp": 4780,
+          "er": 0.6281,
+          "cr": 0.7077,
+          "cd": 1.0566,
+          "atk": 344,
+          "em": 79
+        }
+      },
+      "display": {
+        "totalDamage": 51361869.124,
+        "partsByFormula": {
+          "sandrone.sandrone-normal": [
+            {
+              "damage": 10127.5464,
+              "template": "direct"
+            },
+            {
+              "damage": 8920.8744,
+              "template": "direct"
+            },
+            {
+              "damage": 13647.8955,
+              "template": "direct"
+            }
+          ],
+          "sandrone.sandrone-plunge-high": [
+            {
+              "damage": 24731.1703,
+              "template": "direct"
+            }
+          ],
+          "sandrone.sandrone-charge-sweep": [
+            {
+              "damage": 8339.4534,
+              "template": "direct"
+            }
+          ],
+          "sandrone.sandrone-charge-beam": [
+            {
+              "damage": 1042857.7046,
+              "template": "stellarDirect"
+            }
+          ],
+          "sandrone.sandrone-charge-overdrive": [
+            {
+              "damage": 8339.4534,
+              "template": "direct"
+            }
+          ],
+          "sandrone.sandrone-skill": [
+            {
+              "damage": 4721.9119,
+              "template": "direct"
+            },
+            {
+              "damage": 641354.937,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 177456.5023,
+              "template": "stellarDirect"
+            }
+          ],
+          "sandrone.sandrone-burst": [
+            {
+              "damage": 15177.7243,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 3750502.9484,
+              "template": "stellarDirect"
+            }
+          ],
+          "sandrone.sandrone-c4-coord": [
+            {
+              "damage": 519971.3616,
+              "template": "stellarDirect"
+            }
+          ],
+          "sandrone.sandrone-c6-cluster": [
+            {
+              "damage": 443873.197,
+              "template": "stellarDirect",
+              "hits": 4
+            }
+          ],
+          "sandrone.rx-stellarConduct-sandrone": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ],
+          "anastasya.anastasya-normal": [
+            {
+              "damage": 5353.5935,
+              "template": "direct"
+            },
+            {
+              "damage": 5444.7007,
+              "template": "direct"
+            },
+            {
+              "damage": 3411.5228,
+              "template": "direct",
+              "hits": 2
+            },
+            {
+              "damage": 2475.2337,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 8879.5814,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-charge": [
+            {
+              "damage": 22289.1404,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-plunge-high": [
+            {
+              "damage": 19178.9941,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-e-tap": [
+            {
+              "damage": 25082.7726,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-crown": [
+            {
+              "damage": 13581.1967,
+              "template": "direct"
+            },
+            {
+              "damage": 263837.4786,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 107222.2395,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.anastasya-q-love": [
+            {
+              "damage": 42526.1221,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-triumph": [
+            {
+              "damage": 1968591.4065,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.anastasya-c6-triumph": [
+            {
+              "damage": 3142574.949,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.rx-stellarConduct-anastasya": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ],
+          "odette.odette-normal": [
+            {
+              "damage": 5785.0355,
+              "template": "direct"
+            },
+            {
+              "damage": 5746.3721,
+              "template": "direct"
+            },
+            {
+              "damage": 3638.013,
+              "template": "direct"
+            },
+            {
+              "damage": 4270.2521,
+              "template": "direct"
+            },
+            {
+              "damage": 8319.1726,
+              "template": "direct"
+            },
+            {
+              "damage": 10063.8262,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-charge": [
+            {
+              "damage": 11982.8014,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-plunge-high": [
+            {
+              "damage": 17813.0242,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-skill-initial": [
+            {
+              "damage": 18934.8868,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-coda-dot": [
+            {
+              "damage": 16790.5213,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-coda-end": [
+            {
+              "damage": 3727945.5026,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-plume-move": [
+            {
+              "damage": 7540.3176,
+              "template": "direct"
+            },
+            {
+              "damage": 296927.7678,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-wing-move": [
+            {
+              "damage": 9016.1456,
+              "template": "direct"
+            },
+            {
+              "damage": 348841.5022,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-burst": [
+            {
+              "damage": 19302.0918,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 29830.5055,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-c1-extra": [
+            {
+              "damage": 1738302.1844,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-c4-coord": [
+            {
+              "damage": 336538.7279,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.rx-stellarConduct-odette": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ],
+          "danica.danica-normal": [
+            {
+              "damage": 8041.7737,
+              "template": "direct"
+            },
+            {
+              "damage": 7356.5054,
+              "template": "direct"
+            },
+            {
+              "damage": 4797.3714,
+              "template": "direct",
+              "hits": 2
+            },
+            {
+              "damage": 11755.9671,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-charge": [
+            {
+              "damage": 7917.8329,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-charge-final": [
+            {
+              "damage": 14321.8024,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-plunge-high": [
+            {
+              "damage": 23591.7659,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-skill": [
+            {
+              "damage": 8502.5621,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-e2-first": [
+            {
+              "damage": 2282309.1296,
+              "template": "stellarDirect"
+            }
+          ],
+          "danica.danica-e2-battle": [
+            {
+              "damage": 2282309.1296,
+              "template": "stellarDirect"
+            }
+          ],
+          "danica.danica-coordinated": [
+            {
+              "damage": 7573.3899,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-anchor-n1": [
+            {
+              "damage": 14651.9638,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-anchor-n2": [
+            {
+              "damage": 13403.4682,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-anchor-n3": [
+            {
+              "damage": 8740.6578,
+              "template": "direct",
+              "hits": 2
+            }
+          ],
+          "danica.danica-anchor-n4": [
+            {
+              "damage": 21419.1696,
+              "template": "direct"
+            }
+          ],
+          "danica.danica-burst": [
+            {
+              "damage": 14873.1195,
+              "template": "direct"
+            },
+            {
+              "damage": 2348.3873,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 17221.5068,
+              "template": "direct"
+            },
+            {
+              "damage": 422480.5367,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 571487.9613,
+              "template": "stellarDirect"
+            }
+          ],
+          "danica.rx-stellarConduct-danica": [
+            {
+              "damage": 0,
+              "template": "stellar"
+            }
+          ]
+        },
+        "activeBuffs": [
+          {
+            "source": {
+              "type": "teamResonance",
+              "id": "cryo"
+            },
+            "entries": [
+              {
+                "key": "cr",
+                "value": 0.15
+              }
+            ],
+            "providerCharId": "resonance"
+          },
+          {
+            "source": {
+              "type": "teamResonance",
+              "id": "stellarConduct"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.4
+              }
+            ],
+            "providerCharId": "resonance"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "em",
+                "value": 160
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "C1"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 1
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.4
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.6
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "a_teaspoon_of_transcendence",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.56
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "a_teaspoon_of_transcendence",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.96
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "polestarExtraStack",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.39
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.156
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.39
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              },
+              {
+                "key": "em",
+                "value": 78
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.354
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.05
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.5
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "silverdawn",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.88
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "silverdawn",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.88
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.9
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.62
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.42
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C4"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.31
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.25
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "whitelake_frostfeather",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.48
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "whitelake_frostfeather",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 1.1
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "polestarField",
+                "value": 1
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 3388.6637
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 3388.6637
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 3388.6637
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 21179.148
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.15
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "torrents_of_spring",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.32
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "torrents_of_spring",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.8
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "torrents_of_spring",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.32
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "sandrone",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 3
+              }
+            ],
+            "providerCharId": "sandrone"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 1.8251
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "reactionCr",
+                "value": 0.1
+              }
+            ],
+            "providerCharId": "danica"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "danica",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 1
+              }
+            ],
+            "providerCharId": "danica"
+          }
+        ],
+        "detailStats": {
+          "sandrone": {
+            "onField": {
+              "cr": 0.9676,
+              "cd": 1.7812,
+              "er": 2.454,
+              "hp": 18946,
+              "atk": 3628,
+              "em": 219,
+              "def": 806
+            },
+            "offField": {
+              "cr": 0.9676,
+              "cd": 1.7812,
+              "er": 2.454,
+              "hp": 18946,
+              "atk": 3628,
+              "em": 219,
+              "def": 806
+            }
+          },
+          "anastasya": {
+            "onField": {
+              "cd": 2.2075,
+              "cr": 1.0068,
+              "er": 1.6281,
+              "hp": 18421,
+              "em": 139,
+              "atk": 3799,
+              "def": 834
+            },
+            "offField": {
+              "cd": 2.2075,
+              "cr": 1.0068,
+              "er": 1.6281,
+              "hp": 18421,
+              "em": 139,
+              "atk": 3799,
+              "def": 834
+            }
+          },
+          "odette": {
+            "onField": {
+              "cd": 1.8563,
+              "cr": 0.9965,
+              "er": 2.1787,
+              "hp": 18683,
+              "em": 99,
+              "atk": 3530,
+              "def": 843
+            },
+            "offField": {
+              "cd": 1.8563,
+              "cr": 0.9965,
+              "er": 2.1787,
+              "hp": 18683,
+              "em": 99,
+              "atk": 3530,
+              "def": 843
+            }
+          },
+          "danica": {
+            "onField": {
+              "cr": 0.9077,
+              "cd": 1.8686,
+              "er": 1.6281,
+              "em": 157,
+              "atkSpd%": 0.6,
+              "hp": 18749,
+              "atk": 4236,
+              "def": 831
+            },
+            "offField": {
+              "cr": 0.9077,
+              "cd": 1.8686,
+              "er": 1.6281,
+              "em": 157,
+              "atkSpd%": 0.6,
+              "hp": 18749,
+              "atk": 4236,
+              "def": 831
+            }
+          }
+        },
+        "maxStats": {
+          "sandrone": {
+            "onField": {
+              "atk": 3628,
+              "hp": 18946,
+              "def": 806,
+              "em": 219,
+              "cr": 0.9676,
+              "cd": 1.7812,
+              "er": 2.454,
+              "baseDmg": 3388.6637,
+              "baseDmg%": 1,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 3.624,
+              "reactionCd": 1.5,
+              "resReduction%": 0.5,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 3628,
+              "hp": 18946,
+              "def": 806,
+              "em": 219,
+              "cr": 0.9676,
+              "cd": 1.7812,
+              "er": 2.454,
+              "baseDmg": 3388.6637,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 2.824,
+              "reactionCd": 0.5,
+              "resReduction%": 0.5,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          },
+          "anastasya": {
+            "onField": {
+              "atk": 3799,
+              "hp": 18421,
+              "def": 834,
+              "em": 139,
+              "cr": 1.0068,
+              "cd": 2.2075,
+              "er": 1.6281,
+              "baseDmg": 3388.6637,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.55,
+              "reactionDmg%": 2.664,
+              "reactionCd": 1.38,
+              "resReduction%": 0.5,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 3799,
+              "hp": 18421,
+              "def": 834,
+              "em": 139,
+              "cr": 1.0068,
+              "cd": 2.2075,
+              "er": 1.6281,
+              "baseDmg": 3388.6637,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.55,
+              "reactionDmg%": 1.864,
+              "reactionCd": 1.38,
+              "resReduction%": 0.5,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          },
+          "odette": {
+            "onField": {
+              "atk": 3530,
+              "hp": 18683,
+              "def": 843,
+              "em": 99,
+              "cr": 0.9965,
+              "cd": 1.8563,
+              "er": 2.1787,
+              "baseDmg": 3388.6637,
+              "baseDmg%": 0.3,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 2.974,
+              "reactionCd": 1.6,
+              "resReduction%": 0.5,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 3530,
+              "hp": 18683,
+              "def": 843,
+              "em": 99,
+              "cr": 0.9965,
+              "cd": 1.8563,
+              "er": 2.1787,
+              "baseDmg": 3388.6637,
+              "baseDmg%": 0.3,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.75,
+              "reactionDmg%": 2.174,
+              "reactionCd": 1.6,
+              "resReduction%": 0.5,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          },
+          "danica": {
+            "onField": {
+              "atk": 4236,
+              "hp": 18749,
+              "def": 831,
+              "em": 157,
+              "cr": 0.9077,
+              "cd": 1.8686,
+              "er": 1.6281,
+              "baseDmg": 21179.148,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.55,
+              "reactionDmg%": 2.664,
+              "reactionCd": 0.5,
+              "resReduction%": 0.5,
+              "atkSpd%": 0.6,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            },
+            "offField": {
+              "atk": 4236,
+              "hp": 18749,
+              "def": 831,
+              "em": 157,
+              "cr": 0.9077,
+              "cd": 1.8686,
+              "er": 1.6281,
+              "baseDmg": 21179.148,
+              "reactionBaseDmg%": 0.56,
+              "elevated%": 0.55,
+              "reactionDmg%": 1.864,
+              "reactionCd": 0.5,
+              "resReduction%": 0.5,
+              "atkSpd%": 0.6,
+              "polestarField": 4,
+              "polestarExtraStack": 1
+            }
+          }
+        },
+        "marginalGains": {
+          "sandrone": {
+            "atk": 0.0013,
+            "atk%": 0.0043,
+            "em": 0.0026,
+            "cr": 0.0071,
+            "cd": 0.0054
+          },
+          "anastasya": {
+            "atk": 0.0009,
+            "atk%": 0.0031,
+            "em": 0.0031,
+            "cd": 0.0032
+          },
+          "odette": {
+            "atk": 0.0012,
+            "atk%": 0.0038,
+            "em": 0.0032,
+            "cr": 0.0007,
+            "cd": 0.0039
+          },
+          "danica": {
+            "atk": 0.001,
+            "atk%": 0.0033,
+            "em": 0.0024,
+            "cr": 0.0011,
+            "cd": 0.0036
+          }
+        },
+        "levelUpGains": {}
+      },
+      "stackAllocation": {
+        "character:danica:C2": {
+          "maxStacks": 5,
+          "totalAllocated": 0
+        }
+      }
+    },
+    "LItGnum5flA2DT3cli": {
+      "teamName": "vesna / vodyanitsa / anastasya / odette",
+      "characters": [
+        "vesna",
+        "vodyanitsa",
+        "anastasya",
+        "odette"
+      ],
+      "carryCharId": "vesna",
+      "perChar": {
+        "vesna": {
+          "minEr": 1.793,
+          "minCr": 0.02
+        },
+        "vodyanitsa": {
+          "minEr": 1.4267,
+          "minCr": 0.3
+        },
+        "anastasya": {
+          "minEr": 1.6937,
+          "minCr": 0.16
+        },
+        "odette": {
+          "minEr": 1.2358,
+          "minCr": 0.33
+        }
+      },
+      "failReasons": {},
+      "damage": 51597697.8005,
+      "comboResult": {
+        "lineDamages": [
+          {
+            "perHit": 11625.76,
+            "total": 23251.52
+          },
+          {
+            "perHit": 97532.7059,
+            "total": 195065.4117
+          },
+          {
+            "perHit": 38266.0654,
+            "total": 76532.1309
+          },
+          {
+            "perHit": 45926.6992,
+            "total": 91853.3984
+          },
+          {
+            "perHit": 12367.8298,
+            "total": 24735.6596
+          },
+          {
+            "perHit": 3215.6358,
+            "total": 6431.2715
+          },
+          {
+            "perHit": 12367.8298,
+            "total": 24735.6596
+          },
+          {
+            "perHit": 1647182.1086,
+            "total": 3294364.2173
+          },
+          {
+            "perHit": 5049209.5311,
+            "total": 10098419.0623
+          },
+          {
+            "perHit": 3717041.4086,
+            "total": 7434082.8173
+          },
+          {
+            "perHit": 1410695.7336,
+            "total": 2821391.4672
+          },
+          {
+            "perHit": 688801.2377,
+            "total": 1377602.4753
+          },
+          {
+            "perHit": 3160.8689,
+            "total": 6321.7378
+          },
+          {
+            "perHit": 12443.2307,
+            "total": 24886.4614
+          },
+          {
+            "perHit": 7758.7753,
+            "total": 15517.5507
+          },
+          {
+            "perHit": 9771.8886,
+            "total": 19543.7772
+          },
+          {
+            "perHit": 7141.8287,
+            "total": 14283.6574
+          },
+          {
+            "perHit": 7141.8287,
+            "total": 14283.6574
+          },
+          {
+            "perHit": 163257.4893,
+            "total": 326514.9786
+          },
+          {
+            "perHit": 34297.7728,
+            "total": 68595.5457
+          },
+          {
+            "perHit": 33645.6721,
+            "total": 67291.3441
+          },
+          {
+            "perHit": 19388.8083,
+            "total": 38777.6167
+          },
+          {
+            "perHit": 37862.6867,
+            "total": 75725.3735
+          },
+          {
+            "perHit": 429710.8251,
+            "total": 859421.6502
+          },
+          {
+            "perHit": 64193.5907,
+            "total": 128387.1814
+          },
+          {
+            "perHit": 1765726.0414,
+            "total": 3531452.0828
+          },
+          {
+            "perHit": 2817604.9199,
+            "total": 5635209.8398
+          },
+          {
+            "perHit": 44492.3275,
+            "total": 88984.655
+          },
+          {
+            "perHit": 14095.8505,
+            "total": 28191.7009
+          },
+          {
+            "perHit": 20954.1758,
+            "total": 41908.3516
+          },
+          {
+            "perHit": 33258.7736,
+            "total": 66517.5471
+          },
+          {
+            "perHit": 29492.2359,
+            "total": 58984.4719
+          },
+          {
+            "perHit": 4158058.8974,
+            "total": 8316117.7947
+          },
+          {
+            "perHit": 380813.0304,
+            "total": 761626.0609
+          },
+          {
+            "perHit": 439672.4892,
+            "total": 879344.9784
+          },
+          {
+            "perHit": 154108.0108,
+            "total": 308216.0215
+          },
+          {
+            "perHit": 1963053.3791,
+            "total": 3926106.7582
+          },
+          {
+            "perHit": 413510.9572,
+            "total": 827021.9144
+          }
+        ],
+        "totalDamage": 51597697.8005
+      },
+      "artifacts": {
+        "vesna": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cd": 6.6,
+              "em": 19.82,
+              "atk%": 4.96
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "em": 19.82,
+              "atk%": 4.96
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "em": 19.82,
+              "atk%": 4.96
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "atk%",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "em": 19.82,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          }
+        },
+        "vodyanitsa": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cr": 3.31,
+              "hp%": 4.96,
+              "cd": 6.6
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "er": 16.52,
+              "cr": 9.92,
+              "hp%": 4.96,
+              "hp": 253.94
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "hp%",
+            "substats": {
+              "hp": 1269.7,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "hp%",
+            "substats": {
+              "hp": 1269.7,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "hp%",
+            "substats": {
+              "hp": 1269.7,
+              "cr": 3.31,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          }
+        },
+        "anastasya": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 22.02,
+              "cr": 3.31,
+              "cd": 13.21,
+              "em": 19.82
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "cr": 16.53,
+              "cd": 6.6,
+              "em": 19.82,
+              "atk%": 4.96
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "er",
+            "substats": {
+              "cr": 16.53,
+              "em": 19.82,
+              "cd": 6.6,
+              "atk%": 4.96
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "em",
+            "substats": {
+              "cr": 13.22,
+              "cd": 13.21,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "em": 19.82,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          }
+        },
+        "odette": {
+          "flower": {
+            "setKey": "generated",
+            "mainStat": "hp",
+            "substats": {
+              "er": 27.53,
+              "cd": 6.6,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "plume": {
+            "setKey": "generated",
+            "mainStat": "atk",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "atk%": 4.96,
+              "em": 19.82
+            }
+          },
+          "sands": {
+            "setKey": "generated",
+            "mainStat": "em",
+            "substats": {
+              "cr": 9.92,
+              "cd": 19.81,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          },
+          "goblet": {
+            "setKey": "generated",
+            "mainStat": "em",
+            "substats": {
+              "cr": 6.61,
+              "cd": 26.42,
+              "atk%": 4.96,
+              "atk": 16.54
+            }
+          },
+          "circlet": {
+            "setKey": "generated",
+            "mainStat": "cr",
+            "substats": {
+              "cd": 33.02,
+              "atk%": 4.96,
+              "em": 19.82,
+              "atk": 16.54
+            }
+          }
+        }
+      },
+      "stats": {
+        "vesna": {
+          "hp": 4780,
+          "er": 0.7933,
+          "cd": 0.9905,
+          "em": 99,
+          "atk": 344,
+          "cr": 0.6086
+        },
+        "vodyanitsa": {
+          "hp": 8843,
+          "er": 0.4405,
+          "cr": 0.2316,
+          "cd": 0.264,
+          "atk": 311
+        },
+        "anastasya": {
+          "hp": 4780,
+          "er": 0.7382,
+          "cr": 0.8069,
+          "cd": 0.7264,
+          "em": 266,
+          "atk": 344
+        },
+        "odette": {
+          "hp": 4780,
+          "er": 0.2753,
+          "cd": 1.0566,
+          "em": 432,
+          "atk": 361,
+          "cr": 0.5755
+        }
+      },
+      "display": {
+        "totalDamage": 51597697.8005,
+        "partsByFormula": {
+          "vesna.vesna-normal-1": [
+            {
+              "damage": 11625.76,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-normal": [
+            {
+              "damage": 11625.76,
+              "template": "direct"
+            },
+            {
+              "damage": 14000.3833,
+              "template": "direct"
+            },
+            {
+              "damage": 8076.1929,
+              "template": "direct",
+              "hits": 2
+            },
+            {
+              "damage": 17018.1338,
+              "template": "direct"
+            },
+            {
+              "damage": 17958.0889,
+              "template": "direct"
+            },
+            {
+              "damage": 20777.9541,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-charge": [
+            {
+              "damage": 38266.0654,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-plunge-high": [
+            {
+              "damage": 45926.6992,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-skill": [
+            {
+              "damage": 12367.8298,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-feather": [
+            {
+              "damage": 3215.6358,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-blade-pierce": [
+            {
+              "damage": 12367.8298,
+              "template": "direct"
+            }
+          ],
+          "vesna.vesna-blade-plunge": [
+            {
+              "damage": 18551.7447,
+              "template": "direct"
+            },
+            {
+              "damage": 1628630.3639,
+              "template": "stellarDirect"
+            }
+          ],
+          "vesna.vesna-blade-dance": [
+            {
+              "damage": 700447.6774,
+              "template": "stellarDirect",
+              "hits": 4
+            },
+            {
+              "damage": 2247418.8216,
+              "template": "stellarDirect"
+            }
+          ],
+          "vesna.vesna-burst": [
+            {
+              "damage": 3717041.4086,
+              "template": "stellarDirect"
+            }
+          ],
+          "vesna.vesna-c6-tread": [
+            {
+              "damage": 21825.582,
+              "template": "direct"
+            },
+            {
+              "damage": 1381634.9711,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 3215.6358,
+              "template": "direct",
+              "hits": 2.25
+            }
+          ],
+          "vesna.rx-stellarSwirl-vesna": [
+            {
+              "damage": 110454.9787,
+              "template": "stellar"
+            },
+            {
+              "damage": 6768.9123,
+              "template": "stellar"
+            },
+            {
+              "damage": 61182.1289,
+              "template": "stellar"
+            },
+            {
+              "damage": 147657.3399,
+              "template": "stellar"
+            },
+            {
+              "damage": 16880.2576,
+              "template": "stellar"
+            },
+            {
+              "damage": 345857.6202,
+              "template": "stellar"
+            }
+          ],
+          "vesna.rx-swirl-Hydro-vesna": [
+            {
+              "damage": 3160.8689,
+              "template": "transform"
+            }
+          ],
+          "vodyanitsa.vodyanitsa-normal": [
+            {
+              "damage": 2719.8832,
+              "template": "direct"
+            },
+            {
+              "damage": 2522.2289,
+              "template": "direct"
+            },
+            {
+              "damage": 3090.822,
+              "template": "direct"
+            },
+            {
+              "damage": 4110.2966,
+              "template": "direct"
+            }
+          ],
+          "vodyanitsa.vodyanitsa-charge": [
+            {
+              "damage": 7758.7753,
+              "template": "direct"
+            }
+          ],
+          "vodyanitsa.vodyanitsa-plunge-high": [
+            {
+              "damage": 9771.8886,
+              "template": "direct"
+            }
+          ],
+          "vodyanitsa.vodyanitsa-skill": [
+            {
+              "damage": 7141.8287,
+              "template": "direct"
+            }
+          ],
+          "vodyanitsa.vodyanitsa-mic": [
+            {
+              "damage": 7141.8287,
+              "template": "direct"
+            }
+          ],
+          "vodyanitsa.vodyanitsa-burst": [
+            {
+              "damage": 163257.4893,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-normal": [
+            {
+              "damage": 5412.1608,
+              "template": "direct"
+            },
+            {
+              "damage": 5504.2646,
+              "template": "direct"
+            },
+            {
+              "damage": 3448.8442,
+              "template": "direct",
+              "hits": 2
+            },
+            {
+              "damage": 2502.3123,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 8976.7222,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-charge": [
+            {
+              "damage": 33645.6721,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-plunge-high": [
+            {
+              "damage": 19388.8083,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-e-tap": [
+            {
+              "damage": 37862.6867,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-crown": [
+            {
+              "damage": 16602.4604,
+              "template": "direct"
+            },
+            {
+              "damage": 275699.2839,
+              "template": "stellarDirect"
+            },
+            {
+              "damage": 137409.0809,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.anastasya-q-love": [
+            {
+              "damage": 64193.5907,
+              "template": "direct"
+            }
+          ],
+          "anastasya.anastasya-triumph": [
+            {
+              "damage": 1765726.0414,
+              "template": "stellarDirect"
+            }
+          ],
+          "anastasya.anastasya-c6-triumph": [
+            {
+              "damage": 2817604.9199,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-normal": [
+            {
+              "damage": 6805.1696,
+              "template": "direct"
+            },
+            {
+              "damage": 6759.6882,
+              "template": "direct"
+            },
+            {
+              "damage": 4279.5408,
+              "template": "direct"
+            },
+            {
+              "damage": 5023.269,
+              "template": "direct"
+            },
+            {
+              "damage": 9786.1768,
+              "template": "direct"
+            },
+            {
+              "damage": 11838.483,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-charge": [
+            {
+              "damage": 14095.8505,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-plunge-high": [
+            {
+              "damage": 20954.1758,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-skill-initial": [
+            {
+              "damage": 33258.7736,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-coda-dot": [
+            {
+              "damage": 29492.2359,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-coda-end": [
+            {
+              "damage": 4158058.8974,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-plume-move": [
+            {
+              "damage": 10656.6478,
+              "template": "direct"
+            },
+            {
+              "damage": 370156.3826,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-wing-move": [
+            {
+              "damage": 12742.4192,
+              "template": "direct"
+            },
+            {
+              "damage": 426930.07,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-burst": [
+            {
+              "damage": 33903.7624,
+              "template": "direct",
+              "hits": 3
+            },
+            {
+              "damage": 52396.7237,
+              "template": "direct"
+            }
+          ],
+          "odette.odette-c1-extra": [
+            {
+              "damage": 1963053.3791,
+              "template": "stellarDirect"
+            }
+          ],
+          "odette.odette-c4-coord": [
+            {
+              "damage": 413510.9572,
+              "template": "stellarDirect"
+            }
+          ]
+        },
+        "activeBuffs": [
+          {
+            "source": {
+              "type": "teamResonance",
+              "id": "cryo"
+            },
+            "entries": [
+              {
+                "key": "cr",
+                "value": 0.15
+              }
+            ],
+            "providerCharId": "resonance"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "P2/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.54
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "P2/C4"
+            },
+            "entries": [
+              {
+                "key": "em",
+                "value": 75
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "C1"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.4
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "beyond_the_chrysalis",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 1.2
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "beyond_the_chrysalis",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.72
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "E"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.354
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "dmg%",
+                "value": 1.02
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 6500
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg",
+                "value": 6500
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.35
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "C2/C6"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.6
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "C1"
+            },
+            "entries": [
+              {
+                "key": "atk",
+                "value": 637.9358
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "C4"
+            },
+            "entries": [
+              {
+                "key": "hp%",
+                "value": 0.6
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.25
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vodyanitsa",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "dmg%",
+                "value": 0.6
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "hymn_of_the_maelstrom",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "hp%",
+                "value": 0.42
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "hymn_of_the_maelstrom",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.84
+              }
+            ],
+            "providerCharId": "vodyanitsa"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              },
+              {
+                "key": "em",
+                "value": 78
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              },
+              {
+                "key": "em",
+                "value": 78
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.156
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.195
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "P1/C4"
+            },
+            "entries": [
+              {
+                "key": "cd",
+                "value": 0.312
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C1/C4"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.39
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.354
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.05
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.5
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.1
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "silverdawn",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.88
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "silverdawn",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 0.88
+              }
+            ],
+            "providerCharId": "anastasya"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P1"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.9
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 0.3
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "P3"
+            },
+            "entries": [
+              {
+                "key": "reactionBaseDmg%",
+                "value": 0.14
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "Q"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.62
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.42
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C2"
+            },
+            "entries": [
+              {
+                "key": "resReduction%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C4"
+            },
+            "entries": [
+              {
+                "key": "reactionDmg%",
+                "value": 0.31
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.25
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "odette",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "elevated%",
+                "value": 0.2
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "whitelake_frostfeather",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "atk%",
+                "value": 0.48
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "weapon",
+              "id": "whitelake_frostfeather",
+              "origin": "R5"
+            },
+            "entries": [
+              {
+                "key": "reactionCd",
+                "value": 1.1
+              }
+            ],
+            "providerCharId": "odette"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "vesna",
+              "origin": "P1/C2"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 0.6
+              }
+            ],
+            "providerCharId": "vesna"
+          },
+          {
+            "source": {
+              "type": "character",
+              "id": "anastasya",
+              "origin": "C6"
+            },
+            "entries": [
+              {
+                "key": "baseDmg%",
+                "value": 1
+              }
+            ],
+            "providerCharId": "anastasya"
+          }
+        ],
+        "detailStats": {
+          "vesna": {
+            "onField": {
+              "cr": 1.0006,
+              "cd": 3.4435,
+              "er": 1.7933,
+              "em": 252,
+              "hp": 18985,
+              "atk": 5480,
+              "def": 782
+            },
+            "offField": {
+              "cr": 1.0006,
+              "cd": 2.2435,
+              "er": 1.7933,
+              "em": 252,
+              "hp": 18985,
+              "atk": 4106,
+              "def": 782
+            }
+          },
+          "vodyanitsa": {
+            "onField": {
+              "cr": 0.4316,
+              "cd": 1.076,
+              "er": 1.4405,
+              "heal%": 0.08,
+              "em": 78,
+              "hp": 79742,
+              "atk": 2704,
+              "def": 519
+            },
+            "offField": {
+              "cr": 0.4316,
+              "cd": 1.076,
+              "er": 1.4405,
+              "heal%": 0.08,
+              "em": 78,
+              "hp": 79742,
+              "atk": 2138,
+              "def": 519
+            }
+          },
+          "anastasya": {
+            "onField": {
+              "cd": 2.2074,
+              "cr": 1.0069,
+              "er": 1.7382,
+              "hp": 18421,
+              "em": 266,
+              "atk": 4908,
+              "def": 834
+            },
+            "offField": {
+              "cd": 2.2074,
+              "cr": 1.0069,
+              "er": 1.7382,
+              "hp": 18421,
+              "em": 266,
+              "atk": 3974,
+              "def": 834
+            }
+          },
+          "odette": {
+            "onField": {
+              "cd": 2.2526,
+              "cr": 0.9965,
+              "er": 1.2753,
+              "hp": 18683,
+              "em": 432,
+              "atk": 4660,
+              "def": 843
+            },
+            "offField": {
+              "cd": 2.2526,
+              "cr": 0.9965,
+              "er": 1.2753,
+              "hp": 18683,
+              "em": 432,
+              "atk": 3750,
+              "def": 843
+            }
+          }
+        },
+        "maxStats": {
+          "vesna": {
+            "onField": {
+              "atk": 5480,
+              "hp": 18985,
+              "def": 782,
+              "em": 252,
+              "cr": 1.0006,
+              "cd": 3.4435,
+              "er": 1.7933,
+              "baseDmg": 6500,
+              "reactionBaseDmg%": 0.42,
+              "elevated%": 0.85,
+              "reactionDmg%": 2.484,
+              "reactionCd": 1.1,
+              "resReduction%": 0.55,
+              "reactionCoeff%": 0.1
+            },
+            "offField": {
+              "atk": 4106,
+              "hp": 18985,
+              "def": 782,
+              "em": 252,
+              "cr": 1.0006,
+              "cd": 2.2435,
+              "er": 1.7933,
+              "baseDmg": 6500,
+              "reactionBaseDmg%": 0.42,
+              "elevated%": 0.85,
+              "reactionDmg%": 1.564,
+              "reactionCd": 1.1,
+              "resReduction%": 0.55,
+              "reactionCoeff%": 0.1
+            }
+          },
+          "vodyanitsa": {
+            "onField": {
+              "atk": 2704,
+              "hp": 79742,
+              "def": 519,
+              "em": 78,
+              "cr": 0.4316,
+              "cd": 1.076,
+              "er": 1.4405,
+              "heal%": 0.08,
+              "dmg%": 1.62,
+              "resReduction%": 0.354
+            },
+            "offField": {
+              "atk": 2138,
+              "hp": 79742,
+              "def": 519,
+              "em": 78,
+              "cr": 0.4316,
+              "cd": 1.076,
+              "er": 1.4405,
+              "heal%": 0.08,
+              "dmg%": 0.6,
+              "resReduction%": 0.354
+            }
+          },
+          "anastasya": {
+            "onField": {
+              "atk": 4908,
+              "hp": 18421,
+              "def": 834,
+              "em": 266,
+              "cr": 1.0069,
+              "cd": 2.2074,
+              "er": 1.7382,
+              "dmg%": 0.6,
+              "baseDmg": 6500,
+              "reactionBaseDmg%": 0.42,
+              "elevated%": 0.65,
+              "reactionDmg%": 1.564,
+              "reactionCd": 1.98,
+              "resReduction%": 0.554,
+              "reactionCoeff%": 0.1
+            },
+            "offField": {
+              "atk": 3974,
+              "hp": 18421,
+              "def": 834,
+              "em": 266,
+              "cr": 1.0069,
+              "cd": 2.2074,
+              "er": 1.7382,
+              "dmg%": 0.6,
+              "baseDmg": 6500,
+              "reactionBaseDmg%": 0.42,
+              "elevated%": 0.65,
+              "reactionDmg%": 1.564,
+              "reactionCd": 1.98,
+              "resReduction%": 0.554,
+              "reactionCoeff%": 0.1
+            }
+          },
+          "odette": {
+            "onField": {
+              "atk": 4660,
+              "hp": 18683,
+              "def": 843,
+              "em": 432,
+              "cr": 0.9965,
+              "cd": 2.2526,
+              "er": 1.2753,
+              "dmg%": 0.6,
+              "baseDmg": 6500,
+              "baseDmg%": 0.3,
+              "reactionBaseDmg%": 0.42,
+              "elevated%": 0.85,
+              "reactionDmg%": 1.874,
+              "reactionCd": 2.2,
+              "resReduction%": 0.554,
+              "reactionCoeff%": 0.1
+            },
+            "offField": {
+              "atk": 3750,
+              "hp": 18683,
+              "def": 843,
+              "em": 432,
+              "cr": 0.9965,
+              "cd": 2.2526,
+              "er": 1.2753,
+              "dmg%": 0.6,
+              "baseDmg": 6500,
+              "baseDmg%": 0.3,
+              "reactionBaseDmg%": 0.42,
+              "elevated%": 0.85,
+              "reactionDmg%": 1.874,
+              "reactionCd": 2.2,
+              "resReduction%": 0.554,
+              "reactionCoeff%": 0.1
+            }
+          }
+        },
+        "marginalGains": {
+          "vesna": {
+            "atk": 0.0013,
+            "atk%": 0.0044,
+            "em": 0.0049,
+            "cd": 0.0057
+          },
+          "vodyanitsa": {
+            "hp": 0.0004,
+            "hp%": 0.0012,
+            "atk": 0,
+            "atk%": 0,
+            "cr": 0.0002,
+            "cd": 0.0002
+          },
+          "anastasya": {
+            "atk": 0.0007,
+            "atk%": 0.0025,
+            "em": 0.0026,
+            "cd": 0.0026
+          },
+          "odette": {
+            "atk": 0.001,
+            "atk%": 0.0033,
+            "em": 0.0028,
+            "cr": 0.0009,
+            "cd": 0.0039
+          }
+        },
+        "levelUpGains": {}
+      },
+      "stackAllocation": {
+        "character:vodyanitsa:P2": {
+          "maxStacks": 10,
+          "totalAllocated": 0
+        }
+      }
     }
   }
 }
