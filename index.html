@@ -18,6 +18,32 @@
         document.documentElement.lang = language === "zh" ? "zh-Hans" : "en";
       })();
     </script>
+    <script>
+      // The entry module can be missing briefly during a rollout, before
+      // the app can install its own recovery handler for lazy chunks.
+      (() => {
+        const key = "entry-reload-attempted";
+        function onEntry(event) {
+          if (!event.target.matches?.('script[type="module"][src^="/assets/index-"]')) return;
+          document.removeEventListener("error", onEntry, true);
+          document.removeEventListener("load", onEntry, true);
+          try {
+            if (event.type === "load") {
+              sessionStorage.removeItem(key);
+              return;
+            }
+            if (sessionStorage.getItem(key)) return;
+            sessionStorage.setItem(key, "1");
+          } catch {
+            // Without a loop guard, leave recovery to the manual button.
+            return;
+          }
+          setTimeout(() => location.reload(), 2000);
+        }
+        document.addEventListener("error", onEntry, true);
+        document.addEventListener("load", onEntry, true);
+      })();
+    </script>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
