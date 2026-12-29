@@ -78,6 +78,8 @@ general folder descriptions. Read it before reorganizing modules.
 
 ## Skills And Domain References
 
+- For build or team preset changes, use [.agents/skills/preset-review/SKILL.md](.agents/skills/preset-review/SKILL.md). Verify recommendations against specific sources before editing. Run the evidence check on the proposed diff and keep source notes private.
+
 - For scheduled maintenance of both sites on MainPC use the `site-maintenance` skill.
   `npm run maintenance:preview` reads the local feedback queue without fetching or editing.
 
