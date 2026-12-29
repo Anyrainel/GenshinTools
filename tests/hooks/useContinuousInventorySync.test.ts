@@ -50,10 +50,12 @@ beforeEach(() => {
     },
   });
   vi.mocked(applyAccountImport).mockImplementation(
-    ({ accountId, data: incoming, name }) => {
+    ({ accountId, data: incoming, name, promoteToId }) => {
       useAccountStore
         .getState()
         .addOrUpdateAccount(accountId, { data: incoming, name });
+      if (promoteToId)
+        useAccountStore.getState().promoteToUid(accountId, promoteToId);
       return {};
     }
   );
@@ -273,7 +275,7 @@ describe("hands-off continuous inventory", () => {
     expect(view.result.current.targetProfileId).toBe(800000003);
     view.unmount();
   });
-  it("creates the identified UID profile separately from an anonymous Default", async () => {
+  it("links Default once and tracks the promoted UID on subsequent polls", async () => {
     useAccountStore.setState({
       activeAccountId: 0,
       accounts: {
@@ -287,16 +289,32 @@ describe("hands-off continuous inventory", () => {
         metadata: { uid: "800000003", nickname: "Player" },
       },
     });
-    const originalDefault = useAccountStore.getState().accounts[0];
     const view = renderHook(() => useContinuousInventorySync(true, 8765));
     await flush();
+    await tick();
+    expect(applyAccountImport).toHaveBeenCalledTimes(1);
     expect(applyAccountImport).toHaveBeenCalledWith(
       expect.objectContaining({
-        accountId: 800000003,
+        accountId: 0,
+        promoteToId: 800000003,
         name: "Player",
       })
     );
-    expect(useAccountStore.getState().accounts[0]).toBe(originalDefault);
+    expect(useAccountStore.getState().accounts[0]).toBeUndefined();
+    expect(useAccountStore.getState().activeAccountId).toBe(800000003);
+    expect(view.result.current.targetProfileId).toBe(800000003);
+    view.unmount();
+  });
+  it("keeps a separate unbound inventory when the UID already exists", async () => {
+    const unbound = { id: 0, name: "默认账号", lastUpdate: 1, data: data() };
+    useAccountStore.setState({
+      accounts: { ...useAccountStore.getState().accounts, 0: unbound },
+      activeAccountId: 0,
+    });
+    const view = renderHook(() => useContinuousInventorySync(true, 8765));
+    await flush();
+    expect(useAccountStore.getState().accounts[0]).toBe(unbound);
+    expect(view.result.current.targetProfileId).toBe(123456789);
     expect(useAccountStore.getState().activeAccountId).toBe(0);
     view.unmount();
   });

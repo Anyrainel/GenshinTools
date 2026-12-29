@@ -6,8 +6,8 @@ export const i18nUiData = {
     lastSyncMinutes: { en: "Last sync: {0}m ago", zh: "上次同步：{0}分钟前" },
     title: { en: "Continuous Sync (Capture)", zh: "持续同步（抓包）" },
     description: {
-      en: "Automatically sync GGScanner inventory to its UID profile, or Default if no UID is available.",
-      zh: "自动同步 GGScanner 库存：有 UID 时更新对应档案，无 UID 时更新默认档案。",
+      en: "Sync to the matching UID. If it’s new, link the unbound Default profile if available. Scans without a UID update Default.",
+      zh: "自动同步至对应 UID 的账号。首次遇到新 UID 时，优先绑定未关联 UID 的默认账号。无 UID 时更新默认账号。",
     },
     connecting: { en: "Connecting to scanner…", zh: "正在连接扫描器…" },
     waiting: {
