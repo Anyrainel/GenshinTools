@@ -9360,21 +9360,25 @@
         {
           "stat": "atk%",
           "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 100
         }
       ],
       "gobletWeights": [
         {
           "stat": "atk%",
           "weight": 100
+        },
+        {
+          "stat": "em",
+          "weight": 100
         }
       ],
       "circletWeights": [
         {
           "stat": "cd",
-          "weight": 100
-        },
-        {
-          "stat": "cr",
           "weight": 100
         }
       ],

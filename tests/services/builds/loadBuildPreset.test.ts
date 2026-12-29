@@ -78,6 +78,20 @@ it("indexes visible Epochal Advent builds for Cryo Stellar damage dealers", asyn
           b.characterId === characterId
       );
     expect(options.length, characterId).toBeGreaterThan(0);
+    for (const build of options) {
+      expect(build.circletWeights?.map((w) => w.stat)).not.toContain("cr");
+    }
+    if (characterId === "anastasya") {
+      const mainStats = [
+        { stat: "atk%", weight: 100 },
+        { stat: "em", weight: 100 },
+      ];
+      expect(options[0]).toMatchObject({
+        sandsWeights: mainStats,
+        gobletWeights: mainStats,
+        circletWeights: [{ stat: "cd", weight: 100 }],
+      });
+    }
     if (characterId === "odette") {
       expect(
         options.flatMap((b) => b.sandsWeights?.map((w) => w.stat))
