@@ -107,7 +107,7 @@ test("one account-management toggle controls continuous sync with deterministic 
     settings.getByRole("textbox", { name: "Port", exact: true })
   ).toBeVisible();
   await expect(
-    settings.getByText(/Automatically sync GGScanner inventory/)
+    settings.getByText(/link the unbound Default profile/)
   ).toBeVisible();
   await expect(
     manager.getByRole("button", { name: "Start sync", exact: true })
@@ -201,6 +201,30 @@ test("one account-management toggle controls continuous sync with deterministic 
       })
     )
     .toEqual([21, 22, 23]);
+  detectedUid = "800000003";
+  sessionId = "identified-login";
+  level = 24;
+  await nextPoll();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const { accounts, activeAccountId } = JSON.parse(
+          localStorage.getItem("genshin-account-storage")!
+        ).state;
+        return [
+          activeAccountId,
+          Object.keys(accounts).sort(),
+          accounts["800000003"]?.name,
+          accounts["800000003"]?.data.characters[0]?.level,
+        ];
+      })
+    )
+    .toEqual([
+      600000001,
+      ["600000001", "700000002", "800000003"],
+      "Detected alt",
+      24,
+    ]);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goto("/account-data/inventory");
   if (testInfo.project.name === "mobile") {
@@ -249,7 +273,7 @@ test("one account-management toggle controls continuous sync with deterministic 
     chineseSettings.getByRole("textbox", { name: "端口", exact: true })
   ).toBeVisible();
   await expect(
-    chineseSettings.getByText(/自动同步 GGScanner 库存/)
+    chineseSettings.getByText(/优先绑定未关联 UID 的默认账号/)
   ).toBeVisible();
   expect(
     await chineseManager.evaluate(
