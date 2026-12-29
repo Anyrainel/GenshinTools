@@ -9547,6 +9547,278 @@
       "styles": ["on-field"],
       "roles": ["dps"],
       "source": "preset"
+    },
+    "gt73Cy1": {
+      "id": "gt73Cy1",
+      "characterId": "chongyun",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "cryo%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Gy1": {
+      "id": "gt73Gy1",
+      "characterId": "ganyu",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "cryo%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Xq1": {
+      "id": "gt73Xq1",
+      "characterId": "xingqiu",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "hydro%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Yl1": {
+      "id": "gt73Yl1",
+      "characterId": "yelan",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "hp%",
+          "weight": 80
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "hp%",
+          "weight": 100
+        },
+        {
+          "stat": "er",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "hydro%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6783886573416492,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
+    },
+    "gt73Ym1": {
+      "id": "gt73Ym1",
+      "characterId": "yae_miko",
+      "name": "",
+      "visible": true,
+      "composition": "4pc",
+      "substats": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        },
+        {
+          "stat": "atk%",
+          "weight": 75
+        },
+        {
+          "stat": "er",
+          "weight": 55
+        }
+      ],
+      "sandsWeights": [
+        {
+          "stat": "atk%",
+          "weight": 100
+        }
+      ],
+      "gobletWeights": [
+        {
+          "stat": "electro%",
+          "weight": 100
+        }
+      ],
+      "circletWeights": [
+        {
+          "stat": "cd",
+          "weight": 100
+        },
+        {
+          "stat": "cr",
+          "weight": 100
+        }
+      ],
+      "normalizer": 0.6809310370068995,
+      "artifactSet": "artifact_15050",
+      "styles": ["off-field"],
+      "roles": ["dps"],
+      "source": "preset"
     }
   },
   "characterBuilds": {
@@ -9596,7 +9868,7 @@
     "baizhu": ["AFftZXW", "AFftZ2G", "AEh3Fk0"],
     "hu_tao": ["4t45KYu"],
     "zhongli": ["6cqYBmG"],
-    "yelan": ["7UixGOu", "7TUW-dG"],
+    "yelan": ["7UixGOu", "7TUW-dG", "gt73Yl1"],
     "cyno": ["8fDNC0u", "8fDUqIu"],
     "wanderer": ["9Nncq5u", "9NnUR8G"],
     "alhaitham": ["9gPh_mu"],
@@ -9617,7 +9889,7 @@
     "shikanoin_heizou": ["7nL1YdW"],
     "kuki_shinobu": ["7e12q68"],
     "kamisato_ayato": ["4R7vMUu"],
-    "yae_miko": ["14w-xy8", "14x4IEO", "14x533O"],
+    "yae_miko": ["14w-xy8", "14x4IEO", "14x533O", "gt73Ym1"],
     "thoma": ["2NFAU-m", "2OlNo7e"],
     "gorou": ["oIhfCG", "oIkK5m"],
     "arataki_itto": ["59i4o0O"],
@@ -9634,7 +9906,7 @@
     "yanfei": ["3Pxdc2u"],
     "rosaria": ["4jl-zGG", "4jmBAWG"],
     "xiao": ["7LOww6u", "7LO-LrO"],
-    "ganyu": ["3_BoLpO", "3_Bpvve", "3zhLqYm"],
+    "ganyu": ["3_BoLpO", "3_Bpvve", "3zhLqYm", "gt73Gy1"],
     "albedo": ["6m8bXCe", "6m8oti8"],
     "xinyan": ["5t31BI0"],
     "tartaglia": ["61aYqmO", "61aPjcW"],
@@ -9655,12 +9927,12 @@
     "fischl": ["5SKO7S8", "5SKSiQ8"],
     "beidou": ["1gB4N7m"],
     "amber": ["2679SmG"],
-    "xingqiu": ["5beKcfe"],
+    "xingqiu": ["5beKcfe", "gt73Xq1"],
     "noelle": ["5kyGh0O", "5kyTf5O"],
     "lisa": ["MMfbfe"],
     "diluc": ["6AuW4ou"],
     "razor": ["6vSwOTu"],
-    "chongyun": ["6TWYeGG"],
+    "chongyun": ["6TWYeGG", "gt73Cy1"],
     "varka": ["J7mq5Tu", "J7mq5X0"],
     "linnea": ["JH4slDO", "JH4bCBy"],
     "prune": ["Jj0rLZm", "Jj10PaG"],

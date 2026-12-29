@@ -31,3 +31,28 @@ it("loads concurrent presets from frozen JSON without mutating bundled inputs", 
   expect(second).toEqual(first);
   expect(JSON.stringify(preset)).toBe(before);
 });
+
+it("loads visible Empyrean Sojourn alternatives through the character index", async () => {
+  const { builds, characterBuilds } = await loadBuildPreset(
+    BUILTIN_BUILD_PRESET_ID
+  );
+  for (const [characterId, element] of Object.entries({
+    chongyun: "cryo%",
+    ganyu: "cryo%",
+    xingqiu: "hydro%",
+    yelan: "hydro%",
+    yae_miko: "electro%",
+  })) {
+    const options = characterBuilds[characterId].map((id) => builds[id]);
+    expect(options[0].artifactSet).not.toBe("artifact_15050");
+    expect(options).toContainEqual(
+      expect.objectContaining({
+        characterId,
+        visible: true,
+        composition: "4pc",
+        artifactSet: "artifact_15050",
+        gobletWeights: [{ stat: element, weight: 100 }],
+      })
+    );
+  }
+});
