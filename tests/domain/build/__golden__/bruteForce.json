@@ -353,7 +353,9 @@
           "substats": [
             "cd",
             "cr",
-            "atk%"
+            "atk%",
+            "em",
+            "er"
           ],
           "mustPresent": [
             "cd",
@@ -364,12 +366,16 @@
         },
         "sands": {
           "mainStats": [
-            "atk%"
+            "atk%",
+            "em",
+            "er"
           ],
           "substats": [
             "cd",
             "cr",
-            "atk%"
+            "atk%",
+            "em",
+            "er"
           ],
           "mustPresent": [
             "cd",
@@ -380,12 +386,15 @@
         },
         "goblet": {
           "mainStats": [
-            "atk%"
+            "atk%",
+            "em"
           ],
           "substats": [
             "cd",
             "cr",
-            "atk%"
+            "atk%",
+            "em",
+            "er"
           ],
           "mustPresent": [
             "cd",
@@ -397,12 +406,15 @@
         "circlet": {
           "mainStats": [
             "cr",
-            "cd"
+            "cd",
+            "atk%"
           ],
           "substats": [
             "cd",
             "cr",
-            "atk%"
+            "atk%",
+            "em",
+            "er"
           ],
           "mustPresent": [
             "cd",
@@ -414,6 +426,26 @@
         "servedCharacters": [
           {
             "characterId": "anastasya",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "odette",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "sandrone",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "traveler_cryo",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "wriothesley",
             "hasPerfectMerge": true,
             "has4pcBuild": true
           }
@@ -636,6 +668,100 @@
             "characterId": "yun_jin",
             "hasPerfectMerge": true,
             "has4pcBuild": false
+          }
+        ]
+      },
+      {
+        "flowerPlume": {
+          "mainStats": [],
+          "substats": [
+            "cd",
+            "cr",
+            "hp%",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr"
+          ],
+          "minStatCount": 3
+        },
+        "sands": {
+          "mainStats": [
+            "atk%",
+            "hp%",
+            "er"
+          ],
+          "substats": [
+            "cd",
+            "cr",
+            "hp%",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr"
+          ],
+          "minStatCount": 3
+        },
+        "goblet": {
+          "mainStats": [
+            "elemental%"
+          ],
+          "substats": [
+            "cd",
+            "cr",
+            "hp%",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr"
+          ],
+          "minStatCount": 3
+        },
+        "circlet": {
+          "mainStats": [
+            "cr",
+            "cd"
+          ],
+          "substats": [
+            "cd",
+            "cr",
+            "hp%",
+            "atk%"
+          ],
+          "mustPresent": [
+            "cd",
+            "cr"
+          ],
+          "minStatCount": 3
+        },
+        "servedCharacters": [
+          {
+            "characterId": "chongyun",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "ganyu",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "xingqiu",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "yae_miko",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
+          },
+          {
+            "characterId": "yelan",
+            "hasPerfectMerge": true,
+            "has4pcBuild": true
           }
         ]
       }
