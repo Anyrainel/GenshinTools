@@ -56,3 +56,32 @@ it("loads visible Empyrean Sojourn alternatives through the character index", as
     );
   }
 });
+
+it("indexes visible Epochal Advent builds for Cryo Stellar damage dealers", async () => {
+  const { builds, characterBuilds } = await loadBuildPreset(
+    BUILTIN_BUILD_PRESET_ID
+  );
+  for (const characterId of [
+    "anastasya",
+    "sandrone",
+    "odette",
+    "wriothesley",
+    "traveler_cryo",
+  ]) {
+    const options = characterBuilds[characterId]
+      .map((id) => builds[id])
+      .filter(
+        (b) =>
+          b.artifactSet === "artifact_15049" &&
+          b.visible &&
+          b.composition === "4pc" &&
+          b.characterId === characterId
+      );
+    expect(options.length, characterId).toBeGreaterThan(0);
+    if (characterId === "odette") {
+      expect(
+        options.flatMap((b) => b.sandsWeights?.map((w) => w.stat))
+      ).toEqual(expect.arrayContaining(["atk%", "er"]));
+    }
+  }
+});
