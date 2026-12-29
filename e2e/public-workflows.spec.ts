@@ -295,6 +295,37 @@ test("@visual production chunks and nine themes render across responsive routes"
   expect(errors).toEqual([]);
 });
 
+test("a transient entry module failure recovers the same deep link", async ({
+  page,
+}) => {
+  const path = "/account-data/inventory?view=items#inventory";
+  let requests = 0;
+  await page.route(/\/assets\/index-[\w-]+\.js$/, (route) => {
+    if (++requests === 1) return route.fulfill({ status: 404 });
+    return route.continue();
+  });
+  await page.goto(path);
+  await dismissInitialBuildPrompt(page);
+  await expect(page.getByRole("main").first()).toBeVisible();
+  await expect(page).toHaveURL(path);
+  expect(requests).toBe(2);
+});
+
+test("a missing entry module stops after one retry and offers manual reload", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route(/\/assets\/index-[\w-]+\.js$/, (route) => {
+    requests++;
+    return route.fulfill({ status: 404 });
+  });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: /Reload/ })).toBeVisible({
+    timeout: 12000,
+  });
+  expect(requests).toBe(2);
+});
+
 test("production routes load without bundle errors", async ({ page }) => {
   const errors = bundleErrors(page);
   for (const route of [
