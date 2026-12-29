@@ -42,6 +42,14 @@ this is not an append-only inventory merge. Optional achievements use the existi
 profile-scoped achievement import and never gate inventory readiness.
 
 Successful packet captures include verified account identity in GOOD `metadata.uid`.
+Use `resolveIdentifiedImportTarget` in `services/game-account/importRouting.ts`
+before reading previous data. Apply its write key, promotion and name together
+through `applyAccountImport`. Manual review can explicitly request a separate
+profile. UID matching always takes precedence, even if a dialog is stale.
+The shared policy and contract test are maintained in GGStarRail. Change
+them there and run `node scripts/sync-profile-policy.mjs` in that checkout.
+The checked-in copies keep builds independent and require no network lookup.
+
 Identified snapshots update the matching UID profile first. If none exists, they
 link the unbound Default profile to that UID, preserving its settings and custom
 name. Only create a profile if neither exists. Generated UID profile labels use

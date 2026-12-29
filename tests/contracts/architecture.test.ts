@@ -4,6 +4,29 @@ import { expect, it } from "vitest";
 import { parseSourceAst } from "../helpers/sourceAst";
 
 const root = process.cwd();
+it("keeps UID routing, promotion and profile naming out of new feature code", () => {
+  const src = path.join(root, "src");
+  const bypasses = readdirSync(src, { recursive: true, encoding: "utf8" })
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => /\.tsx?$/.test(file) && !file.startsWith("generated/"))
+    .filter((file) => {
+      const code = readFileSync(path.join(src, file), "utf8");
+      return (
+        (file !== "stores/applyAccountImport.ts" &&
+          /\.promoteToUid\s*\(/.test(code)) ||
+        (file !== "contexts/backup/storeAdapters.ts" &&
+          /useAccountStore\.setState\s*\(/.test(code)) ||
+        (file !== "services/game-account/importRouting.ts" &&
+          /\bplanProfile\s*\(/.test(code) &&
+          !file.endsWith("/profilePolicy.ts")) ||
+        (/^(hooks|pages|components)\//.test(file) &&
+          (/(?:Number|parseInt)\(identity\.uid\)/.test(code) ||
+            (file !== "pages/game-account/AccountDataPage.tsx" &&
+              /\bpromoteToId:/.test(code))))
+      );
+    });
+  expect(bypasses).toEqual([]);
+});
 it("keeps executable source under an explicit architecture owner", () => {
   const allowed = new Set([
     "app",

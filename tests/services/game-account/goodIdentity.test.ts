@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GOODData } from "@/providers/scanner/formats/goodConversion";
 import { readGOODIdentity } from "@/providers/scanner/formats/goodIdentity";
-import { identifiedAccountName } from "@/services/game-account/goodIdentity";
 import { resolveIdentifiedImportTarget } from "@/services/game-account/importRouting";
 
 const good: GOODData = { format: "GOOD", version: 3, source: "GGScanner" };
@@ -17,18 +16,16 @@ describe("GOOD account identity", () => {
     "never uses %s as a UID label",
     (name) => {
       const uid = "800000001";
-      expect(identifiedAccountName(profile(Number(uid), name), { uid })).toBe(
-        uid
-      );
-      expect(identifiedAccountName(profile(0, name), { uid })).toBe(uid);
-      expect(identifiedAccountName(undefined, { uid, nickname: name })).toBe(
-        uid
-      );
+      const accounts = { 800000001: profile(Number(uid), name) };
+      expect(resolveIdentifiedImportTarget(accounts, { uid }).name).toBe(uid);
       expect(
-        identifiedAccountName(profile(Number(uid), name), {
-          uid,
-          nickname: "Alice",
-        })
+        resolveIdentifiedImportTarget({ 0: profile(0, name) }, { uid }).name
+      ).toBe(uid);
+      expect(
+        resolveIdentifiedImportTarget({}, { uid, nickname: name }).name
+      ).toBe(uid);
+      expect(
+        resolveIdentifiedImportTarget(accounts, { uid, nickname: "Alice" }).name
       ).toBe("Alice");
     }
   );
@@ -50,34 +47,22 @@ describe("GOOD account identity", () => {
       expect(() => readGOODIdentity({ ...good, metadata: { uid } })).toThrow();
     }
   );
-  it("always uses an existing UID profile before default, and binds only default", () => {
-    expect(
-      resolveIdentifiedImportTarget(
-        { 0: profile(0), 800000001: profile(800000001) },
-        "800000001"
-      )
-    ).toEqual({ accountId: 800000001 });
-    expect(
-      resolveIdentifiedImportTarget(
-        { 0: profile(0), 800000002: profile(800000002) },
-        "800000001"
-      )
-    ).toEqual({ accountId: 0, promoteToId: 800000001 });
-    expect(
-      resolveIdentifiedImportTarget(
-        { 800000002: profile(800000002) },
-        "800000001"
-      )
-    ).toEqual({ accountId: 800000001 });
-  });
-  it("uses nickname for a generated label while preserving a custom profile name", () => {
+  it("prefers a matching UID to an unbound Default and protects custom names", () => {
     const identity = { uid: "800000001", nickname: "Player" };
-    expect(identifiedAccountName(profile(0, "Default Account"), identity)).toBe(
-      "Player"
-    );
-    expect(identifiedAccountName(profile(0, "My account"), identity)).toBe(
-      "My account"
-    );
-    expect(identifiedAccountName(undefined, identity)).toBe("Player");
+    const other = { 800000002: profile(800000002) };
+    const unbound = { 0: profile(0, "My account") };
+    expect(
+      resolveIdentifiedImportTarget(
+        { ...unbound, 800000001: profile(800000001) },
+        identity
+      )
+    ).toEqual({ accountId: 800000001, name: "Player" });
+    expect(
+      resolveIdentifiedImportTarget({ ...unbound, ...other }, identity)
+    ).toEqual({ accountId: 0, promoteToId: 800000001, name: "My account" });
+    expect(resolveIdentifiedImportTarget(other, identity)).toEqual({
+      accountId: 800000001,
+      name: "Player",
+    });
   });
 });

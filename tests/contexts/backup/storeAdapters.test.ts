@@ -30,6 +30,19 @@ import type { TriageState } from "@/stores/useTriageStore";
 import { useTriageStore } from "@/stores/useTriageStore";
 
 describe("cloud store adapters", () => {
+  it("repairs a bound Default label when restoring a cloud profile", () => {
+    const id = 800000001;
+    const data = { characters: [], extraWeapons: [], extraArtifacts: [] };
+    applyCloudRestorePlan({
+      accounts: { [id]: { id, name: "默认账号", lastUpdate: 123, data } },
+    });
+    expect(useAccountStore.getState().accounts[id]).toMatchObject({
+      id,
+      name: String(id),
+      lastUpdate: 123,
+      data,
+    });
+  });
   beforeEach(() => {
     useAccountStore.getState().clearAccounts();
     useFreezeStore.getState().clearAll();
