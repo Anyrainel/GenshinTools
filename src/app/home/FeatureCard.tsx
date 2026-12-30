@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { getAssetUrl } from "@/lib/assets/urls.ts";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +42,8 @@ export function FeatureCard({
   mirror,
   index = 0,
 }: FeatureCardProps) {
+  const { ref, visible } = useNearViewport<HTMLImageElement>(featured);
+  const variants: Record<string, string> | undefined = import.meta.env.HOME_ART;
   const cleanGuideline = guideline.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
   const sharedClassName = cn(
@@ -61,9 +64,21 @@ export function FeatureCard({
       <div
         className={cn("absolute inset-y-0 right-0 z-0 overflow-hidden w-[65%]")}
       >
-        <div
+        <img
+          ref={ref}
+          alt=""
+          draggable={false}
+          decoding="async"
+          fetchPriority={featured ? "high" : "auto"}
+          src={visible ? getAssetUrl(bgImage) : undefined}
+          srcSet={visible ? variants?.[bgImage] : undefined}
+          sizes={
+            featured
+              ? "(max-width: 640px) 240px, 60vw"
+              : "(max-width: 640px) 240px, 34vw"
+          }
           className={cn(
-            "absolute inset-0 bg-cover transition-transform ease-out",
+            "absolute inset-0 w-full h-full object-cover transition-transform ease-out",
             banner
               ? "duration-500 group-hover:scale-[1.02]"
               : mirror
@@ -71,8 +86,7 @@ export function FeatureCard({
                 : "duration-700 group-hover:scale-105"
           )}
           style={{
-            backgroundImage: `url('${getAssetUrl(bgImage)}')`,
-            backgroundPosition: bgPosition,
+            objectPosition: bgPosition,
           }}
         />
 

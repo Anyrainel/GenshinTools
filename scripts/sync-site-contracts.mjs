@@ -9,7 +9,7 @@ const target = resolve(process.argv[2] ?? resolve(root, "../GGStarRail"));
 const pkg = JSON.parse(readFileSync(resolve(target, "package.json"), "utf8"));
 if (pkg.name !== "ggstarrail") throw new Error("Expected GGStarRail checkout");
 
-const files = ["feedback.ts", "siteSession.ts", "scannerJob.ts", "bundleCache.ts"];
+const files = ["feedback.ts", "siteSession.ts", "scannerJob.ts", "bundleCache.ts", "homeArt.ts"];
 const hash = createHash("sha256");
 const sources = files.map((name) => {
   const source = readFileSync(resolve(root, "contracts", name), "utf8")

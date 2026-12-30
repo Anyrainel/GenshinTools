@@ -10,11 +10,19 @@ export function cacheRules(
   files: { name: string; size: number; startup: boolean }[]
 ) {
   const available = 100 - (base.match(/^\//gm)?.length ?? 0);
+  const commonData = (name: string) =>
+    /^assets\/(?:runtime-lookup|(?:characters|light_cones|relic_sets|relic_pieces|progression|property_tables)_(?:zh|en|stats))-[\w-]{8}\.json$/.test(
+      name
+    );
   const ranked = files
-    .filter(({ name }) => /^assets\/[\w.-]+-[\w-]{8}\.(js|css)$/.test(name))
+    .filter(({ name }) =>
+      /^assets\/[\w.-]+-[\w-]{8}\.(js|css|json)$/.test(name)
+    )
     .sort(
       (a, b) =>
         Number(b.startup) - Number(a.startup) ||
+        Number(commonData(b.name)) - Number(commonData(a.name)) ||
+        Number(a.name.endsWith(".json")) - Number(b.name.endsWith(".json")) ||
         b.size - a.size ||
         a.name.localeCompare(b.name)
     );
@@ -45,7 +53,7 @@ export const pageImportMap = {
     /^use[A-Z]/,
     /^vendor-(?:react|icons|radix|auth|dnd)/,
     /_(?:zh|en)$/,
-    /^(?:index|routes)$/,
+    /^(?:index|routes|ui-controls)$/,
   ],
 };
 

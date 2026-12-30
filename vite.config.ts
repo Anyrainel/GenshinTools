@@ -10,6 +10,7 @@ import {
   pageImportMap,
   preloadDependencies,
 } from "./contracts/bundleCache.ts";
+import { homeArt } from "./contracts/homeArt.ts";
 import { presetWatcher } from "./scripts/dev/vite-plugin-preset-watcher.ts";
 
 // Leave combat modules in the shared graph and keep them off the home page.
@@ -36,6 +37,24 @@ const chunkAssignments: Array<[(id: string) => boolean, string]> = [
     "i18n-data",
   ],
   [(id) => id.endsWith("/src/app/combatRoutes.ts"), "routes"],
+  [
+    (id) => id.includes("node_modules") && id.includes("lucide-react"),
+    "vendor-icons",
+  ],
+  [
+    (id) =>
+      /[/\\]src[/\\](lib[/\\]utils|components[/\\]ui[/\\](?:button|useMediaQuery))\.tsx?$/.test(
+        id
+      ),
+    "ui-base",
+  ],
+  [
+    (id) =>
+      /[/\\]components[/\\]ui[/\\](alert|alert-dialog|badge|card|checkbox|hover-card|input|label|progress|select|slider|tabs|textarea|toggle-group)\.tsx$/.test(
+        id
+      ),
+    "ui-controls",
+  ],
 ];
 
 const localDevPort = Number(process.env.VITE_DEV_PORT ?? 5173);
@@ -82,6 +101,11 @@ export default defineConfig(({ command }) => {
 
   return {
     plugins: [
+      homeArt("src/pages/home/HomePage.tsx", async () =>
+        (await fs.readdir("public/character"))
+          .filter((n) => n.endsWith(".webp"))
+          .map((n) => `character/${n}`)
+      ),
       bundleCache(),
       react(),
       tailwindcss(),

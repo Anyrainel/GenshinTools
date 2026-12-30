@@ -234,6 +234,13 @@ export const ItemIcon = forwardRef<HTMLDivElement, ItemIconProps>(
       rarity = rawRarity ?? 1;
     }
 
+    const smallPortrait =
+      import.meta.env.PROD &&
+      characterId &&
+      !rawImagePath &&
+      (size === "xs" || size === "sm") &&
+      imagePath.startsWith("/character/");
+
     // ── Double-icon mode: split layout for 2pc+2pc artifact sets ──
     if (imagePath2 !== undefined) {
       const config = ICON_CONFIG[size] || ICON_CONFIG.lg;
@@ -339,7 +346,18 @@ export const ItemIcon = forwardRef<HTMLDivElement, ItemIconProps>(
         <img
           loading="lazy"
           decoding="async"
-          src={getAssetUrl(imagePath)}
+          src={getAssetUrl(
+            smallPortrait
+              ? imagePath.replace("/character/", "/character/small-v1/")
+              : imagePath
+          )}
+          onError={(event) => {
+            if (
+              smallPortrait &&
+              event.currentTarget.getAttribute("src") !== getAssetUrl(imagePath)
+            )
+              event.currentTarget.src = getAssetUrl(imagePath);
+          }}
           alt={alt ?? imagePath}
           className="w-full h-full object-cover"
           style={{ transform: "scale(1.1)" }}

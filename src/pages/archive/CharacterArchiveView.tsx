@@ -25,6 +25,7 @@ import {
   characterStatsResource,
   getCharacterDisplayMeta,
 } from "@/domain/reference/stats";
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { useIsOwned } from "@/hooks/useOwnership";
 import { useResource } from "@/hooks/useResource";
 import { getAssetUrl } from "@/lib/assets/urls.ts";
@@ -32,6 +33,15 @@ import { filterArchiveItems } from "@/lib/search/archiveFilters";
 import { characterMatchesSearch } from "@/lib/search/predicates";
 import { cn } from "@/lib/utils";
 import { useArchiveSessionStore } from "@/stores/useArchiveSessionStore";
+
+function ArchivePortrait(props: React.ComponentProps<typeof ItemIcon>) {
+  const { ref, visible } = useNearViewport<HTMLDivElement>();
+  return (
+    <div ref={ref} className="h-12 w-12 shrink-0">
+      {visible && <ItemIcon {...props} />}
+    </div>
+  );
+}
 
 interface CharacterListItemProps {
   character: CharacterResource;
@@ -70,7 +80,7 @@ const CharacterListItem = memo(
           (unreleased || !owned) && "opacity-40"
         )}
       >
-        <ItemIcon
+        <ArchivePortrait
           characterId={character.id}
           rarity={meta.rarity}
           size="sm"
@@ -162,7 +172,11 @@ function CharacterGrid({
               (unreleased || !owned) && "opacity-40"
             )}
           >
-            <ItemIcon characterId={c.id} rarity={meta.rarity} size="sm" />
+            <ArchivePortrait
+              characterId={c.id}
+              rarity={meta.rarity}
+              size="sm"
+            />
             <span className="flex items-center justify-center gap-1 w-full">
               <span className="text-xs text-foreground text-center line-clamp-1 min-w-0">
                 {t.character(c.id)}

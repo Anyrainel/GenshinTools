@@ -14,14 +14,19 @@ import { useHydrateBuildPreset } from "@/hooks/useHydrateBuildPreset";
 import { useHydrateTeamPreset } from "@/hooks/useHydrateTeamPreset";
 import { cn } from "@/lib/utils";
 import Home from "../pages/home/HomePage";
-import { ArtifactBuildsPage, TeamCompPage } from "./combatRoutes";
+import {
+  ArtifactBuildsPage,
+  loadBuildsPage,
+  loadTeamPage,
+  TeamCompPage,
+} from "./combatRoutes";
 import { RouteGameData } from "./RouteGameData";
 
-const AccountDataPage = lazy(
-  () => import("../pages/game-account/AccountDataPage")
-);
+const loadAccountPage = () => import("../pages/game-account/AccountDataPage");
+const AccountDataPage = lazy(loadAccountPage);
 const TierListPage = lazy(() => import("../pages/tier-list/TierListPage"));
-const ArchivePage = lazy(() => import("../pages/archive/ArchivePage"));
+const loadArchivePage = () => import("../pages/archive/ArchivePage");
+const ArchivePage = lazy(loadArchivePage);
 const AccountPage = lazy(() => import("../pages/profile/AccountPage"));
 const CloudBackupPage = lazy(() => import("../pages/profile/CloudBackupPage"));
 const SupportMePage = lazy(() => import("../pages/profile/SupportMePage"));
@@ -31,6 +36,13 @@ const AuthCallbackPage = lazy(
   () => import("../pages/profile/AuthCallbackPage")
 );
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
+
+const routeLoaders = new Map<string, () => Promise<unknown>>([
+  ["team-comp", loadTeamPage],
+  ["artifact-filter", loadBuildsPage],
+  ["account-data", loadAccountPage],
+  ["archive", loadArchivePage],
+]);
 
 const SITE_NAME = "GGArtifact";
 
@@ -50,6 +62,13 @@ const NOT_FOUND_TITLE = { en: "Page Not Found", zh: "页面未找到" };
 function App() {
   const location = useLocation();
   const { language, t } = useLanguage();
+  // RouteGameData still gates rendering. Start both downloads together.
+  useEffect(() => {
+    const loader = routeLoaders.get(location.pathname.split("/")[1]);
+    void loader?.().catch(() => {
+      /* React.lazy owns the error boundary. */
+    });
+  }, [location.pathname]);
   const isHomePage = location.pathname === "/";
   const isScannerDownloadPage = location.pathname === SCANNER_DOWNLOAD_PAGE;
   useHydrateBuildPreset();

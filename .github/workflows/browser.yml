@@ -34,6 +34,7 @@ jobs:
           python-version: "3.13"
       - run: npm ci
       - run: npm run check
+      - run: npm run test:cache
       - run: npx playwright install --with-deps chromium
         id: browser-install
       - run: npm run test:e2e:public

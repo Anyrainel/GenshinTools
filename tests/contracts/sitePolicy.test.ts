@@ -6,7 +6,7 @@ import { endSession, exchangeSession } from "../../contracts/siteSession";
 
 // Updated by GenshinTools/scripts/sync-site-contracts.mjs.
 const digest =
-  "232243985bdbd7b29a54fa6b4b7634c87f64fad5e98d60a5e007052182a08aea";
+  "b42a99a3917657b3db1a07215a6014adb82f6d32c008d771ae36ccfa63cad8f4";
 it("ships reviewed application contracts without a sibling checkout", () => {
   const hash = createHash("sha256");
   for (const name of [
@@ -14,6 +14,7 @@ it("ships reviewed application contracts without a sibling checkout", () => {
     "siteSession.ts",
     "scannerJob.ts",
     "bundleCache.ts",
+    "homeArt.ts",
   ])
     hash.update(
       readFileSync(`contracts/${name}`, "utf8").replaceAll("\r\n", "\n")
