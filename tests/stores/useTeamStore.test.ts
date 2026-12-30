@@ -1,11 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TeamCompData } from "@/domain/team/types";
-import {
-  mergeTeamStore,
-  migrateTeamStore,
-  stripTeamStoreResultCaches,
-} from "@/stores/migration/team";
-import type { LegacyPersistedTeam } from "@/stores/migration/teamLegacy";
+import { mergeTeamStore, migrateTeamStore } from "@/stores/migration/team";
 import { useTeamResultCacheStore } from "@/stores/useTeamResultCacheStore";
 import { useTeamStore } from "@/stores/useTeamStore";
 
@@ -13,25 +8,6 @@ beforeEach(() => {
   useTeamStore.getState().clearTeams();
   useTeamResultCacheStore.getState().clearAll();
 });
-
-function makeLegacyTeam(
-  overrides: Partial<LegacyPersistedTeam> = {}
-): LegacyPersistedTeam {
-  return {
-    id: "team-1",
-    name: "Legacy",
-    characters: ["hu_tao", "xingqiu", null, null],
-    weapons: ["staff_of_homa", "sacrificial_sword", null, null],
-    artifacts: [null, null, null, null],
-    reactions: [],
-    opts: {},
-    calcContext: {},
-    selectedFormula: null,
-    formulaMode: "single",
-    combo: null,
-    ...overrides,
-  };
-}
 
 describe("useTeamStore", () => {
   it("starts with split comp/config state only", () => {
@@ -400,47 +376,6 @@ describe("team store migration", () => {
     ]);
   });
 
-  it("migrates legacy flat teams into comp deltas and setup configs", () => {
-    const result = migrateTeamStore(
-      {
-        teams: [
-          makeLegacyTeam({
-            id: "old-team",
-            targetEr: { hu_tao: 1.3 },
-            targetCr: { hu_tao: 0.7 },
-            opts: {
-              "hu_tao.overrideConstellation": "2",
-              hu_tao: "charged",
-            },
-          } as unknown as Partial<LegacyPersistedTeam>),
-        ],
-        author: "",
-        description: "",
-      },
-      0
-    );
-
-    expect(result).not.toHaveProperty("teams");
-    expect(result.teamComps?.[0]).toMatchObject({
-      id: "old-team",
-      name: "Legacy",
-      slots: [
-        { charId: "hu_tao", weaponId: "staff_of_homa" },
-        { charId: "xingqiu", weaponId: "sacrificial_sword" },
-      ],
-    });
-    expect(result.configsByTeamId?.["old-team"]).toMatchObject({
-      combatOptions: { hu_tao: "charged" },
-      charConfigs: {
-        hu_tao: {
-          constellation: 2,
-          minEr: 1.3,
-          minCr: 0.7,
-        },
-      },
-    });
-  });
-
   it("fills missing data update time during migration", () => {
     vi.useFakeTimers();
     vi.setSystemTime(234_567);
@@ -516,21 +451,9 @@ describe("team store migration", () => {
     expect(result.description).toBe("desc");
   });
 
-  it("strips legacy result cache fields during migration preprocessing", () => {
-    const team = makeLegacyTeam({
-      choiceResults: {
-        weapon: { timestamp: 1, perCharacter: {}, mode: "weapon" },
-      },
-      weaponChoiceResult: { timestamp: 1, perCharacter: {} },
-      charSettings: { hu_tao: { minEr: 1.3 } },
-    } as unknown as Partial<LegacyPersistedTeam>);
-
-    const result = stripTeamStoreResultCaches({ teams: [team] });
-    const stripped = result.teams?.[0] as unknown as Record<string, unknown>;
-
-    expect(stripped.optimizationResult).toBeUndefined();
-    expect(stripped.choiceResults).toBeUndefined();
-    expect(stripped.weaponChoiceResult).toBeUndefined();
-    expect(stripped.charSettings).toEqual({ hu_tao: { minEr: 1.3 } });
+  it("cannot silently convert a flat team record to an empty team list", () => {
+    expect(() => migrateTeamStore({ teams: [{ id: "legacy" }] }, 16)).toThrow(
+      "Missing team deltas"
+    );
   });
 });

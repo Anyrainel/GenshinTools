@@ -12,15 +12,7 @@
   Cache-Control: no-cache, must-revalidate
   CDN-Cache-Control: no-store
 
-# === HASHED BUILD ASSETS (Vite output) ===
-# Do not match public images in /assets/ with the immutable build policy.
-/assets/*.js
-  Cache-Control: public, max-age=31536000, immutable
-  CDN-Cache-Control: public, max-age=31536000, immutable
-
-/assets/*.css
-  Cache-Control: public, max-age=31536000, immutable
-  CDN-Cache-Control: public, max-age=31536000, immutable
+# The build appends exact cache rules for published JS and CSS.
 
 # === STATIC GAME DATA (images, icons) ===
 # Unhashed but rarely change. 30-day browser cache + 1-day SWR.

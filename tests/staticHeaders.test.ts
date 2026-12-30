@@ -68,11 +68,9 @@ describe("Static asset cache policies", () => {
   });
 
   it.each(["/assets/index-example.js", "/assets/index-example.css"])(
-    "caches content-hashed bundles at %s for a year",
+    "avoids immutable rules on missing files at %s",
     (path) => {
-      expect(headersFor(path, "cache-control")).toEqual([
-        "public, max-age=31536000, immutable",
-      ]);
+      expect(headersFor(path, "cache-control")).toEqual([]);
     }
   );
 

@@ -264,6 +264,23 @@ export const i18nUiData = {
     clearAccountData: { en: "Clear Account Data", zh: "清除账号数据" },
     clearBuilds: { en: "Clear Builds", zh: "清除配装" },
     clearTeams: { en: "Clear Teams", zh: "清除队伍" },
+    retiredTeamsTitle: { en: "Older saved teams", zh: "旧版队伍数据" },
+    retiredTeamsBody: {
+      en: "This browser has teams saved in a format from before April 29, 2026. The app can no longer open that format. Save a raw copy for manual recovery before starting fresh. Only the old teams and their settings on this device will be removed. Other data and cloud backups will stay intact.",
+      zh: "此浏览器保存的队伍使用了 2026 年 4 月 29 日之前的旧格式，当前版本已无法读取。建议先下载原始数据，以便手动恢复。重新开始只会清除此设备上的旧版队伍和队伍设置，不影响其他数据和云端备份。",
+    },
+    retiredTeamsDownload: {
+      en: "Download raw team data",
+      zh: "下载队伍原始数据",
+    },
+    retiredTeamsConfirm: {
+      en: "I understand. Delete old teams and continue",
+      zh: "我已了解，删除旧版队伍并继续",
+    },
+    retiredTeamsChanged: {
+      en: "The data changed or storage is unavailable. Reload to review it again.",
+      zh: "数据已变化或浏览器存储不可用，请刷新后重新查看。",
+    },
     clearTierList: { en: "Clear Tier List", zh: "清除排行" },
     active: { en: "Active", zh: "使用中" },
     none: { en: "None", zh: "无" },

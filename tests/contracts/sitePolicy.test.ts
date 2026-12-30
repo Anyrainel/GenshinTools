@@ -6,10 +6,15 @@ import { endSession, exchangeSession } from "../../contracts/siteSession";
 
 // Updated by GenshinTools/scripts/sync-site-contracts.mjs.
 const digest =
-  "0f30ef94c66df7ae910a16c8b8477939b2a1a8650fb388d22f8d74f838a23079";
+  "14c934b673844521b93a6c0ba7d7b253d356f8e8d1feb149e85507759aa74913";
 it("ships reviewed application contracts without a sibling checkout", () => {
   const hash = createHash("sha256");
-  for (const name of ["feedback.ts", "siteSession.ts", "scannerJob.ts"])
+  for (const name of [
+    "feedback.ts",
+    "siteSession.ts",
+    "scannerJob.ts",
+    "bundleCache.ts",
+  ])
     hash.update(
       readFileSync(`contracts/${name}`, "utf8").replaceAll("\r\n", "\n")
     );

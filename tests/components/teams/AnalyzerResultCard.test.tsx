@@ -80,7 +80,7 @@ describe("investment path result views", () => {
         error={null}
       />
     );
-    expect(screen.getByText("path chart")).toBeInTheDocument();
+    expect(await screen.findByText("path chart")).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Next pulls" }));
     expect(screen.getByText(/\+25.0%/)).toBeInTheDocument();
     expect(

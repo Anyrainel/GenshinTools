@@ -1,8 +1,19 @@
 # Backup Data Model
 
-Last updated: 2026-11-07.
+Last updated: 2026-12-29.
 
 This document is the source of truth for cloud backup data schemas, browser storage scope, partition modeling, and restore boundaries. Auth, API behavior, and operational setup live in `docs/account-system.md`.
+
+## Local team compatibility
+
+The April 29, 2026 release introduced team store v17. On startup, a flat
+`team-builder-storage` record from before v17 pauses the app with team
+persistence disabled. Users can download the original JSON for manual recovery.
+This file is a raw storage record, separate from public team exports. Closing
+the tab leaves it intact. Explicit acknowledgment removes only that key after
+checking that the original value still matches. A changed value requires
+another review. Version 17 and newer retain their migrations. Cloud partition
+versions and file imports have their own compatibility rules.
 
 ## Model Summary
 

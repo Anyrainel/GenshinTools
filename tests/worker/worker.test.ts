@@ -364,6 +364,7 @@ describe("Worker API routing", () => {
 
     expect(response.status).toBe(404);
     expect(response.headers.get("Content-Type")).toContain("text/plain");
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
   });
 
   it("classifies file-like and public asset paths as static assets", () => {

@@ -5,12 +5,11 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { defineConfig } from "vite";
+import { bundleCache } from "./contracts/bundleCache";
 import { presetWatcher } from "./scripts/dev/vite-plugin-preset-watcher.ts";
 
-// Chunk assignment shared between the main app graph and each worker graph.
-// Workers have their own Rolldown build rooted at the worker entry, so the
-// rules run independently per graph — the output filenames will differ,
-// but each graph receives the same splitting rules.
+// Keep combat dependencies in the feature routes that need them. Only the
+// dedicated workers force all combat implementations into named groups.
 //
 // Goal is cache-lifespan: group modules by change frequency so one patch or
 // impl edit invalidates as small a chunk as possible.
@@ -29,11 +28,8 @@ const chunkAssignments: Array<[(id: string) => boolean, string]> = [
       id.includes("node_modules") && /[\\/](@radix-ui|radix-ui)[\\/]/.test(id),
     "vendor-radix",
   ],
-  [
-    (id) => id.includes("node_modules") && id.includes("recharts"),
-    "vendor-recharts",
-  ],
-
+  [(id) => /[/\\]node_modules[/\\]zod[/\\]/.test(id), "vendor-validation"],
+  [(id) => /[/\\]node_modules[/\\]@logto[/\\]/.test(id), "vendor-auth"],
   // App source — more specific patterns first
   [
     (id) => /[\\/]src[\\/]domain[\\/]combat[\\/]damage[\\/]impl[\\/]/.test(id),
@@ -97,6 +93,7 @@ export default defineConfig(({ command }) => {
 
   return {
     plugins: [
+      bundleCache(),
       react(),
       tailwindcss(),
       {
@@ -241,6 +238,7 @@ export default defineConfig(({ command }) => {
     },
     oxc: { decorator: { legacy: true } },
     build: {
+      chunkImportMap: true,
       // Beta game-data files (``*.json.gz``) must ship as standalone gzipped
       // assets — never inlined as base64 data URIs in JS chunks. Inlining would
       // force the runtime to decode a data: URL via fetch (which works) but it
@@ -248,7 +246,13 @@ export default defineConfig(({ command }) => {
       assetsInlineLimit: (filePath) =>
         filePath.endsWith(".json.gz") ? false : undefined,
       rolldownOptions: {
-        output: { codeSplitting },
+        output: {
+          codeSplitting: {
+            groups: codeSplitting.groups.filter(
+              ({ name }) => name.startsWith("vendor-") || name === "i18n-data"
+            ),
+          },
+        },
       },
     },
     server: {

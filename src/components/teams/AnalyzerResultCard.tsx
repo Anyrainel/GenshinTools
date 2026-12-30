@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Progress } from "@/components/ui/progress";
 import {
   Select,
@@ -16,10 +16,16 @@ import type {
   TeamInvestment,
 } from "@/domain/combat/analyzer/types";
 import { fmtDamage } from "@/domain/team/displayFormatter";
-import { AnalyzerChart } from "./AnalyzerChart";
+
 import { AnalyzerSequence } from "./AnalyzerSequence";
 import { AnalyzerTable } from "./AnalyzerTable";
 import { TeamResultStorageNotice } from "./TeamResultStorageNotice";
+
+const AnalyzerChart = lazy(() =>
+  import("./AnalyzerChart").then(({ AnalyzerChart }) => ({
+    default: AnalyzerChart,
+  }))
+);
 
 interface AnalyzerResultCardProps {
   charConfigs: AnalyzerCharConfig[];
@@ -91,10 +97,14 @@ export function AnalyzerResultCard({
           </Tabs>
           {view === "path" ? (
             <>
-              <AnalyzerChart
-                result={result}
-                charIds={charConfigs.map((c) => c.charId)}
-              />
+              <Suspense
+                fallback={<p role="status">{t.ui("common.loading")}</p>}
+              >
+                <AnalyzerChart
+                  result={result}
+                  charIds={charConfigs.map((c) => c.charId)}
+                />
+              </Suspense>
               <Tabs value={pathView} onValueChange={setPathView}>
                 <TabsList>
                   <TabsTrigger value="table">
