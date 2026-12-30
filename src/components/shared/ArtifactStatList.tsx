@@ -11,6 +11,7 @@ interface ArtifactStatListProps {
   artifact: ArtifactData;
   compact?: boolean;
   showInitialValues?: boolean;
+  showUpgrades?: boolean;
 }
 
 /**
@@ -21,18 +22,43 @@ export function ArtifactStatList({
   artifact,
   compact = false,
   showInitialValues = false,
+  showUpgrades = false,
 }: ArtifactStatListProps) {
   const { t } = useLanguage();
 
   const substatRowClass = cn(
     "grid items-center text-sm",
-    compact
-      ? "gap-1.5 grid-cols-[minmax(0,1fr)_2.75rem_2.75rem]"
-      : "gap-2 grid-cols-[minmax(0,1fr)_4rem_4rem]"
+    showUpgrades
+      ? "gap-2 grid-cols-[minmax(0,1fr)_4rem_4rem_5rem_4rem]"
+      : compact
+        ? "gap-1.5 grid-cols-[minmax(0,1fr)_2.75rem_2.75rem]"
+        : "gap-2 grid-cols-[minmax(0,1fr)_4rem_4rem]"
   );
 
   const renderInitialValue = (statKey: SubStat) => {
     const initialValue = artifact.initialValues?.[statKey];
+    if (showUpgrades) {
+      const current = artifact.substats[statKey];
+      const count = artifact.substatRollCounts?.[statKey];
+      const known =
+        current != null &&
+        initialValue != null &&
+        initialValue > 0 &&
+        initialValue <= current;
+      return (
+        <>
+          <span className="text-right font-mono text-muted-foreground">
+            {known ? fmtStat(statKey, initialValue, false, true) : "—"}
+          </span>
+          <span className="text-right font-mono text-amber-200">
+            {known ? fmtStat(statKey, current - initialValue, true, true) : "—"}
+          </span>
+          <span className="text-right font-mono">
+            {current != null && count != null ? count - 1 : "—"}
+          </span>
+        </>
+      );
+    }
     const displayValue =
       initialValue == null
         ? "-"
@@ -125,6 +151,20 @@ export function ArtifactStatList({
         </span>
       </div>
       <div className="space-y-0.5">
+        {showUpgrades && (
+          <div
+            className={cn(
+              substatRowClass,
+              "text-right text-xs text-muted-foreground"
+            )}
+          >
+            <span />
+            <span>{t.ui("accountData.rollCurrent")}</span>
+            <span>{t.ui("accountData.rollInitial")}</span>
+            <span>{t.ui("accountData.rollGain")}</span>
+            <span>{t.ui("accountData.rollUpgrades")}</span>
+          </div>
+        )}
         {Object.entries(artifact.substats ?? {}).map(([key, val]) =>
           renderStatLine(key as SubStat, val)
         )}

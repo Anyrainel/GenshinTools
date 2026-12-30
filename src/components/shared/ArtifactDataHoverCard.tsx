@@ -25,6 +25,7 @@ interface ArtifactDataContentProps {
   artifact: ArtifactData;
   slot: Slot;
   showIcon?: boolean;
+  showUpgrades?: boolean;
   compact?: boolean;
   /** When true, uses flex-1 to expand and fill available width equally */
   fillWidth?: boolean;
@@ -40,6 +41,7 @@ export function ArtifactDataContent({
   artifact,
   slot,
   showIcon = false,
+  showUpgrades = false,
   compact = false,
   fillWidth = false,
 }: ArtifactDataContentProps) {
@@ -48,24 +50,34 @@ export function ArtifactDataContent({
   const badge = artifact.astralMark ? "⭐" : undefined;
   const totalRolls = artifact.totalRolls;
   const showInitialValues = hasInitialValueData(artifact);
+  const expanded =
+    showUpgrades &&
+    showInitialValues &&
+    Object.entries(artifact.substats).some(([key, value]) => {
+      const initial =
+        artifact.initialValues?.[key as keyof typeof artifact.substats];
+      return initial != null && initial > 0 && value != null && value > initial;
+    });
 
   return (
     <div
       className={cn(
         "bg-slate-900 border-2 border-amber-500/50 rounded-lg overflow-hidden text-slate-100 shadow-xl",
-        fillWidth
-          ? "flex-1 basis-0"
-          : compact
-            ? showInitialValues
-              ? "min-w-40"
-              : "min-w-32"
-            : showIcon
+        expanded
+          ? "w-[30rem]"
+          : fillWidth
+            ? "flex-1 basis-0"
+            : compact
               ? showInitialValues
-                ? "min-w-64"
-                : "min-w-52"
-              : showInitialValues
-                ? "min-w-56"
-                : "min-w-44"
+                ? "min-w-40"
+                : "min-w-32"
+              : showIcon
+                ? showInitialValues
+                  ? "min-w-64"
+                  : "min-w-52"
+                : showInitialValues
+                  ? "min-w-56"
+                  : "min-w-44"
       )}
     >
       {/* Header with optional icon */}
@@ -116,6 +128,7 @@ export function ArtifactDataContent({
           artifact={artifact}
           compact={compact}
           showInitialValues={showInitialValues}
+          showUpgrades={expanded}
         />
       </div>
     </div>
@@ -280,7 +293,12 @@ export function ArtifactDataHoverCard({
           {t.artifact(artifact.setKey)} - {t.slot(slot)}
         </DrawerDescription>
         <div className="p-4 pt-0 safe-area-bottom flex justify-center">
-          <ArtifactDataContent artifact={artifact} slot={slot} showIcon />
+          <ArtifactDataContent
+            artifact={artifact}
+            slot={slot}
+            showIcon
+            showUpgrades={!isMobile}
+          />
         </div>
       </DrawerContent>
     </Drawer>
