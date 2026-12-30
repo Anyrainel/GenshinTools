@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { Plugin } from "vite";
+import MagicString from "magic-string";
+import { type Plugin, parseSync, Visitor } from "vite";
 
 // Cloudflare applies path rules to missing assets too. Only pin files in
 // this release, prioritizing startup and then the largest remaining chunks.
@@ -18,7 +19,9 @@ export function cacheRules(
         a.name.localeCompare(b.name)
     );
   if (available < ranked.filter((file) => file.startup).length)
-    throw new Error("Insufficient Cloudflare header rules for startup assets");
+    throw new Error(
+      "Insufficient Cloudflare header rules for startup and worker assets"
+    );
   return (
     base +
     "\n" +
@@ -34,10 +37,80 @@ export function cacheRules(
   );
 }
 
+// Worker modules do not inherit the document import map. Reserve stable
+// aliases for page/UI chunks. Shared chunks use real hashes in both contexts.
+export const pageImportMap = {
+  include: [
+    /^[A-Z_]/,
+    /^use[A-Z]/,
+    /^vendor-(?:react|icons|radix|auth|dnd)/,
+    /_(?:zh|en)$/,
+    /^(?:index|routes)$/,
+  ],
+};
+
+// The browser preload helper injects link elements, unavailable in workers.
+export function preloadDependencies(
+  _file: string,
+  deps: string[],
+  { hostId }: { hostId: string }
+) {
+  return hostId.includes(".worker-") ? [] : deps;
+}
+
 export function bundleCache(): Plugin {
   return {
     name: "bundle-cache",
     apply: "build",
+    enforce: "pre",
+    // Emit the existing module worker URLs as additional client entry points.
+    // Leave Vite dev, Node CLI imports and the Cloudflare build untouched.
+    transform: {
+      filter: { id: /[/\\]src[/\\].+\.tsx?$/, code: /\.worker\.ts/ },
+      async handler(code, id) {
+        if (this.environment.name !== "client") return;
+        const urls: { start: number; end: number; path: string }[] = [];
+        new Visitor({
+          NewExpression(node) {
+            if (
+              node.callee.type !== "Identifier" ||
+              node.callee.name !== "Worker"
+            )
+              return;
+            const url = node.arguments[0];
+            if (
+              url?.type !== "NewExpression" ||
+              url.callee.type !== "Identifier" ||
+              url.callee.name !== "URL"
+            )
+              return;
+            const [file, base] = url.arguments;
+            if (
+              file?.type !== "Literal" ||
+              typeof file.value !== "string" ||
+              !file.value.endsWith(".worker.ts") ||
+              !base ||
+              code.slice(base.start, base.end) !== "import.meta.url"
+            )
+              return;
+            urls.push({ start: url.start, end: url.end, path: file.value });
+          },
+        }).visit(parseSync(id, code).program);
+        if (!urls.length) return;
+        const output = new MagicString(code);
+        for (const { start, end, path } of urls) {
+          const worker = await this.resolve(path, id);
+          if (!worker || worker.external)
+            this.error(`Missing module worker: ${path}`);
+          const ref = this.emitFile({ type: "chunk", id: worker.id });
+          output.overwrite(start, end, `import.meta.ROLLUP_FILE_URL_${ref}`);
+        }
+        return {
+          code: output.toString(),
+          map: output.generateMap({ hires: true }),
+        };
+      },
+    },
     writeBundle: {
       order: "post",
       sequential: true,
@@ -50,6 +123,31 @@ export function bundleCache(): Plugin {
         )?.[1];
         if (!raw) throw new Error("Missing client import map");
         const imports: Record<string, string> = JSON.parse(raw).imports;
+        // Catch future chunk renames or new imports that would send a worker
+        // through a revalidated alias (possibly from another deployment).
+        const mapped = new Set(Object.values(imports));
+        const workerFiles = new Set<string>();
+        const visit = (name: string) => {
+          if (workerFiles.has(name)) return;
+          const file = bundle[name];
+          if (file?.type !== "chunk")
+            throw new Error(`Missing worker dependency: ${name}`);
+          workerFiles.add(name);
+          if (imports[`/${name}`] || mapped.has(`/${name}`))
+            throw new Error(
+              `Worker dependency must use direct hashes: ${name}`
+            );
+          for (const child of [...file.imports, ...file.dynamicImports])
+            visit(child);
+        };
+        for (const file of Object.values(bundle)) {
+          if (
+            file.type === "chunk" &&
+            file.facadeModuleId?.endsWith(".worker.ts")
+          )
+            visit(file.fileName);
+        }
+        if (!workerFiles.size) throw new Error("Missing shared worker entries");
         // Browsers without native import maps request the stable module names.
         // Forward exports to the hashed module so even cyclic imports evaluate once.
         for (const [key, value] of Object.entries(imports)) {
@@ -81,7 +179,9 @@ export function bundleCache(): Plugin {
         const files = Object.values(bundle).map((file) => ({
           name: file.fileName,
           size: file.type === "chunk" ? file.code.length : file.source.length,
-          startup: shell.includes(`/${file.fileName}`),
+          startup:
+            workerFiles.has(file.fileName) ||
+            shell.includes(`/${file.fileName}`),
         }));
         const base = await readFile("public/_headers", "utf8");
         await writeFile(resolve(dir, "_headers"), cacheRules(base, files));

@@ -14,13 +14,12 @@ import { useHydrateBuildPreset } from "@/hooks/useHydrateBuildPreset";
 import { useHydrateTeamPreset } from "@/hooks/useHydrateTeamPreset";
 import { cn } from "@/lib/utils";
 import Home from "../pages/home/HomePage";
+import { ArtifactBuildsPage, TeamCompPage } from "./combatRoutes";
 import { RouteGameData } from "./RouteGameData";
 
 const AccountDataPage = lazy(
   () => import("../pages/game-account/AccountDataPage")
 );
-const ArtifactBuildsPage = lazy(() => import("../pages/builds/BuildsPage"));
-const TeamCompPage = lazy(() => import("../pages/teams/TeamAnalysisPage"));
 const TierListPage = lazy(() => import("../pages/tier-list/TierListPage"));
 const ArchivePage = lazy(() => import("../pages/archive/ArchivePage"));
 const AccountPage = lazy(() => import("../pages/profile/AccountPage"));

@@ -5,14 +5,14 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { defineConfig } from "vite";
-import { bundleCache } from "./contracts/bundleCache";
+import {
+  bundleCache,
+  pageImportMap,
+  preloadDependencies,
+} from "./contracts/bundleCache.ts";
 import { presetWatcher } from "./scripts/dev/vite-plugin-preset-watcher.ts";
 
-// Keep combat dependencies in the feature routes that need them. Only the
-// dedicated workers force all combat implementations into named groups.
-//
-// Goal is cache-lifespan: group modules by change frequency so one patch or
-// impl edit invalidates as small a chunk as possible.
+// Leave combat modules in the shared graph and keep them off the home page.
 const chunkAssignments: Array<[(id: string) => boolean, string]> = [
   // Vendor — changes only on lockfile bumps
   [
@@ -30,23 +30,12 @@ const chunkAssignments: Array<[(id: string) => boolean, string]> = [
   ],
   [(id) => /[/\\]node_modules[/\\]zod[/\\]/.test(id), "vendor-validation"],
   [(id) => /[/\\]node_modules[/\\]@logto[/\\]/.test(id), "vendor-auth"],
-  // App source — more specific patterns first
-  [
-    (id) => /[\\/]src[\\/]domain[\\/]combat[\\/]damage[\\/]impl[\\/]/.test(id),
-    "team-comp-impl",
-  ],
-  [(id) => /[\\/]src[\\/]domain[\\/]combat[\\/]/.test(id), "team-comp-engine"],
+  [(id) => id.endsWith("vite/preload-helper.js"), "preload-helper"],
   [
     (id) => /[\\/]src[\\/]generated[\\/]translations[\\/]i18n-/.test(id),
     "i18n-data",
   ],
-  // Skip raw JSON assets here so Vite's json-plugin handles them via its own
-  // rules (glob-lazy imports stay as standalone chunks; static imports stay
-  // with their importer). Only intercept generated catalog TypeScript files.
-  [
-    (id) => /[\\/]src[\\/]generated[\\/]catalog[\\/][^\\/]+\.ts$/.test(id),
-    "game-data",
-  ],
+  [(id) => id.endsWith("/src/app/combatRoutes.ts"), "routes"],
 ];
 
 const localDevPort = Number(process.env.VITE_DEV_PORT ?? 5173);
@@ -230,15 +219,10 @@ export default defineConfig(({ command }) => {
           : {}),
       },
     },
-    worker: {
-      format: "es",
-      rolldownOptions: {
-        output: { codeSplitting },
-      },
-    },
     oxc: { decorator: { legacy: true } },
     build: {
       chunkImportMap: true,
+      modulePreload: { resolveDependencies: preloadDependencies },
       // Beta game-data files (``*.json.gz``) must ship as standalone gzipped
       // assets — never inlined as base64 data URIs in JS chunks. Inlining would
       // force the runtime to decode a data: URL via fetch (which works) but it
@@ -246,12 +230,9 @@ export default defineConfig(({ command }) => {
       assetsInlineLimit: (filePath) =>
         filePath.endsWith(".json.gz") ? false : undefined,
       rolldownOptions: {
+        experimental: { chunkImportMap: pageImportMap },
         output: {
-          codeSplitting: {
-            groups: codeSplitting.groups.filter(
-              ({ name }) => name.startsWith("vendor-") || name === "i18n-data"
-            ),
-          },
+          codeSplitting,
         },
       },
     },

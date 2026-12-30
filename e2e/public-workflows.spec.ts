@@ -681,3 +681,92 @@ test("production routes work without import map support", async ({ page }) => {
   await expect(page.getByRole("main").first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("two parallel optimizer workers complete using the built team page modules", async ({
+  page,
+}) => {
+  let url = "";
+  page.on("response", async (response) => {
+    if (
+      response.request().resourceType() !== "script" ||
+      !response.url().startsWith(`${new URL(page.url()).origin}/assets/`)
+    )
+      return;
+    const code = await response.text().catch(() => "");
+    const entry = code.match(/\/assets\/optimizer\.worker-[\w-]+\.js/);
+    if (entry) url = entry[0];
+  });
+  await page.goto("/team-comp");
+  await expect.poll(() => url, { timeout: 15000 }).not.toBe("");
+  const results = await page.evaluate(
+    async ({ url, request }) => {
+      function run() {
+        return new Promise<number>((resolve, reject) => {
+          const worker = new Worker(url, {
+            type: "module",
+            name: "genshin-released",
+          });
+          worker.onerror = (e) => {
+            worker.terminate();
+            reject(new Error(e.message));
+          };
+          worker.onmessage = ({ data }) => {
+            if (data.type === "progress" || data.type === "ready") return;
+            worker.terminate();
+            if (data.error) reject(new Error(data.error));
+            else resolve(data.entries?.[0]?.damage);
+          };
+          worker.postMessage(request);
+        });
+      }
+      return Promise.all([run(), run()]);
+    },
+    {
+      url,
+      request: {
+        id: 1,
+        configs: [
+          {
+            charId: "hu_tao",
+            charLevel: 90,
+            constellation: 1,
+            weaponId: "staff_of_homa",
+            refinement: 1,
+            artifactSet: null,
+          },
+        ],
+        combatOpts: {},
+        baseSheetsDump: { hu_tao: [] },
+        charId: "hu_tao",
+        charConfig: { artifactSet: null, minEr: 0, minCr: 0 },
+        carryCharId: "hu_tao",
+        calcContext: {
+          enemyLevel: 90,
+          enemyRes: 10,
+          rollMultiplier: 0.85,
+          substatBudget: "8_6",
+        },
+        combo: {
+          id: "__single__",
+          label: { en: "", zh: "" },
+          lines: [{ charId: "hu_tao", formulaId: "hutao-charged", count: 1 }],
+        },
+        topK: 3,
+        inventory: ["flower", "plume", "sands", "goblet", "circlet"].map(
+          (slotKey, i) => ({
+            id: `demo${i}`,
+            slotKey,
+            setKey: "crimson_witch_of_flames",
+            level: 20,
+            rarity: 5,
+            lock: false,
+            mainStatKey: ["hp", "atk", "hp%", "pyro%", "cr"][i],
+            substats: { cr: 3.5, cd: 7, atk: 20, er: 5.8 },
+          })
+        ),
+      },
+    }
+  );
+  expect(results[0]).toBeGreaterThan(0);
+  expect(results[1]).toBe(results[0]);
+});
