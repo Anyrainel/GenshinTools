@@ -28,6 +28,18 @@ beforeEach(() => {
 });
 
 describe("useHydrateTeamPreset", () => {
+  it("unblocks the page if the preset cannot load", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockLoadTeamPreset.mockRejectedValueOnce(new Error("offline"));
+      useTeamStore.setState({ activePresetId: "unavailable" });
+      const { result } = renderHook(() => useHydrateTeamPreset());
+      expect(result.current).toBe(false);
+      await waitFor(() => expect(result.current).toBe(true));
+    } finally {
+      log.mockRestore();
+    }
+  });
   it("hydrates the active team preset into the store runtime view", async () => {
     const preset: TeamCompData = {
       teams: [
@@ -43,13 +55,15 @@ describe("useHydrateTeamPreset", () => {
     mockLoadTeamPreset.mockResolvedValueOnce(preset);
     useTeamStore.setState({ activePresetId: "preset-a" });
 
-    renderHook(() => useHydrateTeamPreset());
+    const { result } = renderHook(() => useHydrateTeamPreset());
+    expect(result.current).toBe(false);
 
     await waitFor(() => {
       expect(useTeamStore.getState().teamComps.map((team) => team.id)).toEqual([
         "preset-team",
       ]);
     });
+    expect(result.current).toBe(true);
     expect(loadTeamPreset).toHaveBeenCalledWith("preset-a");
   });
 });

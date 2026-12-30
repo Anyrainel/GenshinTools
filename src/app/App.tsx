@@ -72,7 +72,17 @@ function App() {
   const isHomePage = location.pathname === "/";
   const isScannerDownloadPage = location.pathname === SCANNER_DOWNLOAD_PAGE;
   useHydrateBuildPreset();
-  useHydrateTeamPreset();
+  // AnalysisView removes unknown team IDs. Let saved teams hydrate before
+  // validating a deep link, even when the page chunk wins the network race.
+  const teamPresetReady = useHydrateTeamPreset();
+  const teamPage =
+    !teamPresetReady && new URLSearchParams(location.search).has("team") ? (
+      <p role="status" className="p-6">
+        {t.ui("common.loading")}
+      </p>
+    ) : (
+      <TeamCompPage />
+    );
 
   const homeTitle = t.ui("seo.homeTitle");
   const description = isScannerDownloadPage
@@ -130,8 +140,8 @@ function App() {
                     <Route path="/tier-list/:tab" element={<TierListPage />} />
                     <Route path="/archive" element={<ArchivePage />} />
                     <Route path="/archive/:tab" element={<ArchivePage />} />
-                    <Route path="/team-comp" element={<TeamCompPage />} />
-                    <Route path="/team-comp/:tab" element={<TeamCompPage />} />
+                    <Route path="/team-comp" element={teamPage} />
+                    <Route path="/team-comp/:tab" element={teamPage} />
                     <Route path="/callback" element={<AuthCallbackPage />} />
                     <Route path="/account" element={<AccountPage />} />
                     <Route

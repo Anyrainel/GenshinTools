@@ -573,8 +573,18 @@ test("investment results remain usable when the browser rejects the result cache
   expect(
     await page.evaluate(() => localStorage.getItem("team-result-cache"))
   ).toBeNull();
+  const investmentUrl = page.url();
+  // Force the team page to arrive before the preset during a cold reload.
+  let delayed = false;
+  await page.route(/Flagship(?:%20| )Teams-.*\.js$/, async (route) => {
+    delayed = true;
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    await route.continue();
+  });
   await page.reload();
   await expect(run).toBeVisible();
+  expect(delayed).toBe(true);
+  expect(page.url()).toBe(investmentUrl);
   await expect(rows).toHaveCount(0);
   await run.click();
   await expect(rows).toHaveCount(normal.length);
