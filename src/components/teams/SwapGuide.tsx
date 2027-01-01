@@ -5,6 +5,7 @@ import {
   Download,
   Monitor,
   Package,
+  TriangleAlert,
 } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ArtifactManagerDialog } from "@/components/shared/ArtifactManagerDialog";
@@ -16,6 +17,10 @@ import {
 } from "@/components/ui/collapsible";
 import { useMediaQuery } from "@/components/ui/useMediaQuery";
 import type { useLanguage } from "@/contexts/LanguageContext";
+import {
+  artifactFingerprint,
+  findEquivalentArtifactGroups,
+} from "@/domain/build/artifact/artifactIdentity";
 import {
   type ArtifactStatus,
   buildArtifactOwnerMap,
@@ -94,6 +99,41 @@ export function SwapGuide({
 
   const [equipDialogOpen, setEquipDialogOpen] = useState(false);
 
+  // Equal stats can be legitimate copies. Warn only about reordered
+  // matches involved in a swap, without changing inventory or allocation.
+  const checks = useMemo(() => {
+    if (!changeCount || (!open && !alwaysOpen)) return [];
+    const wearers = new Map<ArtifactData, string>();
+    for (const id of characters) {
+      if (!id) continue;
+      for (const slot of SLOTS) {
+        const art = optimizedArtifactsByChar[id]?.[slot];
+        if (art) wearers.set(art, id);
+      }
+    }
+    return findEquivalentArtifactGroups([...wearers.keys()]).flatMap(
+      ({ fingerprint, artifacts }) => {
+        if (new Set(artifacts.map(artifactFingerprint)).size < 2) return [];
+        const slot = artifacts[0].slotKey;
+        const ids = artifacts.map((art) => wearers.get(art)!);
+        if (
+          artifacts.every(
+            (art, i) => equippedArtifactsByChar[ids[i]]?.[slot]?.id === art.id
+          )
+        )
+          return [];
+        return [{ fingerprint, slot, ids }];
+      }
+    );
+  }, [
+    open,
+    alwaysOpen,
+    changeCount,
+    characters,
+    equippedArtifactsByChar,
+    optimizedArtifactsByChar,
+  ]);
+
   const buildEquipPayload = useCallback(
     () =>
       buildEquipInstructions(characters, optimizedArtifactsByChar, accountData),
@@ -104,6 +144,25 @@ export function SwapGuide({
 
   const content = (
     <div className="border-t border-foreground/15 bg-black/5">
+      {checks.length > 0 && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 px-3 pt-2 text-xs md:text-sm"
+        >
+          <TriangleAlert
+            aria-hidden
+            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+          />
+          <div>
+            <p>{t.ui("teamComp.checkReorderedArtifacts")}</p>
+            {checks.map(({ fingerprint, slot, ids }) => (
+              <p key={fingerprint} className="font-semibold">
+                {t.slot(slot)} · {ids.map((id) => t.character(id)).join(" / ")}
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
       {/* Download button — hidden when no changes */}
       {changeCount > 0 && (
         <div className="flex justify-end gap-2 px-2 pt-1.5">

@@ -2124,6 +2124,10 @@ export const i18nUiData = {
     swapSortPlaceholder: { en: "Not set", zh: "未选择" },
     swapRestore: { en: "Restore Original", zh: "恢复原始结果" },
     swapGuide: { en: "Swap Guide", zh: "换装指南" },
+    checkReorderedArtifacts: {
+      en: "These artifacts have the same stats but a different substat order. Check that you have a separate piece for each character before swapping.",
+      zh: "这些圣遗物的属性相同，但副词条顺序不同。换装前请确认背包里每位角色各有一件。",
+    },
     swapGuideChange: { en: "change", zh: "处变更" },
     swapGuideChanges: { en: "changes", zh: "处变更" },
     swapStatusInventory: { en: "Inventory", zh: "背包中" },

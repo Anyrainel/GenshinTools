@@ -8,6 +8,13 @@ Given a team of 4 characters sharing an inventory of N artifacts (~1000–2400),
 - Per-character artifact set requirements (4pc or 2+2)
 - Per-character ER and CR minimum thresholds
 
+The sharing constraint uses artifact IDs. Matching stats alone cannot establish
+that two records describe one physical piece. In the Swap Guide for optimized
+and frozen teams, flag matching pieces with differently ordered substats when
+at least one would move. Show the slot and intended wearers so the player can
+check their inventory. Keep both records, their locks and their assignments.
+This diagnostic has no effect on search, import matching or equip instructions.
+
 The search space is the Cartesian product of per-slot artifact choices across all characters and set patterns. Exhaustive search is intractable.
 
 ---
